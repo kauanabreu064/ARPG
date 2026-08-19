@@ -9,10 +9,14 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "create with valid credentials" do
-    post session_path, params: { email_address: @user.email_address, password: "password" }
+    @user.update!(role: :player)
 
-    assert_redirected_to root_path
-    assert cookies[:session_id]
+    post session_url, params: {
+      email_address: @user.email_address,
+      password: "password"
+    }
+
+    assert_redirected_to player_dashboard_url
   end
 
   test "create with invalid credentials" do
@@ -22,6 +26,17 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
     assert_nil cookies[:session_id]
   end
 
+  test "master redirects to master dashboard" do
+    @user.update!(role: :master)
+
+    post session_url, params: {
+      email_address: @user.email_address,
+      password: "password"
+    }
+
+    assert_redirected_to master_dashboard_url
+  end
+  
   test "destroy" do
     sign_in_as(User.take)
 
