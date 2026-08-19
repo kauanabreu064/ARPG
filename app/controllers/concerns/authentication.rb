@@ -35,7 +35,9 @@ module Authentication
     end
 
     def after_authentication_url
-      session.delete(:return_to_after_authenticating) || root_url
+      return master_dashboard_url if Current.user.master?
+
+      player_dashboard_url
     end
 
     def start_new_session_for(user)
