@@ -36,7 +36,7 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to master_dashboard_url
   end
-  
+
   test "destroy" do
     sign_in_as(User.take)
 
