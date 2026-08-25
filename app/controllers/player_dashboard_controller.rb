@@ -2,6 +2,7 @@ class PlayerDashboardController < ApplicationController
   before_action :require_player
 
   def index
+    @character_sheet = Current.user.character_sheet
   end
 
   private
