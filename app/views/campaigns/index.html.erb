@@ -2,3 +2,4 @@
 <% @campaigns.each do |campaign| %>
   <h2><%= link_to campaign.name, campaign_path(campaign) %></h2>
 <% end %>
+<h2><%= link_to "Nova Mesa", new_campaign_path %></h2>
