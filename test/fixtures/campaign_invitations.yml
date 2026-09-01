@@ -1,0 +1,9 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  campaign: one
+  used_at: 2026-09-01 16:02:30
+
+two:
+  campaign: two
+  used_at: 2026-09-01 16:02:30

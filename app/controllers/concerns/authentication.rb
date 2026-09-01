@@ -35,7 +35,7 @@ module Authentication
     end
 
     def after_authentication_url
-      campaigns_url
+      session.delete(:return_to_after_authenticating) || campaigns_url
     end
 
     def start_new_session_for(user)
