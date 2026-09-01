@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  resources :campaigns, only: [:index, :show]
+  resources :campaigns, only: [ :index, :show ]
   root "home#index"
   get "home/index"
   resource :session

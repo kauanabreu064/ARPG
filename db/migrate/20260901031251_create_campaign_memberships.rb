@@ -9,7 +9,7 @@ class CreateCampaignMemberships < ActiveRecord::Migration[8.1]
     end
 
     add_index :campaign_memberships,
-              [:user_id, :campaign_id],
+              [ :user_id, :campaign_id ],
               unique: true
   end
 end
