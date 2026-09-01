@@ -35,9 +35,7 @@ module Authentication
     end
 
     def after_authentication_url
-      return master_dashboard_url if Current.user.master?
-
-      player_dashboard_url
+      campaigns_url
     end
 
     def start_new_session_for(user)

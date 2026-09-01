@@ -1,0 +1,13 @@
+<% @campaign.campaign_memberships.each do |membership| %>
+  <p><%= membership.user.email_address %> - <%= membership.role %></p>
+<% end %>
+
+<% if @membership.master? %>
+  <p>Mestre</p>
+<% else %>
+  <% if @character_sheet %>
+    <p><%= @character_sheet.name %></p>
+  <% else %>
+    <p>Você ainda não possui uma ficha nesta mesa.</p>
+  <% end %>
+<% end %>

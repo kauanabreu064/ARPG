@@ -1,0 +1,4 @@
+<h1>Minhas Mesas</h1>
+<% @campaigns.each do |campaign| %>
+  <h2><%= link_to campaign.name, campaign_path(campaign) %></h2>
+<% end %>

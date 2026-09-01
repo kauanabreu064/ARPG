@@ -10,9 +10,27 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_08_31_225941) do
+ActiveRecord::Schema[8.1].define(version: 2026_09_01_032702) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "campaign_memberships", force: :cascade do |t|
+    t.bigint "campaign_id", null: false
+    t.datetime "created_at", null: false
+    t.integer "role", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["campaign_id"], name: "index_campaign_memberships_on_campaign_id"
+    t.index ["user_id", "campaign_id"], name: "index_campaign_memberships_on_user_id_and_campaign_id", unique: true
+    t.index ["user_id"], name: "index_campaign_memberships_on_user_id"
+  end
+
+  create_table "campaigns", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "name", null: false
+    t.integer "status", default: 0, null: false
+    t.datetime "updated_at", null: false
+  end
 
   create_table "character_sheets", force: :cascade do |t|
     t.integer "age"
@@ -20,6 +38,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_31_225941) do
     t.integer "assimilation_points"
     t.integer "athletics", default: 0, null: false
     t.integer "biology", default: 0, null: false
+    t.bigint "campaign_membership_id"
     t.datetime "created_at", null: false
     t.boolean "creation_completed", default: false, null: false
     t.integer "determination_level", default: 9, null: false
@@ -48,6 +67,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_31_225941) do
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
     t.integer "weapons", default: 0, null: false
+    t.index ["campaign_membership_id"], name: "index_character_sheets_on_campaign_membership_id", unique: true
     t.index ["user_id"], name: "index_character_sheets_on_user_id"
   end
 
@@ -69,6 +89,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_31_225941) do
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
+  add_foreign_key "campaign_memberships", "campaigns"
+  add_foreign_key "campaign_memberships", "users"
+  add_foreign_key "character_sheets", "campaign_memberships"
   add_foreign_key "character_sheets", "users"
   add_foreign_key "sessions", "users"
 end

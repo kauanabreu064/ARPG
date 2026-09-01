@@ -1,6 +1,5 @@
 Rails.application.routes.draw do
-  get "master", to: "master_dashboard#index", as: :master_dashboard
-  get "player", to: "player_dashboard#index", as: :player_dashboard
+  resources :campaigns, only: [:index, :show]
   root "home#index"
   get "home/index"
   resource :session

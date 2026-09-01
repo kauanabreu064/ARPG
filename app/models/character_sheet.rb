@@ -1,4 +1,5 @@
 class CharacterSheet < ApplicationRecord
+  belongs_to :campaign_membership, optional: true
   belongs_to :user
 
   enum :generation, {
@@ -65,6 +66,10 @@ class CharacterSheet < ApplicationRecord
   validates :age,
           numericality: { greater_than_or_equal_to: 0 },
           if: :completing_creation?
+
+  validates :significant_event, presence: true, if: :completing_creation?
+
+  validates :occupation, presence: true, if: :completing_creation?
 
   # Saúde calculada
   def health_per_level
