@@ -10,15 +10,44 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_08_25_224700) do
+ActiveRecord::Schema[8.1].define(version: 2026_08_31_225941) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
   create_table "character_sheets", force: :cascade do |t|
+    t.integer "age"
+    t.integer "assimilation_level", default: 1, null: false
+    t.integer "assimilation_points"
+    t.integer "athletics", default: 0, null: false
+    t.integer "biology", default: 0, null: false
     t.datetime "created_at", null: false
+    t.boolean "creation_completed", default: false, null: false
+    t.integer "determination_level", default: 9, null: false
+    t.integer "determination_points"
+    t.integer "engineering", default: 0, null: false
+    t.integer "erudition", default: 0, null: false
+    t.integer "experience_points", default: 7, null: false
+    t.integer "expression", default: 0, null: false
+    t.integer "generation"
+    t.integer "geography", default: 0, null: false
+    t.integer "health_points"
+    t.integer "influence", default: 1, null: false
+    t.integer "manufacturing", default: 0, null: false
+    t.integer "medicine", default: 0, null: false
     t.string "name"
+    t.text "occupation"
+    t.integer "perception", default: 1, null: false
+    t.integer "potency", default: 1, null: false
+    t.integer "reaction", default: 1, null: false
+    t.integer "resolution", default: 1, null: false
+    t.integer "sagacity", default: 1, null: false
+    t.integer "security", default: 0, null: false
+    t.text "significant_event"
+    t.integer "stealth", default: 0, null: false
+    t.integer "survival", default: 0, null: false
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
+    t.integer "weapons", default: 0, null: false
     t.index ["user_id"], name: "index_character_sheets_on_user_id"
   end
 

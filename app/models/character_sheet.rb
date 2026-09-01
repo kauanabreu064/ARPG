@@ -1,3 +1,160 @@
 class CharacterSheet < ApplicationRecord
   belongs_to :user
+
+  # Validações gerais dos Instintos
+  validates :influence, :perception, :potency, :reaction, :resolution, :sagacity,
+            inclusion: { in: 1..5 }
+
+  # Validações gerais dos Conhecimentos e Práticas
+  validates :biology, :erudition, :engineering, :geography, :medicine, :security,
+            :weapons, :athletics, :expression, :stealth, :manufacturing, :survival,
+            inclusion: { in: 0..5 }
+
+  # Cabo de Guerra
+  validates :determination_level, :assimilation_level,
+            inclusion: { in: 0..10 }
+
+  # Experiência
+  validates :experience_points,
+            numericality: { greater_than_or_equal_to: 0 }
+
+  # Saúde
+  validates :health_points,
+            numericality: { greater_than_or_equal_to: 0 },
+            allow_nil: true
+
+  # Validações customizadas
+  validate :cabo_de_guerra_total
+
+  validate :instinct_creation_limits,
+           if: :creation_in_progress_or_finishing?
+
+  validate :instinct_total_on_completion
+
+  validate :knowledge_practice_creation_limits,
+           on: :initial_aptitudes
+
+  validate :knowledge_practice_creation_total,
+           on: :initial_aptitudes
+
+  validate :health_points_within_maximum
+
+  # Saúde calculada
+  def health_per_level
+    1 + potency + resolution
+  end
+
+  def maximum_health
+    health_per_level * 6
+  end
+
+  def health_level
+    return 0 if health_points.nil? || health_points <= 0
+
+    (health_points.to_f / health_per_level).ceil
+  end
+
+  def health_status
+    {
+      6 => "Saudável",
+      5 => "Escoriação",
+      4 => "Laceração",
+      3 => "Ferimentos",
+      2 => "Debilitação",
+      1 => "Incapacitação",
+      0 => "Morto"
+    }[health_level]
+  end
+
+  private
+
+  def knowledge_practice_creation_total
+    return if knowledge_and_practice_values.sum == 7
+
+    errors.add(
+      :base,
+      "Conhecimentos e Práticas devem somar 7 pontos na distribuição inicial"
+    )
+  end
+
+  def knowledge_practice_creation_limits
+    return unless knowledge_and_practice_values.any? { |value| value > 2 }
+
+    errors.add(
+      :base,
+      "Durante a distribuição inicial, Conhecimentos e Práticas não podem ser maiores que 2"
+    )
+  end
+
+  def cabo_de_guerra_total
+    return if determination_level + assimilation_level == 10
+
+    errors.add(
+      :base,
+      "Determinação e Assimilação devem somar 10"
+    )
+  end
+
+  def instinct_creation_limits
+    instincts = [
+      influence,
+      perception,
+      potency,
+      reaction,
+      resolution,
+      sagacity
+    ]
+
+    if instincts.any? { |value| value > 3 }
+      errors.add(
+        :base,
+        "Durante a criação, nenhum Instinto pode ser maior que 3"
+      )
+    end
+  end
+
+  def creation_in_progress_or_finishing?
+    !creation_completed? ||
+      (will_save_change_to_creation_completed? && creation_completed?)
+  end
+
+  def instinct_total_on_completion
+    return unless will_save_change_to_creation_completed? && creation_completed?
+
+    total = influence +
+            perception +
+            potency +
+            reaction +
+            resolution +
+            sagacity
+
+    errors.add(:base, "Os Instintos devem somar 9") unless total == 9
+  end
+
+  def health_points_within_maximum
+    return if health_points.nil?
+    return if health_points <= maximum_health
+
+    errors.add(
+      :health_points,
+      "não pode ser maior que a Saúde máxima"
+    )
+  end
+
+  def knowledge_and_practice_values
+    [
+      biology,
+      erudition,
+      engineering,
+      geography,
+      medicine,
+      security,
+      weapons,
+      athletics,
+      expression,
+      stealth,
+      manufacturing,
+      survival
+    ]
+  end
 end
