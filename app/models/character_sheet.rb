@@ -1,6 +1,5 @@
 class CharacterSheet < ApplicationRecord
-  belongs_to :campaign_membership, optional: true
-  belongs_to :user
+  belongs_to :campaign_membership
 
   enum :generation, {
     pre_collapse: 0,

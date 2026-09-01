@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_01_052208) do
+ActiveRecord::Schema[8.1].define(version: 2026_09_01_052802) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -38,7 +38,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_01_052208) do
     t.integer "assimilation_points"
     t.integer "athletics", default: 0, null: false
     t.integer "biology", default: 0, null: false
-    t.bigint "campaign_membership_id"
+    t.bigint "campaign_membership_id", null: false
     t.datetime "created_at", null: false
     t.boolean "creation_completed", default: false, null: false
     t.integer "determination_level", default: 9, null: false
@@ -65,10 +65,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_01_052208) do
     t.integer "stealth", default: 0, null: false
     t.integer "survival", default: 0, null: false
     t.datetime "updated_at", null: false
-    t.bigint "user_id", null: false
     t.integer "weapons", default: 0, null: false
     t.index ["campaign_membership_id"], name: "index_character_sheets_on_campaign_membership_id", unique: true
-    t.index ["user_id"], name: "index_character_sheets_on_user_id"
   end
 
   create_table "sessions", force: :cascade do |t|
@@ -91,6 +89,5 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_01_052208) do
   add_foreign_key "campaign_memberships", "campaigns"
   add_foreign_key "campaign_memberships", "users"
   add_foreign_key "character_sheets", "campaign_memberships"
-  add_foreign_key "character_sheets", "users"
   add_foreign_key "sessions", "users"
 end

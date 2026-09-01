@@ -6,7 +6,5 @@ class User < ApplicationRecord
   has_many :campaigns, through: :campaign_memberships
   has_many :character_sheets, through: :campaign_memberships
 
-  has_one :character_sheet
-
   normalizes :email_address, with: ->(e) { e.strip.downcase }
 end
