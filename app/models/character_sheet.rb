@@ -60,6 +60,12 @@ class CharacterSheet < ApplicationRecord
 
   validates :generation, presence: true, if: :completing_creation?
 
+  validates :name, presence: true, if: :completing_creation?
+
+  validates :age,
+          numericality: { greater_than_or_equal_to: 0 },
+          if: :completing_creation?
+
   # Saúde calculada
   def health_per_level
     1 + potency + resolution
