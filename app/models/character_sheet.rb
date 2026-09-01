@@ -1,6 +1,12 @@
 class CharacterSheet < ApplicationRecord
   belongs_to :user
 
+  enum :generation, {
+    pre_collapse: 0,
+    collapse: 1,
+    post_collapse: 2
+  }
+
   before_validation :initialize_resources_on_completion, if: :completing_creation?
   # Validações gerais dos Instintos
   validates :influence, :perception, :potency, :reaction, :resolution, :sagacity,
@@ -51,6 +57,8 @@ class CharacterSheet < ApplicationRecord
   validate :determination_points_within_maximum
 
   validate :assimilation_points_within_maximum
+
+  validates :generation, presence: true, if: :completing_creation?
 
   # Saúde calculada
   def health_per_level
