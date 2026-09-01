@@ -1,6 +1,7 @@
 class CharacterSheet < ApplicationRecord
   belongs_to :user
 
+  before_validation :initialize_resources_on_completion, if: :completing_creation?
   # Validações gerais dos Instintos
   validates :influence, :perception, :potency, :reaction, :resolution, :sagacity,
             inclusion: { in: 1..5 }
@@ -23,6 +24,14 @@ class CharacterSheet < ApplicationRecord
             numericality: { greater_than_or_equal_to: 0 },
             allow_nil: true
 
+  validates :determination_points,
+            numericality: { greater_than_or_equal_to: 0 },
+            allow_nil: true
+
+  validates :assimilation_points,
+            numericality: { greater_than_or_equal_to: 0 },
+            allow_nil: true
+
   # Validações customizadas
   validate :cabo_de_guerra_total
 
@@ -38,6 +47,10 @@ class CharacterSheet < ApplicationRecord
            on: :initial_aptitudes
 
   validate :health_points_within_maximum
+
+  validate :determination_points_within_maximum
+
+  validate :assimilation_points_within_maximum
 
   # Saúde calculada
   def health_per_level
@@ -68,6 +81,26 @@ class CharacterSheet < ApplicationRecord
 
   private
 
+  def determination_points_within_maximum
+      return if determination_points.nil?
+      return if determination_points <= determination_level
+
+      errors.add(
+        :determination_points,
+        "não pode ser maior que o Nível de Determinação"
+      )
+  end
+
+  def assimilation_points_within_maximum
+      return if assimilation_points.nil?
+      return if assimilation_points <= assimilation_level
+
+      errors.add(
+        :assimilation_points,
+        "não pode ser maior que o Nível de Assimilação"
+      )
+  end
+
   def knowledge_practice_creation_total
     return if knowledge_and_practice_values.sum == 7
 
@@ -93,6 +126,12 @@ class CharacterSheet < ApplicationRecord
       :base,
       "Determinação e Assimilação devem somar 10"
     )
+  end
+
+  def initialize_resources_on_completion
+    self.health_points = maximum_health
+    self.determination_points = determination_level
+    self.assimilation_points = assimilation_level
   end
 
   def instinct_creation_limits
@@ -139,6 +178,10 @@ class CharacterSheet < ApplicationRecord
       :health_points,
       "não pode ser maior que a Saúde máxima"
     )
+  end
+
+  def completing_creation?
+    will_save_change_to_creation_completed? && creation_completed?
   end
 
   def knowledge_and_practice_values
