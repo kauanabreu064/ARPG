@@ -4,6 +4,13 @@
 
 <% if @membership.master? %>
   <p>Mestre</p>
+  <%= button_to "Gerar convite",
+              campaign_campaign_invitations_path(@campaign),
+                              method: :post %>
+  <% if flash[:invitation_url] %>
+    <p>Link do convite:</p>
+    <%= link_to "Convite", flash[:invitation_url] %>
+  <% end %>
 <% else %>
   <% if @character_sheet %>
     <p><%= @character_sheet.name %></p>

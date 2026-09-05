@@ -1,7 +1,12 @@
 Rails.application.routes.draw do
-  get "campaign_invitations/show"
-  resources :campaigns, only: [ :index, :show, :new, :create ]
-  resources :campaign_invitations, only: [ :show ]
+  resources :campaigns, only: [ :index, :show, :new, :create ] do
+    resources :campaign_invitations, only: [ :create ]
+  end
+  resources :campaign_invitations, only: [ :show ] do
+    member do
+      post :accept
+    end
+  end
   root "home#index"
   get "home/index"
   resource :session
