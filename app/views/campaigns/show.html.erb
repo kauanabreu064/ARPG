@@ -4,23 +4,40 @@
 
 <% if @membership.master? %>
   <p>Mestre</p>
+
   <%= button_to "Gerar convite",
-              campaign_campaign_invitations_path(@campaign),
-                              method: :post %>
+                campaign_campaign_invitations_path(@campaign),
+                method: :post %>
+
   <% if flash[:invitation_url] %>
     <p>Link do convite:</p>
     <%= link_to "Convite", flash[:invitation_url] %>
   <% end %>
+
+  <% if @campaign.all_players_ready? %>
+    <p>Todos os jogadores concluíram suas fichas.</p>
+  <% else %>
+    <p>Aguardando os jogadores concluírem suas fichas.</p>
+  <% end %>
+
 <% else %>
+
   <% if @character_sheet %>
     <p><%= @character_sheet.name %></p>
 
     <% if !@character_sheet.creation_completed? %>
       <%= link_to "Continuar criação",
                   edit_campaign_character_sheet_path(@campaign) %>
+
+    <% elsif @campaign.character_creation? %>
+      <p>Ficha concluída. Aguarde os outros jogadores terminarem suas fichas.</p>
     <% end %>
+
   <% else %>
-    <p><%= link_to "Criar ficha",
-                  new_campaign_character_sheet_path(@campaign) %></p>
+    <p>
+      <%= link_to "Criar ficha",
+                  new_campaign_character_sheet_path(@campaign) %>
+    </p>
   <% end %>
+
 <% end %>

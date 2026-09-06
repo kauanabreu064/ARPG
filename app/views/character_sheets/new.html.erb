@@ -1,11 +1,3 @@
 <h1>Criar ficha</h1>
 
-<%= form_with model: @character_sheet,
-              url: campaign_character_sheet_path(@campaign) do |form| %>
-  <%= form.text_field :name %>
-  <%= form.number_field :age %>
-  <%= form.text_field :generation %>
-  <%= form.text_field :significant_event %>
-  <%= form.text_field :occupation %>
-  <%= form.submit %>
-<% end %>
+<%= render "form" %>

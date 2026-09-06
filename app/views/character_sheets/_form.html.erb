@@ -1,0 +1,156 @@
+<% if @character_sheet.errors.any? %>
+  <h2>Corrija os erros abaixo:</h2>
+
+  <ul>
+    <% @character_sheet.errors.full_messages.each do |message| %>
+      <li><%= message %></li>
+    <% end %>
+  </ul>
+<% end %>
+
+<%= form_with model: @character_sheet,
+              url: campaign_character_sheet_path(@campaign) do |form| %>
+  <p>
+    <%= form.label :name, "Nome" %>
+    <%= form.text_field :name %>
+  </p>
+
+  <p>
+    <%= form.label :age, "Idade" %>
+    <%= form.number_field :age %>
+  </p>
+
+  <p>
+    <%= form.label :generation, "Geração" %>
+    <%= form.select :generation, [
+      ["Pré-Colapso", "pre_collapse"],
+      ["Colapso", "collapse"],
+      ["Pós-Colapso", "post_collapse"]
+    ] %>
+  </p>
+
+  <p>
+    <%= form.label :significant_event, "Evento significativo" %>
+    <%= form.text_area :significant_event %>
+  </p>
+
+  <p>
+    <%= form.label :occupation, "Ocupação" %>
+    <%= form.text_field :occupation %>
+  </p>
+  
+  <h2> Instintos </h2>
+
+  <p>
+    <%= form.label :influence, "Influência" %>
+    <%= form.number_field :influence, min: 1, max: 3 %>
+  </p>
+                
+  <p>
+    <%= form.label :perception, "Percepção" %>
+    <%= form.number_field :perception, min: 1, max: 3 %>
+  </p>
+
+  <p>
+    <%= form.label :potency, "Potência" %>
+    <%= form.number_field :potency, min: 1, max: 3 %>
+  </p>
+  
+  <p>
+    <%= form.label :reaction, "Reação" %>
+    <%= form.number_field :reaction, min: 1, max: 3 %>
+  </p>
+
+  <p>
+    <%= form.label :resolution, "Resolução" %>
+    <%= form.number_field :resolution, min: 1, max: 3 %>
+  </p>
+
+  <p>
+    <%= form.label :sagacity, "Sagacidade" %>
+    <%= form.number_field :sagacity, min: 1, max: 3 %>
+  </p>
+
+  <h2> Conhecimentos </h2>
+
+  <p>
+    <%= form.label :biology, "Biologia" %>
+    <%= form.number_field :biology, min: 0, max: 2 %>
+  </p>
+
+  <p>
+    <%= form.label :erudition, "Erudição" %>
+    <%= form.number_field :erudition, min: 0, max: 2 %>
+  </p>
+
+  <p>
+    <%= form.label :engineering, "Engenharia" %>
+    <%= form.number_field :engineering, min: 0, max: 2 %>
+  </p>
+
+  <p>
+    <%= form.label :geography, "Geografia" %>
+    <%= form.number_field :geography, min: 0, max: 2 %>
+  </p>
+
+  <p>
+    <%= form.label :medicine, "Medicina" %>
+    <%= form.number_field :medicine, min: 0, max: 2 %>
+  </p>
+
+  <p>
+    <%= form.label :security, "Segurança" %>
+    <%= form.number_field :security, min: 0, max: 2 %>
+  </p>
+
+  <h2> Práticas </h2>
+  
+  <p>
+    <%= form.label :weapons, "Armas" %>
+    <%= form.number_field :weapons, min: 0, max: 2 %>
+  </p>
+
+  <p>
+    <%= form.label :athletics, "Atletismo" %>
+    <%= form.number_field :athletics, min: 0, max: 2 %>
+  </p>
+
+  <p>
+    <%= form.label :expression, "Expressão" %>
+    <%= form.number_field :expression, min: 0, max: 2 %>
+  </p>
+
+  <p>
+    <%= form.label :stealth, "Furtividade" %>
+    <%= form.number_field :stealth, min: 0, max: 2 %>
+  </p>
+
+  <p>
+    <%= form.label :manufacturing, "Manufatura" %>
+    <%= form.number_field :manufacturing, min: 0, max: 2 %>
+  </p>
+
+  <p>
+    <%= form.label :survival, "Sobrevivência" %>
+    <%= form.number_field :survival, min: 0, max: 2 %>
+  </p>
+
+  <h2>Cabo de Guerra</h2>
+
+  <p>
+    <%= form.label :determination_level, "Nível de Determinação" %>
+    <%= form.number_field :determination_level, min: 0, max: 10 %>
+  </p>
+  
+  <p>
+    <%= form.label :assimilation_level, "Nível de Assimilação" %>
+    <%= form.number_field :assimilation_level, min: 0, max: 10 %>
+  </p>
+
+  <%= form.submit "Salvar e continuar" %>
+
+    <%= form.button "Concluir criação",
+                name: "complete",
+                value: "true" %>
+
+<% end %>

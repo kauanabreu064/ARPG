@@ -10,5 +10,16 @@ class Campaign < ApplicationRecord
       finished: 2
     }
 
+    def all_players_ready?
+      players = campaign_memberships.select do |membership|
+        membership.player?
+      end
+
+      players.any? && players.all? do |membership|
+        membership.character_sheet.present? &&
+          membership.character_sheet.creation_completed?
+      end
+    end
+
     validates :name, presence: true
 end
