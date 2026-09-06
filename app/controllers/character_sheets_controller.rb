@@ -1,9 +1,12 @@
 class CharacterSheetsController < ApplicationController
-    before_action :set_campaign_and_membership, only: [ :new, :create ]
+    before_action :set_campaign_and_membership,
+                only: [ :new, :create, :edit, :update ]
     before_action :validate_character_sheet_creation, only: [ :new, :create ]
+    before_action :validate_character_sheet_editing,
+                only: [ :edit, :update ]
 
     def new
-    @character_sheet = @membership.build_character_sheet
+        @character_sheet = @membership.build_character_sheet
     end
 
     def create
@@ -15,10 +18,68 @@ class CharacterSheetsController < ApplicationController
             render :new, status: :unprocessable_entity
         end
     end
+
+    def edit
+        @character_sheet = @membership.character_sheet
+    end
+
+
+    def update
+        @character_sheet = @membership.character_sheet
+
+        if @character_sheet.update(character_sheet_params)
+            redirect_to campaign_path(@campaign)
+        else
+            render :edit, status: :unprocessable_entity
+        end
+    end
+
+    def update
+    @character_sheet = @membership.character_sheet
+    attributes = character_sheet_params
+
+    if params[:complete] == "true"
+        attributes = attributes.merge(creation_completed: true)
+    end
+
+    if @character_sheet.update(attributes)
+        redirect_to campaign_path(@campaign)
+    else
+        render :edit, status: :unprocessable_entity
+    end
+    end
     private
 
     def character_sheet_params
-    params.expect(character_sheet: [ :name ])
+        params.expect(
+            character_sheet: [
+            :name,
+            :age,
+            :generation,
+            :significant_event,
+            :occupation,
+            :influence,
+            :perception,
+            :potency,
+            :reaction,
+            :resolution,
+            :sagacity,
+            :biology,
+            :erudition,
+            :engineering,
+            :geography,
+            :medicine,
+            :security,
+            :weapons,
+            :athletics,
+            :expression,
+            :stealth,
+            :manufacturing,
+            :survival,
+            :determination_level,
+            :assimilation_level
+            ]
+        )
     end
 
     def set_campaign_and_membership
@@ -39,6 +100,20 @@ class CharacterSheetsController < ApplicationController
         if @membership.character_sheet.present?
             redirect_to campaign_path(@campaign),
                         alert: "Você já possui uma ficha nesta mesa."
+            nil
+        end
+    end
+
+    def validate_character_sheet_editing
+        if !@membership.player?
+            redirect_to campaign_path(@campaign),
+                        alert: "Apenas jogadores podem editar uma ficha."
+            return
+        end
+
+        if !@membership.character_sheet.present?
+            redirect_to campaign_path(@campaign),
+                        alert: "Você ainda não possui uma ficha nesta mesa."
             nil
         end
     end

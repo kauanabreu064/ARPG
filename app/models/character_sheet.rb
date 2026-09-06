@@ -47,10 +47,10 @@ class CharacterSheet < ApplicationRecord
   validate :instinct_total_on_completion
 
   validate :knowledge_practice_creation_limits,
-           on: :initial_aptitudes
+          if: :creation_in_progress_or_finishing?
 
   validate :knowledge_practice_creation_total,
-           on: :initial_aptitudes
+          if: :completing_creation?
 
   validate :health_points_within_maximum
 

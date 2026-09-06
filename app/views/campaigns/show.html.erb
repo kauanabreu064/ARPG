@@ -14,7 +14,13 @@
 <% else %>
   <% if @character_sheet %>
     <p><%= @character_sheet.name %></p>
+
+    <% if !@character_sheet.creation_completed? %>
+      <%= link_to "Continuar criação",
+                  edit_campaign_character_sheet_path(@campaign) %>
+    <% end %>
   <% else %>
-    <p><%= link_to "Criar ficha", new_campaign_character_sheet_path(@campaign) %></p>
+    <p><%= link_to "Criar ficha",
+                  new_campaign_character_sheet_path(@campaign) %></p>
   <% end %>
 <% end %>
