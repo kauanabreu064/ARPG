@@ -1,6 +1,8 @@
 Rails.application.routes.draw do
   resources :campaigns, only: [ :index, :show, :new, :create ] do
     resources :campaign_invitations, only: [ :create ]
+
+    resource :character_sheet, only: [ :new, :create ]
   end
   resources :campaign_invitations, only: [ :show ] do
     member do

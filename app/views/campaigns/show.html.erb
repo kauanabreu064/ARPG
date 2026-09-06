@@ -15,6 +15,6 @@
   <% if @character_sheet %>
     <p><%= @character_sheet.name %></p>
   <% else %>
-    <p>Você ainda não possui uma ficha nesta mesa.</p>
+    <p><%= link_to "Criar ficha", new_campaign_character_sheet_path(@campaign) %></p>
   <% end %>
 <% end %>
