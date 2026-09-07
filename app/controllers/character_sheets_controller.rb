@@ -10,23 +10,27 @@ class CharacterSheetsController < ApplicationController
     end
 
     def create
-    attributes = character_sheet_params
+        attributes = character_sheet_params
 
-    if params[:complete] == "true"
-        attributes = attributes.merge(creation_completed: true)
-    end
-
-    @character_sheet = @membership.build_character_sheet(attributes)
-
-    if @character_sheet.save
-        if @character_sheet.creation_completed?
-        redirect_to campaign_path(@campaign)
-        else
-        redirect_to edit_campaign_character_sheet_path(@campaign)
+        if params[:complete] == "true"
+            attributes = attributes.merge(creation_completed: true)
         end
-    else
-        render :new, status: :unprocessable_entity
+
+        @character_sheet = @membership.build_character_sheet(attributes)
+
+        if @character_sheet.save
+            if @character_sheet.creation_completed?
+            redirect_to campaign_path(@campaign)
+            else
+            redirect_to edit_campaign_character_sheet_path(@campaign)
+            end
+        else
+            render :new, status: :unprocessable_entity
+        end
     end
+
+    def edit
+        @character_sheet = @membership.character_sheet
     end
 
     def update
@@ -38,7 +42,11 @@ class CharacterSheetsController < ApplicationController
         end
 
         if @character_sheet.update(attributes)
-            redirect_to campaign_path(@campaign)
+            if @character_sheet.creation_completed?
+                redirect_to campaign_path(@campaign)
+            else
+                redirect_to edit_campaign_character_sheet_path(@campaign)
+            end
         else
             render :edit, status: :unprocessable_entity
         end

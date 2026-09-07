@@ -31,4 +31,148 @@ class CampaignsControllerTest < ActionDispatch::IntegrationTest
       assert_response :unprocessable_entity
     end
   end
+
+  test "player should not start campaign" do
+    user = users(:one)
+
+    campaign = Campaign.create!(
+      name: "Mesa que jogador não pode iniciar"
+    )
+
+    CampaignMembership.create!(
+      user: user,
+      campaign: campaign,
+      role: :player
+    )
+
+    sign_in_as(user)
+
+    patch start_campaign_url(campaign)
+
+    campaign.reload
+
+    assert_redirected_to campaign_url(campaign)
+    assert_equal "Apenas o mestre pode iniciar a campanha", flash[:alert]
+    assert campaign.character_creation?
+  end
+
+  test "master should not start campaign while players are not ready" do
+    master = users(:one)
+    player = users(:two)
+
+    campaign = Campaign.create!(
+      name: "Mesa com jogador pendente"
+    )
+
+    CampaignMembership.create!(
+      user: master,
+      campaign: campaign,
+      role: :master
+    )
+
+    CampaignMembership.create!(
+      user: player,
+      campaign: campaign,
+      role: :player
+    )
+
+    sign_in_as(master)
+
+    patch start_campaign_url(campaign)
+
+    campaign.reload
+
+    assert_redirected_to campaign_url(campaign)
+    assert_equal "Nem todos os jogadores estão prontos", flash[:alert]
+    assert campaign.character_creation?
+  end
+
+  test "master should start campaign when all players are ready" do
+    master = users(:one)
+    player = users(:two)
+
+    campaign = Campaign.create!(
+      name: "Mesa pronta para iniciar"
+    )
+
+    CampaignMembership.create!(
+      user: master,
+      campaign: campaign,
+      role: :master
+    )
+
+    player_membership = CampaignMembership.create!(
+      user: player,
+      campaign: campaign,
+      role: :player
+    )
+
+    player_membership.create_character_sheet!(
+      name: "Personagem pronto",
+      age: 30,
+      generation: "pre_collapse",
+      significant_event: "Evento importante",
+      occupation: "Mecânico",
+
+      influence: 2,
+      perception: 2,
+      potency: 2,
+      reaction: 1,
+      resolution: 1,
+      sagacity: 1,
+
+      biology: 2,
+      erudition: 2,
+      engineering: 1,
+      geography: 1,
+      medicine: 1,
+      security: 0,
+
+      weapons: 0,
+      athletics: 0,
+      expression: 0,
+      stealth: 0,
+      manufacturing: 0,
+      survival: 0,
+
+      determination_level: 9,
+      assimilation_level: 1,
+      creation_completed: true
+    )
+
+    sign_in_as(master)
+
+    patch start_campaign_url(campaign)
+
+    campaign.reload
+
+    assert_redirected_to campaign_url(campaign)
+    assert_equal "Campanha iniciada.", flash[:notice]
+    assert campaign.in_progress?
+  end
+
+  test "master should not start campaign that is already in progress" do
+    master = users(:one)
+
+    campaign = Campaign.create!(
+      name: "Mesa já iniciada",
+      status: :in_progress
+    )
+
+    CampaignMembership.create!(
+      user: master,
+      campaign: campaign,
+      role: :master
+    )
+
+    sign_in_as(master)
+
+    patch start_campaign_url(campaign)
+
+    campaign.reload
+
+    assert_redirected_to campaign_url(campaign)
+    assert_equal "A campanha já foi iniciada.", flash[:alert]
+    assert campaign.in_progress?
+  end
 end

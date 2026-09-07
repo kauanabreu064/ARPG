@@ -5,9 +5,11 @@
 <% if @membership.master? %>
   <p>Mestre</p>
 
-  <%= button_to "Gerar convite",
-                campaign_campaign_invitations_path(@campaign),
-                method: :post %>
+  <% if @campaign.character_creation? %>
+    <%= button_to "Gerar convite",
+                  campaign_campaign_invitations_path(@campaign),
+                  method: :post %>
+  <% end %>
 
   <% if flash[:invitation_url] %>
     <p>Link do convite:</p>
@@ -16,6 +18,14 @@
 
   <% if @campaign.all_players_ready? %>
     <p>Todos os jogadores concluíram suas fichas.</p>
+
+    <% if @campaign.character_creation? %>
+      <%= button_to "Iniciar campanha",
+                    start_campaign_path(@campaign),
+                    method: :patch %>
+    <% elsif @campaign.in_progress? %>
+      <p>Campanha em andamento.</p>
+    <% end %>
   <% else %>
     <p>Aguardando os jogadores concluírem suas fichas.</p>
   <% end %>
