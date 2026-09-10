@@ -7,6 +7,7 @@ class CharacterSheetsController < ApplicationController
 
     def new
         @character_sheet = @membership.build_character_sheet
+        build_missing_personal_purposes
     end
 
     def create
@@ -20,17 +21,19 @@ class CharacterSheetsController < ApplicationController
 
         if @character_sheet.save
             if @character_sheet.creation_completed?
-            redirect_to campaign_path(@campaign)
+                redirect_to campaign_path(@campaign)
             else
-            redirect_to edit_campaign_character_sheet_path(@campaign)
+                redirect_to edit_campaign_character_sheet_path(@campaign)
             end
         else
+            build_missing_personal_purposes
             render :new, status: :unprocessable_entity
         end
     end
 
     def edit
         @character_sheet = @membership.character_sheet
+        build_missing_personal_purposes
     end
 
     def update
@@ -48,41 +51,54 @@ class CharacterSheetsController < ApplicationController
                 redirect_to edit_campaign_character_sheet_path(@campaign)
             end
         else
+            build_missing_personal_purposes
             render :edit, status: :unprocessable_entity
         end
     end
     private
 
     def character_sheet_params
-        params.expect(
-            character_sheet: [
-            :name,
-            :age,
-            :generation,
-            :significant_event,
-            :occupation,
-            :influence,
-            :perception,
-            :potency,
-            :reaction,
-            :resolution,
-            :sagacity,
-            :biology,
-            :erudition,
-            :engineering,
-            :geography,
-            :medicine,
-            :security,
-            :weapons,
-            :athletics,
-            :expression,
-            :stealth,
-            :manufacturing,
-            :survival,
-            :determination_level,
-            :assimilation_level
-            ]
-        )
+    params.expect(
+        character_sheet: [
+        :name,
+        :age,
+        :generation,
+        :significant_event,
+        :occupation,
+        :influence,
+        :perception,
+        :potency,
+        :reaction,
+        :resolution,
+        :sagacity,
+        :biology,
+        :erudition,
+        :engineering,
+        :geography,
+        :medicine,
+        :security,
+        :weapons,
+        :athletics,
+        :expression,
+        :stealth,
+        :manufacturing,
+        :survival,
+        :determination_level,
+        :assimilation_level,
+        personal_purposes_attributes: [ [
+            :id,
+            :description
+        ] ]
+        ]
+    )
+    end
+
+    def build_missing_personal_purposes
+        missing_purposes = 2 - @character_sheet.personal_purposes.size
+
+        missing_purposes.times do
+            @character_sheet.personal_purposes.build
+        end
     end
 
     def set_campaign_and_membership

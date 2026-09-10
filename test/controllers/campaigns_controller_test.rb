@@ -137,7 +137,16 @@ class CampaignsControllerTest < ActionDispatch::IntegrationTest
 
       determination_level: 9,
       assimilation_level: 1,
-      creation_completed: true
+      creation_completed: true,
+
+      personal_purposes_attributes: {
+        "0" => {
+          description: "Encontrar minha família"
+        },
+        "1" => {
+          description: "Proteger minha comunidade"
+        }
+      }
     )
 
     sign_in_as(master)

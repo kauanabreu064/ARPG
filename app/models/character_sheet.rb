@@ -1,5 +1,8 @@
 class CharacterSheet < ApplicationRecord
   belongs_to :campaign_membership
+  has_many :personal_purposes, dependent: :destroy
+  accepts_nested_attributes_for :personal_purposes,
+                              reject_if: :all_blank
 
   enum :generation, {
     pre_collapse: 0,
@@ -69,6 +72,12 @@ class CharacterSheet < ApplicationRecord
   validates :significant_event, presence: true, if: :completing_creation?
 
   validates :occupation, presence: true, if: :completing_creation?
+
+  validate :personal_purposes_creation_limit,
+          if: :creation_in_progress_or_finishing?
+
+  validate :personal_purposes_total_on_completion,
+          if: :completing_creation?
 
   # Saúde calculada
   def health_per_level
@@ -217,5 +226,23 @@ class CharacterSheet < ApplicationRecord
       manufacturing,
       survival
     ]
+  end
+
+  def personal_purposes_creation_limit
+    return if personal_purposes.size <= 2
+
+    errors.add(
+      :base,
+      "A ficha não pode possuir mais de 2 propósitos pessoais durante a criação"
+    )
+  end
+
+  def personal_purposes_total_on_completion
+    return if personal_purposes.size == 2
+
+    errors.add(
+      :base,
+      "A ficha deve possuir exatamente 2 propósitos pessoais"
+    )
   end
 end

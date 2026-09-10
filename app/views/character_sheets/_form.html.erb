@@ -147,10 +147,18 @@
     <%= form.number_field :assimilation_level, min: 0, max: 10 %>
   </p>
 
+  <h2>Propósitos pessoais</h2>
+
+  <%= form.fields_for :personal_purposes do |purpose_form| %>
+    <p>
+      <%= purpose_form.label :description, "Propósito pessoal" %>
+      <%= purpose_form.text_area :description %>
+    </p>
+  <% end %>
+
   <%= form.submit "Salvar e continuar" %>
 
     <%= form.button "Concluir criação",
                 name: "complete",
                 value: "true" %>
-
 <% end %>

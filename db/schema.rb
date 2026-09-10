@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_01_190230) do
+ActiveRecord::Schema[8.1].define(version: 2026_09_07_010007) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -77,6 +77,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_01_190230) do
     t.index ["campaign_membership_id"], name: "index_character_sheets_on_campaign_membership_id", unique: true
   end
 
+  create_table "personal_purposes", force: :cascade do |t|
+    t.bigint "character_sheet_id", null: false
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.datetime "updated_at", null: false
+    t.index ["character_sheet_id"], name: "index_personal_purposes_on_character_sheet_id"
+  end
+
   create_table "sessions", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "ip_address"
@@ -98,5 +106,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_01_190230) do
   add_foreign_key "campaign_memberships", "campaigns"
   add_foreign_key "campaign_memberships", "users"
   add_foreign_key "character_sheets", "campaign_memberships"
+  add_foreign_key "personal_purposes", "character_sheets"
   add_foreign_key "sessions", "users"
 end
