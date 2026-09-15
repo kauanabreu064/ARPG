@@ -1,5 +1,9 @@
 class CampaignMembership < ApplicationRecord
   has_one :character_sheet
+
+  has_many :collective_purpose_proposals,
+           dependent: :destroy
+
   belongs_to :user
   belongs_to :campaign
 
