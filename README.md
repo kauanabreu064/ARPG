@@ -38,7 +38,10 @@ User.create!(email_address: "jogador@example.com", password: "uma-senha-local-fo
 Após entrar, acesse `/campaigns`: quem cria uma campanha é seu mestre.
 O mestre gera convites; cada convite permite a entrada de um jogador.
 Os jogadores salvam e concluem suas fichas. A campanha pode ser iniciada
-quando todos os jogadores tiverem concluído a criação.
+quando todos os jogadores tiverem concluído a criação e confirmado a adesão
+a um propósito de outro participante. Todos, incluindo o mestre, precisam
+enviar uma proposta antes de liberar as escolhas. Escolhas salvas como
+rascunho não concluem a etapa.
 
 ## Verificação
 
@@ -78,3 +81,15 @@ bin/dev
 
 O PostgreSQL local usa a porta 55432 e um socket privado em `.local-tools/run`,
 sem escutar conexões TCP. Os dados ficam em `.local-tools/pgdata`.
+
+## Propósitos coletivos
+
+Cada jogador com ficha concluída e o mestre enviam uma proposta. O envio
+trava sua edição. Após todos enviarem, jogadores salvam e confirmam uma adesão
+a uma proposta de outro participante da mesma campanha. A proposta própria
+é mantida como o outro propósito do personagem. Apenas adesões confirmadas
+contam para a ativação: são necessários dois jogadores, incluindo o autor
+quando ele é jogador. Propostas sem esse apoio são exibidas como inertes.
+
+A troca opcional do propósito próprio inerte por outra proposta ainda será
+implementada em uma etapa posterior.

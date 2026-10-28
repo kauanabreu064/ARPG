@@ -149,6 +149,21 @@ class CampaignsControllerTest < ActionDispatch::IntegrationTest
       }
     )
 
+    master_membership = campaign.campaign_memberships.find_by!(user: master)
+    master_membership.save_collective_draft(
+      { collective_purpose_proposals_attributes: [ { description: "Reconstruir" } ] }, submit: true
+    )
+    player_membership.save_collective_draft(
+      { collective_purpose_proposals_attributes: [ { description: "Explorar" } ] }, submit: true
+    )
+    sign_in_as(master)
+    patch start_campaign_url(campaign)
+    assert campaign.reload.character_creation?
+
+    player_membership.save_collective_selection(
+      master_membership.collective_purpose_proposals.first.id, confirm: true
+    )
+
     sign_in_as(master)
 
     patch start_campaign_url(campaign)

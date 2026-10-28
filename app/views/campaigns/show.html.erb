@@ -17,7 +17,7 @@
   <% end %>
 
   <% if @campaign.all_players_ready? %>
-    <p>Todos os jogadores concluíram suas fichas.</p>
+    <p>Todos os jogadores concluíram suas fichas e a etapa coletiva.</p>
 
     <% if @campaign.character_creation? %>
       <%= button_to "Iniciar campanha",
@@ -27,7 +27,7 @@
       <p>Campanha em andamento.</p>
     <% end %>
   <% else %>
-    <p>Aguardando os jogadores concluírem suas fichas.</p>
+    <p>Aguardando as fichas e a preparação coletiva.</p>
   <% end %>
 
 <% else %>
@@ -53,4 +53,19 @@
 <% end %>
 <% if @membership.collective_purposes_available? %>
   <p><%= link_to "Propósito coletivo", edit_campaign_collective_purposes_path(@campaign) %></p>
+<% end %>
+
+<% if @campaign.collective_proposals_ready? %>
+  <h2>Propósitos do grupo</h2>
+  <p>Propósitos sem adesão suficiente permanecem inertes. As adesões confirmadas atualizam esta lista.</p>
+  <% @campaign.campaign_memberships.each do |member| %>
+    <% member.collective_purpose_proposals.each do |proposal| %>
+      <p><%= proposal.description %> — <%= proposal.active? ? "Ativo" : "Inerte" %></p>
+    <% end %>
+  <% end %>
+  <% if @membership.player? && @campaign.character_creation? && @membership.character_sheet&.creation_completed? %>
+    <%= link_to "Escolher adesão", edit_campaign_collective_purpose_selection_path(@campaign) %>
+  <% end %>
+<% elsif @membership.collective_proposals_submitted_at? %>
+  <p>Aguardando o envio das propostas de todos os participantes, incluindo o mestre.</p>
 <% end %>

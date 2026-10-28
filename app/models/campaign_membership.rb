@@ -1,4 +1,5 @@
 class CampaignMembership < ApplicationRecord
+  has_one :collective_purpose_selection, dependent: :destroy
   has_one :character_sheet
 
   has_many :collective_purpose_proposals,
@@ -26,6 +27,15 @@ class CampaignMembership < ApplicationRecord
       assign_attributes(attributes)
       self.collective_proposals_submitted_at = Time.current if submit
       save
+    end
+  end
+
+  def save_collective_selection(proposal_id, confirm: false)
+    with_lock do
+      selection = collective_purpose_selection || build_collective_purpose_selection
+      selection.collective_purpose_proposal_id = proposal_id
+      selection.confirmed_at = Time.current if confirm
+      selection.save
     end
   end
 

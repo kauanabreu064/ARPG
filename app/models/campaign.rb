@@ -15,9 +15,17 @@ class Campaign < ApplicationRecord
         membership.player?
       end
 
-      players.any? && players.all? do |membership|
+      collective_proposals_ready? && players.any? && players.all? do |membership|
         membership.character_sheet.present? &&
-          membership.character_sheet.creation_completed?
+          membership.character_sheet.creation_completed? &&
+          membership.collective_purpose_selection&.confirmed_at.present?
+      end
+    end
+
+    def collective_proposals_ready?
+      members = campaign_memberships.to_a
+      members.any?(&:player?) && members.any?(&:master?) && members.all? do |member|
+        member.collective_proposals_submitted_at.present? && member.collective_purpose_proposals.size == 1
       end
     end
 

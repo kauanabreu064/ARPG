@@ -1,0 +1,19 @@
+<h1>Adesão a um propósito coletivo</h1>
+<p>Seu propósito é mantido. Escolha também uma proposta de outro participante.</p>
+<% if flash[:notice] %><p><%= flash[:notice] %></p><% end %>
+<% @selection.errors.full_messages.each do |message| %><p><%= message %></p><% end %>
+<% if @selection.persisted? && @selection.confirmed_at_in_database.present? %>
+  <p>Adesão confirmada: <%= @selection.collective_purpose_proposal.description %></p>
+<% else %>
+  <%= form_with model: @selection, url: campaign_collective_purpose_selection_path(@campaign), method: :patch do |form| %>
+    <% @proposals.each do |proposal| %>
+      <p>
+        <%= form.radio_button :collective_purpose_proposal_id, proposal.id %>
+        <%= form.label :collective_purpose_proposal_id, proposal.description, value: proposal.id %>
+      </p>
+    <% end %>
+    <%= form.submit "Salvar escolha" %>
+    <%= form.button "Confirmar adesão", name: "confirm", value: "true" %>
+  <% end %>
+<% end %>
+<%= link_to "Voltar à campanha", campaign_path(@campaign) %>
