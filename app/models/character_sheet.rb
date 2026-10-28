@@ -109,7 +109,7 @@ class CharacterSheet < ApplicationRecord
   private
 
   def determination_points_within_maximum
-      return if determination_points.nil?
+      return if determination_points.nil? || determination_level.nil?
       return if determination_points <= determination_level
 
       errors.add(
@@ -119,7 +119,7 @@ class CharacterSheet < ApplicationRecord
   end
 
   def assimilation_points_within_maximum
-      return if assimilation_points.nil?
+      return if assimilation_points.nil? || assimilation_level.nil?
       return if assimilation_points <= assimilation_level
 
       errors.add(
@@ -129,6 +129,7 @@ class CharacterSheet < ApplicationRecord
   end
 
   def knowledge_practice_creation_total
+    return if knowledge_and_practice_values.any?(&:nil?)
     return if knowledge_and_practice_values.sum == 7
 
     errors.add(
@@ -138,7 +139,7 @@ class CharacterSheet < ApplicationRecord
   end
 
   def knowledge_practice_creation_limits
-    return unless knowledge_and_practice_values.any? { |value| value > 2 }
+    return unless knowledge_and_practice_values.compact.any? { |value| value > 2 }
 
     errors.add(
       :base,
@@ -147,6 +148,7 @@ class CharacterSheet < ApplicationRecord
   end
 
   def cabo_de_guerra_total
+    return if determination_level.nil? || assimilation_level.nil?
     return if determination_level + assimilation_level == 10
 
     errors.add(
@@ -156,22 +158,13 @@ class CharacterSheet < ApplicationRecord
   end
 
   def initialize_resources_on_completion
-    self.health_points = maximum_health
+    self.health_points = maximum_health if potency.present? && resolution.present?
     self.determination_points = determination_level
     self.assimilation_points = assimilation_level
   end
 
   def instinct_creation_limits
-    instincts = [
-      influence,
-      perception,
-      potency,
-      reaction,
-      resolution,
-      sagacity
-    ]
-
-    if instincts.any? { |value| value > 3 }
+    if instinct_values.compact.any? { |value| value > 3 }
       errors.add(
         :base,
         "Durante a criação, nenhum Instinto pode ser maior que 3"
@@ -187,18 +180,13 @@ class CharacterSheet < ApplicationRecord
   def instinct_total_on_completion
     return unless will_save_change_to_creation_completed? && creation_completed?
 
-    total = influence +
-            perception +
-            potency +
-            reaction +
-            resolution +
-            sagacity
+    return if instinct_values.any?(&:nil?)
 
-    errors.add(:base, "Os Instintos devem somar 9") unless total == 9
+    errors.add(:base, "Os Instintos devem somar 9") unless instinct_values.sum == 9
   end
 
   def health_points_within_maximum
-    return if health_points.nil?
+    return if health_points.nil? || potency.nil? || resolution.nil?
     return if health_points <= maximum_health
 
     errors.add(
@@ -209,6 +197,10 @@ class CharacterSheet < ApplicationRecord
 
   def completing_creation?
     will_save_change_to_creation_completed? && creation_completed?
+  end
+
+  def instinct_values
+    [ influence, perception, potency, reaction, resolution, sagacity ]
   end
 
   def knowledge_and_practice_values

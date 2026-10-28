@@ -98,4 +98,35 @@ class CampaignInvitationsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to campaigns_url
     assert_equal "Convite inválido.", flash[:alert]
   end
+  test "existing member does not consume invitation" do
+    membership = campaign_memberships(:one)
+    invitation = membership.campaign.campaign_invitations.create!
+    token = invitation.signed_id(purpose: :campaign_invitation)
+    sign_in_as(membership.user)
+
+    assert_no_difference("CampaignMembership.count") do
+      post accept_campaign_invitation_url(token)
+    end
+
+    assert_redirected_to campaign_url(membership.campaign)
+    assert_equal "Você já participa desta mesa.", flash[:alert]
+    assert_nil invitation.reload.used_at
+  end
+
+  test "invitation cannot be reused by another player" do
+    campaign = Campaign.create!(name: "Mesa com convite de uso único")
+    invitation = campaign.campaign_invitations.create!
+    token = invitation.signed_id(purpose: :campaign_invitation)
+    sign_in_as(users(:one))
+    post accept_campaign_invitation_url(token)
+
+    sign_in_as(users(:two))
+    assert_no_difference("CampaignMembership.count") do
+      post accept_campaign_invitation_url(token)
+    end
+
+    assert_redirected_to campaigns_url
+    assert_equal "Este convite já foi utilizado.", flash[:alert]
+    assert_not campaign.campaign_memberships.exists?(user: users(:two))
+  end
 end

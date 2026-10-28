@@ -1,24 +1,80 @@
-# README
+# ARPG
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Aplicação Rails para organizar mesas de RPG, convidar jogadores e criar fichas
+com Instintos, Conhecimentos, Práticas e propósitos pessoais.
 
-Things you may want to cover:
+## Ambiente
 
-* Ruby version
+- Ruby 3.4.10 (`.ruby-version`) e Bundler.
+- PostgreSQL e bibliotecas de desenvolvimento do cliente (`libpq-dev`).
+- Node conforme `.node-version` e Yarn para compilar JavaScript com esbuild.
+- Navegador moderno; testes de sistema usam Selenium.
 
-* System dependencies
+## Desenvolvimento
 
-* Configuration
+Configure um usuário PostgreSQL com permissão para criar os bancos locais.
+Por padrão, `config/database.yml` usa o usuário do sistema e os bancos
+`arpg_development` e `arpg_test`. Credenciais podem ser fornecidas por
+`DATABASE_URL`; não as adicione ao repositório.
 
-* Database creation
+```sh
+bundle install
+yarn install
+bin/rails db:prepare
+bin/dev
+```
 
-* Database initialization
+A aplicação não possui cadastro público nem usuários de exemplo nos seeds.
+Crie um usuário local pelo console, informando uma senha própria:
 
-* How to run the test suite
+```sh
+bin/rails console
+```
 
-* Services (job queues, cache servers, search engines, etc.)
+```ruby
+User.create!(email_address: "jogador@example.com", password: "uma-senha-local-forte", password_confirmation: "uma-senha-local-forte")
+```
 
-* Deployment instructions
+Após entrar, acesse `/campaigns`: quem cria uma campanha é seu mestre.
+O mestre gera convites; cada convite permite a entrada de um jogador.
+Os jogadores salvam e concluem suas fichas. A campanha pode ser iniciada
+quando todos os jogadores tiverem concluído a criação.
 
-* ...
+## Verificação
+
+Use um banco exclusivo para testes. Caso configure `DATABASE_URL`, confirme
+que ela aponta para esse banco antes de preparar ou executar os testes.
+
+```sh
+yarn build
+RAILS_ENV=test bin/rails db:prepare
+bin/rails test
+bin/rubocop
+bin/brakeman --no-pager
+bin/bundler-audit
+```
+
+Regressões de convites:
+
+```sh
+bin/rails test test/models/campaign_invitation_test.rb test/controllers/campaign_invitations_controller_test.rb
+```
+
+## Estado do projeto
+
+Consulte [REVIEW.md](REVIEW.md) para os achados da revisão inicial e prioridades.
+A configuração de produção ainda requer preparação antes de uma implantação.
+
+## Ambiente local preparado neste checkout
+
+As ferramentas deste computador estão instaladas em `.local-tools/`, fora do
+versionamento. Para usá-las em um novo terminal:
+
+```sh
+source .local-tools/env
+.local-tools/start-postgres
+bin/dev
+```
+
+O PostgreSQL local usa a porta 55432 e um socket privado em `.local-tools/run`,
+sem escutar conexões TCP. Os dados ficam em `.local-tools/pgdata`.

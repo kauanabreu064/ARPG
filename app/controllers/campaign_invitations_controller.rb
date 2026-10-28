@@ -6,23 +6,16 @@ class CampaignInvitationsController < ApplicationController
   end
 
   def accept
-    if @invitation.campaign.campaign_memberships.exists?(user: Current.user)
+    case @invitation.accept_by(Current.user)
+    when :already_used
+      redirect_to campaigns_path, alert: "Este convite já foi utilizado."
+    when :already_member
       redirect_to campaign_path(@invitation.campaign),
         alert: "Você já participa desta mesa."
-      return
+    when :accepted
+      redirect_to campaign_path(@invitation.campaign),
+        notice: "Você entrou na mesa com sucesso."
     end
-
-    CampaignInvitation.transaction do
-      @invitation.campaign.campaign_memberships.create!(
-        user: Current.user,
-        role: :player
-      )
-
-      @invitation.update!(used_at: Time.current)
-    end
-
-    redirect_to campaign_path(@invitation.campaign),
-      notice: "Você entrou na mesa com sucesso."
   end
 
   def create

@@ -430,4 +430,21 @@ class CharacterSheetsControllerTest < ActionDispatch::IntegrationTest
     assert_not character_sheet.creation_completed?
     assert_response :unprocessable_entity
   end
+  test "blank numeric fields render validation errors without changing the sheet" do
+    sheet = character_sheets(:one)
+    sign_in_as(sheet.campaign_membership.user)
+    original_potency = sheet.potency
+
+    patch campaign_character_sheet_url(sheet.campaign_membership.campaign), params: {
+      complete: "true",
+      character_sheet: {
+        potency: "", resolution: "", influence: "", biology: "",
+        determination_level: "", assimilation_level: ""
+      }
+    }
+
+    assert_response :unprocessable_entity
+    assert_equal original_potency, sheet.reload.potency
+    assert_not sheet.creation_completed?
+  end
 end
