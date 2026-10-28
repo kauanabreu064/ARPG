@@ -1,6 +1,7 @@
 Rails.application.routes.draw do
   resources :campaigns, only: [ :index, :show, :new, :create ] do
     patch :start, on: :member
+    resource :collective_purposes, only: [ :edit, :update ]
 
     resources :campaign_invitations, only: [ :create ]
 

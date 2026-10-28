@@ -1,0 +1,32 @@
+<h1>Propósitos coletivos</h1>
+<p>Escreva uma proposta. Salvar mantém suas propostas em rascunho.</p>
+<% if flash[:notice] %><p><%= flash[:notice] %></p><% end %>
+<% if @membership.errors.any? %>
+  <ul>
+    <% @membership.errors.full_messages.each do |message| %>
+      <li><%= message %></li>
+    <% end %>
+  </ul>
+<% end %>
+<% if @membership.collective_proposals_submitted_at? %>
+  <p>Proposta enviada. Aguarde a etapa de adesão do grupo.</p>
+  <% @membership.collective_purpose_proposals.each do |proposal| %>
+    <p><%= proposal.description %></p>
+  <% end %>
+<% else %>
+<%= form_with model: @membership, url: campaign_collective_purposes_path(@campaign), method: :patch do |form| %>
+  <%= form.fields_for :collective_purpose_proposals do |proposal_form| %>
+    <p>
+      <%= proposal_form.label :description, "Proposta de propósito coletivo" %>
+      <%= proposal_form.text_area :description %>
+      <% if proposal_form.object.persisted? %>
+        <%= proposal_form.check_box :_destroy %>
+        <%= proposal_form.label :_destroy, "Remover proposta do rascunho" %>
+      <% end %>
+    </p>
+  <% end %>
+  <%= form.submit "Salvar rascunho" %>
+  <%= form.button "Confirmar envio", name: "submit_proposal", value: "true" %>
+<% end %>
+<% end %>
+<%= link_to "Voltar à campanha", campaign_path(@campaign) %>

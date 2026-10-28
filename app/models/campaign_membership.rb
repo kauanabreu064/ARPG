@@ -4,6 +4,31 @@ class CampaignMembership < ApplicationRecord
   has_many :collective_purpose_proposals,
            dependent: :destroy
 
+  accepts_nested_attributes_for :collective_purpose_proposals, reject_if: :all_blank, allow_destroy: true
+  validate :collective_proposal_limit
+  validate :submitted_collective_proposal_count
+
+  def collective_purposes_available?
+    campaign.character_creation? && (master? || character_sheet&.creation_completed?)
+  end
+
+  def can_edit_collective_purposes?
+    collective_purposes_available? && collective_proposals_submitted_at.nil?
+  end
+
+  def save_collective_draft(attributes, submit: false)
+    with_lock do
+      unless can_edit_collective_purposes?
+        errors.add(:base, "A proposta não pode mais ser editada.")
+        next false
+      end
+
+      assign_attributes(attributes)
+      self.collective_proposals_submitted_at = Time.current if submit
+      save
+    end
+  end
+
   belongs_to :user
   belongs_to :campaign
 
@@ -13,4 +38,20 @@ class CampaignMembership < ApplicationRecord
   }
 
   validates :user_id, uniqueness: { scope: :campaign_id }
+  private
+
+  def collective_proposal_limit
+    if active_collective_proposals.size > 1
+      errors.add(:base, "Você pode propor apenas 1 propósito coletivo.")
+    end
+  end
+  def active_collective_proposals
+    collective_purpose_proposals.reject(&:marked_for_destruction?)
+  end
+
+  def submitted_collective_proposal_count
+    if collective_proposals_submitted_at.present? && active_collective_proposals.size != 1
+      errors.add(:base, "Preencha uma proposta antes de confirmar o envio.")
+    end
+  end
 end

@@ -51,3 +51,6 @@
   <% end %>
 
 <% end %>
+<% if @membership.collective_purposes_available? %>
+  <p><%= link_to "Propósito coletivo", edit_campaign_collective_purposes_path(@campaign) %></p>
+<% end %>
