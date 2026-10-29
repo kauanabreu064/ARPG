@@ -62,7 +62,12 @@ Antes de implementar: definir o tratamento de uma retirada quando o XP já foi g
 - A restauração não pode ocorrer apenas por ação do jogador.
 - Devem ser preservados tanto o histórico anterior quanto a decisão do mestre e a restauração efetivada.
 
-Antes de implementar: definir como serializar todos os dados individuais da ficha e suas associações, quais ações geram entradas e como lidar com mudanças após a solicitação e como tratar XP, equipamentos ou vínculos com dados coletivos. Restaurar uma ficha não deve restaurar implicitamente o acampamento ou outros jogadores.
+Decisões posteriores do usuário:
+- Se a ficha mudar após o pedido, mostrar as mudanças ao mestre e permitir que confirme a restauração mesmo assim.
+- Restaurar os dados individuais e preservar os dados coletivos atuais.
+- Se houver nova mudança enquanto o mestre estiver analisando a tela, atualizar a análise e pedir confirmação novamente, sem exigir novo pedido do jogador.
+
+Situação local: registro, consulta, pedidos e decisão do mestre estão implementados. Pedidos e decisões só são permitidos com a campanha em andamento; a consulta continua disponível depois do encerramento. Efeitos sobre futuras transferências de itens e outros vínculos ainda serão tratados quando esses sistemas existirem.
 
 ## F6 — Escudo digital do mestre
 

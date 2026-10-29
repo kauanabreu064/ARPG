@@ -48,4 +48,8 @@ As funcionalidades acima são futuras; a ordem original do usuário não é uma 
 - O jogador pode abrir essa entrada e consultar o estado completo da ficha imediatamente anterior à alteração.
 - A solicitação de retorno aponta para essa versão completa; não é apenas a reversão isolada do campo alterado.
 - O mestre aprova ou rejeita a restauração. Ela é registrada como uma nova mudança sem apagar o histórico.
-- Vínculos com dados coletivos, itens transferidos e alterações posteriores ainda exigem uma política explícita de conflitos.
+- Mudanças posteriores ao pedido são mostradas ao mestre, que pode aprovar mesmo assim.
+- A restauração preserva os dados coletivos atuais.
+- Uma mudança ocorrida durante a análise exige conferir e confirmar a análise atualizada, sem exigir novo pedido do jogador.
+- Pedidos e decisões de restauração só são permitidos enquanto a campanha estiver em andamento. Após o encerramento, histórico e decisões continuam consultáveis.
+- Transferências de itens ainda não existem; seus efeitos serão definidos quando o inventário operacional for implementado.

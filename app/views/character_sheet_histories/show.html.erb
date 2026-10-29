@@ -1,0 +1,13 @@
+<header>
+  <h1>Versão histórica — antes da alteração</h1>
+  <p><%= @entry.change_lines.join("; ") %></p>
+  <p>Alteração registrada em <%= @entry.created_at.in_time_zone("America/Sao_Paulo").strftime("%d/%m/%Y %H:%M:%S %Z") %>.</p>
+  <p>Esta consulta mostra o estado anterior completo registrado e não altera a ficha atual.</p>
+</header>
+<%= render "character_sheets/details" %>
+<%= link_to "Voltar ao histórico", campaign_character_sheet_history_path(@campaign, membership_id: @membership.id) %>
+
+<% if @membership.user_id == Current.user.id && @campaign.in_progress? %>
+  <p>Você pode pedir ao mestre a restauração dos dados individuais anteriores a esta alteração. Dados coletivos atuais serão mantidos.</p>
+  <%= button_to "Solicitar restauração desta versão", campaign_character_sheet_restoration_requests_path(@campaign), params: { history_entry_id: @entry.id }, method: :post %>
+<% end %>

@@ -1,0 +1,12 @@
+<% if changes.empty? %>
+  <p>Nenhuma diferença individual.</p>
+<% else %>
+  <table>
+    <thead><tr><th>Informação</th><th><%= before_label %></th><th><%= after_label %></th></tr></thead>
+    <tbody>
+      <% changes.each do |attribute, (before, after)| %>
+        <tr><th><%= restoration_label(attribute) %></th><td><%= restoration_value(attribute, before) %></td><td><%= restoration_value(attribute, after) %></td></tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

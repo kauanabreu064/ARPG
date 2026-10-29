@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_29_010000) do
+ActiveRecord::Schema[8.1].define(version: 2026_10_29_012000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -41,6 +41,40 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_29_010000) do
     t.string "name", null: false
     t.integer "status", default: 0, null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "character_sheet_history_entries", force: :cascade do |t|
+    t.bigint "actor_id", null: false
+    t.string "actor_name"
+    t.jsonb "before_snapshot", null: false
+    t.bigint "character_sheet_id", null: false
+    t.datetime "created_at", null: false
+    t.string "event_type", default: "resource_update", null: false
+    t.jsonb "field_changes", default: {}, null: false
+    t.jsonb "resource_changes", null: false
+    t.bigint "restoration_request_id"
+    t.datetime "updated_at", null: false
+    t.index ["actor_id"], name: "index_character_sheet_history_entries_on_actor_id"
+    t.index ["character_sheet_id"], name: "index_character_sheet_history_entries_on_character_sheet_id"
+    t.index ["restoration_request_id"], name: "idx_on_restoration_request_id_12da9932de", unique: true
+  end
+
+  create_table "character_sheet_restoration_requests", force: :cascade do |t|
+    t.bigint "character_sheet_id", null: false
+    t.datetime "created_at", null: false
+    t.bigint "history_entry_id", null: false
+    t.bigint "requested_by_id", null: false
+    t.jsonb "requested_snapshot", null: false
+    t.datetime "reviewed_at"
+    t.bigint "reviewed_by_id"
+    t.jsonb "reviewed_snapshot"
+    t.integer "status", default: 0, null: false
+    t.datetime "updated_at", null: false
+    t.index ["character_sheet_id", "history_entry_id", "requested_by_id"], name: "unique_pending_sheet_restore_request", unique: true, where: "(status = 0)"
+    t.index ["character_sheet_id"], name: "idx_on_character_sheet_id_df06886cb7"
+    t.index ["history_entry_id"], name: "index_character_sheet_restoration_requests_on_history_entry_id"
+    t.index ["requested_by_id"], name: "index_character_sheet_restoration_requests_on_requested_by_id"
+    t.index ["reviewed_by_id"], name: "index_character_sheet_restoration_requests_on_reviewed_by_id"
   end
 
   create_table "character_sheets", force: :cascade do |t|
@@ -136,6 +170,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_29_010000) do
   add_foreign_key "campaign_invitations", "campaigns"
   add_foreign_key "campaign_memberships", "campaigns"
   add_foreign_key "campaign_memberships", "users"
+  add_foreign_key "character_sheet_history_entries", "character_sheet_restoration_requests", column: "restoration_request_id"
+  add_foreign_key "character_sheet_history_entries", "character_sheets"
+  add_foreign_key "character_sheet_history_entries", "users", column: "actor_id"
+  add_foreign_key "character_sheet_restoration_requests", "character_sheet_history_entries", column: "history_entry_id"
+  add_foreign_key "character_sheet_restoration_requests", "character_sheets"
+  add_foreign_key "character_sheet_restoration_requests", "users", column: "requested_by_id"
+  add_foreign_key "character_sheet_restoration_requests", "users", column: "reviewed_by_id"
   add_foreign_key "character_sheets", "campaign_memberships"
   add_foreign_key "collective_purpose_proposals", "campaign_memberships"
   add_foreign_key "collective_purpose_selections", "campaign_memberships"

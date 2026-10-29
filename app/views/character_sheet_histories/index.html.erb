@@ -1,0 +1,21 @@
+<h1>Histórico de <%= @current_sheet.name %></h1>
+<p>Abra uma mudança para consultar a ficha completa imediatamente antes dela.</p>
+<% if @entries.empty? %><p>Nenhuma alteração de recursos registrada nesta página.</p><% end %>
+<ol>
+  <% @entries.each do |entry| %>
+    <li>
+      <%= link_to entry.change_lines.join("; "), campaign_character_sheet_history_entry_path(@campaign, membership_id: @membership.id, id: entry.id) %>
+      <p>Por <%= entry.actor_label %> em <%= entry.created_at.in_time_zone("America/Sao_Paulo").strftime("%d/%m/%Y %H:%M:%S %Z") %></p>
+    </li>
+  <% end %>
+</ol>
+<% if @entries.size == 50 %>
+  <p><%= link_to "Alterações anteriores", campaign_character_sheet_history_path(@campaign, membership_id: @membership.id, before: @entries.last.id) %></p>
+<% end %>
+<% if params[:before].present? %>
+  <p><%= link_to "Alterações mais recentes", campaign_character_sheet_history_path(@campaign, membership_id: @membership.id) %></p>
+<% end %>
+<% if @membership.user_id == Current.user.id %>
+  <p><%= link_to "Ficha atual", campaign_character_sheet_path(@campaign) %></p>
+<% end %>
+<%= link_to "Voltar à campanha", campaign_path(@campaign) %>

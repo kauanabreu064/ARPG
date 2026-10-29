@@ -6,8 +6,7 @@ class CharacterSheetResourcesController < ApplicationController
 
   def update
     attributes = params.expect(character_sheet: [ :health_points, :determination_points, :assimilation_points ])
-    @character_sheet.assign_attributes(attributes)
-    if @character_sheet.save(context: :resource_update)
+    if UpdateCharacterSheetResources.call(sheet: @character_sheet, actor: Current.user, attributes: attributes)
       redirect_to campaign_character_sheet_path(@campaign), notice: "Recursos atualizados."
     else
       render :edit, status: :unprocessable_entity

@@ -1,0 +1,28 @@
+<% if flash[:notice] %><p><%= flash[:notice] %></p><% end %>
+<h1>Pedido de restauração #<%= @request.id %></h1>
+<p>Ficha: <%= @request.character_sheet.name %>. Situação: <%= restoration_status(@request) %>.</p>
+<p>Solicitado por <%= @request.requested_by.email_address %> em <%= @request.created_at.in_time_zone("America/Sao_Paulo").strftime("%d/%m/%Y %H:%M:%S %Z") %>.</p>
+<%= link_to "Consultar a ficha completa no estado solicitado", campaign_character_sheet_history_entry_path(@campaign, membership_id: @request.character_sheet.campaign_membership_id, id: @request.history_entry_id) %>
+<p>A aprovação restaura os dados individuais dessa versão, incluindo XP e equipamentos. Os dados coletivos atuais, propostas e adesões da mesa são preservados.</p>
+<section id="later-changes">
+  <h2>Mudanças desde o pedido</h2>
+  <%= render "changes", changes: @later_changes, before_label: "Quando solicitou", after_label: "Agora" %>
+  <% if @collective_changed %><p>Os dados coletivos também mudaram desde o pedido e serão mantidos como estão agora.</p><% end %>
+</section>
+<section id="restore-changes">
+  <h2><%= @request.pending? ? "Alterações individuais se aprovar agora" : "Comparação registrada na decisão" %></h2>
+  <%= render "changes", changes: @restore_changes, before_label: "Agora", after_label: "Estado solicitado" %>
+</section>
+<% if @request.pending? && @viewer.master? && @campaign.in_progress? %>
+  <p>Mesmo havendo alterações posteriores ao pedido, você pode confirmar a restauração após conferir as diferenças acima.</p>
+  <%= form_with url: review_campaign_character_sheet_restoration_request_path(@campaign, @request), method: :patch do |form| %>
+    <%= hidden_field_tag :review_token, @review_token %>
+    <%= form.button "Aprovar restauração", name: "decision", value: "approve" %>
+    <%= form.button "Rejeitar pedido", name: "decision", value: "reject" %>
+  <% end %>
+<% elsif @request.pending? %>
+  <p><%= @campaign.in_progress? ? "Aguardando a decisão do mestre." : "A decisão só pode ocorrer durante uma campanha em andamento." %></p>
+<% else %>
+  <p>Decisão de <%= @request.reviewed_by.email_address %> em <%= @request.reviewed_at.in_time_zone("America/Sao_Paulo").strftime("%d/%m/%Y %H:%M:%S %Z") %>.</p>
+<% end %>
+<%= link_to "Ver pedidos", campaign_character_sheet_restoration_requests_path(@campaign) %>

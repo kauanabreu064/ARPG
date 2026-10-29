@@ -100,3 +100,14 @@
     <%= link_to "Configurar equipamentos extras", edit_campaign_initial_equipment_rules_path(@campaign) %>
   <% end %>
 </section>
+
+<% if @membership.master? %>
+  <h2>Histórico dos personagens</h2>
+  <% @campaign.campaign_memberships.where(role: :player).each do |player| %>
+    <% if player.character_sheet %>
+      <p><%= link_to "Histórico de #{player.character_sheet.name.presence || player.user.email_address}", campaign_character_sheet_history_path(@campaign, membership_id: player.id) %></p>
+    <% end %>
+  <% end %>
+<% end %>
+
+<p><%= link_to "Pedidos de restauração", campaign_character_sheet_restoration_requests_path(@campaign) %></p>

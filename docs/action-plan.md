@@ -19,6 +19,14 @@ Nenhuma das funcionalidades futuras é implementada por este documento. Questõe
 
 Por que vem cedo: XP, compras, Assimilações e equipamentos criarão mudanças que precisam de rastreabilidade. Isso reduz o retrabalho de adicionar histórico depois.
 
+### Situação da primeira entrega local
+
+Implementada a base para mudanças de recursos: gravação atômica, estado
+completo anterior em JSON, resumo por recurso, autoria, data e consulta para
+jogador e mestre. Versões históricas usam seus dados registrados e não
+permitem edição. A2 permanece parcial: outros eventos ainda precisam ser
+integrados. A3 (solicitar/aprovar restauração) foi implementado localmente, com pedidos e decisões restritos à campanha em andamento.
+
 ### A1. Definir o histórico
 
 - Mapear todos os dados individuais e associações necessários para representar o estado completo da ficha; distinguir dados coletivos externos.
@@ -43,7 +51,7 @@ Aceite: operações bem-sucedidas aparecem uma vez; falhas não produzem mudanç
 - Mestre consulta diferenças e aprova ou rejeita.
 - Proteger contra aplicação repetida e contra estado desatualizado.
 
-Escopo definido: restaurar o estado completo individual anterior à mudança, não apenas reverter o campo indicado. Ainda é necessário definir conflitos com itens transferidos, efeitos externos e mudanças posteriores ao pedido.
+Escopo definido: restaurar o estado completo individual anterior à mudança, não apenas reverter o campo indicado. Mudanças posteriores ao pedido são apresentadas ao mestre, que pode confirmar mesmo assim. Dados coletivos atuais são preservados. Uma mudança após abrir a tela de análise exige conferir a tela atualizada, sem criar outro pedido. Conflitos envolvendo futuras transferências e sistemas externos serão tratados ao implementar esses recursos.
 
 Aceite: rejeição não altera a ficha; aprovação restaura a versão individual solicitada e registra uma nova mudança, preservando o histórico. Se houve perda de 5 de Saúde e depois gasto de XP, a restauração anterior ao dano recupera também o XP e os demais dados daquela versão, conforme a política definida para conflitos externos.
 

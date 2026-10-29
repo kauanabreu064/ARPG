@@ -1,6 +1,11 @@
 Rails.application.routes.draw do
   resources :campaigns, only: [ :index, :show, :new, :create ] do
     patch :start, on: :member
+    resources :character_sheet_restoration_requests, only: [ :index, :show, :create ] do
+      patch :review, on: :member
+    end
+    get "character_sheets/:membership_id/history", to: "character_sheet_histories#index", as: :character_sheet_history
+    get "character_sheets/:membership_id/history/:id", to: "character_sheet_histories#show", as: :character_sheet_history_entry
     resource :initial_equipment_rules, only: [ :edit, :update ]
     patch "character_sheets/:membership_id/approve_advanced_stage", to: "characteristic_approvals#update", as: :approve_advanced_stage
     resource :collective_purpose_selection, only: [ :edit, :update ] do

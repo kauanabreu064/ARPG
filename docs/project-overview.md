@@ -265,9 +265,21 @@ Implementado como formulário separado, acessado por “Ajustar recursos atuais�
 
 A tela separada é provisória. A direção aprovada é ajustar diretamente na ficha com controles dinâmicos quando trabalharmos a interação e o visual.
 
+### Histórico da ficha — primeira entrega local
+
+- Alterações dos recursos atuais registram deltas, autoria e data.
+- A entrada preserva os atributos e associações individuais da ficha antes da alteração, além de dados de apresentação e estados dos propósitos naquele momento.
+- O dono da ficha e o mestre da campanha podem listar e consultar as versões.
+- Registro e alteração são atômicos; validações sem sucesso e salvamentos sem mudança não criam versões.
+- Não há versões retroativas nem integração automática de todos os outros fluxos.
+- Pedidos de restauração e decisão do mestre estão implementados localmente, somente em campanhas em andamento.
+- O mestre vê mudanças posteriores ao pedido e pode aprovar mesmo assim. Uma mudança durante a análise exige conferir a tela atualizada, sem abrir outro pedido.
+- A restauração aplica os dados individuais e mantém os coletivos atuais. Cada aprovação cria uma nova entrada de histórico e preserva os registros anteriores.
+- Rejeições ficam registradas sem alterar a ficha. Após o encerramento, o histórico e as decisões continuam consultáveis.
+
 ## 11. Validação e situação técnica
 
-Última suíte local funcional: **176 testes, 850 verificações, sem falhas, erros ou skips**. RuboCop e Brakeman passaram na validação local dessa etapa.
+Última suíte local funcional: **194 testes, 1047 verificações, sem falhas, erros ou skips**. RuboCop e Brakeman passaram na validação local dessa etapa.
 
 O CI usa PostgreSQL e executa testes, lint e segurança. A existência de um job `system-test` aprovado não significa, por si só, cobertura completa de todos os fluxos em navegador. O projeto ainda precisa ampliar os testes E2E e os testes de concorrência.
 

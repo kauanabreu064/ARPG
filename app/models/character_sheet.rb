@@ -10,6 +10,16 @@ class CharacterSheet < ApplicationRecord
     InitialEquipmentPackage::CATALOG[initial_equipment_package]
   end
 
+  has_many :history_entries, class_name: "CharacterSheetHistoryEntry"
+
+  def display_characteristics
+    characteristic_keys.map do |key|
+      entry = Characteristic::CATALOG.fetch(key)
+      { "name" => entry.fetch("name"), "cost" => entry.fetch("cost"),
+        "sense" => key == "sentido_agucado" ? Characteristic::SENSES[keen_sense] : nil }
+    end
+  end
+
   belongs_to :campaign_membership
   has_many :personal_purposes, dependent: :destroy
   accepts_nested_attributes_for :personal_purposes,

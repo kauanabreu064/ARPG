@@ -169,3 +169,44 @@ na ficha, os controles dinâmicos de recursos e a criação por etapas.
 - [Plano de ação proposto para discussão](docs/action-plan.md).
 
 Esses documentos descrevem trabalho futuro; não indicam recursos já implementados.
+
+## Histórico da ficha — primeira entrega
+
+Alterações bem-sucedidas dos recursos atuais geram uma entrada com autor, data,
+diferenças e o estado completo anterior da ficha. A entrada e a alteração são
+salvas na mesma transação. Salvar os mesmos valores ou falhar na validação não
+cria entrada; se a gravação do histórico falhar, os recursos também não mudam.
+
+O jogador acessa “Histórico da ficha” na consulta. O mestre acessa o histórico
+dos personagens pela campanha. A listagem mostra até 50 entradas por página.
+Abrir uma entrada exibe a ficha anterior em modo de consulta, com dados,
+propósitos, Características, equipamentos e valores efetivos daquele momento.
+Os dados de apresentação são preservados no JSON junto dos atributos e
+associações individuais, com versão de formato para evolução futura.
+
+O histórico começa com as alterações de recursos realizadas a partir desta
+entrega. Não há reconstrução retroativa nem registro automático de todos os
+outros fluxos. Solicitação e aprovação de restauração estão descritas abaixo.
+A consulta histórica não restaura a ficha nem altera o estado coletivo da mesa.
+
+### Solicitar e decidir restauração
+
+Na versão histórica, o dono da ficha pode solicitar a restauração dos dados
+individuais anteriores à mudança. O mestre encontra os pedidos pela campanha,
+consulta as diferenças desde a solicitação e compara o estado atual com o alvo.
+Pode aprovar mesmo que tenham ocorrido mudanças após o pedido, ou rejeitar.
+
+Pedidos e decisões são permitidos somente durante campanhas em andamento.
+Após o encerramento, versões e decisões permanecem consultáveis. Se houver
+nova mudança enquanto a tela de análise estiver aberta, o mestre deve conferir
+a análise atualizada e confirmar novamente, sem exigir novo pedido do jogador.
+
+A aprovação restaura os atributos individuais e propósitos pessoais da versão,
+incluindo XP e equipamentos. IDs, vínculo com a campanha e timestamps técnicos
+não são revertidos. Propostas, adesões e demais dados coletivos atuais permanecem
+como estão. A decisão e uma nova entrada de restauração são gravadas na mesma
+transação dos dados; falhas não deixam restauração parcial. Pedidos já decididos
+não são reaplicados. O jogador acompanha seu pedido, mas não pode aprová-lo.
+
+Inventário com transferências e outros futuros sistemas ainda não existem;
+seus conflitos e compensações precisam ser tratados quando forem implementados.
