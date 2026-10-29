@@ -37,6 +37,17 @@ class CharacterSheetReadingTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "completed character cannot be changed through creation endpoints" do
+    get edit_campaign_character_sheet_url(@campaign)
+    assert_redirected_to campaign_character_sheet_url(@campaign)
+    before = @sheet.attributes
+    patch campaign_character_sheet_url(@campaign), params: {
+      character_sheet: { name: "Alterado", potency: 5 }
+    }
+    assert_redirected_to campaign_character_sheet_url(@campaign)
+    assert_equal before, @sheet.reload.attributes
+  end
+
   test "shows current resources including zero rather than initialization values" do
     @sheet.update!(health_points: 0, determination_points: 0, assimilation_points: 0, experience_points: 12)
     get campaign_character_sheet_url(@campaign)

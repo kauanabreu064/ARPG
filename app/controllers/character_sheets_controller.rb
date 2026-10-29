@@ -149,7 +149,12 @@ class CharacterSheetsController < ApplicationController
         if !@membership.character_sheet.present?
             redirect_to campaign_path(@campaign),
                         alert: "Você ainda não possui uma ficha nesta mesa."
-            nil
+            return
+        end
+
+        if @membership.character_sheet.creation_completed?
+            redirect_to campaign_character_sheet_path(@campaign),
+                        alert: "A criação desta ficha já foi concluída."
         end
     end
 end
