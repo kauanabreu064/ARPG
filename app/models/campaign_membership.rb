@@ -9,6 +9,13 @@ class CampaignMembership < ApplicationRecord
   validate :collective_proposal_limit
   validate :submitted_collective_proposal_count
 
+  def current_collective_purposes
+    selection = CollectivePurposeSelection.find_by(campaign_membership_id: id)
+    original = selection&.confirmed_at.present? ? selection.current_purposes : []
+    recurring = PurposeCycleParticipant.where(campaign_membership: self).where.not(confirmed_at: nil).includes(:selected_participant, :replacement_participant).order(:id).flat_map(&:current_purposes)
+    (original + recurring).reject(&:fulfilled?).uniq(&:reference)
+  end
+
   def collective_purposes_available?
     campaign.character_creation? && (master? || character_sheet&.creation_completed?)
   end

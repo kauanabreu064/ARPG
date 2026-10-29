@@ -3,6 +3,10 @@ Rails.application.routes.draw do
     patch :start, on: :member
     get "character_sheets/:membership_id/inventory", to: "character_inventories#show", as: :character_inventory
     patch "character_sheets/:membership_id/inventory", to: "character_inventories#update"
+    resources :purpose_cycles, only: [ :index, :create, :show, :update ] do
+      get :history, on: :collection
+      patch :fulfill, on: :collection
+    end
     resources :assimilation_events, only: [ :index, :create, :show, :update ] do
       post :buy, on: :member
     end

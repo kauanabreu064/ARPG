@@ -17,8 +17,7 @@ class CharacterSheetsController < ApplicationController
             return
         end
 
-        selection = @membership.collective_purpose_selection
-        @collective_purposes = selection&.confirmed_at.present? ? selection.current_purposes : []
+        @collective_purposes = @membership.current_collective_purposes
         if @campaign.in_progress?
             @shop_requests = @character_sheet.shop_characteristic_requests.where(status: [ :pending, :approved ]).order(:id).to_a
             purchases = @character_sheet.shop_purchases.order(id: :desc)

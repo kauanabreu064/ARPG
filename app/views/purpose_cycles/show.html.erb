@@ -1,0 +1,47 @@
+<h1>Ciclo de propósitos <%= @cycle.number %></h1>
+<% flash.each do |type, message| %><p role="status"><%= message %></p><% end %>
+<p><%= PurposeCycle::STATES.fetch(@cycle.status) %>. As novas escolhas passam a valer individualmente após a confirmação; os propósitos anteriores não cumpridos continuam na ficha.</p>
+<% @participants.each do |participant| %>
+  <article>
+    <h2><%= participant.campaign_membership.user.email_address %></h2>
+    <p>Proposta: <%= participant.submitted_at ? "Enviada" : "Aguardando envio" %>.</p>
+    <% if participant.submitted_at && (!@cycle.proposing? || participant == @participant) %>
+      <p><%= participant.description %> — <%= purpose_status(participant) %></p>
+    <% end %>
+    <% if participant.player? %><p>Adesão: <%= participant.confirmed_at ? "Confirmada" : "Aguardando confirmação" %>.</p><% end %>
+  </article>
+<% end %>
+<% if @participant && @campaign.in_progress? %>
+  <% if @cycle.proposing? && @participant.submitted_at.nil? %>
+    <h2>Sua proposta</h2>
+    <%= form_with url: campaign_purpose_cycle_path(@campaign, @cycle), method: :patch, scope: :purpose_cycle do |form| %>
+      <%= hidden_field_tag :operation, "propose" %>
+      <%= form.label :description, "Propósito coletivo" %><%= form.text_area :description, value: @participant.description, required: true, maxlength: 4000 %>
+      <%= form.submit "Enviar proposta" %>
+    <% end %>
+  <% elsif @cycle.choosing? && @participant.player? && @participant.confirmed_at.nil? %>
+    <h2>Escolher adesão</h2>
+    <% alternatives = @participants.reject { |candidate| candidate.id == @participant.id || candidate.fulfilled? } %>
+    <%= form_with url: campaign_purpose_cycle_path(@campaign, @cycle), method: :patch, scope: :purpose_cycle do |form| %>
+      <%= hidden_field_tag :operation, "choose" %>
+      <%= form.label :proposal_id, "Proposta de outro participante" %>
+      <%= form.select :proposal_id, alternatives.map { |candidate| [candidate.description, candidate.id] }, prompt: "Escolha uma proposta" %>
+      <%= form.submit "Confirmar adesão" %>
+    <% end %>
+  <% end %>
+  <% if @participant.can_replace_own_purpose? %>
+    <h2>Substituir seu propósito inerte</h2>
+    <p>Após todas as adesões, você pode substituir seu propósito inerte por outra proposta diferente da sua adesão. A substituição pode ser feita uma vez, antes do próximo ciclo.</p>
+    <% alternatives = @participants.reject { |candidate| [@participant.id, @participant.selected_participant_id].include?(candidate.id) || candidate.fulfilled? } %>
+    <%= form_with url: campaign_purpose_cycle_path(@campaign, @cycle), method: :patch, scope: :purpose_cycle do |form| %>
+      <%= hidden_field_tag :operation, "replace" %>
+      <%= form.label :proposal_id, "Outra proposta" %><%= form.select :proposal_id, alternatives.map { |candidate| [candidate.description, candidate.id] }, prompt: "Escolha uma proposta" %>
+      <%= form.submit "Substituir propósito inerte" %>
+    <% end %>
+  <% end %>
+<% end %>
+<% if @participant&.player? && @participant.confirmed_at %>
+  <h2>Propósitos desta escolha</h2>
+  <ul><% @participant.current_purposes.each do |purpose| %><li><%= purpose.description %> — <%= purpose_status(purpose) %></li><% end %></ul>
+<% end %>
+<%= link_to "Voltar aos propósitos da mesa", campaign_purpose_cycles_path(@campaign) %>

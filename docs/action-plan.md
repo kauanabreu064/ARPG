@@ -1,8 +1,24 @@
-# Plano de ação proposto — ARPG
+# Plano de ação — ARPG
 
-Versão para revisão em 29/10/2026. Este plano organiza os requisitos de `future-requirements.md` por dependências. A lista original do usuário não tem ordem de execução. A sequência abaixo é uma proposta técnica, não uma nova prioridade já aprovada.
+Atualizado em 29/10/2026 após os ciclos de propósitos. Este plano acompanha os requisitos de `future-requirements.md`, as decisões recebidas e as entregas verificadas. As etapas pendentes ainda exigem suas definições antes da implementação.
 
 Nenhuma das funcionalidades futuras é implementada por este documento. Questões abertas são fechadas antes do incremento que depende delas; não é necessário resolver todas de uma vez.
+
+## Situação consolidada
+
+| Bloco | Situação |
+| --- | --- |
+| A — Histórico e restauração | Implementado |
+| B — Concessão de XP e loja | Implementado; evolução de Instintos por XP permanece pendente |
+| C — Inventário e equipamentos personalizados | Implementado; ampliar itens prontos e transferências permanece pendente |
+| D — Acampamento e NPCs | Implementado; construções, fotos e automações não incluídas |
+| E — Assimilação assistida | Implementado; ativações, penalidades e efeitos condicionais continuam na mesa |
+| F1/F2 — Propósitos recorrentes | Implementado nesta entrega, com novos propósitos somados aos não cumpridos |
+| F3 — Entrada após o início | Próxima etapa; exceções e participação em propósitos ainda precisam ser definidas |
+| G — Escudo digital | Pendente de seleção das regras prioritárias |
+| H — Visual, criação em etapas, recursos dinâmicos e fotos | Pendente das definições de interação e identidade |
+
+Validação local mais recente: 284 testes e 2.556 verificações, sem falhas; RuboCop e Brakeman aprovados. O CI desta publicação será conferido no GitHub. Publicação de código não significa implantação de um site em produção.
 
 ## Princípios e critérios comuns
 
@@ -174,7 +190,7 @@ Entrega local: evento inicial separado do avanço, sem repetir Estágio Avançad
 
 ## Bloco F — Propósitos recorrentes e entrada tardia [F8, F9]
 
-### F1. Definir ciclos de propósitos
+### F1. Definir ciclos de propósitos — implementado localmente
 
 - Separar propósito ativo, inerte e cumprido.
 - Preservar as propostas e escolhas atuais como primeiro ciclo.
@@ -182,24 +198,33 @@ Entrega local: evento inicial separado do avanço, sem repetir Estágio Avançad
 
 Aceite: iniciar um novo ciclo não apaga a história nem altera silenciosamente as escolhas anteriores.
 
-### F2. Área do mestre e novo evento
+### F2. Área do mestre e novo evento — implementado localmente
 
 - Mestre consulta propósitos individuais e da mesa conforme o escopo aprovado.
 - Implementar o registro de cumprimento e o início de novo evento.
 - Repetir proposição/adesão sem permitir escolher a própria proposta.
 
-Decisões: quem inicia, quem propõe, quantos propósitos permanecem, momento de ativação das novas escolhas e efeito nas anteriores.
+Decisões recebidas e implementadas: mestre marca cumprimento e abre ciclos; todos propõem e jogadores aderem a outra proposta, após todos os envios. Cada confirmação soma novos propósitos aos anteriores não cumpridos, inclusive para quem não perdeu propósito. Cumpridos ficam em histórico. Apoio de dois jogadores ativa; substituição do próprio inerte após adesões permanece disponível uma vez, antes do próximo ciclo.
+
+Painel do mestre inclui propósitos pessoais por jogador e coletivos. Rodadas e histórico próprios, sem reabrir criação, com participantes fixados na abertura. Novo ciclo exige cumprimento ainda não renovado e adesões anteriores concluídas. Restauração individual preserva o estado coletivo atual.
 
 Aceite: todas as etapas têm estados claros; uma campanha em andamento consegue repetir o fluxo sem retornar à criação inicial.
 
-### F3. Entrada de jogador em campanha em andamento
+### F3. Entrada de jogador em campanha em andamento — próxima etapa
 
 - Permitir convite/entrada autorizado pelo mestre depois do início.
 - Definir política de preparação para o jogador tardio.
 - Dispensar a proposta coletiva inicial indicada pelo usuário e listar as demais exceções expressamente.
 - Adaptar a prontidão atual, hoje ligada aos membros e propostas, para não reiniciar a preparação dos jogadores antigos.
 
-Aceite: jogador novo cria sua ficha segundo as exceções acordadas; não bloqueia a mesa já em andamento; participação nos ciclos seguintes segue a política definida.
+Antes de programar, receber decisões sobre:
+
+1. Quais escolhas da ficha continuam obrigatórias e quais etapas coletivas são dispensadas, além da proposta inicial já dispensada.
+2. Se o jogador escolhe propósitos existentes ao entrar ou começa a participar somente no próximo ciclo.
+3. Se participa de um ciclo já aberto ou somente dos ciclos iniciados após sua entrada.
+4. Como o mestre configura XP e equipamentos iniciais do jogador tardio, caso haja diferenças em relação à criação normal.
+
+Aceite: jogador novo cria sua ficha segundo as exceções acordadas; não bloqueia a mesa em andamento nem reabre adesões antigas; participa conforme a política definida. Validar convite, permissões, ingresso, ficha, prontidão e preservação dos ciclos existentes.
 
 ## Bloco G — Escudo digital [F6]
 
@@ -248,4 +273,4 @@ Depois de consolidar os blocos e as prioridades:
 
 ## Próxima decisão recomendada
 
-Histórico, XP, inventário e propostas de equipamentos estão implementados localmente. Acampamento e NPCs também foram implementados conforme as decisões recebidas. O bloco E também está implementado conforme as decisões recebidas. A próxima definição é o bloco F: ciclos de propósitos e entrada de jogadores após o início. A ampliação dos itens prontos do catálogo continua pendente de seleção.
+Histórico, XP, inventário e propostas de equipamentos estão implementados localmente. Acampamento e NPCs também foram implementados conforme as decisões recebidas. O bloco E também está implementado conforme as decisões recebidas. Os ciclos de propósitos (F1/F2) também estão implementados. A próxima definição é F3: exceções na preparação e participação em propósitos para jogadores que entram após o início. A ampliação dos itens prontos do catálogo continua pendente de seleção.

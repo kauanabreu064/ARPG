@@ -279,7 +279,7 @@ A tela separada é provisória. A direção aprovada é ajustar diretamente na f
 
 ## 11. Validação e situação técnica
 
-Última suíte local funcional: **272 testes, 2469 verificações, sem falhas, erros ou skips**. RuboCop e Brakeman passaram na validação local dessa etapa. A execução adicional de `test:system` foi interrompida ao ficar na descoberta do navegador pelo Selenium Manager; não foi validada localmente nesta entrega.
+Última suíte local funcional: **284 testes, 2556 verificações, sem falhas, erros ou skips**. RuboCop e Brakeman passaram na validação local dessa etapa. A execução adicional de `test:system` foi interrompida ao ficar na descoberta do navegador pelo Selenium Manager; não foi validada localmente nesta entrega.
 
 O CI usa PostgreSQL e executa testes, lint e segurança. A existência de um job `system-test` aprovado não significa, por si só, cobertura completa de todos os fluxos em navegador. O projeto ainda precisa ampliar os testes E2E e os testes de concorrência.
 
@@ -329,22 +329,19 @@ Estas direções estão registradas também em `docs/product-decisions.md`.
 
 Sem prioridade ou ordem de execução definida neste documento:
 
-- Histórico da ficha com resumo da mudança (por exemplo, −5 de Saúde), consulta do estado completo anterior e solicitação de restauração dessa versão com aprovação do mestre.
 - Evolução de Instintos integrada às Assimilações.
 - Informações e ações do painel do mestre; não presumir acesso ou edição irrestritos.
 - Ampliação das automações de efeitos de mutações, hoje com ativações e penalidades resolvidas na mesa.
-- Inventário durante o jogo e artefatos personalizados.
+- Ampliação dos itens prontos e transferências; inventário e propostas de equipamentos personalizados já estão implementados.
 - Conclusão e arquivamento de campanhas.
 - Cadastro/entrada de contas e operação em produção.
 - Ajustes nas regras ou fluxos atuais que o usuário identificar nesta revisão.
 
-## 14. Como será a próxima rodada
+## 14. Próxima etapa de implementação
 
-1. O usuário revisa este panorama e devolve um texto com correções do estado atual e dos planos futuros.
-2. Consolidamos as mudanças, distinguindo implementação existente, bugs, regras do livro e preferências de produto.
-3. Só então elaboramos um plano de ação detalhado, com dependências, entregas pequenas e critérios de aceitação.
+A próxima etapa do plano é a entrada de jogadores depois do início da campanha (F3 no plano de ação; F8 na lista original). Antes de implementar, definir as exceções de criação, a adesão a propósitos existentes e a participação em ciclos abertos ou futuros. Convites e ingresso devem preservar fichas e escolhas dos participantes antigos.
 
-Não há implementação adicional de produto prevista nesta entrega de documentação e publicação.
+Depois seguem as pendências de catálogo, escudo digital e identidade visual conforme as definições recebidas. O acabamento visual inclui criação em etapas, recursos dinâmicos e fotos; não antecipar suas decisões de interação. Operação em produção exige configuração e validação próprias.
 
 ## Inventário operacional — entrega local
 
@@ -388,3 +385,17 @@ Não há implementação adicional de produto prevista nesta entrega de document
 - Cancelamento pelo mestre antes da primeira compra; reversão dos níveis exige correspondência com o evento. Recursos posteriores preservados dentro dos máximos restaurados.
 - Histórico completo de eventos, cartas, resultados, modificadores, gastos e mutações; restauração reconcilia o estado sem duplicar benefícios. Estorno de XP distingue aumentos da loja e aumentos de mutação.
 - Testes incluem permissões, reenvios, requisitos, gastos mistos, cancelamento, efeitos numéricos, pressão, falha no histórico e compatibilidade de versões antigas.
+
+## Propósitos recorrentes — entrega local
+
+- Primeiro ciclo preservado na preparação; novas rodadas próprias, sem apagar propostas ou retornar a campanha à criação.
+- Mestre registra cumprimento e abre próximo ciclo, mediante novo cumprimento e adesões anteriores concluídas.
+- Todos os participantes elegíveis propõem; jogadores aderem à proposta de outro participante após o envio de todas.
+- Novas escolhas passam a valer na confirmação de cada jogador e se somam aos propósitos anteriores não cumpridos; a quantidade pode crescer.
+- Ativos/inertes por apoio de dois jogadores e substituição do próprio inerte após todas as adesões seguem a dinâmica inicial.
+- Cumpridos saem da lista atual da ficha e ficam no painel/histórico com autor e data. Recursos/Clareza continuam resolvidos na mesa.
+- Mestre consulta propósitos individuais dos jogadores; jogadores não têm acesso aos pessoais alheios.
+- Histórico coletivo atômico, proteção contra duplicação de abertura/cumprimento e isolamento por campanha.
+- Snapshots guardam propósitos e participação nos ciclos; restauração individual preserva escolhas coletivas atuais.
+- Testes cobrem ativação imediata, retenção dos anteriores, apoio, papéis, privacidade, falha no histórico, encerramento e restauração.
+- Entrada tardia (F3) ainda depende das exceções de preparação e participação nos ciclos.

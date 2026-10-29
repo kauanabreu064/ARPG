@@ -336,3 +336,30 @@ mestre e ausência de compras; o avanço só é revertido se os níveis ainda fo
 os mesmos do evento. Alterações posteriores dos recursos são preservadas dentro
 dos máximos restaurados. Histórico e restauração incluem eventos, saldos e
 mutações, sem duplicar aquisições, aumentos ou estornos de XP.
+
+## Propósitos recorrentes
+
+Abra “Propósitos e novos ciclos” na campanha ou na ficha. O mestre consulta os
+propósitos pessoais dos jogadores e os coletivos, registra o cumprimento de um
+coletivo e abre o próximo ciclo. O primeiro ciclo continua nos registros originais.
+O cumprimento não concede recursos automaticamente; Clareza de Propósito é
+resolvida na mesa.
+
+Todos os participantes elegíveis enviam uma proposta. Após todos os envios,
+cada jogador confirma uma proposta de outro participante. A própria proposta
+e a adesão entram na ficha imediatamente após essa confirmação, somando-se aos
+propósitos anteriores não cumpridos. Propósitos cumpridos permanecem consultáveis
+no painel e no histórico, mas saem da lista atual da ficha. Ativos e inertes ainda
+não cumpridos continuam, portanto a quantidade de propósitos pode crescer.
+
+O apoio de dois jogadores, incluindo o autor quando jogador, ativa a proposta.
+O mestre não conta como apoiador da própria proposta. Depois de todas as adesões,
+o jogador pode substituir seu próprio propósito inerte uma vez por outra proposta,
+diferente da adesão já feita, antes de abrir o ciclo seguinte.
+
+O mestre só abre outro ciclo após as adesões do atual terminarem e houver um novo
+cumprimento. Reenvios não duplicam abertura nem cumprimento. Histórico registra
+ator, data, propostas, adesões e substituições; falha no registro cancela a mudança.
+Restaurar uma ficha individual preserva o estado coletivo atual. Somente campanhas
+em andamento permitem mudanças; encerradas preservam consulta. Propósitos pessoais
+de outros jogadores são exibidos apenas ao mestre.

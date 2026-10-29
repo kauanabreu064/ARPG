@@ -64,7 +64,7 @@
   <p>Propósitos sem adesão suficiente permanecem inertes. As adesões confirmadas atualizam esta lista.</p>
   <% @campaign.campaign_memberships.each do |member| %>
     <% member.collective_purpose_proposals.each do |proposal| %>
-      <p><%= proposal.description %> — <%= proposal.active? ? "Ativo" : "Inerte" %></p>
+      <p><%= proposal.description %> — <%= proposal.fulfilled? ? "Cumprido" : (proposal.active? ? "Ativo" : "Inerte") %></p>
     <% end %>
   <% end %>
   <% if @membership.player? && @campaign.character_creation? && @membership.character_sheet&.creation_completed? %>
@@ -136,3 +136,5 @@
 <p><%= link_to "Acampamento da campanha", campaign_camp_path(@campaign) %></p>
 
 <p><%= link_to "Eventos de Assimilação", campaign_assimilation_events_path(@campaign) %></p>
+
+<p><%= link_to "Propósitos e novos ciclos", campaign_purpose_cycles_path(@campaign) %></p>

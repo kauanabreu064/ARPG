@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_30_001000) do
+ActiveRecord::Schema[8.1].define(version: 2026_10_30_010000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -232,8 +232,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_30_001000) do
     t.bigint "campaign_membership_id", null: false
     t.datetime "created_at", null: false
     t.text "description", null: false
+    t.datetime "fulfilled_at"
+    t.bigint "fulfilled_by_id"
+    t.bigint "renewed_in_cycle_id"
     t.datetime "updated_at", null: false
     t.index ["campaign_membership_id"], name: "index_collective_purpose_proposals_on_campaign_membership_id"
+    t.index ["fulfilled_by_id"], name: "index_collective_purpose_proposals_on_fulfilled_by_id"
+    t.index ["renewed_in_cycle_id"], name: "index_collective_purpose_proposals_on_renewed_in_cycle_id"
   end
 
   create_table "collective_purpose_selections", force: :cascade do |t|
@@ -293,6 +298,56 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_30_001000) do
     t.text "description"
     t.datetime "updated_at", null: false
     t.index ["character_sheet_id"], name: "index_personal_purposes_on_character_sheet_id"
+  end
+
+  create_table "purpose_activity_entries", force: :cascade do |t|
+    t.bigint "actor_id", null: false
+    t.string "actor_name", null: false
+    t.bigint "campaign_id", null: false
+    t.datetime "created_at", null: false
+    t.jsonb "details", default: {}, null: false
+    t.string "event_label", null: false
+    t.datetime "updated_at", null: false
+    t.index ["actor_id"], name: "index_purpose_activity_entries_on_actor_id"
+    t.index ["campaign_id"], name: "index_purpose_activity_entries_on_campaign_id"
+  end
+
+  create_table "purpose_cycle_participants", force: :cascade do |t|
+    t.bigint "campaign_membership_id", null: false
+    t.datetime "confirmed_at"
+    t.datetime "created_at", null: false
+    t.text "description", default: "", null: false
+    t.datetime "fulfilled_at"
+    t.bigint "fulfilled_by_id"
+    t.bigint "purpose_cycle_id", null: false
+    t.bigint "renewed_in_cycle_id"
+    t.bigint "replacement_participant_id"
+    t.integer "role", null: false
+    t.bigint "selected_participant_id"
+    t.datetime "submitted_at"
+    t.datetime "updated_at", null: false
+    t.index ["campaign_membership_id"], name: "index_purpose_cycle_participants_on_campaign_membership_id"
+    t.index ["fulfilled_by_id"], name: "index_purpose_cycle_participants_on_fulfilled_by_id"
+    t.index ["purpose_cycle_id", "campaign_membership_id"], name: "one_participant_per_purpose_cycle", unique: true
+    t.index ["purpose_cycle_id"], name: "index_purpose_cycle_participants_on_purpose_cycle_id"
+    t.index ["renewed_in_cycle_id"], name: "index_purpose_cycle_participants_on_renewed_in_cycle_id"
+    t.index ["replacement_participant_id"], name: "index_purpose_cycle_participants_on_replacement_participant_id"
+    t.index ["selected_participant_id"], name: "index_purpose_cycle_participants_on_selected_participant_id"
+  end
+
+  create_table "purpose_cycles", force: :cascade do |t|
+    t.bigint "campaign_id", null: false
+    t.datetime "created_at", null: false
+    t.integer "number", null: false
+    t.string "request_token", null: false
+    t.bigint "started_by_id", null: false
+    t.integer "status", default: 0, null: false
+    t.datetime "updated_at", null: false
+    t.index ["campaign_id", "number"], name: "index_purpose_cycles_on_campaign_id_and_number", unique: true
+    t.index ["campaign_id", "request_token"], name: "index_purpose_cycles_on_campaign_id_and_request_token", unique: true
+    t.index ["campaign_id"], name: "index_purpose_cycles_on_campaign_id"
+    t.index ["campaign_id"], name: "one_open_purpose_cycle", unique: true, where: "(status = ANY (ARRAY[0, 1]))"
+    t.index ["started_by_id"], name: "index_purpose_cycles_on_started_by_id"
   end
 
   create_table "sessions", force: :cascade do |t|
@@ -372,6 +427,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_30_001000) do
   add_foreign_key "character_sheet_restoration_requests", "users", column: "reviewed_by_id"
   add_foreign_key "character_sheets", "campaign_memberships"
   add_foreign_key "collective_purpose_proposals", "campaign_memberships"
+  add_foreign_key "collective_purpose_proposals", "purpose_cycles", column: "renewed_in_cycle_id"
+  add_foreign_key "collective_purpose_proposals", "users", column: "fulfilled_by_id"
   add_foreign_key "collective_purpose_selections", "campaign_memberships"
   add_foreign_key "collective_purpose_selections", "collective_purpose_proposals"
   add_foreign_key "collective_purpose_selections", "collective_purpose_proposals", column: "replacement_proposal_id"
@@ -382,6 +439,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_30_001000) do
   add_foreign_key "experience_adjustments", "campaigns"
   add_foreign_key "experience_adjustments", "users", column: "actor_id"
   add_foreign_key "personal_purposes", "character_sheets"
+  add_foreign_key "purpose_activity_entries", "campaigns"
+  add_foreign_key "purpose_activity_entries", "users", column: "actor_id"
+  add_foreign_key "purpose_cycle_participants", "campaign_memberships"
+  add_foreign_key "purpose_cycle_participants", "purpose_cycle_participants", column: "replacement_participant_id"
+  add_foreign_key "purpose_cycle_participants", "purpose_cycle_participants", column: "selected_participant_id"
+  add_foreign_key "purpose_cycle_participants", "purpose_cycles"
+  add_foreign_key "purpose_cycle_participants", "purpose_cycles", column: "renewed_in_cycle_id"
+  add_foreign_key "purpose_cycle_participants", "users", column: "fulfilled_by_id"
+  add_foreign_key "purpose_cycles", "campaigns"
+  add_foreign_key "purpose_cycles", "users", column: "started_by_id"
   add_foreign_key "sessions", "users"
   add_foreign_key "shop_characteristic_requests", "character_sheets"
   add_foreign_key "shop_characteristic_requests", "users", column: "requested_by_id"

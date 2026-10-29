@@ -114,3 +114,21 @@ Decisões recebidas em 29/10/2026 e implementadas localmente:
 - Resultados/cartas podem ser corrigidos antes da primeira compra; depois disso usar restauração aprovada. Reenvios não duplicam evento ou aquisição.
 - Histórico preserva eventos, orçamento, cartas, modificadores, mutações e aumentos. Restaurar reconcilia esses registros e os benefícios, incluindo versões antigas sem Assimilação.
 - Investimentos de XP permanecem separados dos aumentos de mutação; uma mutação posterior não impede estornar o último nível de XP, respeitados os requisitos restantes.
+
+## Propósitos recorrentes
+
+Decisões recebidas e implementadas localmente em 29/10/2026:
+
+- Mestre registra cumprimento e inicia o novo ciclo. Cumprimento de um propósito coletivo vale para todos os seus participantes; não gera ajustes automáticos de recursos.
+- Preservar todos os propósitos anteriores não cumpridos, inclusive inertes. Os cumpridos permanecem em histórico/painel e deixam a lista atual da ficha.
+- Todos propõem e todos os jogadores escolhem novamente, inclusive quem não teve propósito cumprido. Novos propósitos se somam aos não cumpridos; a quantidade por personagem pode aumentar.
+- Novos propósitos passam a valer individualmente assim que o jogador confirma sua escolha, sem aguardar as demais adesões.
+- Repetir as regras da preparação: cada jogador e mestre propõem um propósito; após todos enviarem, jogador escolhe proposta alheia; apoio de pelo menos dois jogadores, incluindo proponente quando jogador, ativa o propósito. Demais propostas ficam inertes.
+- Após todas as adesões, permitir substituir uma vez o próprio propósito inerte por outra proposta, diferente da adesão confirmada, antes do próximo ciclo.
+- Primeiro ciclo permanece nos registros originais; ciclos seguintes têm participantes, propostas e escolhas próprios. Não retornar a campanha à criação nem apagar adesões anteriores.
+- Abertura exige novo cumprimento ainda não associado a um ciclo e conclusão das adesões do anterior. Participantes da rodada são fixados na abertura, incluindo mestre e jogadores com ficha concluída.
+- Mestre consulta propósitos pessoais por jogador; demais jogadores não veem os pessoais alheios. Propostas de ciclo só são exibidas aos demais após a fase de envio; mestre e autor consultam os próprios registros enviados.
+- Histórico coletivo registra autoria, data e conteúdo das mudanças. Falha no histórico cancela cumprimento, abertura, proposta ou adesão. Reenvios de abertura/cumprimento não duplicam ações.
+- Restauração individual mantém ciclos, cumprimentos e escolhas coletivas atuais; snapshots guardam os propósitos que estavam na ficha e a participação nos ciclos naquela versão.
+- Alterações somente em campanha em andamento; encerramento preserva consulta.
+- Entrada de novos jogadores após o início permanece para a próxima entrega, com exceções de preparação a definir.

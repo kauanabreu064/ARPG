@@ -1,4 +1,6 @@
 class Campaign < ApplicationRecord
+    has_many :purpose_cycles, dependent: :destroy
+    has_many :purpose_activity_entries, dependent: :destroy
     has_one :camp, dependent: :destroy
     has_many :campaign_memberships, dependent: :destroy
     has_many :users, through: :campaign_memberships
@@ -29,6 +31,16 @@ class Campaign < ApplicationRecord
       members.any?(&:player?) && members.any?(&:master?) && members.all? do |member|
         member.collective_proposals_submitted_at.present? && member.collective_purpose_proposals.size == 1
       end
+    end
+
+    def current_purpose_records
+      legacy = CollectivePurposeProposal.joins(:campaign_membership)
+        .where(campaign_memberships: { campaign_id: id }).where.not(campaign_memberships: { collective_proposals_submitted_at: nil }).order(:id).to_a
+      legacy = [] if character_creation? && !collective_proposals_ready?
+      recurring = PurposeCycleParticipant.joins(:purpose_cycle).where(purpose_cycles: { campaign_id: id }).where.not(submitted_at: nil).order(:id).select do |proposal|
+        proposal.purpose_cycle.participants.player.where.not(confirmed_at: nil).exists?
+      end
+      legacy + recurring
     end
 
     validates :initial_equipment_extras_allowed, inclusion: { in: [ true, false ] }

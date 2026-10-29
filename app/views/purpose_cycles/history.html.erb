@@ -1,0 +1,16 @@
+<h1>Histórico dos propósitos coletivos</h1>
+<p>Este histórico preserva cumprimento, abertura de ciclos, propostas, adesões e substituições. Restaurar uma ficha individual mantém as escolhas coletivas atuais.</p>
+<% @entries.each do |entry| %>
+  <article>
+    <h2><%= entry.event_label %></h2>
+    <p><%= entry.actor_name %> — <%= entry.created_at.in_time_zone("America/Sao_Paulo").strftime("%d/%m/%Y %H:%M:%S") %></p>
+    <% cycle = entry.details["cycle_id"] ? @campaign.purpose_cycles.find_by(id: entry.details["cycle_id"]) : nil %>
+    <% visible = @viewer.master? || entry.actor_id == Current.user.id || !cycle&.proposing? %>
+    <% if entry.details["description"] && visible %><p><%= entry.details["description"] %></p><% end %>
+    <% if entry.details["fulfilled"] %><p>Propósitos cumpridos que motivaram o ciclo: <%= entry.details["fulfilled"].join(", ") %>.</p><% end %>
+  </article>
+<% end %>
+<% if @entries.empty? %><p>Nenhuma alteração registrada após a preparação inicial.</p><% end %>
+<% if @entries.size == 50 %><%= link_to "Registros anteriores", history_campaign_purpose_cycles_path(@campaign, before: @entries.last.id) %><% end %>
+<%= link_to "Mais recentes", history_campaign_purpose_cycles_path(@campaign) if params[:before].present? %>
+<p><%= link_to "Voltar aos propósitos", campaign_purpose_cycles_path(@campaign) %></p>

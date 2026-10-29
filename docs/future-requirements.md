@@ -52,7 +52,7 @@ Entrega local de F3: inventário operacional com itens iniciais separados, sele�
 
 Regra definida pelo usuário: quando o XP já foi gasto, é necessário desfazer os investimentos antes da retirada. Não gerar saldo negativo nem desfazer compras automaticamente.
 
-Situação local: concessão e retirada em lote, loja na própria ficha, autorização de Características e estorno de compras da campanha estão implementados. Custos, saldo e requisitos são validados em transação. A restauração reconcilia as compras sem devolver XP duas vezes. Instintos aguardam Assimilação; acabamento visual fica para o bloco H.
+Situação local: concessão e retirada em lote, loja na própria ficha, autorização de Características e estorno de compras da campanha estão implementados. Custos, saldo e requisitos são validados em transação. A restauração reconcilia as compras sem devolver XP duas vezes. Instintos continuam fora da loja de XP e precisam de um fluxo próprio; acabamento visual fica para o bloco H.
 
 ## F5 — Histórico da ficha e restauração aprovada
 
@@ -105,7 +105,7 @@ Antes de implementar: listar exatamente quais escolhas são dispensadas, como o 
 - O novo evento repete a dinâmica de escolher uma proposta que não seja a própria.
 - Não tratar os propósitos coletivos como uma etapa que só pode existir uma vez na vida da campanha.
 
-Antes de implementar: definir quem marca cumprimento e inicia o novo evento, se todos propõem novamente, quais propósitos são substituídos ou mantidos, participação do mestre e dos jogadores tardios e quando as escolhas anteriores deixam de valer. Preservar a distinção entre ativo, inerte e cumprido.
+Implementado conforme as decisões recebidas: mestre marca cumprimento e abre ciclo; todos propõem e jogadores aderem a uma proposta alheia. Cada confirmação soma novos propósitos aos anteriores não cumpridos. Cumpridos permanecem consultáveis e não entram na lista atual. Primeiro ciclo preservado, com histórico coletivo. A participação de jogadores que entram depois ainda depende de F8.
 
 ## Direções já estabelecidas que continuam válidas
 
@@ -114,3 +114,7 @@ Antes de implementar: definir quem marca cumprimento e inicia o novo evento, se 
 - Criação por etapas será trabalhada junto com o visual.
 - Identidade visual sombria e pós-colapso, inspirada em documento de campo, responsiva e simples de usar.
 - Não inventar regras do RPG nem requisitos de produto onde a decisão ainda estiver em aberto.
+
+## Entrega local de propósitos recorrentes [F9]
+
+Mestre marca cumprimento e abre ciclo. Todos propõem e jogadores aderem a outra proposta. Cada confirmação soma os novos aos anteriores não cumpridos, mesmo para quem não teve propósito cumprido; os cumpridos permanecem consultáveis em histórico. Ativação por apoio de dois jogadores, propósito inerte e substituição seguem a dinâmica inicial. Primeiro ciclo preservado; novas rodadas e histórico próprios. Restauração individual mantém os coletivos atuais. Painel de propósitos pessoais disponível só ao mestre. Entrada tardia ainda depende das exceções de criação e da política de participação a definir.

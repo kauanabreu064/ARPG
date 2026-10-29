@@ -27,8 +27,8 @@ class CharacterSheetRestorationRequestsController < ApplicationController
     @current_snapshot = @request.pending? ? sheet.with_lock { CharacterSheetSnapshot.capture(sheet) } : @request.reviewed_snapshot
     @later_changes = CharacterSheetSnapshot.individual_changes(@request.requested_snapshot, @current_snapshot)
     @restore_changes = CharacterSheetSnapshot.individual_changes(@current_snapshot, @request.history_entry.before_snapshot)
-    @collective_changed = %w[collective_proposals collective_selection collective_purposes].any? do |key|
-      @request.requested_snapshot[key] != @current_snapshot[key]
+    @collective_changed = %w[collective_proposals collective_selection collective_purposes purpose_cycle_participations].any? do |key|
+      @request.requested_snapshot.fetch(key, []) != @current_snapshot.fetch(key, [])
     end
     @review_token = @request.review_token(@current_snapshot)
   end

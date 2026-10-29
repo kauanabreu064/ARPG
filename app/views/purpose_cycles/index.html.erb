@@ -1,0 +1,40 @@
+<h1>Propósitos e ciclos da campanha</h1>
+<% flash.each do |type, message| %><p role="status"><%= message %></p><% end %>
+<p>Propósitos não cumpridos continuam. Novos propósitos são somados aos anteriores conforme cada jogador confirma sua adesão. O cumprimento não concede recursos automaticamente; resolva Clareza de Propósito na mesa.</p>
+<h2>Propósitos da mesa</h2>
+<% @purposes.each do |purpose| %>
+  <article>
+    <p><%= purpose.description %> — <%= purpose_status(purpose) %></p>
+    <p>Proponente: <%= purpose.campaign_membership.user.email_address %>.</p>
+    <% if purpose.fulfilled? %>
+      <p>Cumprimento registrado em <%= purpose.fulfilled_at.in_time_zone("America/Sao_Paulo").strftime("%d/%m/%Y %H:%M") %> por <%= purpose.fulfilled_by.email_address %>.</p>
+      <% if purpose.renewed_in_cycle %><p>Renovação aberta no <%= link_to "ciclo #{purpose.renewed_in_cycle.number}", campaign_purpose_cycle_path(@campaign, purpose.renewed_in_cycle) %>.</p><% end %>
+    <% elsif @viewer.master? && @campaign.in_progress? %>
+      <%= button_to "Registrar cumprimento", fulfill_campaign_purpose_cycles_path(@campaign), method: :patch, params: { reference: purpose.reference } %>
+    <% end %>
+  </article>
+<% end %>
+<% if @purposes.empty? %><p>Nenhum propósito publicado disponível.</p><% end %>
+<% if @viewer.master? && @campaign.in_progress? %>
+  <h2>Abrir novo ciclo</h2>
+  <p>Exige pelo menos um novo cumprimento e as adesões do ciclo anterior concluídas. Todos os participantes elegíveis propõem; jogadores aderem a outra proposta.</p>
+  <%= button_to "Iniciar próximo ciclo", campaign_purpose_cycles_path(@campaign), params: { request_token: SecureRandom.uuid } %>
+<% end %>
+<h2>Ciclos</h2>
+<p>Ciclo 1: preparação inicial preservada, com propostas e adesões originais.</p>
+<% @cycles.each do |cycle| %><p><%= link_to "Ciclo #{cycle.number}", campaign_purpose_cycle_path(@campaign, cycle) %> — <%= PurposeCycle::STATES.fetch(cycle.status) %></p><% end %>
+<% if @viewer.master? %>
+  <section id="individual-purposes">
+    <h2>Propósitos individuais dos jogadores</h2>
+    <% @players.each do |player| %>
+      <% if player.character_sheet&.creation_completed? %>
+        <h3><%= player.character_sheet.name %></h3>
+        <ul><% player.character_sheet.personal_purposes.each do |purpose| %><li><%= purpose.description %></li><% end %></ul>
+        <h4>Coletivos atuais deste personagem</h4>
+        <ul><% player.current_collective_purposes.each do |purpose| %><li><%= purpose.description %> — <%= purpose_status(purpose) %></li><% end %></ul>
+      <% end %>
+    <% end %>
+  </section>
+<% end %>
+<p><%= link_to "Histórico dos propósitos", history_campaign_purpose_cycles_path(@campaign) %></p>
+<%= link_to "Voltar à campanha", campaign_path(@campaign) %>

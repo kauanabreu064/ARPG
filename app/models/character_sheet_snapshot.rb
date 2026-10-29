@@ -11,7 +11,7 @@ class CharacterSheetSnapshot
   def self.capture(sheet)
     membership = sheet.campaign_membership
     selection = membership.collective_purpose_selection
-    purposes = selection&.confirmed_at.present? ? selection.current_purposes : []
+    purposes = membership.current_collective_purposes
     {
       "schema_version" => 1,
       "attributes" => sheet.attributes,
@@ -20,6 +20,7 @@ class CharacterSheetSnapshot
       "acquired_mutations" => sheet.acquired_mutations.order(:id).map(&:attributes),
       "shop_purchases" => sheet.shop_purchases.order(:id).map(&:attributes),
       "membership" => membership.attributes,
+      "purpose_cycle_participations" => PurposeCycleParticipant.where(campaign_membership: membership).order(:id).map { |participant| participant.attributes.merge("cycle_number" => participant.purpose_cycle.number, "cycle_status" => participant.purpose_cycle.status) },
       "collective_proposals" => membership.collective_purpose_proposals.order(:id).map(&:attributes),
       "collective_selection" => selection&.attributes,
       "collective_purposes" => purposes.map { |purpose| purpose.attributes.merge("active" => purpose.active?) },

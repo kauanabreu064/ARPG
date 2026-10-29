@@ -86,7 +86,8 @@
 <section id="collective-purposes">
   <h2>Propósitos coletivos</h2>
   <% if @collective_purposes.empty? %>
-    <p>A adesão coletiva ainda não foi confirmada.</p>
+    <% confirmed = !@historical && (@membership.collective_purpose_selection&.confirmed_at.present? || PurposeCycleParticipant.where(campaign_membership: @membership).where.not(confirmed_at: nil).exists?) %>
+    <p><%= confirmed ? "Não há propósitos coletivos pendentes nesta ficha. Consulte os novos ciclos." : "A adesão coletiva ainda não foi confirmada." %></p>
     <% if !@historical && @campaign.character_creation? %>
       <%= link_to "Continuar preparação coletiva", edit_campaign_collective_purposes_path(@campaign) %>
     <% end %>
