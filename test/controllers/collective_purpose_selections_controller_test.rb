@@ -119,10 +119,16 @@ class CollectivePurposeSelectionsControllerTest < ActionDispatch::IntegrationTes
     assert_redirected_to edit_campaign_collective_purpose_selection_url(@campaign)
     selection = @player.reload.collective_purpose_selection
     assert_equal [ @alternative.id, @other.id ], selection.current_purposes.map(&:id)
+    get campaign_character_sheet_url(@campaign)
+    assert_response :success
+    assert_select "#collective-purposes li", count: 2
+    assert_select "#collective-purposes li", text: /Explorar a região/
+    assert_select "#collective-purposes li", text: /Comunidade/
+    assert_select "#collective-purposes li", text: /MyText/, count: 0
     assert @alternative.reload.active?
     assert_not @own.reload.active?
     assert @campaign.reload.all_players_ready?
-    follow_redirect!
+    get edit_campaign_collective_purpose_selection_url(@campaign)
     assert_select "select", count: 0
 
     replace_with(@alternative)

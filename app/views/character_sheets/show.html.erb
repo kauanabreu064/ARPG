@@ -1,0 +1,56 @@
+<h1><%= @character_sheet.name %></h1>
+<p>Campanha: <%= @campaign.name %></p>
+<section aria-labelledby="identity-heading">
+  <h2 id="identity-heading">Identidade</h2>
+  <dl>
+    <dt>Idade</dt><dd><%= @character_sheet.age %></dd>
+    <dt>Geração</dt><dd><%= { "pre_collapse" => "Pré-Colapso", "collapse" => "Colapso", "post_collapse" => "Pós-Colapso" }[@character_sheet.generation] %></dd>
+    <dt>Ocupação</dt><dd><%= @character_sheet.occupation %></dd>
+    <dt>Evento significativo</dt><dd><%= simple_format(@character_sheet.significant_event) %></dd>
+  </dl>
+</section>
+<% {
+  "Instintos" => { influence: "Influência", perception: "Percepção", potency: "Potência", reaction: "Reação", resolution: "Resolução", sagacity: "Sagacidade" },
+  "Conhecimentos" => { biology: "Biologia", erudition: "Erudição", engineering: "Engenharia", geography: "Geografia", medicine: "Medicina", security: "Segurança" },
+  "Práticas" => { weapons: "Armas", athletics: "Atletismo", expression: "Expressão", stealth: "Furtividade", manufacturing: "Manufatura", survival: "Sobrevivência" }
+}.each do |section, attributes| %>
+  <section>
+    <h2><%= section %></h2>
+    <dl>
+      <% attributes.each do |attribute, label| %>
+        <dt><%= label %></dt><dd><%= @character_sheet.public_send(attribute) %></dd>
+      <% end %>
+    </dl>
+  </section>
+<% end %>
+<section id="resources">
+  <h2>Recursos atuais</h2>
+  <dl>
+    <dt>Saúde atual / máxima</dt><dd><%= @character_sheet.health_points || "Não informada" %> / <%= @character_sheet.maximum_health %></dd>
+    <dt>Estado de saúde</dt><dd><%= @character_sheet.health_points.nil? ? "Não informado" : @character_sheet.health_status %></dd>
+    <dt>Determinação atual / nível</dt><dd><%= @character_sheet.determination_points || "Não informada" %> / <%= @character_sheet.determination_level %></dd>
+    <dt>Assimilação atual / nível</dt><dd><%= @character_sheet.assimilation_points || "Não informada" %> / <%= @character_sheet.assimilation_level %></dd>
+    <dt>Experiência</dt><dd><%= @character_sheet.experience_points %></dd>
+  </dl>
+</section>
+<section id="personal-purposes">
+  <h2>Propósitos pessoais</h2>
+  <ul>
+    <% @character_sheet.personal_purposes.each do |purpose| %>
+      <li><%= purpose.description %></li>
+    <% end %>
+  </ul>
+</section>
+<section id="collective-purposes">
+  <h2>Propósitos coletivos</h2>
+  <% if @collective_purposes.empty? %>
+    <p>A adesão coletiva ainda não foi confirmada.</p>
+  <% else %>
+    <ul>
+      <% @collective_purposes.each do |purpose| %>
+        <li><%= purpose.description %> — <%= purpose.active? ? "Ativo" : "Inerte" %></li>
+      <% end %>
+    </ul>
+  <% end %>
+</section>
+<%= link_to "Voltar à campanha", campaign_path(@campaign) %>

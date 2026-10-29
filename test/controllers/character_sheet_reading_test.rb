@@ -1,0 +1,90 @@
+require "test_helper"
+
+class CharacterSheetReadingTest < ActionDispatch::IntegrationTest
+  setup do
+    @membership = campaign_memberships(:one)
+    @campaign = @membership.campaign
+    @sheet = @membership.character_sheet
+    @sheet.update!(
+      name: "Exploradora Lia", age: 30, generation: :pre_collapse,
+      significant_event: "Travessia do colapso", occupation: "Mecânica",
+      influence: 2, perception: 2, potency: 2,
+      biology: 2, erudition: 2, engineering: 1, geography: 1, medicine: 1,
+      personal_purposes_attributes: [ { description: "Encontrar minha família" } ],
+      creation_completed: true
+    )
+    sign_in_as(@membership.user)
+  end
+
+  test "owner reads completed sheet in every campaign phase without changing it" do
+    Campaign.statuses.each_key do |status|
+      @campaign.update!(status: status)
+      before = @sheet.attributes
+      get campaign_character_sheet_url(@campaign)
+      assert_response :success
+      assert_select "h1", "Exploradora Lia"
+      assert_select "dd", text: "Pré-Colapso"
+      assert_select "dd", text: "Mecânica"
+      assert_select "h2", text: "Instintos"
+      assert_select "h2", text: "Conhecimentos"
+      assert_select "h2", text: "Práticas"
+      assert_select "#personal-purposes li", text: "Encontrar minha família"
+      assert_select "#collective-purposes p", text: "A adesão coletiva ainda não foi confirmada."
+      assert_select "form", count: 0
+      assert_equal before, @sheet.reload.attributes
+      get campaign_url(@campaign)
+      assert_select "a[href=?]", campaign_character_sheet_path(@campaign), text: "Consultar ficha"
+    end
+  end
+
+  test "shows current resources including zero rather than initialization values" do
+    @sheet.update!(health_points: 0, determination_points: 0, assimilation_points: 0, experience_points: 12)
+    get campaign_character_sheet_url(@campaign)
+    assert_response :success
+    assert_select "#resources dd", text: "0 / 24"
+    assert_select "#resources dd", text: "Morto"
+    assert_select "#resources dd", text: "0 / 9"
+    assert_select "#resources dd", text: "0 / 1"
+    assert_select "#resources dd", text: "12"
+  end
+
+  test "draft and missing sheets redirect to campaign" do
+    @sheet.update!(creation_completed: false)
+    get campaign_character_sheet_url(@campaign)
+    assert_redirected_to campaign_url(@campaign)
+    get campaign_url(@campaign)
+    assert_select "a[href=?]", campaign_character_sheet_path(@campaign), count: 0
+    @sheet.destroy!
+    get campaign_character_sheet_url(@campaign)
+    assert_redirected_to campaign_url(@campaign)
+  end
+
+  test "master cannot read a player's sheet through this route" do
+    @membership.update!(role: :master)
+    get campaign_character_sheet_url(@campaign)
+    assert_redirected_to campaign_url(@campaign)
+  end
+
+  test "outsider cannot read another campaign and supplied sheet ids are ignored" do
+    get campaign_character_sheet_url(campaigns(:two))
+    assert_response :not_found
+    get campaign_character_sheet_url(@campaign), params: { id: character_sheets(:two).id }
+    assert_response :success
+    assert_select "h1", "Exploradora Lia"
+  end
+
+  test "anonymous visitor must sign in" do
+    sign_out
+    get campaign_character_sheet_url(@campaign)
+    assert_redirected_to new_session_url
+  end
+
+  test "character text is escaped" do
+    @sheet.update!(name: "<script>alert(1)</script>", significant_event: "<script>alert(2)</script>")
+    get campaign_character_sheet_url(@campaign)
+    assert_response :success
+    assert_select "h1", text: "<script>alert(1)</script>"
+    assert_select "h1 script", count: 0
+    assert_select "dd script", count: 0
+  end
+end

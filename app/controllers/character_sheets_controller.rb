@@ -1,9 +1,25 @@
 class CharacterSheetsController < ApplicationController
     before_action :set_campaign_and_membership,
-                only: [ :new, :create, :edit, :update ]
+                only: [ :show, :new, :create, :edit, :update ]
     before_action :validate_character_sheet_creation, only: [ :new, :create ]
     before_action :validate_character_sheet_editing,
                 only: [ :edit, :update ]
+
+    def show
+        unless @membership.player?
+            redirect_to campaign_path(@campaign), alert: "A consulta está disponível apenas para sua própria ficha de jogador."
+            return
+        end
+
+        @character_sheet = @membership.character_sheet
+        unless @character_sheet&.creation_completed?
+            redirect_to campaign_path(@campaign), alert: "Conclua sua ficha para consultá-la."
+            return
+        end
+
+        selection = @membership.collective_purpose_selection
+        @collective_purposes = selection&.confirmed_at.present? ? selection.current_purposes : []
+    end
 
     def new
         @character_sheet = @membership.build_character_sheet

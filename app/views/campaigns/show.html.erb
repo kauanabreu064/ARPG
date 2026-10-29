@@ -39,8 +39,11 @@
       <%= link_to "Continuar criação",
                   edit_campaign_character_sheet_path(@campaign) %>
 
-    <% elsif @campaign.character_creation? %>
-      <p>Ficha concluída. Aguarde os outros jogadores terminarem suas fichas.</p>
+    <% else %>
+      <%= link_to "Consultar ficha", campaign_character_sheet_path(@campaign) %>
+      <% if @campaign.character_creation? %>
+        <p>Ficha concluída. Continue a preparação coletiva da campanha.</p>
+      <% end %>
     <% end %>
 
   <% else %>
