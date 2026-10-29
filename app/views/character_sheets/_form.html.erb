@@ -188,6 +188,17 @@
     <%= form.label :keen_sense, "Sentido escolhido para Sentido Aguçado" %>
     <%= form.select :keen_sense, Characteristic::SENSES.map { |key, label| [label, key] }, include_blank: "Selecione um sentido" %>
   </p>
+  <h2>Equipamentos iniciais</h2>
+  <p>Escolha um pacote para concluir a criação. Vestuário, cantil e mochila já fazem parte das posses básicas.</p>
+  <%= form.label :initial_equipment_package, "Pacote de equipamentos" %>
+  <%= form.select :initial_equipment_package, InitialEquipmentPackage::CATALOG.map { |key, package| [package['name'], key] }, include_blank: "Escolha um pacote" %>
+  <details>
+    <summary>Consultar os itens dos pacotes</summary>
+    <% InitialEquipmentPackage::CATALOG.each_value do |package| %>
+      <h3><%= package['name'] %></h3>
+      <ul><% package['items'].each do |item| %><li><%= item %></li><% end %></ul>
+    <% end %>
+  </details>
   <%= form.submit "Salvar e continuar" %>
 
     <%= form.button "Concluir criação",

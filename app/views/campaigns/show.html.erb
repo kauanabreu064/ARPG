@@ -88,3 +88,15 @@
     <% end %>
   <% end %>
 <% end %>
+
+<section id="initial-equipment-rules">
+  <h2>Equipamentos extras</h2>
+  <% if @campaign.initial_equipment_extras_allowed? %>
+    <p>O mestre permite até três equipamentos comuns ou um artefato adicional. Teto de Escassez: <%= @campaign.initial_equipment_scarcity_limit %>.</p>
+  <% else %>
+    <p>Equipamentos extras não autorizados.</p>
+  <% end %>
+  <% if @membership.master? && @campaign.character_creation? %>
+    <%= link_to "Configurar equipamentos extras", edit_campaign_initial_equipment_rules_path(@campaign) %>
+  <% end %>
+</section>

@@ -113,3 +113,15 @@ as colunas de aptidões mantêm a distribuição básica. O nível efetivo valid
 requisitos das Características e é exibido na consulta da ficha. A conclusão
 bloqueia a edição de criação e preserva o saldo. Evolução durante a campanha
 é um fluxo separado, ainda não implementado.
+
+## Equipamentos iniciais
+
+A criação permite escolher um dos nove pacotes básicos em
+`config/initial_equipment_packages.json`. O rascunho pode ficar sem pacote,
+mas a conclusão exige uma escolha válida. A consulta da ficha mostra os itens
+do pacote e as posses básicas (vestuário, cantil e mochila).
+
+A migration não atribui pacotes a fichas antigas: as já concluídas continuam
+acessíveis e indicam quando não há pacote registrado. Os itens são uma lista
+inicial de referência, sem controle de consumo ou movimentação de inventário.
+Equipamentos extras, artefatos e teto de Escassez serão configurados em outra etapa.

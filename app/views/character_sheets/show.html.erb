@@ -46,6 +46,16 @@
     <% end %>
   </ul>
 </section>
+<section id="initial-equipment">
+  <h2>Equipamentos iniciais</h2>
+  <% if @character_sheet.equipment_package %>
+    <h3>Pacote <%= @character_sheet.equipment_package['name'] %></h3>
+    <ul><% @character_sheet.equipment_package['items'].each do |item| %><li><%= item %></li><% end %></ul>
+  <% else %>
+    <p>Pacote inicial não registrado nesta ficha.</p>
+  <% end %>
+  <p>Posses básicas: vestuário, cantil e mochila.</p>
+</section>
 <section id="personal-purposes">
   <h2>Propósitos pessoais</h2>
   <ul>

@@ -6,7 +6,7 @@ class CharacterSheetReadingTest < ActionDispatch::IntegrationTest
     @campaign = @membership.campaign
     @sheet = @membership.character_sheet
     @sheet.update!(
-      name: "Exploradora Lia", age: 30, generation: :pre_collapse,
+      name: "Exploradora Lia", age: 30, initial_equipment_package: "sobrevivente", generation: :pre_collapse,
       significant_event: "Travessia do colapso", occupation: "Mecânica",
       influence: 2, perception: 2, potency: 2,
       biology: 2, erudition: 2, engineering: 1, geography: 1, medicine: 1,
@@ -93,6 +93,20 @@ class CharacterSheetReadingTest < ActionDispatch::IntegrationTest
       assert_equal "3", elements.first.next_element.text.strip
     end
     assert_select "#resources dd", text: "1"
+  end
+
+  test "consultation shows the chosen package and handles older sheets without one" do
+    @sheet.update!(initial_equipment_package: "nomade")
+    get campaign_character_sheet_url(@campaign)
+    assert_response :success
+    assert_select "#initial-equipment h3", text: "Pacote Nômade"
+    assert_select "#initial-equipment li", text: "Aljava com 10 flechas"
+    assert_select "#initial-equipment li", count: 5
+    @sheet.update!(initial_equipment_package: nil)
+    get campaign_character_sheet_url(@campaign)
+    assert_response :success
+    assert_select "#initial-equipment p", text: "Pacote inicial não registrado nesta ficha."
+    assert_select "#initial-equipment li", count: 0
   end
 
   test "shows current resources including zero rather than initialization values" do

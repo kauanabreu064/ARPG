@@ -1,0 +1,11 @@
+<h1>Regras de equipamentos iniciais</h1>
+<p>Autorize a escolha de até três equipamentos comuns ou um artefato adicional. O teto de Escassez é definido pelo mestre.</p>
+<% @campaign.errors.full_messages.each do |message| %><p><%= message %></p><% end %>
+<%= form_with model: @campaign, url: campaign_initial_equipment_rules_path(@campaign), method: :patch do |form| %>
+  <p><%= form.check_box :initial_equipment_extras_allowed %>
+    <%= form.label :initial_equipment_extras_allowed, "Permitir equipamentos extras" %></p>
+  <p><%= form.label :initial_equipment_scarcity_limit, "Teto de Escassez para os extras" %>
+    <%= form.select :initial_equipment_scarcity_limit, [["0 — Abundante", 0], ["1 — Corriqueiro", 1], ["2 — Comum", 2], ["3 — Incomum", 3], ["4 — Atípico", 4], ["5 — Raro", 5], ["6 — Quase Extinto", 6]], include_blank: "Defina o teto ao permitir extras" %></p>
+  <%= form.submit "Salvar regras" %>
+<% end %>
+<%= link_to "Voltar à campanha", campaign_path(@campaign) %>

@@ -81,6 +81,7 @@ class CharacterSheetsController < ApplicationController
         :generation,
         :significant_event,
         :occupation,
+        :initial_equipment_package,
         :keen_sense,
         :influence,
         :perception,

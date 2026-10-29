@@ -202,7 +202,7 @@ class CharacterSheetsControllerTest < ActionDispatch::IntegrationTest
       character_sheet: {
         name: "Personagem Teste",
         age: 30,
-        generation: "pre_collapse",
+        initial_equipment_package: "sobrevivente", generation: "pre_collapse",
         significant_event: "Um evento importante",
         occupation: "Mecânico",
 
@@ -273,7 +273,7 @@ class CharacterSheetsControllerTest < ActionDispatch::IntegrationTest
       character_sheet: {
         name: "Personagem Teste",
         age: 30,
-        generation: "pre_collapse",
+        initial_equipment_package: "sobrevivente", generation: "pre_collapse",
         significant_event: "Um evento importante",
         occupation: "Mecânico",
 
@@ -338,7 +338,7 @@ class CharacterSheetsControllerTest < ActionDispatch::IntegrationTest
       character_sheet: {
         name: "Personagem Teste",
         age: 30,
-        generation: "pre_collapse",
+        initial_equipment_package: "sobrevivente", generation: "pre_collapse",
         significant_event: "Um evento importante",
         occupation: "Mecânico",
 
@@ -396,7 +396,7 @@ class CharacterSheetsControllerTest < ActionDispatch::IntegrationTest
       character_sheet: {
         name: "Personagem Teste",
         age: 30,
-        generation: "pre_collapse",
+        initial_equipment_package: "sobrevivente", generation: "pre_collapse",
         significant_event: "Um evento importante",
         occupation: "Mecânico",
 

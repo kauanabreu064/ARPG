@@ -1,0 +1,91 @@
+{
+  "combatente": {
+    "name": "Combatente",
+    "items": [
+      "Bebida",
+      "Corda (15 metros)",
+      "Faca",
+      "Duas armas brancas (por exemplo, lança e machado)"
+    ]
+  },
+  "curandeiro": {
+    "name": "Curandeiro",
+    "items": [
+      "Álcool",
+      "Curativos",
+      "Faca",
+      "Kit de costura",
+      "Serrote"
+    ]
+  },
+  "desbravador": {
+    "name": "Desbravador",
+    "items": [
+      "Bússola",
+      "Facão",
+      "Mapas úteis",
+      "Saco de dormir",
+      "Tenda desmontável"
+    ]
+  },
+  "estudioso": {
+    "name": "Estudioso",
+    "items": [
+      "Caderno de notas",
+      "Caixa de velas",
+      "Canivete",
+      "Kit de escrita",
+      "Três livros"
+    ]
+  },
+  "mercador": {
+    "name": "Mercador",
+    "items": [
+      "Ábaco",
+      "Balança",
+      "Caderno de notas",
+      "Kit de escrita",
+      "Mapas úteis"
+    ]
+  },
+  "nomade": {
+    "name": "Nômade",
+    "items": [
+      "Aljava com 10 flechas",
+      "Arco",
+      "Facão",
+      "Manto camuflado",
+      "Sinalizador"
+    ]
+  },
+  "infiltrador": {
+    "name": "Infiltrador",
+    "items": [
+      "Corda (15 metros)",
+      "Faca",
+      "Gazuas",
+      "Manto camuflado",
+      "Pé de cabra"
+    ]
+  },
+  "selvagem": {
+    "name": "Selvagem",
+    "items": [
+      "Faca de osso",
+      "Lança",
+      "Pintura ritualística",
+      "Rede de dormir",
+      "Rede de pesca"
+    ]
+  },
+  "sobrevivente": {
+    "name": "Sobrevivente",
+    "items": [
+      "Corda (15 metros)",
+      "Faca",
+      "Machado",
+      "Pederneira",
+      "Saco de dormir"
+    ]
+  }
+}

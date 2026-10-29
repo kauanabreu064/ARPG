@@ -29,5 +29,9 @@ class Campaign < ApplicationRecord
       end
     end
 
+    validates :initial_equipment_extras_allowed, inclusion: { in: [ true, false ] }
+    validates :initial_equipment_scarcity_limit,
+      numericality: { only_integer: true, greater_than_or_equal_to: 0, less_than_or_equal_to: 6 }, allow_nil: true
+    validates :initial_equipment_scarcity_limit, presence: true, if: :initial_equipment_extras_allowed?
     validates :name, presence: true
 end

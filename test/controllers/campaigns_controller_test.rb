@@ -110,7 +110,7 @@ class CampaignsControllerTest < ActionDispatch::IntegrationTest
     player_membership.create_character_sheet!(
       name: "Personagem pronto",
       age: 30,
-      generation: "pre_collapse",
+      initial_equipment_package: "sobrevivente", generation: "pre_collapse",
       significant_event: "Evento importante",
       occupation: "Mecânico",
 

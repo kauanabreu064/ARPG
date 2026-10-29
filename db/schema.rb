@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_29_006000) do
+ActiveRecord::Schema[8.1].define(version: 2026_10_29_008000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -36,6 +36,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_29_006000) do
 
   create_table "campaigns", force: :cascade do |t|
     t.datetime "created_at", null: false
+    t.boolean "initial_equipment_extras_allowed", default: false, null: false
+    t.integer "initial_equipment_scarcity_limit"
     t.string "name", null: false
     t.integer "status", default: 0, null: false
     t.datetime "updated_at", null: false
@@ -64,6 +66,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_29_006000) do
     t.integer "health_points"
     t.integer "influence", default: 1, null: false
     t.jsonb "initial_aptitude_upgrades", default: {}, null: false
+    t.string "initial_equipment_package"
     t.string "keen_sense"
     t.integer "manufacturing", default: 0, null: false
     t.integer "medicine", default: 0, null: false

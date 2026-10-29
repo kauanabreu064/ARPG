@@ -7,7 +7,7 @@ class CollectivePurposesControllerTest < ActionDispatch::IntegrationTest
     @campaign.update!(status: :character_creation)
     @membership.collective_purpose_proposals.destroy_all
     @membership.character_sheet.update!(
-      name: "Explorador", age: 30, generation: :pre_collapse,
+      name: "Explorador", age: 30, initial_equipment_package: "sobrevivente", generation: :pre_collapse,
       significant_event: "O colapso", occupation: "Mecânico",
       influence: 2, perception: 2, potency: 2,
       biology: 2, erudition: 2, engineering: 1, geography: 1, medicine: 1,

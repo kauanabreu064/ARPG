@@ -1,6 +1,14 @@
 class CharacterSheet < ApplicationRecord
   include InitialAptitudeAdvancement
   include Characteristics
+  validates :initial_equipment_package,
+            inclusion: { in: InitialEquipmentPackage::CATALOG.keys }, allow_blank: true
+  validates :initial_equipment_package, presence: true, if: :completing_creation?
+
+  def equipment_package
+    InitialEquipmentPackage::CATALOG[initial_equipment_package]
+  end
+
   belongs_to :campaign_membership
   has_many :personal_purposes, dependent: :destroy
   accepts_nested_attributes_for :personal_purposes,
