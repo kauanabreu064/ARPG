@@ -1,4 +1,5 @@
 class CharacterSheet < ApplicationRecord
+  include AssimilatedCharacter
   include InitialAptitudeAdvancement
   include CharacterInventory
   include CampaignProgression
@@ -111,7 +112,7 @@ class CharacterSheet < ApplicationRecord
 
   # Saúde calculada
   def health_per_level
-    1 + potency + resolution
+    1 + aptitude_value("potency") + aptitude_value("resolution") + mutation_bonus("health_per_level")
   end
 
   def maximum_health

@@ -1,0 +1,62 @@
+<h1>Assimilação #<%= @event.id %> — <%= @sheet.name %></h1>
+<% flash.each do |type, message| %><p role="status"><%= message %></p><% end %>
+<p>Situação: <%= AssimilationEvent::STATES.fetch(@event.status) %>. Nível usado pelo evento: <%= @event.level %>.</p>
+<p>Role fisicamente <strong>1d10 + <%= @event.level %>d12</strong> e anote os símbolos: A = Sucesso, B = Adaptação, C = Pressão. O site não rola dados nem sorteia cartas.</p>
+<% if @event.advancement? && !@event.completed? && !@event.cancelled? && !@event.reverted? %><p>O novo nível de Determinação começa completo, mas seus pontos não podem ser gastos até concluir a Assimilação (livro, p. 59).</p><% end %>
+<% if @sheet.assimilation_pressure >= 10 %><p role="alert">Pressão acumulada <%= @sheet.assimilation_pressure %>: o livro determina perda permanente do personagem. O mestre deve conduzir essa consequência na mesa; o site não bloqueia a ficha automaticamente.</p><% else %><p>Pressão acumulada na ficha: <%= @sheet.assimilation_pressure %>.</p><% end %>
+<p>Resultado original: <%= @event.raw_symbols.map { |key, value| "#{key}: #{value}" }.join(" · ").presence || "Não informado" %>.</p>
+<p>Modificadores: <%= @event.roll_modifiers.map { |key, value| "#{key}: #{value}" }.join(" · ") %>. <%= @event.roll_justification %></p>
+<p>Resultado registrado: <%= @event.symbols.map { |key, value| "#{key}: #{value}" }.join(" · ").presence || "Não informado" %>.</p>
+<% if @event.clarity_of_purpose? %><p>Clareza de Propósito anulou as Pressões deste resultado.</p><% end %>
+<% @event.cards.each do |category, cards| %><p><%= AssimilationCatalog::CATEGORIES.fetch(category) %>: <%= cards.map { |key| "#{AssimilationCatalog::CARDS.fetch(key).fetch('rank')} — #{AssimilationCatalog::CARDS.fetch(key).fetch('name')}" }.join("; ") %></p><% end %>
+<% active = @campaign.in_progress? && !@event.completed? && !@event.cancelled? && !@event.reverted? %>
+<% owner = @viewer.player? && @viewer.id == @sheet.campaign_membership_id %>
+<% if active && owner && !@event.acquired_mutations.active.exists? %>
+  <h2>Registrar ou corrigir resultado físico</h2>
+  <%= form_with url: campaign_assimilation_event_path(@campaign, @event), method: :patch, scope: :assimilation, namespace: :roll do |form| %>
+    <%= hidden_field_tag :operation, "roll" %><%= hidden_field_tag :revision, @event.revision %>
+    <% %w[A B C].each do |key| %><p><%= form.label key, key %><%= form.number_field key, min: 0, required: true %></p><% end %>
+    <fieldset><legend>Modificadores resolvidos fisicamente na mesa</legend>
+      <% %w[A B C].each do |key| %><p><%= form.label "modifier_#{key}", "Modificador de #{key}" %><%= form.number_field "modifier_#{key}", value: 0 %></p><% end %>
+      <%= form.label :justification, "Justificativa (obrigatória quando houver modificador)" %><%= form.text_area :justification, maxlength: 2000 %>
+    </fieldset>
+    <label><%= form.check_box :clarity_of_purpose %>Clareza de Propósito antes do fim da cena: anular C</label>
+    <%= form.submit "Registrar símbolos" %>
+  <% end %>
+  <% unless @event.awaiting_roll? %>
+    <h2>Cartas sorteadas fisicamente no próximo repouso</h2>
+    <p>Informe os valores separados por vírgulas (A, 2 a 10, J, Q, K). Deve haver uma carta por símbolo da categoria. Singulares somente entre as disponibilizadas pelo mestre.</p>
+    <%= form_with url: campaign_assimilation_event_path(@campaign, @event), method: :patch, scope: :assimilation, namespace: :cards do |form| %>
+      <%= hidden_field_tag :operation, "cards" %><%= hidden_field_tag :revision, @event.revision %>
+      <% AssimilationCatalog::CATEGORIES.each do |key, label| %><p><%= form.label key, label %><%= form.text_field key, value: @event.cards.fetch(key, []).map { |card| AssimilationCatalog::CARDS.fetch(card).fetch("rank") }.join(", "), maxlength: 300 %></p><% end %>
+      <p>Singulares autorizadas: <%= @event.allowed_singular_cards.map { |key| AssimilationCatalog::CARDS.fetch(key).fetch("rank") }.join(", ").presence || "Nenhuma" %>.</p>
+      <%= form.submit "Registrar cartas" %>
+    <% end %>
+  <% end %>
+<% end %>
+<% if @event.shopping? %>
+  <h2>Investir os símbolos do evento</h2>
+  <p>Saldo: <%= @event.remaining.map { |key, value| "#{key}: #{value}" }.join(" · ") %>. Estes símbolos são separados do XP. Todos precisam ser gastos para concluir.</p>
+  <p>Mutações são independentes e não podem ser repetidas. Se as cartas não permitirem gastar o saldo, o mestre resolve a situação na mesa. Aumentos permanentes de atributos são aplicados; ativações, penalidades e outros efeitos são resolvidos conforme a descrição.</p>
+  <% @event.available_mutations.each do |mutation| %>
+    <% catalog = AssimilationCatalog::MUTATIONS.fetch(mutation.fetch("key")) %>
+    <section><h3><%= catalog.fetch("card_name") %> — <%= mutation.fetch("name") %></h3>
+      <p>Custo: <%= mutation.fetch("cost").select { |key, value| value.positive? }.map { |key, value| "#{value} #{key}" }.join(" + ") %>. Nível mínimo: <%= mutation.fetch("minimum_level") %>.</p>
+      <p><%= mutation.fetch("description") %></p>
+      <% if @owned_keys.include?(mutation.fetch("key")) %><p>Já adquirida.</p>
+      <% elsif active && owner %>
+        <% eligible = @event.level >= mutation.fetch("minimum_level") && mutation.fetch("cost").all? { |key, cost| @event.remaining.fetch(key) >= cost } %>
+        <%= button_to "Adquirir mutação", buy_campaign_assimilation_event_path(@campaign, @event), params: { mutation_key: mutation.fetch("key"), request_token: SecureRandom.uuid }, disabled: !eligible %>
+      <% end %>
+    </section>
+  <% end %>
+  <% if active && owner %>
+    <%= button_to "Concluir Assimilação", campaign_assimilation_event_path(@campaign, @event), method: :patch, params: { operation: "complete", revision: @event.revision, assimilation: { A: 0 } }, disabled: @event.remaining.values.any?(&:positive?) %>
+  <% end %>
+<% end %>
+<% if active && @viewer.master? && !@event.acquired_mutations.active.exists? %>
+  <p>Cancelar desfaz o avanço apenas se os níveis ainda corresponderem ao evento. Ajustes posteriores de recursos são preservados dentro dos máximos restaurados.</p>
+  <%= button_to "Cancelar evento", campaign_assimilation_event_path(@campaign, @event), method: :patch, params: { operation: "cancel", revision: @event.revision, assimilation: { A: 0 } } %>
+<% end %>
+<p><%= link_to "Histórico da ficha", campaign_character_sheet_history_path(@campaign, membership_id: @sheet.campaign_membership_id) %></p>
+<%= link_to "Ver eventos", campaign_assimilation_events_path(@campaign) %>

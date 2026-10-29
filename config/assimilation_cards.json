@@ -1,0 +1,3712 @@
+{
+  "AF": {
+    "name": "Assimilação Sensitiva",
+    "category": "F",
+    "rank": "A",
+    "mutations": [
+      {
+        "key": "AF:1",
+        "name": "Sensibilidade",
+        "cost": {
+          "A": 1,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Gasta um d para sentir a presença de criaturas assimiladas em até 30 metros pelo restante da cena.",
+        "bonuses": {}
+      },
+      {
+        "key": "AF:2",
+        "name": "Consciência",
+        "cost": {
+          "A": 2,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Mantenha um dado adicional sempre que o(a) Infectado(a) realizar um teste que inclua Percepção.",
+        "bonuses": {}
+      },
+      {
+        "key": "AF:3",
+        "name": "Discernimento",
+        "cost": {
+          "A": 3,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Adicione B à face de um dado mantido que já tenha pelo menos B em testes de Ação do(a) Infectado(a).",
+        "bonuses": {}
+      },
+      {
+        "key": "AF:4",
+        "name": "Presciência",
+        "cost": {
+          "A": 4,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 3,
+        "description": "No começo da sessão, o(a) jogador(a) rola dois dados do tipo que escolher, anotando o resultado para substituí-los por quaisquer dados do mesmo tipo rolados posteriormente por qualquer pessoa ao longo da sessão de jogo, incluindo o(a) Assimilador(a), uma vez cada dado.",
+        "bonuses": {}
+      },
+      {
+        "key": "AF:5",
+        "name": "Complicar",
+        "cost": {
+          "A": 5,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 5,
+        "description": "Sempre que alguém realizar um teste na presença do(a) Infectado(a), você pode gastar um d para escolher um dado para ser rolado novamente, substituindo o resultado anterior.",
+        "bonuses": {}
+      },
+      {
+        "key": "AF:6",
+        "name": "Vidência",
+        "cost": {
+          "A": 6,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 7,
+        "description": "O(a) Infectado(a) consegue prever Crises (pag. 106). No momento em que seria ativada, o(a) Assimilador(a) adia o seu efeito em até 24 horas, dando oportunidade para o(a) Infectado(a) adotar contramedidas efetivas que possam cancelá-la antes que aconteça.",
+        "bonuses": {}
+      }
+    ],
+    "page": 126
+  },
+  "2F": {
+    "name": "Assimilação Reativa",
+    "category": "F",
+    "rank": "2",
+    "mutations": [
+      {
+        "key": "2F:1",
+        "name": "Ligeiro",
+        "cost": {
+          "A": 1,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Recebe um ponto em Reação – pode ultrapassar o limite máximo.",
+        "bonuses": {
+          "reaction": 1
+        }
+      },
+      {
+        "key": "2F:2",
+        "name": "Rápido",
+        "cost": {
+          "A": 2,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que incluaReação,vocêpodeusarumeparaadicionar A ao resultado.",
+        "bonuses": {}
+      },
+      {
+        "key": "2F:3",
+        "name": "Preciso",
+        "cost": {
+          "A": 3,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Reação, anule C no resultado.",
+        "bonuses": {}
+      },
+      {
+        "key": "2F:4",
+        "name": "Alígero",
+        "cost": {
+          "A": 4,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 3,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Reação, substitua qualquer quantidade de B por A no resultado.",
+        "bonuses": {}
+      },
+      {
+        "key": "2F:5",
+        "name": "Hábil",
+        "cost": {
+          "A": 5,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 5,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Reação, você adiciona um A ao resultado. Pode ser ativado em conjunto com Rápido, acumulando os efeitos.",
+        "bonuses": {}
+      },
+      {
+        "key": "2F:6",
+        "name": "Celeridade",
+        "cost": {
+          "A": 6,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 7,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Reação, substitua todos os 6 por 1 na pilha de dados.",
+        "bonuses": {}
+      }
+    ],
+    "page": 127
+  },
+  "3F": {
+    "name": "Assimilação Sensorial",
+    "category": "F",
+    "rank": "3",
+    "mutations": [
+      {
+        "key": "3F:1",
+        "name": "Perceptivo",
+        "cost": {
+          "A": 1,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Recebe um ponto em Percepção – pode ultrapassar o limite máximo.",
+        "bonuses": {
+          "perception": 1
+        }
+      },
+      {
+        "key": "3F:2",
+        "name": "Alerta",
+        "cost": {
+          "A": 2,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Percepção, você pode usar um e para adicionar A ao resultado.",
+        "bonuses": {}
+      },
+      {
+        "key": "3F:3",
+        "name": "Detalhista",
+        "cost": {
+          "A": 3,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Percepção, anule C no resultado.",
+        "bonuses": {}
+      },
+      {
+        "key": "3F:4",
+        "name": "Meticuloso",
+        "cost": {
+          "A": 4,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 3,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Percepção, substitua qualquer quantidade de B por A no resultado.",
+        "bonuses": {}
+      },
+      {
+        "key": "3F:5",
+        "name": "Arguto",
+        "cost": {
+          "A": 5,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 5,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Percepção, você adiciona A ao resultado. Pode ser ativado com Alerta, acumulando os efeitos.",
+        "bonuses": {}
+      },
+      {
+        "key": "3F:6",
+        "name": "Intuitivo",
+        "cost": {
+          "A": 6,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 7,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Percepção, substitua todos os 6 por 1 na pilha de dados.",
+        "bonuses": {}
+      }
+    ],
+    "page": 127
+  },
+  "4F": {
+    "name": "Assimilação Vigorosa",
+    "category": "F",
+    "rank": "4",
+    "mutations": [
+      {
+        "key": "4F:1",
+        "name": "Resoluto",
+        "cost": {
+          "A": 1,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Recebe um ponto em Resolução – pode ultrapassar o limite máximo.",
+        "bonuses": {
+          "resolution": 1
+        }
+      },
+      {
+        "key": "4F:2",
+        "name": "Resistente",
+        "cost": {
+          "A": 2,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que incluaResolução,vocêpodeusarumeparaadicionar Aaoresultado.",
+        "bonuses": {}
+      },
+      {
+        "key": "4F:3",
+        "name": "Firme",
+        "cost": {
+          "A": 3,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Resolução, anule C no resultado.",
+        "bonuses": {}
+      },
+      {
+        "key": "4F:4",
+        "name": "Vigoroso",
+        "cost": {
+          "A": 4,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 3,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Resolução, você pode substituir qualquer número de B no resultado por A.",
+        "bonuses": {}
+      },
+      {
+        "key": "4F:5",
+        "name": "Persistente",
+        "cost": {
+          "A": 5,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 5,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Resolução, adicione A ao resultado. Pode ser ativado em conjunto com Resistente, acumulando os efeitos.",
+        "bonuses": {}
+      },
+      {
+        "key": "4F:6",
+        "name": "Inabalável",
+        "cost": {
+          "A": 6,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 7,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Resolução, substitua todos os 6 por 1 na pilha de dados.",
+        "bonuses": {}
+      }
+    ],
+    "page": 128
+  },
+  "5F": {
+    "name": "Assimilação Persuasiva",
+    "category": "F",
+    "rank": "5",
+    "mutations": [
+      {
+        "key": "5F:1",
+        "name": "Influente",
+        "cost": {
+          "A": 1,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Recebe um ponto em Influência – pode ultrapassar o limite máximo.",
+        "bonuses": {
+          "influence": 1
+        }
+      },
+      {
+        "key": "5F:2",
+        "name": "Persuasivo",
+        "cost": {
+          "A": 2,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Influência, você pode usar um e para adicionar A ao resultado.",
+        "bonuses": {}
+      },
+      {
+        "key": "5F:3",
+        "name": "Convincente",
+        "cost": {
+          "A": 3,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Influência, anule C no resultado.",
+        "bonuses": {}
+      },
+      {
+        "key": "5F:4",
+        "name": "Magnético",
+        "cost": {
+          "A": 4,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 3,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Influência, você pode substituir qualquer número de B no resultado por A.",
+        "bonuses": {}
+      },
+      {
+        "key": "5F:5",
+        "name": "Carismático",
+        "cost": {
+          "A": 5,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 5,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Influência,adicioneAaoresultado.Podeser ativado com Persuasivo, acumulando os efeitos.",
+        "bonuses": {}
+      },
+      {
+        "key": "5F:6",
+        "name": "Majestoso",
+        "cost": {
+          "A": 6,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 7,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Influência, substitua todos os 6 por 1 na pilha de dados.",
+        "bonuses": {}
+      }
+    ],
+    "page": 128
+  },
+  "6F": {
+    "name": "Assimilação Brutal",
+    "category": "F",
+    "rank": "6",
+    "mutations": [
+      {
+        "key": "6F:1",
+        "name": "Forte",
+        "cost": {
+          "A": 1,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Recebe um ponto em Potência – pode ultrapassar o limite máximo.",
+        "bonuses": {
+          "potency": 1
+        }
+      },
+      {
+        "key": "6F:2",
+        "name": "Robusto",
+        "cost": {
+          "A": 2,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que incluaPotência,vocêpodeusarumeparaadicionar A ao resultado.",
+        "bonuses": {}
+      },
+      {
+        "key": "6F:3",
+        "name": "Pujante",
+        "cost": {
+          "A": 3,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Potência, anule C no resultado.",
+        "bonuses": {}
+      },
+      {
+        "key": "6F:4",
+        "name": "Potente",
+        "cost": {
+          "A": 4,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 3,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Potência, você pode substituir qualquer número de B no resultado por A.",
+        "bonuses": {}
+      },
+      {
+        "key": "6F:5",
+        "name": "Agressivo",
+        "cost": {
+          "A": 5,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 5,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Potência, adicione A ao resultado. PodeserativadoemconjuntocomRobusto, acumulando os efeitos.",
+        "bonuses": {}
+      },
+      {
+        "key": "6F:6",
+        "name": "Devastador",
+        "cost": {
+          "A": 6,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 7,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Potência, substitua todos os 6 por 1 na pilha de dados.",
+        "bonuses": {}
+      }
+    ],
+    "page": 128
+  },
+  "7F": {
+    "name": "Assimilação Perspicaz",
+    "category": "F",
+    "rank": "7",
+    "mutations": [
+      {
+        "key": "7F:1",
+        "name": "Sagaz",
+        "cost": {
+          "A": 1,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "RecebeumpontoemSagacidade–podeultrapassar o limite máximo.",
+        "bonuses": {
+          "sagacity": 1
+        }
+      },
+      {
+        "key": "7F:2",
+        "name": "Mente Assimilada",
+        "cost": {
+          "A": 2,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Sagacidade, você pode usar um e para adicionar A ao resultado.",
+        "bonuses": {}
+      },
+      {
+        "key": "7F:3",
+        "name": "Perfeccionista",
+        "cost": {
+          "A": 3,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Sagacidade, anule C no resultado.",
+        "bonuses": {}
+      },
+      {
+        "key": "7F:4",
+        "name": "Solerte",
+        "cost": {
+          "A": 4,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 3,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Sagacidade, você pode substituir qualquer número de B no resultado por A.",
+        "bonuses": {}
+      },
+      {
+        "key": "7F:5",
+        "name": "Potência Mental",
+        "cost": {
+          "A": 5,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 5,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Sagacidade, adicione A ao resultado. Pode ser ativado em conjunto com Mente Assimilada, acumulando os efeitos.",
+        "bonuses": {}
+      },
+      {
+        "key": "7F:6",
+        "name": "Genialidade",
+        "cost": {
+          "A": 6,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 7,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Sagacidade, substitua todos os 6 por 1 na pilha de dados.",
+        "bonuses": {}
+      }
+    ],
+    "page": 129
+  },
+  "8F": {
+    "name": "Assimilação Regenerativa",
+    "category": "F",
+    "rank": "8",
+    "mutations": [
+      {
+        "key": "8F:1",
+        "name": "Resistente",
+        "cost": {
+          "A": 1,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Ignora a penalidade do S 4 (Laceração).",
+        "bonuses": {}
+      },
+      {
+        "key": "8F:2",
+        "name": "Resiliente",
+        "cost": {
+          "A": 2,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Pode se Regenerar sem ajuda médica mesmo quando reduzido ao S 2 (Debilitação) no Tempo de Recuperação de uma semana.",
+        "bonuses": {}
+      },
+      {
+        "key": "8F:3",
+        "name": "Vigoroso",
+        "cost": {
+          "A": 3,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Recebe um s adicional em cada S.",
+        "bonuses": {
+          "health_per_level": 1
+        }
+      },
+      {
+        "key": "8F:4",
+        "name": "Restauração",
+        "cost": {
+          "A": 4,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 3,
+        "description": "Ao concluir uma Recuperação, dobre os s Regenerados.",
+        "bonuses": {}
+      },
+      {
+        "key": "8F:5",
+        "name": "Recuperação",
+        "cost": {
+          "A": 5,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 5,
+        "description": "Regenera uma quantidade de s igual à soma de Resolução e Potência após cada cena.",
+        "bonuses": {}
+      },
+      {
+        "key": "8F:6",
+        "name": "Reintegração",
+        "cost": {
+          "A": 6,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 7,
+        "description": "É capaz de se regenerar completamente em apenas um dia desde que não perca seu último s, incluindo partes perdidas do corpo e sequelas ou cicatrizes.",
+        "bonuses": {}
+      }
+    ],
+    "page": 130
+  },
+  "9F": {
+    "name": "Assimilação Silvestre",
+    "category": "F",
+    "rank": "9",
+    "mutations": [
+      {
+        "key": "9F:1",
+        "name": "Sintonia Natural",
+        "cost": {
+          "A": 1,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Recebe um ponto em Biologia – pode ultrapassar o limite máximo.",
+        "bonuses": {
+          "biology": 1
+        }
+      },
+      {
+        "key": "9F:2",
+        "name": "Cura Verde",
+        "cost": {
+          "A": 2,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Pode gastar um d para reavivar toda vegetação morta ou severamente danificada que esteja a até cinco metros, restaurando seu estado saudável original.",
+        "bonuses": {}
+      },
+      {
+        "key": "9F:3",
+        "name": "Fotossíntese",
+        "cost": {
+          "A": 3,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Realiza fotossíntese completa que o torna esverdeado. Não precisa consumir alimentos. Basta o consumo habitual de água, contato direto com o solo e exposição à luz solar por duas horas diárias.",
+        "bonuses": {}
+      },
+      {
+        "key": "9F:4",
+        "name": "Animalismo",
+        "cost": {
+          "A": 4,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 3,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste para influenciar o comportamento de animais, adicione AA ao resultado.",
+        "bonuses": {}
+      },
+      {
+        "key": "9F:5",
+        "name": "Refúgio Natural",
+        "cost": {
+          "A": 5,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 5,
+        "description": "Estabelece um Refúgio Vivo em áreas naturais que equivale a um Refúgio de Nível 4 (pag. 110) e se fortalece com a presença contínua do(a) Infectado(a). Plantas e animais adaptam o ambiente para conforto, proteção e recuperação. Leve em consideração a Região em que se encontra ao investir os pontos de Refúgio.",
+        "bonuses": {}
+      },
+      {
+        "key": "9F:6",
+        "name": "Gênese",
+        "cost": {
+          "A": 6,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 7,
+        "description": "Gaste todos seus e para fazer com que a flora e fauna locais cresçam violentamente em um raio de um quilômetro por ponto gasto. Enquanto durar a cena, as plantas e animais se movem e obedecem à vontade do(a) Infectado(a). Qualquer teste da flora ou fauna rola 2 para cada e gasto na ativação e mantém dois dados.",
+        "bonuses": {}
+      }
+    ],
+    "page": 130
+  },
+  "10F": {
+    "name": "Assimilação Opressora",
+    "category": "F",
+    "rank": "10",
+    "mutations": [
+      {
+        "key": "10F:1",
+        "name": "Aproveitador",
+        "cost": {
+          "A": 1,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Influência, adicione B ao resultado se o alvo estiver em posição de inferioridade ou dúvida.",
+        "bonuses": {}
+      },
+      {
+        "key": "10F:2",
+        "name": "Sugestão",
+        "cost": {
+          "A": 2,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Gasteum eparaforçarumalvohesitanteaseguir uma sugestão simples, sem colocá-lo em risco e sem machucar pessoas importantes para ele.",
+        "bonuses": {}
+      },
+      {
+        "key": "10F:3",
+        "name": "Condicionamento",
+        "cost": {
+          "A": 3,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Após um teste bem-sucedido que inclua Influência, o(a) Infectado(a) pode repetir a mesma frase ou comando para outro alvo da cena repetindo o resultado sem rolar novo teste.",
+        "bonuses": {}
+      },
+      {
+        "key": "10F:4",
+        "name": "Imposição",
+        "cost": {
+          "A": 4,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 3,
+        "description": "Mantenha um dado adicional em testes que incluam Influência em locais pacíficos.",
+        "bonuses": {}
+      },
+      {
+        "key": "10F:5",
+        "name": "Mesmerizar",
+        "cost": {
+          "A": 5,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 5,
+        "description": "Ao obter AA ou mais em um teste que inclua Influência, pode impor uma condição narrativa ao alvo até o fim da cena – como intimidação, obediência, silêncio, vergonha ou outra condição que interfira no comportamento.",
+        "bonuses": {}
+      },
+      {
+        "key": "10F:6",
+        "name": "Dominância",
+        "cost": {
+          "A": 6,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 7,
+        "description": "Adiciona seus pontos de Expressão à Defesa de seu Refúgio.",
+        "bonuses": {}
+      }
+    ],
+    "page": 131
+  },
+  "JF": {
+    "name": "Assimilação Esguia",
+    "category": "F",
+    "rank": "J",
+    "mutations": [
+      {
+        "key": "JF:1",
+        "name": "Infiltrador",
+        "cost": {
+          "A": 1,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Furtividade em ambiente urbano ou construído, adicione A ao resultado.",
+        "bonuses": {}
+      },
+      {
+        "key": "JF:2",
+        "name": "Pulso Sombrio",
+        "cost": {
+          "A": 2,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Gaste um e para anular o resultado em um teste que inclua Furtividade. Role novamente e mantendo o novo resultado uma vez por teste.",
+        "bonuses": {}
+      },
+      {
+        "key": "JF:3",
+        "name": "Esguio",
+        "cost": {
+          "A": 3,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Após executar Ação de Fuga do Conflito, se o(a) Infectado(a) não for o único alvo viável de uma ativação de Ameaça, outro alvo deve ser escolhido.",
+        "bonuses": {}
+      },
+      {
+        "key": "JF:4",
+        "name": "Subterfúgio",
+        "cost": {
+          "A": 4,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 3,
+        "description": "O(a) Infectado(a) só precisa de A para ter êxito em qualquer teste que inclua Furtividade fora de Conflito.",
+        "bonuses": {}
+      },
+      {
+        "key": "JF:5",
+        "name": "Auxílio das Sombras",
+        "cost": {
+          "A": 5,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 5,
+        "description": "O(a) Infectado(a) adiciona B à face de cada dado de Furtividade mantido — dados mantidos de outras Aptidões na mesma rolagem não recebem este benefício.",
+        "bonuses": {}
+      },
+      {
+        "key": "JF:6",
+        "name": "Ofuscação",
+        "cost": {
+          "A": 6,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 7,
+        "description": "O(a) Infectado(a) adiciona A à face de todos os dados em testes que incluam Furtividade.",
+        "bonuses": {}
+      }
+    ],
+    "page": 131
+  },
+  "QF": {
+    "name": "Assimilação Indomável",
+    "category": "F",
+    "rank": "Q",
+    "mutations": [
+      {
+        "key": "QF:1",
+        "name": "Fôlego Raro",
+        "cost": {
+          "A": 1,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Adiciona A ao resultado em testes que incluam Atletismo com esforço contínuo – resistência, natação, escalada, etc.",
+        "bonuses": {}
+      },
+      {
+        "key": "QF:2",
+        "name": "Perseverança",
+        "cost": {
+          "A": 2,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Gaste um e para manter clareza e força de vontade até o fim da cena ao entrar no Estado Suscetível (pag. 59), permitindo ao(à) Infectado(a) continuar usando d, mesmo que com isso reduza o d Nível de Determinação e tenha que usar os pontos do Nível seguinte.",
+        "bonuses": {}
+      },
+      {
+        "key": "QF:3",
+        "name": "Disposição",
+        "cost": {
+          "A": 3,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Sempre que realizar um teste que inclua Atletismo, mantenha um dado adicional.",
+        "bonuses": {}
+      },
+      {
+        "key": "QF:4",
+        "name": "Obstinação",
+        "cost": {
+          "A": 4,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 3,
+        "description": "Ao obter AA ou mais em um teste de Atletismo, Restaura um d no fim da cena. Máximo de um ponto por cena.",
+        "bonuses": {}
+      },
+      {
+        "key": "QF:5",
+        "name": "Irredutível",
+        "cost": {
+          "A": 5,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 5,
+        "description": "Gaste dois d para ignorar qualquer penalidade decorrente da redução do S na rodada.",
+        "bonuses": {}
+      },
+      {
+        "key": "QF:6",
+        "name": "Intrépido",
+        "cost": {
+          "A": 6,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 7,
+        "description": "O(a) Infectado(a) é imune a qualquer efeito que geraria penalid des externas ou o impediria de agir normalmente.",
+        "bonuses": {}
+      }
+    ],
+    "page": 132
+  },
+  "KF": {
+    "name": "Assimilação Primordial",
+    "category": "F",
+    "rank": "K",
+    "mutations": [
+      {
+        "key": "KF:1",
+        "name": "Primal",
+        "cost": {
+          "A": 1,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "O primeiro e utilizado pelo(a) Infectado(a) em cada cena de Conflito é gratuito.",
+        "bonuses": {}
+      },
+      {
+        "key": "KF:2",
+        "name": "Supressor",
+        "cost": {
+          "A": 2,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Gaste um e para anular C no resultado de qualquer teste do(a) Infectado(a) em Conflito.",
+        "bonuses": {}
+      },
+      {
+        "key": "KF:3",
+        "name": "Subjugar",
+        "cost": {
+          "A": 3,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Em cenas de Conflito, quando investe pontos em Neutralizar Ameaça, se o(a) Infectado(a) tem maior E que o alvo, aumente em AA o resultado.",
+        "bonuses": {}
+      },
+      {
+        "key": "KF:4",
+        "name": "Proeza",
+        "cost": {
+          "A": 4,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 3,
+        "description": "Gasta dois e para substituir o nível no Instinto selecionado para o teste pelo seu E para definir a pilha de dados rolados.",
+        "bonuses": {}
+      },
+      {
+        "key": "KF:5",
+        "name": "Sinergia",
+        "cost": {
+          "A": 5,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 5,
+        "description": "Consegue pagar custos de e utilizados por aliados.",
+        "bonuses": {}
+      },
+      {
+        "key": "KF:6",
+        "name": "Poder Inesgotável",
+        "cost": {
+          "A": 6,
+          "B": 0,
+          "C": 0
+        },
+        "minimum_level": 7,
+        "description": "Não gasta e para as próprias ativações.",
+        "bonuses": {}
+      }
+    ],
+    "page": 133
+  },
+  "AG": {
+    "name": "Assimilação Anatômica",
+    "category": "G",
+    "rank": "A",
+    "mutations": [
+      {
+        "key": "AG:1",
+        "name": "Presas Aumentadas",
+        "cost": {
+          "A": 0,
+          "B": 1,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Gasta um d para usar a característica Letal (pag. 98) ao morder. Depois de ingerir carne crua, ignora o custo pelas próximas 4 horas.",
+        "bonuses": {}
+      },
+      {
+        "key": "AG:2",
+        "name": "Nadadeiras",
+        "cost": {
+          "A": 0,
+          "B": 2,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Gasta um e para se deslocar debaixo d´água na velocidade normal. Perde um nível em Furtividade (mínimo 0).",
+        "bonuses": {}
+      },
+      {
+        "key": "AG:3",
+        "name": "Guelras",
+        "cost": {
+          "A": 0,
+          "B": 3,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Guelras funcionais se formam nas laterais do pescoço, permitindo respirar debaixo d’água, porém consome o dobro de água.",
+        "bonuses": {}
+      },
+      {
+        "key": "AG:4",
+        "name": "Braços Alongados",
+        "cost": {
+          "A": 0,
+          "B": 4,
+          "C": 0
+        },
+        "minimum_level": 3,
+        "description": "Os braços do(a) Infectado(a) se alongam, aumentando seu alcance. Quando investe pontos em Neutralizar Ameaça, o alvo perde C no resultado do turno seguinte. Perde um nível em Manufaturas (mínimo 0).",
+        "bonuses": {}
+      },
+      {
+        "key": "AG:5",
+        "name": "Poder de carga",
+        "cost": {
+          "A": 0,
+          "B": 5,
+          "C": 0
+        },
+        "minimum_level": 5,
+        "description": "O tronco e os membros permitem carregar o triplo da carga normal e dobra os pontos investidos em Neutralização de Ameaça. Perde permanentemente todos os níveis em Manufaturas.",
+        "bonuses": {}
+      },
+      {
+        "key": "AG:6",
+        "name": "Alado",
+        "cost": {
+          "A": 0,
+          "B": 6,
+          "C": 0
+        },
+        "minimum_level": 7,
+        "description": "Desenvolve asas de queratina orgânica capazes de voo pleno. Ações de Fuga recebem AA adicionais. A estrutura das asas impede o uso de coletes, mochilas ou vestimentasquecubramosombros ou o tórax.",
+        "bonuses": {}
+      }
+    ],
+    "page": 134
+  },
+  "2G": {
+    "name": "Assimilação Cutânea",
+    "category": "G",
+    "rank": "2",
+    "mutations": [
+      {
+        "key": "2G:1",
+        "name": "Pele Aderente",
+        "cost": {
+          "A": 0,
+          "B": 1,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "A pele do(a) Infectado(a) passa a transpirar com substâncias adesivas e mutáveis. Pode aderir a superfícies verticais e se mover por paredes ou tetos sem testes que incluam Atletismo. Contudo, resultados em testes de Fuga correndo são reduzidos em A.",
+        "bonuses": {}
+      },
+      {
+        "key": "2G:2",
+        "name": "Pele Ajustável",
+        "cost": {
+          "A": 0,
+          "B": 2,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "A pele se ajusta à iluminação do ambiente, tornando o(a) Infectado(a) mais difícil de perceber em áreas escuras ou em sombras. Mantenha um dado a mais em testes que incluam Furtividade em baixa luz. Sofre penalidade de A em testes que incluam Expressão sob luz direta.",
+        "bonuses": {}
+      },
+      {
+        "key": "2G:3",
+        "name": "Sentir Vibrações",
+        "cost": {
+          "A": 0,
+          "B": 3,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "A epiderme se torna altamente sensível, permitindo detectar vibrações e pressões em superfícies. Adicione A em testes que incluam Percepção tátil. Estímulos inesperados causam reações abruptas, reduzindo em A testes queincluam Reação.",
+        "bonuses": {}
+      },
+      {
+        "key": "2G:4",
+        "name": "Cheiro Nocivo",
+        "cost": {
+          "A": 0,
+          "B": 4,
+          "C": 0
+        },
+        "minimum_level": 3,
+        "description": "Pelo custo de um e, a pele do(a) Infectado(a) libera compostos químicos que geram uma P a seres vivos pelo restante da cena, aumentando em C o custo de ativações ou anulando A em testes, conforme o caso. O odor liberado provoca uma redução de A em testes sociais do(a) Infectado(a) e do atacante afetado por 2 cenas, contando a cena em que foi usado.",
+        "bonuses": {}
+      },
+      {
+        "key": "2G:5",
+        "name": "Mudar Corpo",
+        "cost": {
+          "A": 0,
+          "B": 5,
+          "C": 0
+        },
+        "minimum_level": 5,
+        "description": "O(a) Infectado(a) pode controlar pequenas alterações de cor, calor ou textura em sua pele. Gaste um e para adicionar AA em um teste que inclua Furtividade, disfarce ou atuação corporal por cena. Roupas que cobrem o tronco anulam o efeito.",
+        "bonuses": {}
+      },
+      {
+        "key": "2G:6",
+        "name": "Sentir o Ar",
+        "cost": {
+          "A": 0,
+          "B": 6,
+          "C": 0
+        },
+        "minimum_level": 7,
+        "description": "A pele se torna um sistema de absorção sensorial completo. O(a) Infectado(a) detecta sinais elétricos, variações de temperatura e vibrações em um raio de 3 quilômetros. Pode ignorar testes que incluam Percepção em situações em que a informação seja tátil, auditiva ou sísmica. A pele queima sob sol direto, levando à perda de três s por hora exposta sem proteção.",
+        "bonuses": {}
+      }
+    ],
+    "page": 135
+  },
+  "3G": {
+    "name": "Assimilação Camaleônica",
+    "category": "G",
+    "rank": "3",
+    "mutations": [
+      {
+        "key": "3G:1",
+        "name": "Camaleônico",
+        "cost": {
+          "A": 0,
+          "B": 1,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "A pigmentação da pele do(a) Infectado(a) pode se fundir ao ambiente. Adicione A em testes que incluam Furtividade ao se manter imóvel. Perde um d sempre que sofre queimaduras de sol, mesmo que suaves.",
+        "bonuses": {}
+      },
+      {
+        "key": "3G:2",
+        "name": "Mudar o Rosto",
+        "cost": {
+          "A": 0,
+          "B": 2,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "O(a) Infectado(a) pode tensionar músculos e deslocar cartilagens menores para alterar parcialmente o formato do rosto. Mantém 1 dado adicional em testes para se disfarçar. Contudo, sofre penalidade de A em testes que incluam Percepção quando o sentido testado for audição.",
+        "bonuses": {}
+      },
+      {
+        "key": "3G:3",
+        "name": "Camuflagem",
+        "cost": {
+          "A": 1,
+          "B": 2,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "O corpo do(a) Infectado(a) passa a reagir reflexivamente a padrões visuais externos para se ocultar. Os dados de Furtividade são substituídos por 2.",
+        "bonuses": {}
+      },
+      {
+        "key": "3G:4",
+        "name": "Visão Periférica",
+        "cost": {
+          "A": 0,
+          "B": 2,
+          "C": 2
+        },
+        "minimum_level": 3,
+        "description": "Os olhos do(a) Infectado(a) saltam levemente para fora das órbitas aumentando a visão periférica e podem se virar em direções distintas. Recebe um ponto em Percepção que pode ultrapassar o limite máximo e reduz a visão de profundidade, sofrendo uma penalidade de B em testes de pontaria que incluam Atletismo ou Armas.",
+        "bonuses": {
+          "perception": 1
+        }
+      },
+      {
+        "key": "3G:5",
+        "name": "Malemolência",
+        "cost": {
+          "A": 0,
+          "B": 2,
+          "C": 1
+        },
+        "minimum_level": 5,
+        "description": "O corpo do(a) Infectado(a) passa a reagir a alterações emocionais, adaptando sua aparência inconscientemente ao seu humor no momento. O(a) Infectado(a) adiciona AA em interações sociais, excetoquandoestátentandoesconderinformações, situação em que sofre penalidade de C adicional.",
+        "bonuses": {}
+      },
+      {
+        "key": "3G:6",
+        "name": "Invisibilidade",
+        "cost": {
+          "A": 2,
+          "B": 4,
+          "C": 0
+        },
+        "minimum_level": 7,
+        "description": "O(a)Infectado(a)conseguegastarume paraficar completamente invisível pelo restante da cena. O(a) Infectado(a) não pode voltar a ficar visível antes disso mesmo que deseje.",
+        "bonuses": {}
+      }
+    ],
+    "page": 136
+  },
+  "4G": {
+    "name": "Assimilação Escamosa",
+    "category": "G",
+    "rank": "4",
+    "mutations": [
+      {
+        "key": "4G:1",
+        "name": "Escamoso",
+        "cost": {
+          "A": 0,
+          "B": 1,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Escamas reduzem em um o dano cortante sofrido. Perde A em testes que incluam Expressão com pessoas não Assimiladas que desconhecem Assimilações.",
+        "bonuses": {}
+      },
+      {
+        "key": "4G:2",
+        "name": "Escalador",
+        "cost": {
+          "A": 0,
+          "B": 2,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Escamas surgem nas mãos e pés. Anda ou escala superfícies ásperas, mantendo um dado adicional em testes que incluam Atletismo. Perde A em testes de Furtividade em ambientes urbanos.",
+        "bonuses": {}
+      },
+      {
+        "key": "4G:3",
+        "name": "Escorregadio",
+        "cost": {
+          "A": 0,
+          "B": 2,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "As escamas se deslocam e se adaptam melhorando a locomoção em superfícies instáveis ou escorregadias. Ao tentar manter estabilidade mantém um dado adicional. Troca de pele a cada mês, sofrendo dano dobrado por 24 horas após a troca.",
+        "bonuses": {}
+      },
+      {
+        "key": "4G:4",
+        "name": "Escamas Reativas",
+        "cost": {
+          "A": 0,
+          "B": 3,
+          "C": 1
+        },
+        "minimum_level": 3,
+        "description": "Asescamasseendurecemepodemretaliaraotoque, causando um 1 de dano em quem o atacar ou adiciona A para Neutralização da Ameaça, conforme o caso. O toque se torna áspero, adicionando C a manifestações táteis de afeto.",
+        "bonuses": {}
+      },
+      {
+        "key": "4G:5",
+        "name": "Evasão Natural",
+        "cost": {
+          "A": 1,
+          "B": 4,
+          "C": 0
+        },
+        "minimum_level": 5,
+        "description": "O corpo se adapta para reagir a ataques e deslocamento. Se alvejado, o(a) Infectado(a) causa duas P ao atacante, aumentando em CC o custo de suas ativações ou anulando AA do resultado, conforme o caso.",
+        "bonuses": {}
+      },
+      {
+        "key": "4G:6",
+        "name": "Imunidade ao Calor",
+        "cost": {
+          "A": 2,
+          "B": 4,
+          "C": 0
+        },
+        "minimum_level": 7,
+        "description": "As escamas se aprimoram e são capazes de absorver calor ou luminosidade. O(a) Infectado(a) é imune a qualquer dano térmico (fogo, calor, abrasão...), mas se torna reluzente sob iluminação artificial, sofre uma penalidade de AA em testes de Furtividade nesse contexto.",
+        "bonuses": {}
+      }
+    ],
+    "page": 136
+  },
+  "5G": {
+    "name": "Assimilação Óssea",
+    "category": "G",
+    "rank": "5",
+    "mutations": [
+      {
+        "key": "5G:1",
+        "name": "Ossos Reativos",
+        "cost": {
+          "A": 0,
+          "B": 1,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Espículos ósseos brotam da pele. Sempre que sofre dano de um golpe corpo a corpo, causa um ponto de dano ao agressor. Contudo, sofre uma penalidade de A em testes que incluam Expressão com as protuberâncias expostas.",
+        "bonuses": {}
+      },
+      {
+        "key": "5G:2",
+        "name": "Maleabilidade",
+        "cost": {
+          "A": 0,
+          "B": 2,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "As articulações do(a) Infectado(a) se tornam hipermóveis, capazes de se dobrarem em ângulos incomuns. Mantenha um dado adicional em testes que incluam Furtividade. Contudo, sofre penalidade de A em testes que incluam Atletismo que envolvam postura ou equilíbrio.",
+        "bonuses": {}
+      },
+      {
+        "key": "5G:3",
+        "name": "Lâminas Ósseas",
+        "cost": {
+          "A": 1,
+          "B": 2,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "O corpo projeta lâminas ósseas nos antebraços ou joelhos. Adiciona A em testes de ataque corpo a corpo com Armas ou Atletismo. Contudo, adiciona C ao resultado de testes com Medicina ou Biologia usados no corpo do(a) Infectado(a).",
+        "bonuses": {}
+      },
+      {
+        "key": "5G:4",
+        "name": "Presas de Mamute",
+        "cost": {
+          "A": 0,
+          "B": 3,
+          "C": 1
+        },
+        "minimum_level": 3,
+        "description": "O(a) Infectado(a) cria presas de mamute. Em Conflito adiciona A e reduz uma B no resultado de testes para Neutralizar Ameaça.",
+        "bonuses": {}
+      },
+      {
+        "key": "5G:5",
+        "name": "Exoesqueleto",
+        "cost": {
+          "A": 2,
+          "B": 3,
+          "C": 0
+        },
+        "minimum_level": 5,
+        "description": "Por três e o(a) Infectado(a) pode, até o final da cena, estender e projetar seus ossos para fora do corpo, fazendo a função de exoesqueleto. Fontes de dano cortante ou perfurante (incluindo balas de armas de fogo de até médio calibre) são ignoradas nesse tempo, período em que o(a) Infectado(a) não pode mover sua mandíbula, impossibilitado de falar.",
+        "bonuses": {}
+      },
+      {
+        "key": "5G:6",
+        "name": "Gigante",
+        "cost": {
+          "A": 2,
+          "B": 4,
+          "C": 0
+        },
+        "minimum_level": 7,
+        "description": "Por quatro pontos de Assimilação e, o(a) Infectado(a) pode dobrar de tamanho, ganhando força e agilidade sobre-humanas até o fim da cena. Todas os testes físicos do(a) Infectado(a) mantém dois dados adicionais, mas adiciona C a todos os testes com Furtividade e/ou Percepção durante o efeito.",
+        "bonuses": {}
+      }
+    ],
+    "page": 137
+  },
+  "6G": {
+    "name": "Assimilação Gastrointestinal",
+    "category": "G",
+    "rank": "6",
+    "mutations": [
+      {
+        "key": "6G:1",
+        "name": "Saliva Ácida",
+        "cost": {
+          "A": 0,
+          "B": 1,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "O sistema digestivo do(a) Infectado(a) pode consumir qualquer matéria orgânica. O odor de seus ácidos estomacais causa desconforto, gerando uma penalidadedeBemtestesqueincluamInfluência.",
+        "bonuses": {}
+      },
+      {
+        "key": "6G:2",
+        "name": "Ruminante",
+        "cost": {
+          "A": 0,
+          "B": 2,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Estômago segmentado permite ao(à) Infectado(a) armazenar alimento para até uma semana, mas precisa ruminar após cada refeição.",
+        "bonuses": {}
+      },
+      {
+        "key": "6G:3",
+        "name": "Estômago Restaurador",
+        "cost": {
+          "A": 0,
+          "B": 3,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Regenera um s por refeição completa, mas não consegue comer comida processada.",
+        "bonuses": {}
+      },
+      {
+        "key": "6G:4",
+        "name": "Jato Ácido",
+        "cost": {
+          "A": 0,
+          "B": 4,
+          "C": 0
+        },
+        "minimum_level": 3,
+        "description": "O(a) Infectado(a) pode gastar um e e A de seu resultado em Ação para expelir ácido digestivo em um alvo, causando uma P , aumentando em C o custo de suas as ativações ou reduzindo em A os resultados obtidos em testes, conforme o caso. Este efeito dura uma rodada por E do(a) Infectado(a). A saliva do(a) Infectado(a) é ácida e causa queimaduras, mesmo quando não há intenção.",
+        "bonuses": {}
+      },
+      {
+        "key": "6G:5",
+        "name": "Imunidade à Intoxicação",
+        "cost": {
+          "A": 0,
+          "B": 5,
+          "C": 0
+        },
+        "minimum_level": 5,
+        "description": "O(a) Infectado(a) não sofre nenhum tipo de intoxicação ou envenenamento, porém não sente prazer em refeições, mesmo que especiais – o(a) Infectado(a) não Restaura Determinação d comendo algo raro ou que goste muito, como para outros personagens.",
+        "bonuses": {}
+      },
+      {
+        "key": "6G:6",
+        "name": "Glutão",
+        "cost": {
+          "A": 0,
+          "B": 6,
+          "C": 0
+        },
+        "minimum_level": 7,
+        "description": "O(a) Infectado(a) pode se alimentar de qualquer coisa que consiga mastigar e engolir. Se ficar um dia inteiro sem comer sofre grave desconforto estomacal e perde um ponto de Determinação d por hora.",
+        "bonuses": {}
+      }
+    ],
+    "page": 138
+  },
+  "7G": {
+    "name": "Assimilação Respiratória",
+    "category": "G",
+    "rank": "7",
+    "mutations": [
+      {
+        "key": "7G:1",
+        "name": "Pulmão Grosso",
+        "cost": {
+          "A": 0,
+          "B": 1,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Respira ar rarefeito, fumaça ou detritos sem penalidades, mas adiciona C em testes que incluam Furtividade, pois sua respiração é ruidosa.",
+        "bonuses": {}
+      },
+      {
+        "key": "7G:2",
+        "name": "Fôlego Estendido",
+        "cost": {
+          "A": 1,
+          "B": 1,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Prende a respiração por até 5 minutos sem realizar testes. Odores fortes ou ataques ao olfato resultam em perda de um ponto de Determinação d.",
+        "bonuses": {}
+      },
+      {
+        "key": "7G:3",
+        "name": "Sopro Poderoso",
+        "cost": {
+          "A": 0,
+          "B": 2,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "Gasta um ponto de Assimilação e para expirar com grande pressão torácica. Empurra três metros ou cobre de poeira uma Ameaça, mesmo sem causar dano, adicionando AA para Fuga no Conflito. Sempre fala de forma estrondosa, reduz B de seus testes sociais com Furtividade que envolvam a voz, como sussurrar ou falar discretamente.",
+        "bonuses": {}
+      },
+      {
+        "key": "7G:4",
+        "name": "Fôlego Inumano",
+        "cost": {
+          "A": 0,
+          "B": 4,
+          "C": 0
+        },
+        "minimum_level": 3,
+        "description": "Com uma inspiração profunda aumenta sua tolerância ao estresse físico. Pode Agir por Instinto sem custo de Assimilação. Sofre penalidade de um dado mantido em testes que envolvam Conhecimentos até o final da cena.",
+        "bonuses": {}
+      },
+      {
+        "key": "7G:5",
+        "name": "Fôlego Reparador",
+        "cost": {
+          "A": 0,
+          "B": 5,
+          "C": 0
+        },
+        "minimum_level": 5,
+        "description": "O controle respiratório restaura o equilíbrio psicológico. Ao perder d pode perder e no lugar – se aplica apenas para perda, não para usos ativos de d.",
+        "bonuses": {}
+      },
+      {
+        "key": "7G:6",
+        "name": "Fôlego Infinito",
+        "cost": {
+          "A": 2,
+          "B": 4,
+          "C": 0
+        },
+        "minimum_level": 7,
+        "description": "Pulmões do(a) Infectado(a) evoluem. O(a) Infectado(a) sobrevive sem ar por tempo indefinido. Dobra qualquer efeito de veneno ou intoxicação por vias aéreas.",
+        "bonuses": {}
+      }
+    ],
+    "page": 138
+  },
+  "8G": {
+    "name": "Assimilação Termorreguladora",
+    "category": "G",
+    "rank": "8",
+    "mutations": [
+      {
+        "key": "8G:1",
+        "name": "Resistência Térmica",
+        "cost": {
+          "A": 0,
+          "B": 1,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Temperatura corporal controlada. Frio ou calor moderados não o afetam, mas sua sudorese é constante e ácida, provocando irritação em quem o toca. Contato físico prolongado com outra personagem (ex: imobilizações, transporte ou socorro) o faz adicionar C em todo teste até o fim da cena (não cumulativo).",
+        "bonuses": {}
+      },
+      {
+        "key": "8G:2",
+        "name": "Conduzir Calor",
+        "cost": {
+          "A": 0,
+          "B": 2,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "O(a) Infectado(a) absorve parte do calor do ambiente. Aquece objetos ou pessoas ao toque, impede hipotermia de personagens ou reduz a temperatura de alimentos. Sua Regeneração de s é reduzida pela metade sem fontes de calor para absorver.",
+        "bonuses": {}
+      },
+      {
+        "key": "8G:3",
+        "name": "Gerar Calor",
+        "cost": {
+          "A": 1,
+          "B": 2,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Libera pulsos de calor. Gastar um e aumenta a temperatura ambiente, penalizando em A por fatiga todos os presentes na cena nos testes que incluam Resolução ou Potência. Ou aumentam em C o custo das Ativações de Ameaça.",
+        "bonuses": {}
+      },
+      {
+        "key": "8G:4",
+        "name": "Sangue Quente",
+        "cost": {
+          "A": 1,
+          "B": 3,
+          "C": 0
+        },
+        "minimum_level": 3,
+        "description": "O sangue aquece e acelera a circulação, melhorando reflexos. Gastar um e permite manter dois dados adicionais em testes que incluam Reação. Isso sobrecarrega o corpo fazendo-o perder um d em ações físicas até o fim da cena.",
+        "bonuses": {}
+      },
+      {
+        "key": "8G:5",
+        "name": "Exala Vapor",
+        "cost": {
+          "A": 1,
+          "B": 4,
+          "C": 0
+        },
+        "minimum_level": 5,
+        "description": "O(a)Infectado(a)emitevaporconstante,ofuscando a visão dos adversários. Ataques de longo alcance que mirem alvos na área sofrem duas P , aumentando em CC o custo de ativações ou perdendo AA dos resultados, conforme o caso. Ataques de longo alcance a partir da área afetada também sofrem duas P .",
+        "bonuses": {}
+      },
+      {
+        "key": "8G:6",
+        "name": "Esquentar/Esfriar Região",
+        "cost": {
+          "A": 0,
+          "B": 6,
+          "C": 0
+        },
+        "minimum_level": 7,
+        "description": "O controle e conversão de temperatura atingem seu ápice. Gastando todos os e, pode-se alterar a temperatura de toda uma região. Cada ponto de e investido dessa maneira altera a temperatura em 3 graus Celsius (3o C) para mais ou para menos.",
+        "bonuses": {}
+      }
+    ],
+    "page": 139
+  },
+  "9G": {
+    "name": "Assimilação Neural",
+    "category": "G",
+    "rank": "9",
+    "mutations": [
+      {
+        "key": "9G:1",
+        "name": "Pulso Mental",
+        "cost": {
+          "A": 0,
+          "B": 1,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "A resposta cognitiva do(a) Infectado(a) se aprimora. Ao gastar um e pode repetir um teste que inclua Conhecimentos, mantendo o segundo resultado. Contudo, a sobrecarga sensorial causa insônia — sua Recuperação não Restaura d se não estiver em ambiente isolado, silencioso e escuro por um descanso de ao menos 6 horas.",
+        "bonuses": {}
+      },
+      {
+        "key": "9G:2",
+        "name": "Prever Dano",
+        "cost": {
+          "A": 0,
+          "B": 2,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Reflexos involuntários que o fazem prever padrões repetitivos. Ao ser alvejado por um segundo efeito danoso, reduz o dano sofrido em um ponto. Perde um d se estímulos visuais ou sonoros simultâneos estão em cena.",
+        "bonuses": {}
+      },
+      {
+        "key": "9G:3",
+        "name": "Prever Ameaça",
+        "cost": {
+          "A": 1,
+          "B": 2,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "O cérebro está tão acelerado que antecipa e atrapalha uma Ameaça duranteoConflito.Emseuturno, gaste um e e escolha Reação ou Sagacidade como o Instinto da rolagem. Role seu teste e reserve os resultados, cada A pode anular C e cada B pode anular outra no resultado da Ameaça. Sua Ação se resolve antes da Ameaça com os pontos restantes, se houver.",
+        "bonuses": {}
+      },
+      {
+        "key": "9G:4",
+        "name": "Sintonia Mental",
+        "cost": {
+          "A": 0,
+          "B": 4,
+          "C": 0
+        },
+        "minimum_level": 3,
+        "description": "Prevê possíveis falhas em Ações de outros Infectados. Gastar um e adiciona B ao resultado do teste de um aliado fora de Conflito dando-lhe conselhos. As previsões tornam a convivência difícil, gerando penalidade de C nos testes que incluam Influência ou Expressão.",
+        "bonuses": {}
+      },
+      {
+        "key": "9G:5",
+        "name": "Visão Mental",
+        "cost": {
+          "A": 1,
+          "B": 4,
+          "C": 0
+        },
+        "minimum_level": 5,
+        "description": "Ao obter AA ou mais em um teste de Conhecimento, permite adquirir uma informação vital sobre o tema em questão. Essa informação é confiável e válida por toda a campanha. A lógica reduz a plasticidade dos pensamentos — recebe C adicional em rolagens criativas ou improvisadas.",
+        "bonuses": {}
+      },
+      {
+        "key": "9G:6",
+        "name": "Visão Verdadeira",
+        "cost": {
+          "A": 2,
+          "B": 4,
+          "C": 0
+        },
+        "minimum_level": 7,
+        "description": "O cérebro alcança hiperconectividade dando acesso a informações do ambiente e dos próprios instintos. Permite pedir uma informação oculta ao(à) Assimilador(a) por cena gastando e e não precisa de testes. Profundidade, precisão e relevância da informação da Aventura aumentam a cada ponto gasto.",
+        "bonuses": {}
+      }
+    ],
+    "page": 140
+  },
+  "10G": {
+    "name": "Assimilação Cardiovascular",
+    "category": "G",
+    "rank": "10",
+    "mutations": [
+      {
+        "key": "10G:1",
+        "name": "Sangue Frio",
+        "cost": {
+          "A": 0,
+          "B": 1,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "A circulação se adapta a situações de risco extremo. Não sofre penalidades em situações de tensão, medo ou risco. Sofre penalidade de B em testes que incluam Manufaturas pela sensibilidade reduzida.",
+        "bonuses": {}
+      },
+      {
+        "key": "10G:2",
+        "name": "Transe",
+        "cost": {
+          "A": 0,
+          "B": 2,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "A circulação controlada permite Restaurar o dobro da quantidade normal de d em toda Recuperação em que o(a) Infectado(a) tiver sua Saúde completa.",
+        "bonuses": {}
+      },
+      {
+        "key": "10G:3",
+        "name": "Sangue Furioso",
+        "cost": {
+          "A": 1,
+          "B": 2,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "O sangue retece os músculos com força explosiva. Gaste um e para manter dois dados adicionais em testes que incluam Potência ou Atletismo. Perde um s no fim da rodada.",
+        "bonuses": {}
+      },
+      {
+        "key": "10G:4",
+        "name": "Fingir Morte",
+        "cost": {
+          "A": 0,
+          "B": 4,
+          "C": 0
+        },
+        "minimum_level": 3,
+        "description": "Reduz o fluxo sanguíneo quase parando o coração por até 5 minutos. Uma dieta pobre em ferro considera as penalidades de S como um Nível inferior.",
+        "bonuses": {}
+      },
+      {
+        "key": "10G:5",
+        "name": "Sangue Regenerativo",
+        "cost": {
+          "A": 0,
+          "B": 4,
+          "C": 1
+        },
+        "minimum_level": 5,
+        "description": "O fluxo sanguíneo direcionado permite regeneração localizada. Ao gastar um d mantém um dado adicional e Regenera um s. Quando o fizer, o(a) Infectado(a)nãopodeanularCemseusresultados de nenhuma forma.",
+        "bonuses": {}
+      },
+      {
+        "key": "10G:6",
+        "name": "Sangue Potente",
+        "cost": {
+          "A": 2,
+          "B": 4,
+          "C": 0
+        },
+        "minimum_level": 7,
+        "description": "O sistema cardiovascular entra em estado de hiperfluxo. Gaste todos os e para manter um dado adicional por ponto gasto em Ações físicas pelo restante da cena.",
+        "bonuses": {}
+      }
+    ],
+    "page": 141
+  },
+  "JG": {
+    "name": "Assimilação Fitomórfica",
+    "category": "G",
+    "rank": "J",
+    "mutations": [
+      {
+        "key": "JG:1",
+        "name": "Sintonia Verde",
+        "cost": {
+          "A": 0,
+          "B": 1,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "O(a) Infectado(a) sente a vida vegetal ao seu redor. Ao gastar um e sente a presença, tipo e condição de plantas num raio de 30 metros, desde que esteja descalço ou com os pés nus no solo.",
+        "bonuses": {}
+      },
+      {
+        "key": "JG:2",
+        "name": "Casca Grossa",
+        "cost": {
+          "A": 0,
+          "B": 2,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Casca vegetal se forma sobre a epiderme, aumentando em um a Resolução (pode ultrapassar o limite máximo). Sofre dano dobrado de queimadura (incluindo fogo, calor extremo, frio extremo ou ácido).",
+        "bonuses": {}
+      },
+      {
+        "key": "JG:3",
+        "name": "Fotorreceptores",
+        "cost": {
+          "A": 0,
+          "B": 3,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Pelos corporais se tornam folhas e passa a realizar fotossíntese.Nãoprecisaconsumiralimentos.Basta o consumo habitual de água, contato direto com o solo e exposição à luz solar por duas horas diárias. Perde um d ao final do dia se não fizer.",
+        "bonuses": {}
+      },
+      {
+        "key": "JG:4",
+        "name": "Raízes",
+        "cost": {
+          "A": 0,
+          "B": 4,
+          "C": 0
+        },
+        "minimum_level": 3,
+        "description": "Ao repousar, de seu corpo nascem finas raízes por onde se extrai água e nutrientes do solo mantendo estabilidade mesmo em terrenos difíceis. Dormir sem contato direto com o solo impede de Restaurar d.",
+        "bonuses": {}
+      },
+      {
+        "key": "JG:5",
+        "name": "Curar o Solo",
+        "cost": {
+          "A": 0,
+          "B": 5,
+          "C": 0
+        },
+        "minimum_level": 5,
+        "description": "Reduza um S completo para nutrir um bioma local, regenerando parte da flora: remove contaminações e restaura o solo criando conexão permanente e um vínculo emocional com o local. Testemunhar a degradação de um bioma conectado causa perda de um d.",
+        "bonuses": {}
+      },
+      {
+        "key": "JG:6",
+        "name": "Cura Comunal",
+        "cost": {
+          "A": 0,
+          "B": 6,
+          "C": 0
+        },
+        "minimum_level": 7,
+        "description": "O corpo assume propriedades vegetais. Gaste dois e para converter o terreno num raio de 20 metros em um ambiente regenerativo. Aliados que tocarem o solo Regeneram um s por rodada durante a cena. Mortos nesse ambiente fazem suas raízes se espalharem criando nova vegetação local com o dobro da biodiversidade original — uma marca permanente de sua existência.",
+        "bonuses": {}
+      }
+    ],
+    "page": 142
+  },
+  "QG": {
+    "name": "Assimilação Quimiorreceptora",
+    "category": "G",
+    "rank": "Q",
+    "mutations": [
+      {
+        "key": "QG:1",
+        "name": "Faro Apurado",
+        "cost": {
+          "A": 0,
+          "B": 1,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "O olfato sofre mutações e se expandem por receptores epidérmicos. Identifica substâncias químicas simples e percebe odores em níveis residuais, incluindo feromônios, álcool ou putrefação. Essa sensibilidade causa desconforto e perda de um d se passar mais de 5 minutos exposto a odores intensos.",
+        "bonuses": {}
+      },
+      {
+        "key": "QG:2",
+        "name": "Farejar Toxinas",
+        "cost": {
+          "A": 0,
+          "B": 2,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "O organismo distingue compostos orgânicos detectando agentes tóxicos ou contaminantes antes de ingeri-los, tocá-los ou inalá-los. Essa sensibilidade impede o consumo de comidas com cheiro acentuado, inclusive preparos bem temperados. Ingerir esses alimentos nas últimas 12 horas impede a Restauração de d.",
+        "bonuses": {}
+      },
+      {
+        "key": "QG:3",
+        "name": "Farejar Rastros",
+        "cost": {
+          "A": 1,
+          "B": 2,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Analisa rastros e identifica marcadores químicos residuais. Ao testar Furtividade, Sobrevivência ou Engenharia, adicione AA ao analisar um local onde algo foi movido. Testes que incluam Percepção sofrem penalidade de B em novos ambientes, pois essas informações novas reduzem a atenção em outras coisas.",
+        "bonuses": {}
+      },
+      {
+        "key": "QG:4",
+        "name": "Farejar Sentimentos",
+        "cost": {
+          "A": 0,
+          "B": 3,
+          "C": 1
+        },
+        "minimum_level": 3,
+        "description": "Detecta alterações hormonais, percebendo medo, desejo, repulsa, hesitação ou mentira baseado em alterações químicas. Gasta um e para detectar nuances ou intenções emocionais do alvo. Adicione seus dados de Percepção a testes que incluam Expressão ou Influência com este alvo. Sofre penalidade de C em testes do mesmo tipo se realizados com mais de 5 pessoas no ambiente pela mistura de odores.",
+        "bonuses": {}
+      },
+      {
+        "key": "QG:5",
+        "name": "Secreções",
+        "cost": {
+          "A": 0,
+          "B": 5,
+          "C": 0
+        },
+        "minimum_level": 5,
+        "description": "Desenvolve secreções cutâneas. Pode “marcar” uma trilha, objeto ou personagem para seguir o odor pelas próximas 24h, mesmo sem linha de visão e a longas distâncias que pode ser notado por criaturas com faro apurado, penalizando em AA testes que incluam Furtividade contra essas criaturas.",
+        "bonuses": {}
+      },
+      {
+        "key": "QG:6",
+        "name": "Farejar Psicometria",
+        "cost": {
+          "A": 0,
+          "B": 4,
+          "C": 2
+        },
+        "minimum_level": 7,
+        "description": "O sistema quimiorreceptor se integra completamente com sua função cognitiva. Gaste três e para “ler” o estado químico de qualquer área, estrutura, objeto ou cadáver, recebe uma revelação precisa do(a) Assimilador(a) sobre o passado do alvo — inclusive fatores biológicos ocultos, não revelados em testes convencionais. Essa conexão e a percepção que tudo se degrada gera penalidade de BB em testes que incluam Resolução.",
+        "bonuses": {}
+      }
+    ],
+    "page": 142
+  },
+  "KG": {
+    "name": "Assimilação Metabólica",
+    "category": "G",
+    "rank": "K",
+    "mutations": [
+      {
+        "key": "KG:1",
+        "name": "Metabolismo Acelerado",
+        "cost": {
+          "A": 0,
+          "B": 1,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "O metabolismo opera de forma acelerada. Ao Regenerar Saúde s, Recupera um ponto adicional. Precisa consumir o triplo de calorias diárias ou perde um ponto de Saúde s por dia.",
+        "bonuses": {}
+      },
+      {
+        "key": "KG:2",
+        "name": "Metabolismo Afiado",
+        "cost": {
+          "A": 0,
+          "B": 1,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "Converte gordura e músculos em energia. Mantém um dado adicional em Ações de de Reação, Potência ou Resolução física. Penalidade de C adicional em testes que envolvam Conhecimentos.",
+        "bonuses": {}
+      },
+      {
+        "key": "KG:3",
+        "name": "Metabolismo Regenerativo",
+        "cost": {
+          "A": 1,
+          "B": 2,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Gaste dois d para acelerar a Recuperação. Regenera quatro s e sofre penalidade de A em testes físicos até o final da cena. Pode ser ativada uma vez por cena e não funciona em Conflito.",
+        "bonuses": {}
+      },
+      {
+        "key": "KG:4",
+        "name": "Imunidade Metabólica",
+        "cost": {
+          "A": 0,
+          "B": 2,
+          "C": 2
+        },
+        "minimum_level": 3,
+        "description": "Resiste a condições extremas (hipóxia, envenenamento leve, temperaturas), tornando-o imune a elas. Necessidade permanente de ingestão de sais e eletrólitos, não consumi-los diariamente gera uma penalidade cumulativa de B por dia em todos os testes.",
+        "bonuses": {}
+      },
+      {
+        "key": "KG:5",
+        "name": "Metabolismo Eficiente",
+        "cost": {
+          "A": 0,
+          "B": 5,
+          "C": 0
+        },
+        "minimum_level": 5,
+        "description": "Induz breves surtos hormonais que o tornam mais eficiente. Gaste dois e para manter dois dados adicionais em teste físico. Após a Ação, perde um s para cada C mantida no resultado.",
+        "bonuses": {}
+      },
+      {
+        "key": "KG:6",
+        "name": "Metabolizar Instintos",
+        "cost": {
+          "A": 0,
+          "B": 6,
+          "C": 0
+        },
+        "minimum_level": 7,
+        "description": "Atinge domínio total sobre sua fisiologia. Gaste todos os e e distribua da maneira que preferir entre Potência, Reação e/ou Resolução. O nível desses Instintos não pode ultrapassar seu E. Sofre dano de um s por rodada até que desative o efeito.",
+        "bonuses": {}
+      }
+    ],
+    "page": 143
+  },
+  "AH": {
+    "name": "Assimilação Atrofiante",
+    "category": "H",
+    "rank": "A",
+    "mutations": [
+      {
+        "key": "AH:1",
+        "name": "Rigidez Muscular",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "Um processo degenerativo faz com que o(a) Infectado(a) sofra rigidez muscular que penaliza em B em testes que incluam Potência.",
+        "bonuses": {}
+      },
+      {
+        "key": "AH:2",
+        "name": "Rigidez Articular",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 2
+        },
+        "minimum_level": 0,
+        "description": "A progressão da Assimilação gera rigidez nas articulações e encurtamento das fibras musculares, limitando a capacidade de movimentos contínuos. Sempre que o(a) Infectado(a) realizar um teste que inclua Potência ou Atletismo em ações como corrida, escalada ou natação, sofre uma penalidade de A no resultado. Anulando Pressões Quando o(a) Infectado(a) alcança um momento de Clareza de Propósito (pag. 62), ele pode optar por anular uma C associada a uma mutação da Assimilação Inoportuna. Uma vez removidas todas as C de uma mesma mutação, seus efeitos negativos cessam. Na maior parte das vezes, apesar dos efeitos negativos se encerrarem, as mutações físicas que o corpo sofreu ainda se mantêm, sendo uma prova da dificuldade que foi vencida. AVISO Assimilações Inoportunas representam algum grau de sofrimento ao(à) Infectado(a) por essência, são dificuldades a superar. Assimilação RPG é um jogo e não deve permitir que o sofrimento de Infectados passe a jogadores, portanto é importante que o ambiente seja confortável e acolhedor para que, em caso de gatilhos e “sangramentos”, o(a) jogador(a) tenha abertura para pedir uma narração mais cuidadosa, dando uma orientação ao(à) narrador(a). A Sessão Zero (ver pag. 231) pode ajudar a garantir que nenhum gatilho seja acionado e, caso alguma Assimilação caia em um ponto sensível, não tenha medo de substituí-la ou alterá-la.",
+        "bonuses": {}
+      },
+      {
+        "key": "AH:3",
+        "name": "Nervos Atrofiados",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 3
+        },
+        "minimum_level": 0,
+        "description": "O processo degenerativo inicial da Assimilação atinge terminações nervosas periféricas. Sempre que o(a) Infectado(a) realizar um teste que inclua Reação para reagir a estímulos rápidos, sofre uma penalidade de A no resultado.",
+        "bonuses": {}
+      },
+      {
+        "key": "AH:4",
+        "name": "Digestão Ineficaz",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 4
+        },
+        "minimum_level": 0,
+        "description": "A atrofia atinge o sistema digestivo do(a) Infectado(a), fazendo com que precise comer constantemente (mínimo de 3 vezes por hora) em pequenas quantidades ou sua próxima fase de Recuperação não terá efeito. Se o(a) Infectado(a) ingere porções maiores de alimento, tudo que foi ingerido é regurgitado e perde um d e um s.",
+        "bonuses": {}
+      },
+      {
+        "key": "AH:5",
+        "name": "Atrofia Muscular",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 5
+        },
+        "minimum_level": 0,
+        "description": "A atrofia gera uma perda significativa de resistência. Sempre que o(a) Infectado(a) falhar em qualquer teste que inclua Potência ou Resolução, sofre um ponto de dano à Saúde s por C mantida.",
+        "bonuses": {}
+      },
+      {
+        "key": "AH:6",
+        "name": "Falência",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 6
+        },
+        "minimum_level": 0,
+        "description": "A falência atinge nível sistêmico que fragiliza todo o corpo do(a) Infectado(a). Todo dano físico e todas as penalidades de S são dobrados contra ele.",
+        "bonuses": {}
+      }
+    ],
+    "page": 144
+  },
+  "2H": {
+    "name": "Assimilação Neuropática",
+    "category": "H",
+    "rank": "2",
+    "mutations": [
+      {
+        "key": "2H:1",
+        "name": "Debilidade",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "A Assimilação danifica o equilíbrio elétrico dos neurônios motores do(a) Infectado(a). Sempre que realizar testes que incluam Atletismo, sofre uma penalidade de A no resultado.",
+        "bonuses": {}
+      },
+      {
+        "key": "2H:2",
+        "name": "Inabilidade",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 2
+        },
+        "minimum_level": 0,
+        "description": "A degeneração nervosa reduz a adaptabilidade do controle motor fino. Sempre que o(a) Infectado(a) realizar testes que incluam Manufaturas, Erudição ou Expressão, sofre uma penalidade de B no resultado.",
+        "bonuses": {}
+      },
+      {
+        "key": "2H:3",
+        "name": "Tremores",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 3
+        },
+        "minimum_level": 0,
+        "description": "A instabilidade neuromuscular gera tremores involuntários sob estresse. Perde um d adicional por C mantida em qualquer teste.",
+        "bonuses": {}
+      },
+      {
+        "key": "2H:4",
+        "name": "Desorientação",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 4
+        },
+        "minimum_level": 0,
+        "description": "A neuropatia afeta o senso de orientação espacial. Sempre que o(a) Infectado(a) realizar testes que incluam Percepção ou Sobrevivência envolvendo distância ou direção, sofre uma penalidade de AA.",
+        "bonuses": {}
+      },
+      {
+        "key": "2H:5",
+        "name": "Fragilidade",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 5
+        },
+        "minimum_level": 0,
+        "description": "A progressão da falha neural compromete a resistência corporal, amplificando a percepção da dor. Sempre que o(a) Infectado(a) sofrer dano físico direto, perde um d. Caso o dano reduza seu S, perde dois d.",
+        "bonuses": {}
+      },
+      {
+        "key": "2H:6",
+        "name": "Inaptidão",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 6
+        },
+        "minimum_level": 0,
+        "description": "A falência nervosa atinge estágio crítico. Durante Conflitos, todas as Ações do(a) Infectado(a) sofrem penalidade de A e B .",
+        "bonuses": {}
+      }
+    ],
+    "page": 145
+  },
+  "3H": {
+    "name": "Assimilação Devoradora",
+    "category": "H",
+    "rank": "3",
+    "mutations": [
+      {
+        "key": "3H:1",
+        "name": "Coeficiente Calórico",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "A Assimilação altera o metabolismo do(a) Infectado(a), exigindo constante ingestão de matéria orgânica. Sempre que passar mais de quatro horas sem comer, sofre uma penalidade de A em todos os testes até saciar a fome.",
+        "bonuses": {}
+      },
+      {
+        "key": "3H:2",
+        "name": "Ignorância",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 2
+        },
+        "minimum_level": 0,
+        "description": "A necessidade alimentar afeta a cognição. Se estiver há mais de duas horas sem comer, o(a) Infectado(a) sofre uma penalidade de A sempre que realizar testes que incluam Conhecimentos.",
+        "bonuses": {}
+      },
+      {
+        "key": "3H:3",
+        "name": "Desarticulação",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 3
+        },
+        "minimum_level": 0,
+        "description": "O instinto predatório se intensifica. Se estiver há mais de duas horas sem comer, o(a) Infectado(a) sofre uma penalidade de C adicional em qualquer teste que inclua Influência.",
+        "bonuses": {}
+      },
+      {
+        "key": "3H:4",
+        "name": "Apetite Corrosivo",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 4
+        },
+        "minimum_level": 0,
+        "description": "A degradação física avança. O(a) Infectado(a) perde umssepassarmaisdeseishorassemingerirporção maior que cem gramas de alimento orgânico. Perde um ponto adicional a cada hora sem se alimentar depois das seis primeiras.",
+        "bonuses": {}
+      },
+      {
+        "key": "3H:5",
+        "name": "Apetite Vacilante",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 5
+        },
+        "minimum_level": 0,
+        "description": "A assimilação do sistema digestivo atinge estágio crítico de ineficiência no consumo alimentar. Se o(a) Infectado(a) ficar um dia inteiro (24 horas) sem comer, perde todos os seus d, se tornando Suscetível.",
+        "bonuses": {}
+      },
+      {
+        "key": "3H:6",
+        "name": "Ânsia Terrível",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 6
+        },
+        "minimum_level": 0,
+        "description": "O controle sobre o apetite enfraquece. Caso não tenha se alimentado por duas cenas inteiras, o(a) Infectado(a) perde o controle para a fome desde o início da terceira cena. Se isso acontecer, qualquer Ação que o(a) Infectado(a) tentar que não vise exclusivamente a ingestão de matéria orgânica será rolada com Resolução como o Instinto selecionado. O(a) Infectado(a) perde um d para cada E sempre que o fizer. Após saciar a fome o(a) Infectado(a) volta para o controle do(a) jogador(a) e precisa lidar com as consequências de seus atos.",
+        "bonuses": {}
+      }
+    ],
+    "page": 146
+  },
+  "4H": {
+    "name": "Assimilação Secretora",
+    "category": "H",
+    "rank": "4",
+    "mutations": [
+      {
+        "key": "4H:1",
+        "name": "Mal Odor",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "Ocorpodo(a)Infectado(a)passaasecretarconstantemente uma substância pegajosa e de odor forte, mesmo em repouso. Sempre que o(a) Infectado(a) realizar testes que incluam Expressão em ambientes fechados ou com pouca ventilação, sofre uma penalidade de A.",
+        "bonuses": {}
+      },
+      {
+        "key": "4H:2",
+        "name": "Inchaço Debilitante",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 2
+        },
+        "minimum_level": 0,
+        "description": "A pele do(a) Infectado(a) acumula gordura e umidade, tornando difícil o manuseio de objetos delicados. Sempre que realizar testes que incluam Manufaturas ou Armas para manipular armas de fogo, sofre penalidade de A.",
+        "bonuses": {}
+      },
+      {
+        "key": "4H:3",
+        "name": "Escorregadio",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 3
+        },
+        "minimum_level": 0,
+        "description": "A secreção constante forma um filme escorregadio em sua pele, comprometendo equilíbrio e tração. Sempre que realizar testes que incluam Atletismo em superfícies instáveis ou escorregadias, sofre uma penalidade de A.",
+        "bonuses": {}
+      },
+      {
+        "key": "4H:4",
+        "name": "Fragilidade Térmica",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 4
+        },
+        "minimum_level": 0,
+        "description": "A presença da secreção interfere na regulação térmica. Sempre que o(a) Infectado(a) estiver em ambientes extremos (calor ou frio intensos), dobre a penalidade aplicada.",
+        "bonuses": {}
+      },
+      {
+        "key": "4H:5",
+        "name": "Inflamável",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 5
+        },
+        "minimum_level": 0,
+        "description": "A secreção do corpo do(a) Infectado(a) se torna inflamável, fazendo com que qualquer contato com fogocauseumpontodedanoàSaúdeparacadae restante do(a) Infectado(a) e zerando esses pontos, deixando-o livre da secreção pelo restante da cena.",
+        "bonuses": {}
+      },
+      {
+        "key": "4H:6",
+        "name": "Bufotoxina",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 6
+        },
+        "minimum_level": 0,
+        "description": "A secreção de seu corpo é tóxica. Qualquer toque causa um 1 de dano. Dormir no mesmo cômodo fechado que o(a) Infectado(a) exige de qualquer outra personagem um teste de Resolução com Medicina que tenha pelo menos AA ou perde um S completo.",
+        "bonuses": {}
+      }
+    ],
+    "page": 146
+  },
+  "5H": {
+    "name": "Assimilação Calcificante",
+    "category": "H",
+    "rank": "5",
+    "mutations": [
+      {
+        "key": "5H:1",
+        "name": "Endurecido",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "A Assimilação endurece ligamentos e tendões de forma irregular. Sempre que o(a) Infectado(a) realizar testes que incluam Furtividade ou Atletismo em ações que exijam leveza ou equilíbrio, sofreuma penalidade de B .",
+        "bonuses": {}
+      },
+      {
+        "key": "5H:2",
+        "name": "Descoordenado",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 2
+        },
+        "minimum_level": 0,
+        "description": "Pequenasformaçõesósseasirregularesseacumulam em articulações e regiões móveis. Sempre que o(a) Infectado(a) realizar qualquer Ação com múltiplos movimentos corporais sucessivos – saltar e correr, atacar e se mover, levantar e atirar (...) – sofre penalidade de A por ação adicional, além dos custos normais da Ação.",
+        "bonuses": {}
+      },
+      {
+        "key": "5H:3",
+        "name": "Hesitante",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 3
+        },
+        "minimum_level": 0,
+        "description": "A calcificação avança para a coluna, limitando movimentação. Sempre que o(a) Infectado(a) realizar testes para Fuga, cancele metade dos A mantidos, arredondando para cima.",
+        "bonuses": {}
+      },
+      {
+        "key": "5H:4",
+        "name": "Travado",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 4
+        },
+        "minimum_level": 0,
+        "description": "A progressão da Assimilação causa episódios de travamento articular. A cada C mantida em testes de Potência ou Reação em Conflito, aumente no mesmo valor a quantidade de A necessários para a Fuga do(a) Infectado(a).",
+        "bonuses": {}
+      },
+      {
+        "key": "5H:5",
+        "name": "Combalido",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 5
+        },
+        "minimum_level": 0,
+        "description": "As articulações do(a) Infectado(a) se tornaram tão rígidas que todos seus testes físicos substituem os 1 que seriam rolados por 6.",
+        "bonuses": {}
+      },
+      {
+        "key": "5H:6",
+        "name": "Condrocalcinose",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 6
+        },
+        "minimum_level": 0,
+        "description": "A calcificação atinge grau tão severo que o(a) Infectado(a)sofreumapenalidadedeCCCadicionais em todos os testes físicos.",
+        "bonuses": {}
+      }
+    ],
+    "page": 147
+  },
+  "6H": {
+    "name": "Assimilação Fotossensível",
+    "category": "H",
+    "rank": "6",
+    "mutations": [
+      {
+        "key": "6H:1",
+        "name": "Visão Sensível",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "A Assimilação altera a pigmentação e sensibilidade dos olhos do(a) Infectado(a), tornando-os incapazes de se adaptar bem à claridade. Sempre que o(a) Infectado(a) estiver exposto à luz intensa, sofre penalidade de B em testes que incluam Percepção.",
+        "bonuses": {}
+      },
+      {
+        "key": "6H:2",
+        "name": "Pele de Vampiro",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 2
+        },
+        "minimum_level": 0,
+        "description": "A sensibilidade começa a reagir negativamente à radiação solar. Sempre que o(a) Infectado(a) passar mais de trinta minutos sob luz solar direta, perde um d e um s.",
+        "bonuses": {}
+      },
+      {
+        "key": "6H:3",
+        "name": "Enxaqueca",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 3
+        },
+        "minimum_level": 0,
+        "description": "A fotossensibilidade provoca enxaquecas severas. Sempre que o(a) Infectado(a) passar uma cena inteira em local iluminado, não Restaura d em sua próxima Recuperação.",
+        "bonuses": {}
+      },
+      {
+        "key": "6H:4",
+        "name": "Visão Sensível",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 4
+        },
+        "minimum_level": 0,
+        "description": "As pupilas do(a) Infectado(a) não conseguem mais se adaptar rapidamente. Sempre que sair de um ambiente escuro para um iluminado ou vice-versa, sofre uma penalidade de AA em todos os testes nas primeiras rodadas.",
+        "bonuses": {}
+      },
+      {
+        "key": "6H:5",
+        "name": "Visão Curta",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 5
+        },
+        "minimum_level": 0,
+        "description": "A Assimilação afeta a percepção de contraste e profundidade. O(a) Infectado(a) sofre penalidade permanente de A em todos os testes de ataque de longo alcance.",
+        "bonuses": {}
+      },
+      {
+        "key": "6H:6",
+        "name": "Visão Noturna",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 6
+        },
+        "minimum_level": 0,
+        "description": "O(a) Infectado(a) só é capaz de enxergar na ausência total de luz. Qualquer luz é capaz de ofuscá-lo, forçando-o a fazer qualquer teste com o Instinto de Percepção e impondo penalidade de AA ao resultado.",
+        "bonuses": {}
+      }
+    ],
+    "page": 148
+  },
+  "7H": {
+    "name": "Assimilação Litodérmica",
+    "category": "H",
+    "rank": "7",
+    "mutations": [
+      {
+        "key": "7H:1",
+        "name": "Afasta Animais",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "A infecção mineral se intensifica, alterando a bioquímica superficial da pele do(a) Infectado(a). Um odor ferroso passa a exalar de seu corpo, provocando reações defensivas nos animais ao redor. Qualquer teste que envolva interação com animais sofre uma penalidade de A.",
+        "bonuses": {}
+      },
+      {
+        "key": "7H:2",
+        "name": "Ossos Frágeis",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 2
+        },
+        "minimum_level": 0,
+        "description": "Cristais minerais começam a se formar nos ossos do(a) Infectado(a), criando saliências visíveis em partes do corpo. Essas formações comprometem a flexibilidade e a capacidade de absorção de impactos da pele, fazendo com que todo dano de impacto contra o(a) Infectado(a) seja aumentado em um ponto.",
+        "bonuses": {}
+      },
+      {
+        "key": "7H:3",
+        "name": "Eletrossensível",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 3
+        },
+        "minimum_level": 0,
+        "description": "As estruturas cristalinas tornam-se um condutor elétrico e comprometem o funcionamento das glândulas sudoríparas, dificultando a regulação térmica. Sempre que o(a) Infectado(a) sofrer dano elétrico, o valor do dano é dobrado. Sempre que sofrer dano por calor ou queimadura, perde também um d.",
+        "bonuses": {}
+      },
+      {
+        "key": "7H:4",
+        "name": "Carapaça Disforme",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 4
+        },
+        "minimum_level": 0,
+        "description": "As formações minerais atravessam a derme, provocando dor contínua e extrema sensibilidade ao contato rígido. O(a) Infectado(a) não pode usar peças de vestuário estruturadas ou armaduras rígidas — como coletes,trajesdecontenção ou qualquer equipamento similar. Além disso, caso não durma sobre uma superfície macia, sua próxima Recuperação não terá efeito.",
+        "bonuses": {}
+      },
+      {
+        "key": "7H:5",
+        "name": "Muco Oxidante",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 5
+        },
+        "minimum_level": 0,
+        "description": "O corpo do(a) Infectado(a) passa a liberar resíduos oxidados pelas formações minerais, secretando um muco que enferruja qualquer equipamento ou artefato metálico em contato com o corpo do(a) Infectado(a) por uma cena completa, reduzindo um nível de Qualidade. Adicionalmente, sempre que estiver segurando um equipamento metálico que não seja um artefato e gastar um e, qualquer C mantida no resultado reduz um nível de Qualidade do equipamento.",
+        "bonuses": {}
+      },
+      {
+        "key": "7H:6",
+        "name": "Fígado Estragado",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 6
+        },
+        "minimum_level": 0,
+        "description": "A infecção mineral é Assimilada ao sangue, sobrecarregando o fígado. O(a) Infectado(a) precisa fazer tratamento semanal com sangria ou desenvolverá cirrose hepática. Caso desenvolva a doença o(a) Infectado(a) perde um S por semana até que faça um transplante de fígado que exige tratamento cirúrgico com o teste de Medicina de pelo menos AAAAA.",
+        "bonuses": {}
+      }
+    ],
+    "page": 148
+  },
+  "8H": {
+    "name": "Assimilação Entorpecida",
+    "category": "H",
+    "rank": "8",
+    "mutations": [
+      {
+        "key": "8H:1",
+        "name": "Agorafobia",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "A Assimilação afeta as conexões entre os nervos ópticos e o cérebro. O(a) Infectado(a) sofre percepção distorcida de movimento e contraste em ambientes amplos ou abertos. Sempre que realizar testes que incluam Percepção em áreas externas ou grandes espaços, sofre penalidade de A.",
+        "bonuses": {}
+      },
+      {
+        "key": "8H:2",
+        "name": "Sensibilidade Auditiva",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 2
+        },
+        "minimum_level": 0,
+        "description": "A audição do(a) Infectado(a) se torna aguda e sensível. Qualquer som repentino ou alto pode provocar vertigem ou desorientação. Sempre que estiver exposto a ruídos intensos (explosões, sirenes, gritos), perde um d.",
+        "bonuses": {}
+      },
+      {
+        "key": "8H:3",
+        "name": "Sentidos Sobrecarregados",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 3
+        },
+        "minimum_level": 0,
+        "description": "Os sentidos do(a) Infectado(a) se sobrecarregam ao mesmo tempo. Se sofrer simultaneamente exposição a múltiplos estímulos sensoriais intensos, sofre uma penalidade de A em todas as Ações.",
+        "bonuses": {}
+      },
+      {
+        "key": "8H:4",
+        "name": "Desorientação Aguda",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 4
+        },
+        "minimum_level": 0,
+        "description": "O desgaste nos sentidos faz com que o(a) Infectado(a) sofra uma penalidade de C adicional ao resultado de testes que incluam Percepção ou Reação.",
+        "bonuses": {}
+      },
+      {
+        "key": "8H:5",
+        "name": "Devaneios",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 5
+        },
+        "minimum_level": 0,
+        "description": "O cérebro passa a gerar alucinações táteis, visuais e sonoras espontâneas. Uma vez por sessão de jogo, emmomentosdegrandetensão,o(a)Assimilador(a) pode introduzir um estímulo falso, dificultando a Ação do(a) Infectado(a), com isso reduzindo em AA o resultado do teste. O(a) Assimilador(a) deve descrever a cena com as ilusões da alucinação e em seguida o que de fato aconteceu.",
+        "bonuses": {}
+      },
+      {
+        "key": "8H:6",
+        "name": "Dessensibilização Aguda",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 6
+        },
+        "minimum_level": 0,
+        "description": "O(a) Infectado(a) perde 85% de todos os sentidos, perdendo todos os níveis em Percepção na Ficha de Infectados, ficando com zero. Esses níveis não podem ser comprados novamente e só retornam se forem anuladas todas as C dessa mutação através de Clareza de Propósito. Toda rolagem que inclua Percepção só será feita se houver outra Aptidão selecionada fornecendo dados para a rolagem, do contrário é falha automática.",
+        "bonuses": {}
+      }
+    ],
+    "page": 149
+  },
+  "9H": {
+    "name": "Assimilação Aberrante",
+    "category": "H",
+    "rank": "9",
+    "mutations": [
+      {
+        "key": "9H:1",
+        "name": "Anomorfia",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "O corpo do(a) Infectado(a) desenvolve órgãos e tecidos desnecessários em uma busca desesperada por evolução. A má formação afeta um de seus Instintos à escolha do(a) jogador(a), reduzindo em um ponto o Instinto escolhido na Ficha de Infectados. Escolha um Instinto no qual tenha pelo menos dois pontos.",
+        "bonuses": {}
+      },
+      {
+        "key": "9H:2",
+        "name": "Pernas Disformes",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 2
+        },
+        "minimum_level": 0,
+        "description": "Má formação nas pernas causa perda de mobilidade. Em cada Conflito, remova o primeiro A que investir em Fuga.",
+        "bonuses": {}
+      },
+      {
+        "key": "9H:3",
+        "name": "Hipersensibilidade",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 3
+        },
+        "minimum_level": 0,
+        "description": "A Assimilação afeta as terminações nervosas, tornando-as hipersensíveis ao toque. Sempre que o(a) Infectado(a) for tocado firmemente ou sofrer dano, perde um d.",
+        "bonuses": {}
+      },
+      {
+        "key": "9H:4",
+        "name": "Recuperação Debilitada",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 4
+        },
+        "minimum_level": 0,
+        "description": "Os órgãos redundantes drenam recursos fisiológicos. Sempre que o(a) Infectado(a) ativar uma Recuperação, restaura apenas metade dos s e d, arredondado para cima. Se já tiver outra penalidade que afete a Recuperação, apenas a mais severa deve ser aplicada.",
+        "bonuses": {}
+      },
+      {
+        "key": "9H:5",
+        "name": "Descoordenação",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 5
+        },
+        "minimum_level": 0,
+        "description": "Certas partes do corpo começam a operar de forma autônoma e não coordenada com o resto do organismo. Sempre que o(a) Infectado(a) obtiver AA em um teste, um deles se transformará em C, representando um espasmo, bloqueio ou conflito interno.",
+        "bonuses": {}
+      },
+      {
+        "key": "9H:6",
+        "name": "Aberração",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 6
+        },
+        "minimum_level": 0,
+        "description": "O corpo do(a) Infectado(a) se torna completamente irreconhecível, mudando completamente a aparência e a voz do(a) Infectado(a) para um aspecto de aberração retorcida e mal formada, podendo afetar até mesmo o número de membros, à escolha do(a) Assimilador(a).",
+        "bonuses": {}
+      }
+    ],
+    "page": 150
+  },
+  "10H": {
+    "name": "Assimilação Hipersensível",
+    "category": "H",
+    "rank": "10",
+    "mutations": [
+      {
+        "key": "10H:1",
+        "name": "Vulnerabilidade a Dor",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "O sistema nervoso do(a) Infectado(a) se torna excesivamente responsivo a estímulos externos. Sempre que sofrer dano físico, mesmo que mínimo, o(a) Infectado(a) sofre também uma penalidade de A no próximo teste que incluir Potência, Reação ou Resolução.",
+        "bonuses": {}
+      },
+      {
+        "key": "10H:2",
+        "name": "Vulnerabilidade Emocional",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 2
+        },
+        "minimum_level": 0,
+        "description": "Asensibilidadeseexpandeparaocampoemocional. Sempre que o(a) Infectado(a) receber uma crítica, provocação ou escárnio (mesmo que narrativamente leve), sofre uma penalidade de B em todos os testes pelo restante da cena.",
+        "bonuses": {}
+      },
+      {
+        "key": "10H:3",
+        "name": "Dor Degradante",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 3
+        },
+        "minimum_level": 0,
+        "description": "O limiar de dor do(a) Infectado(a) se reduz drasticamente. Toda vez que sofrer dano físico por ataque corpo a corpo ou queda, perde um d.",
+        "bonuses": {}
+      },
+      {
+        "key": "10H:4",
+        "name": "Sensibilidade Radical",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 4
+        },
+        "minimum_level": 0,
+        "description": "Estímulos ambientais se tornam insuportáveis. Em cenas com barulho intenso, temperatura extrema ou iluminação incômoda, o(a) Infectado(a) sofre uma penalidade de AA em todos os testes com Conhecimentos ou Expressão.",
+        "bonuses": {}
+      },
+      {
+        "key": "10H:5",
+        "name": "Recuperação Sensível",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 5
+        },
+        "minimum_level": 0,
+        "description": "A hipersensibilidade nervosa impede o descanso reparador. Recuperações perdem 50% de eficácia caso o repouso não aconteça em ambiente controlado (ruídos reduzidos, luz baixa e temperatura amena). Essa limitação se acumula com outras penalidades de Recuperação.",
+        "bonuses": {}
+      },
+      {
+        "key": "10H:6",
+        "name": "Sensibilidade Extrema",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 6
+        },
+        "minimum_level": 0,
+        "description": "O sistema nervoso entra em colapso ao ser exposto a múltiplos estímulos simultâneos. Sempre que houver três ou mais fontes de estímulo (danos, ruídos, cheiros, calor...), o(a) Infectado(a) perde imediatamente um s e um d e não pode manter mais do que um dado em qualquer teste feito até o fim da cena.",
+        "bonuses": {}
+      }
+    ],
+    "page": 150
+  },
+  "JH": {
+    "name": "Assimilação Mioclônica",
+    "category": "H",
+    "rank": "J",
+    "mutations": [
+      {
+        "key": "JH:1",
+        "name": "Espasmos Involuntários",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "Ocorpodo(a)Infectado(a)respondecommovimentos bruscos a estímulos banais. Sempre que o(a) jogador(a) obtiver qualquer C em uma rolagem, o(a) Assimilador(a) pode narrar um pequeno espasmo ou reação involuntária, como um susto, chute leve ou se virar bruscamente.",
+        "bonuses": {}
+      },
+      {
+        "key": "JH:2",
+        "name": "Aflição Grave",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 2
+        },
+        "minimum_level": 0,
+        "description": "Os impulsos se intensificam em situações de tensão. Sempre que o(a) Infectado(a) estiver em uma Cena de Conflito, sofre uma penalidade de A em qualquer. Ação que requeira controle corporal — incluindo recarga de armas, furtividade ou evitar armadilhas.",
+        "bonuses": {}
+      },
+      {
+        "key": "JH:3",
+        "name": "Movimentos Involuntários",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 3
+        },
+        "minimum_level": 0,
+        "description": "A Assimilação gera impulsos sem relação com o ambiente. Ao entrar em uma nova cena, o(a) Assimilador(a) deve escolher aleatoriamente um dos membros do corpo (braço, perna, pescoço etc.), que será afetado por movimentos involuntários. Durante essa cena, o(a) Infectado(a) sofre penalidade de C em qualquer ação que dependa daquele membro.",
+        "bonuses": {}
+      },
+      {
+        "key": "JH:4",
+        "name": "Barulhos Involuntários",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 4
+        },
+        "minimum_level": 0,
+        "description": "O corpo passa a responder a não-estímulos. Em qualquer situação de calma ou silêncio absoluto, o(a) Infectado(a) é compelido a emitir sons involuntários (como estalar a língua, ranger os dentes, bater os dedos ou emitir ruídos com a garganta), o que anula automaticamente qualquer tentativa de surpresa, camuflagem ou emboscada.",
+        "bonuses": {}
+      },
+      {
+        "key": "JH:5",
+        "name": "Agitação Constante",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 5
+        },
+        "minimum_level": 0,
+        "description": "A Assimilação interfere na rotina motora. O(a) Infectado(a) não consegue permanecer imóvel por mais de um minuto, mesmo que queira. Sempre que for necessário repousar ou aguardar em posição, ele perde um d por minuto.",
+        "bonuses": {}
+      },
+      {
+        "key": "JH:6",
+        "name": "Debilidade Extrema",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 6
+        },
+        "minimum_level": 0,
+        "description": "A compulsão se torna debilitante. Em qualquer teste físico, o(a) Infectado(a) sofre penalidade de A, além de C adicional. Além disso, deve descartar imediatamente a face de dado com maior número de A após cada rolagem.",
+        "bonuses": {}
+      }
+    ],
+    "page": 151
+  },
+  "QH": {
+    "name": "Assimilação Disfásica",
+    "category": "H",
+    "rank": "Q",
+    "mutations": [
+      {
+        "key": "QH:1",
+        "name": "Desvio de Fala",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "O(a) Infectado(a) passa a sofrer lapsos de linguagem em momentos de tensão. Sempre que rolar qualquer C em uma ação que envolva comunicação verbal, o(a) Assimilador(a) pode narrar um erro de fala — troca de palavras, gagueira ou silêncio repentino — que compromete a ação ou exige retratação.",
+        "bonuses": {}
+      },
+      {
+        "key": "QH:2",
+        "name": "Fala Debilitada",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 2
+        },
+        "minimum_level": 0,
+        "description": "A Assimilação desorganiza o acesso à linguagememsituaçõessociais.Semprequeo(a)Infectado(a) realizar testes que incluam Expressão ou Influência em diálogo com personagens do(a) Assimilador(a), sofre uma penalidade de A se tentar formular frases complexas ou expor argumentos longos.",
+        "bonuses": {}
+      },
+      {
+        "key": "QH:3",
+        "name": "Memória Debilitada",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 3
+        },
+        "minimum_level": 0,
+        "description": "O distúrbio afeta a memória verbal. O(a) Infectado(a) não consegue repetir corretamente instruções ourelatoscommaisdeumafrase.Semprequetentar transmitir informação recebida ou repassar mensagens, o conteúdo é truncado, invertido ou alterado. O(a) Assimilador(a) decide como a informação chega ao destino.",
+        "bonuses": {}
+      },
+      {
+        "key": "QH:4",
+        "name": "Fala Simplificada",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 4
+        },
+        "minimum_level": 0,
+        "description": "A Assimilação afeta a articulação vocal. O(a) Infectado(a) não consegue pronunciar corretamente palavras que envolvam nomes próprios, números ou conceitos técnicos. Em testes envolvendo Engenharia, Medicina ou qualquer Conhecimento, sofre penalidade de AA se a comunicação verbal estiver envolvida.",
+        "bonuses": {}
+      },
+      {
+        "key": "QH:5",
+        "name": "Letra Ilegível",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 5
+        },
+        "minimum_level": 0,
+        "description": "O distúrbio se alastra para a linguagem escrita. Toda vez que o(a) Infectado(a) tentar se comunicar por escrito, símbolos se confundem, letras se embaralham, e a mensagem não é compreendida — exceto se for entregue pessoalmente junto a um teste de Influência ou Expressão com, no mínimo, AA.",
+        "bonuses": {}
+      },
+      {
+        "key": "QH:6",
+        "name": "Fala Incompreensível",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 6
+        },
+        "minimum_level": 0,
+        "description": "O colapso da linguagem é completo. O(a) Infectado(a) perde a capacidade de produzir fala compreensível durante as cenas de Conflito ou mesmo em situação de narrativa fluida que envolvam grande tensão. Se limita a emitir sons desconexos, sílabas soltas ou palavrastrocadas.Todasasaçõesquedependam de comunicação verbal devem ser substituídas por mímica, desenhos ousofrerpenalidadedeCCadicionais. A fala normal retorna apenas fora de cena ou com ajuda externa, como outro(a) Infectado(a)deintérpreteatravésdeumteste bem-sucedido de Influência.",
+        "bonuses": {}
+      }
+    ],
+    "page": 152
+  },
+  "KH": {
+    "name": "Assimilação Terminal",
+    "category": "H",
+    "rank": "K",
+    "mutations": [
+      {
+        "key": "KH:1",
+        "name": "Pressão Estendida",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "O corpo do(a) Infectado(a) começa a exibir falhas de funcionamento. Sempre que sofrer uma penalidade por C, essa penalidade persiste por uma cena adicional, mesmo que a causa original tenha desaparecido.",
+        "bonuses": {}
+      },
+      {
+        "key": "KH:2",
+        "name": "Recuperação Sofrida",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 2
+        },
+        "minimum_level": 0,
+        "description": "Arecuperaçãodoorganismosetornaineficaz.Sempre que Regenerar qualquer quantidade de Saúde, o(a) Infectado(a) sofre 1 ponto de dano direto antes da Recuperação.",
+        "bonuses": {}
+      },
+      {
+        "key": "KH:3",
+        "name": "Pressão por Fracasso",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 3
+        },
+        "minimum_level": 0,
+        "description": "A Assimilação desregula respostas motoras e cognitivas. Sempre que o(a) Infectado(a) falhar em um teste (não mantiver qualquer A), sofre penalidade de C no próximo teste — acumula se persistir falhando.",
+        "bonuses": {}
+      },
+      {
+        "key": "KH:4",
+        "name": "Aptidões Arruinadas",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 4
+        },
+        "minimum_level": 0,
+        "description": "Aptidões começam a se desintegrar. No início de cada cena, o(a) Assimilador(a) escolhe aleatoriamente uma Aptidão do(a) Infectado(a) (Instinto, Conhecimento ou Prática). Todas as rolagens envolvendo essa Aptidão são tratadas como se não tivesse nenhum nível até o final da cena.",
+        "bonuses": {}
+      },
+      {
+        "key": "KH:5",
+        "name": "Determinação Hesitante",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 5
+        },
+        "minimum_level": 0,
+        "description": "O corpo perde consistência nas respostas. Sempre que o(a) Infectado(a) usar um d para manter dados adicionais, ele deve descartar automaticamente A ou B do resultado, escolhido pelo(a) Assimilador(a).",
+        "bonuses": {}
+      },
+      {
+        "key": "KH:6",
+        "name": "Inaptidão Extrema",
+        "cost": {
+          "A": 0,
+          "B": 0,
+          "C": 6
+        },
+        "minimum_level": 0,
+        "description": "O colapso corporal é inevitável. Todos os testes do(a) Infectado(a) sofrem penalidade de CC e ele perde permanentemente um ponto de uma Aptidão base (à escolha do(a) Assimilador(a)). Esta perda permanece até que esta mutação seja anulada. Uma Aptidão pode ser reduzida a 0 desta forma, impossibilitando qualquer teste associado a ela.",
+        "bonuses": {}
+      }
+    ],
+    "page": 152
+  },
+  "AI": {
+    "name": "Assimilação do Bosque",
+    "category": "I",
+    "rank": "A",
+    "mutations": [
+      {
+        "key": "AI:1",
+        "name": "Embaúba",
+        "cost": {
+          "A": 1,
+          "B": 1,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "A cada hora imóvel com os pés ou mãos em contato direto com vegetação viva ou solo úmido, entra em estado de simbiose e Regenera um s. Dobra todo dano sofrido nesse período. Sofrer dano interrompe o efeito.",
+        "bonuses": {}
+      },
+      {
+        "key": "AI:2",
+        "name": "Eucalyptus",
+        "cost": {
+          "A": 1,
+          "B": 0,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "Se for reduzido aos S 1 ou 2, o(a) Infectado(a) pode optar por permanecer imóvel por 6 horas em contato com solo fértil para habilitar sua Recuperação como se estivesse no S 3. Se for interrompido durante o processo, qualquer teste de Medicina para viabilizar a Recuperação receberá C adicional no resultado.",
+        "bonuses": {}
+      },
+      {
+        "key": "AI:3",
+        "name": "Araucária",
+        "cost": {
+          "A": 0,
+          "B": 1,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "Se passar mais de 24 horas sem contato direto com vegetação viva ou solo fértil, o(a) Infectado(a) sofre uma penalidade de A em todo teste que inclua Sobrevivência até restabelecer esse contato por pelo menos 1 hora.",
+        "bonuses": {}
+      }
+    ],
+    "page": 154
+  },
+  "2I": {
+    "name": "Assimilação da Campina",
+    "category": "I",
+    "rank": "2",
+    "mutations": [
+      {
+        "key": "2I:1",
+        "name": "Alecrim",
+        "cost": {
+          "A": 1,
+          "B": 1,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Durante o dia, enquanto estiver exposto à luz solar direta por pelo menos 1 hora, pode gastar um d para dispensar a necessidade de alimentação e água por 24 horas. Esse efeito não se acumula e é anulado por ambientes sem luz natural (interiores, subsolo ou neblina densa).",
+        "bonuses": {}
+      },
+      {
+        "key": "2I:2",
+        "name": "Cágado",
+        "cost": {
+          "A": 1,
+          "B": 0,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "A epiderme do(a) Infectado(a) se torna parcialmente transparente para otimizar a absorção solar. Enquanto exposto ao sol, Recupera um s por cena automaticamente.Contudo,sofreum1deataques baseados em calor ou luz intensa (como fogo, laser ou clarões bioluminescentes).",
+        "bonuses": {}
+      },
+      {
+        "key": "2I:3",
+        "name": "Maria-da-campina",
+        "cost": {
+          "A": 0,
+          "B": 1,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "A pele fotossintética do(a) Infectado(a) não tolera bem a ausência de luz natural. A cada dia passado sem exposição direta ao sol (ou fonte equivalente), sofre uma penalidade de A em testes de Resolução até que a exposição seja restabelecida por ao menos 1 hora.",
+        "bonuses": {}
+      }
+    ],
+    "page": 154
+  },
+  "3I": {
+    "name": "Assimilação do Cerrado",
+    "category": "I",
+    "rank": "3",
+    "mutations": [
+      {
+        "key": "3I:1",
+        "name": "Tatu-canastra",
+        "cost": {
+          "A": 1,
+          "B": 1,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Enquanto estiver sob sol forte ou clima seco, você recebe um ponto de dano a menos de ataques físicos. Esse bônus se perde se estiver em clima úmido, submerso ou sob chuva intensa.",
+        "bonuses": {}
+      },
+      {
+        "key": "3I:2",
+        "name": "Mandacaru",
+        "cost": {
+          "A": 1,
+          "B": 0,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "Sempre que sofrer dois ou mais pontos de dano em um mesmo ataque, a camada externa de sua carapaça se fragmenta em estilhaços, ferindo quem estiver em alcance corpo a corpo. O atacante sofre um ponto de dano direto, mas você também sofre uma penalidade de A em testes de Reação até a carapaça regenerar (o que só ocorre após o fim da cena).",
+        "bonuses": {}
+      },
+      {
+        "key": "3I:3",
+        "name": "Lobo-guará",
+        "cost": {
+          "A": 0,
+          "B": 1,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "Sua anatomia reage mal à umidade. Sempre que entrar em contato prolongado com água (chuva intensa, submersão, clima encharcado), sofre uma penalidade de A em testes que incluam Potência ou Furtividade até se secar completamente.",
+        "bonuses": {}
+      }
+    ],
+    "page": 157
+  },
+  "4I": {
+    "name": "Assimilação da Colina",
+    "category": "I",
+    "rank": "4",
+    "mutations": [
+      {
+        "key": "4I:1",
+        "name": "Caxinguelê",
+        "cost": {
+          "A": 1,
+          "B": 1,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Ignora penalidades por terreno inclinado, escorregadio ou irregular durante deslocamentos e escaladas. Sempre que investir A em Fuga, adicione A. Além disso, não pode ser derrubado ou desequilibrado por meios físicos, a menos que o ataque cause dano.",
+        "bonuses": {}
+      },
+      {
+        "key": "4I:2",
+        "name": "Porco-do-mato",
+        "cost": {
+          "A": 1,
+          "B": 0,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "RecebeAadicionalemtestesqueincluamAtletismo ao correr, saltar ou escalar, mas sofre a penalidade de C adicional em testes que incluam Furtividade devido à rigidez dos movimentos.",
+        "bonuses": {}
+      },
+      {
+        "key": "4I:3",
+        "name": "Jabuti-piranga",
+        "cost": {
+          "A": 0,
+          "B": 1,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "Em ambientes planos ou excessivamente nivelados (ambientes urbanos, corredores, pisos industriais), sofre menos A em testes que incluam Reação até deixar o local ou se adaptar por uma cena inteira.",
+        "bonuses": {}
+      }
+    ],
+    "page": 157
+  },
+  "5I": {
+    "name": "Assimilação Desértica",
+    "category": "I",
+    "rank": "5",
+    "mutations": [
+      {
+        "key": "5I:1",
+        "name": "Suculenta",
+        "cost": {
+          "A": 1,
+          "B": 1,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Pode permanecer até 5 dias sem consumir água sem sofrer penalidades.",
+        "bonuses": {}
+      },
+      {
+        "key": "5I:2",
+        "name": "Diabo-espinhoso",
+        "cost": {
+          "A": 1,
+          "B": 0,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "O corpo libera secreções que irritam olhos e mucosas. Agressores corpo a corpo sofrem 1 de dano ou A adicional em neutralização da Ameaça. Toda C mantida pelo resto da cena causa 1 de dano a um aliado próximo.",
+        "bonuses": {}
+      },
+      {
+        "key": "5I:3",
+        "name": "Esquilo Terrestre",
+        "cost": {
+          "A": 0,
+          "B": 1,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "Passa a cavar buracos para dormir em segurança, perde um d se não dormir em uma toca.",
+        "bonuses": {}
+      }
+    ],
+    "page": 157
+  },
+  "6I": {
+    "name": "Assimilação Florestal",
+    "category": "I",
+    "rank": "6",
+    "mutations": [
+      {
+        "key": "6I:1",
+        "name": "Morcego-narigudo",
+        "cost": {
+          "A": 1,
+          "B": 1,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Passa a ignorar penalidades por baixa luminosidade natural, incluindo crepúsculo, sombra densa ou penumbra. Esse efeito não se aplica à escuridão total nem à ausência de luz artificial.",
+        "bonuses": {}
+      },
+      {
+        "key": "6I:2",
+        "name": "Sucuri",
+        "cost": {
+          "A": 1,
+          "B": 0,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "Os sons são absorvidos pela pele. Recebe B adicional em testes que incluem Furtividade ao se mover em vegetação densa, mas sofre C em testes que incluem Expressão, pois a vocalização do(a) Infectado(a) se torna abafada e pouco audível.",
+        "bonuses": {}
+      },
+      {
+        "key": "6I:3",
+        "name": "Rato-do-mato",
+        "cost": {
+          "A": 0,
+          "B": 1,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "Ao sair abruptamente de ambiente sombreado para um muito iluminado, sofre uma penalidade de A em testes que incluem Percepção por 1 cena, devido à saturação do nervo óptico.",
+        "bonuses": {}
+      }
+    ],
+    "page": 158
+  },
+  "7I": {
+    "name": "Assimilação do Manguezal",
+    "category": "I",
+    "rank": "7",
+    "mutations": [
+      {
+        "key": "7I:1",
+        "name": "Mangue-vermelho",
+        "cost": {
+          "A": 1,
+          "B": 1,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Pode consumir água salobra ou salina sem qualquer prejuízo.",
+        "bonuses": {}
+      },
+      {
+        "key": "7I:2",
+        "name": "Caramujo-do-mangue",
+        "cost": {
+          "A": 1,
+          "B": 0,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "Consegue respirar parcialmente pela pele em ambientesalagadiços,permanecendosubmersoporaté 10 minutos. No entanto, a pele do(a) Infectado(a) torna-se vulnerável, sofrendo um ponto de dano adicional contra ataques físicos.",
+        "bonuses": {}
+      },
+      {
+        "key": "7I:3",
+        "name": "Sururu",
+        "cost": {
+          "A": 0,
+          "B": 1,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "Ao passar mais de 6 horas em ambientes secos (ambiente urbano, cerrado, alta montanha), a pele começa a rachar. Sofre uma penalidade de A em testes que incluam Reação até ser reidratado por imersão ou umidade ambiental.",
+        "bonuses": {}
+      }
+    ],
+    "page": 158
+  },
+  "8I": {
+    "name": "Assimilação Marinha",
+    "category": "I",
+    "rank": "8",
+    "mutations": [
+      {
+        "key": "8I:1",
+        "name": "Toninha",
+        "cost": {
+          "A": 1,
+          "B": 1,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Você se move duas vezes mais rápido na água do que um humano comum, e não precisa testar Atletismo para nadar, exceto em tempestades ou redemoinhos. Dobre todos os A investidos em Fuga nadando.",
+        "bonuses": {}
+      },
+      {
+        "key": "8I:2",
+        "name": "Biguá",
+        "cost": {
+          "A": 1,
+          "B": 0,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "Tem A adicional em testes que incluem Atletismo na água ou areia fofa, e adiciona C em testes que incluem Manufaturas, pois a motricidade fina dos dedos foi comprometida.",
+        "bonuses": {}
+      },
+      {
+        "key": "8I:3",
+        "name": "Tartaruga-aruanã",
+        "cost": {
+          "A": 0,
+          "B": 1,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "Sempre que estiver correndo ou saltando em pisos rígidos (metal, concreto, pedra), sofre C em testes que incluem Potência, devido ao formato instável das extremidades.",
+        "bonuses": {}
+      }
+    ],
+    "page": 158
+  },
+  "9I": {
+    "name": "Assimilação da Montanha",
+    "category": "I",
+    "rank": "9",
+    "mutations": [
+      {
+        "key": "9I:1",
+        "name": "Urubu-Rei",
+        "cost": {
+          "A": 1,
+          "B": 1,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Não sofre qualquer penalidade por altitudes elevadas ou ar rarefeito, mesmo acima de 3000m. Pode manter esforço físico moderado por mais tempo sem fadiga.",
+        "bonuses": {}
+      },
+      {
+        "key": "9I:2",
+        "name": "Calango-bandeira",
+        "cost": {
+          "A": 1,
+          "B": 0,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "Pode prender a respiração por até 10 minutos mesmo em movimento, mas em climas quentes e secos perde B em testes de Influência ou Expressão, devido à rouquidão.",
+        "bonuses": {}
+      },
+      {
+        "key": "9I:3",
+        "name": "Tucanuçu",
+        "cost": {
+          "A": 0,
+          "B": 1,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "Ao passar mais de 1 hora em ambientes abafados ou com alta umidade, tem a Sagacidade reduzida em um (mínimo 0), como se estivesse em constante mal-estar leve.",
+        "bonuses": {}
+      }
+    ],
+    "page": 161
+  },
+  "10I": {
+    "name": "Assimilação do Pântano",
+    "category": "I",
+    "rank": "10",
+    "mutations": [
+      {
+        "key": "10I:1",
+        "name": "Guaiamu",
+        "cost": {
+          "A": 1,
+          "B": 1,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Ignora penalidades de movimento em terrenos encharcados ou instáveis. Pode atravessar até 2 metros de profundidade de água ou lama sem necessidade de teste.",
+        "bonuses": {}
+      },
+      {
+        "key": "10I:2",
+        "name": "Garça-azul",
+        "cost": {
+          "A": 1,
+          "B": 0,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "Possui A adicional em testes que incluem Furtividade ao caminhar sobre lama ou folhas alagadas, pois seus passos não fazem barulho. Contudo, sofre C adicional em testes que incluam Reação em ambientes fechados, onde o alongamento das pernas prejudica o equilíbrio.",
+        "bonuses": {}
+      },
+      {
+        "key": "10I:3",
+        "name": "Sapo-cururu",
+        "cost": {
+          "A": 0,
+          "B": 1,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "Se for derrubado ou sofrer queda, deve fazer um teste de Potência ou irá sofrer um ponto de dano adicional de todos os ataques até o fim da cena, por instabilidade nas articulações.",
+        "bonuses": {}
+      }
+    ],
+    "page": 161
+  },
+  "JI": {
+    "name": "Assimilação da Caatinga",
+    "category": "I",
+    "rank": "J",
+    "mutations": [
+      {
+        "key": "JI:1",
+        "name": "Rola-bosta",
+        "cost": {
+          "A": 1,
+          "B": 1,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Reduz em um ponto todo dano cortante ou perfurante sofrido por fontes naturais (espinhos, facas, garras). Esse efeito não se aplica a armas de fogo ou ataques energéticos.",
+        "bonuses": {}
+      },
+      {
+        "key": "JI:2",
+        "name": "Asa-branca",
+        "cost": {
+          "A": 1,
+          "B": 0,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "A pele do(a) Infectado(a) o protege contra insolação e exposição solar extrema por até 2 cenas, mesmo sem abrigo ou água. Tem Influência reduzida em um (mínimo 0), devido à aparência enrijecida e aspecto vítreo.",
+        "bonuses": {}
+      },
+      {
+        "key": "JI:3",
+        "name": "Teiú",
+        "cost": {
+          "A": 0,
+          "B": 1,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "Em ambientes úmidos ou com pouca circulação de ar, acumula calor corporal, sofrendo uma penalidade de A em testes que incluem Reação após 2 horas.",
+        "bonuses": {}
+      }
+    ],
+    "page": 161
+  },
+  "QI": {
+    "name": "Assimilação Subterrânea",
+    "category": "I",
+    "rank": "Q",
+    "mutations": [
+      {
+        "key": "QI:1",
+        "name": "Tatu-canastra",
+        "cost": {
+          "A": 1,
+          "B": 1,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Detecta movimentos ou presenças num raio de 10 metros se estiver tocando o chão com as mãos ou pés descalços, mesmo na escuridão. Não identifica outrosdetalhes,somenteaintensidadeeadistância.",
+        "bonuses": {}
+      },
+      {
+        "key": "QI:2",
+        "name": "Coruja-buraqueira",
+        "cost": {
+          "A": 1,
+          "B": 0,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "Recebe A adicional em testes que incluem Percepção para identificar sons abafados ou ecos subterrâneos, mas sofre C adicional em testes que incluem Reação relacionados a ruídos altos repentinos (tiros, explosões), por conta do sistema auditivo hipersensível.",
+        "bonuses": {}
+      },
+      {
+        "key": "QI:3",
+        "name": "Morcego-de-cauda-livre",
+        "cost": {
+          "A": 0,
+          "B": 1,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "Ambientes com múltiplos sons sobrepostos (máquinas, motores, grandes multidões) te sobrecarregam. Tem a Sagacidade reduzida em um (mínimo 0) nesses locais até que se isole.",
+        "bonuses": {}
+      }
+    ],
+    "page": 162
+  },
+  "KI": {
+    "name": "Assimilação da Tundra",
+    "category": "I",
+    "rank": "K",
+    "mutations": [
+      {
+        "key": "KI:1",
+        "name": "Líquen-de-mapa",
+        "cost": {
+          "A": 1,
+          "B": 1,
+          "C": 0
+        },
+        "minimum_level": 0,
+        "description": "Não sofre penalidades por frio intenso ou neve, mesmo abaixo de –20°C. Pode dormir ao relento sem risco de congelamento ou exaustão térmica.",
+        "bonuses": {}
+      },
+      {
+        "key": "KI:2",
+        "name": "Marmota-alpina",
+        "cost": {
+          "A": 1,
+          "B": 0,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "Pode entrar voluntariamente em estado de torpor por até 12 horas, reduzindo consumo de oxigênio e estabilizando ferimentos (não morre por sangramento nesse estado). Contudo, ao sair do torpor, a Potência é reduzida em um (mínimo 0) até o próximo descanso.",
+        "bonuses": {}
+      },
+      {
+        "key": "KI:3",
+        "name": "Husky siberiano",
+        "cost": {
+          "A": 0,
+          "B": 1,
+          "C": 1
+        },
+        "minimum_level": 0,
+        "description": "Os pelos de todo o corpo crescem muito formando uma proteção contra o frio. Em ambientes quentes sofre C adicional em testes que incluam Atletismo.",
+        "bonuses": {}
+      }
+    ],
+    "page": 162
+  }
+}

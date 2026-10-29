@@ -1,0 +1,18 @@
+<section id="mutations">
+  <h2>Mutações adquiridas</h2>
+  <% mutations = @historical ? @character_sheet.presentation.fetch("mutations", []) : @character_sheet.acquired_mutations.active.order(:id) %>
+  <% mutations.each do |mutation| %>
+    <h3><%= mutation["card_name"] %> — <%= mutation["name"] %></h3>
+    <p><%= mutation["description"] %></p>
+    <% if mutation["bonuses"].present? %><p>Aumentos aplicados: <%= mutation["bonuses"].map { |key, value| key == "health_per_level" ? "Saúde por nível +#{value}" : "#{Characteristic::ATTRIBUTE_LABELS.fetch(key)} +#{value}" }.join(", ") %>.</p><% end %>
+  <% end %>
+  <% if mutations.empty? %><p>Nenhuma mutação registrada.</p><% end %>
+  <% events = @historical ? @character_sheet.presentation.fetch("assimilation_events", []) : @character_sheet.assimilation_events.order(:id) %>
+  <% events.each do |event| %>
+    <p>Evento #<%= event["id"] %>: <%= AssimilationEvent::STATES.fetch(event["status"]) %>, nível <%= event["level"] %>. Símbolos: <%= event["symbols"].map { |key, value| "#{key}: #{value}" }.join(", ") %>; gastos: <%= event["spent"].map { |key, value| "#{key}: #{value}" }.join(", ") %>.</p>
+    <p>Resultado original: <%= event["raw_symbols"].to_h.map { |key, value| "#{key}: #{value}" }.join(", ") %>. Modificadores: <%= event["roll_modifiers"].to_h.map { |key, value| "#{key}: #{value}" }.join(", ") %>. <%= event["roll_justification"] %></p>
+    <% event["cards"].each do |category, cards| %><p><%= AssimilationCatalog::CATEGORIES.fetch(category) %>: <%= cards.join(", ") %>.</p><% end %>
+  <% end %>
+  <p>Pressão acumulada: <%= @character_sheet.assimilation_pressure %>.</p>
+  <% if @character_sheet.assimilation_pressure >= 10 %><p role="alert">Perda de controle pela Assimilação: consequência a ser conduzida pelo mestre na mesa.</p><% end %>
+</section>

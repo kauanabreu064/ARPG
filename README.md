@@ -236,7 +236,7 @@ os registros das operações de XP que já ocorreram.
 
 Durante a campanha, o jogador abre a loja pelo indicador de XP na própria ficha.
 Conhecimentos e Práticas evoluem um nível por compra, até 5, ao custo de duas
-vezes o nível desejado. Instintos aguardam a integração com Assimilação.
+vezes o nível desejado. Instintos continuam fora da loja de XP; sua evolução por XP requer um fluxo próprio.
 Para Características, o jogador solicita autorização, o mestre aprova ou rejeita
 e o jogador confirma a compra. Aprovar não gasta XP. Estágio Avançado permanece
 exclusivo da criação; requisitos e saldo são conferidos novamente na compra.
@@ -294,3 +294,45 @@ e estado posterior no histórico coletivo. Formulários desatualizados são reje
 O acampamento continua consultável depois do encerramento e não é revertido ao
 restaurar uma ficha individual. Consumo, produção, crises, excedentes, desgaste
 e efeitos continuam resolvidos na mesa. A base não possui Saúde própria.
+
+## Assimilação assistida
+
+Abra “Eventos de Assimilação” pela campanha ou pela ficha. O mestre inicia um
+evento para um jogador com ficha concluída em campanha em andamento:
+
+- Avanço: exige Determinação atual zero; aumenta Assimilação em um nível, reduz
+  Determinação em um, preenche a nova reserva de Determinação e concede um ponto
+  de Assimilação. O uso de Determinação antes de concluir continua sujeito à regra
+  da mesa, exibida na tela; ajustes manuais de recursos permanecem disponíveis.
+- Inicial: usa o nível inicial registrado, sem repetir o avanço de Estágio Avançado.
+  Para fichas anteriores a este recurso, o primeiro evento registra o nível atual
+  como referência inicial, sem tentar inferir avanços que não foram registrados.
+
+O jogador rola fisicamente 1d10 + um d12 por nível do evento. Registra os símbolos
+originais, modificadores resolvidos na mesa e justificativa quando houver ajuste.
+O servidor valida o resultado original pela tabela dos dados e calcula os totais
+finais; Clareza de Propósito anula os C após aplicar os modificadores.
+
+No repouso, o jogador informa as cartas físicas: uma de Copas por A, uma de Ouros
+por B e uma de Espadas por C. Paus somente entre as cartas disponibilizadas pelo
+mestre ao iniciar o evento. Não há sorteio ou rolagem digital.
+
+O catálogo contém 52 cartas e 273 mutações, com custos em A/B/C e requisitos de
+nível. Compras não precisam de outra confirmação do mestre, não usam XP e não
+podem repetir mutações já adquiridas. Todos os símbolos devem ser gastos para
+concluir. Se as cartas não permitirem gastar o saldo, o mestre resolve na mesa.
+Oito aumentos permanentes de +1 em aptidões e o aumento de Saúde por nível de
+Vigoroso são aplicados automaticamente, inclusive acima do limite comum de 5;
+ativações, penalidades e efeitos condicionais permanecem descritos para o jogo.
+Aumento de capacidade de Saúde não cura dano atual automaticamente.
+
+Durante um evento, a Pressão considera os C do teste. Ao concluir, só ficam
+acumulados os C gastos em Inoportunas; C gastos em Singulares não permanecem.
+Ao atingir 10, aparece o alerta de perda permanente de controle, conduzida pelo
+mestre na mesa, sem bloqueio automático da ficha.
+
+Resultados/cartas podem ser corrigidos antes da primeira compra. Cancelar exige
+mestre e ausência de compras; o avanço só é revertido se os níveis ainda forem
+os mesmos do evento. Alterações posteriores dos recursos são preservadas dentro
+dos máximos restaurados. Histórico e restauração incluem eventos, saldos e
+mutações, sem duplicar aquisições, aumentos ou estornos de XP.

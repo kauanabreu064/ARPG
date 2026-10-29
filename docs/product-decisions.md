@@ -7,7 +7,7 @@ Direção definida pelo usuário em 29/10/2026:
 - O mestre seleciona jogadores e concede a quantidade de XP que decidir.
 - Também pode retirar XP para corrigir uma atribuição equivocada. Se o XP já foi gasto, é necessário desfazer investimentos antes de retirar; não criar saldo negativo nem desfazer compras automaticamente.
 - O jogador clica no indicador de XP na própria ficha para abrir uma loja de investimentos.
-- A loja oferece Conhecimentos, Práticas e Características. Instintos aguardam a integração com Assimilação.
+- A loja oferece Conhecimentos, Práticas e Características. Instintos continuam fora da loja de XP; sua evolução por XP requer um fluxo próprio.
 - “Transformar em pontos” significa gastar XP para melhorar Práticas; não representa uma moeda ou conversão adicional.
 - Custos, requisitos e saldo devem ser validados no servidor ao efetuar um investimento.
 - O jogador não pode conceder experiência a si mesmo.
@@ -96,3 +96,21 @@ Decisões recebidas e implementadas localmente em 29/10/2026:
 - Histórico coletivo registra autoria, data e estados completos antes/depois. Falha no histórico cancela a alteração; formulário desatualizado não sobrescreve alterações de outro participante.
 - Alterações somente em campanha em andamento; consulta permanece após encerramento. Restaurar ficha individual preserva o acampamento atual.
 - Construções, crises, tragédias, automações e fotos da mesa ficam para definições e entregas posteriores.
+
+## Assimilação assistida
+
+Decisões recebidas em 29/10/2026 e implementadas localmente:
+
+- Mestre inicia evento individual em campanha em andamento. Avanço aumenta Assimilação e reduz Determinação conforme a regra; exige Pontos de Determinação zerados. Novo nível de Determinação começa completo e concede o novo ponto de Assimilação (p. 59).
+- Evento inicial separado não repete o avanço de Estágio Avançado. Nível inicial é guardado ao concluir criação; fichas antigas usam o nível no primeiro evento, sem inferir progressão anterior não registrada.
+- Teste físico: 1d10 + um d12 por nível de Assimilação do evento (p. 124). Jogador registra resultado original, modificadores e justificativa; sistema calcula o total final. Sem justificativa, modificadores não são aceitos.
+- Clareza de Propósito antes do fim da cena anula C do resultado. Cartas são registradas após o sorteio físico, com quantidades por A/B/C; Singulares são disponibilizadas pelo mestre.
+- Jogador registra e compra sem confirmação adicional do mestre. Orçamento A/B/C separado de XP; custos e requisitos são validados no servidor, em transação.
+- Não permitir repetição de mutações. Se cartas repetidas impedirem gastar todos os pontos, mestre resolve fisicamente; não criar compra ou conversão automática para contornar isso.
+- Aplicar aumentos numéricos permanentes previstos: oito +1 em aptidões e o +1 de Saúde por nível de Vigoroso. Permitir ultrapassar o limite comum por mutação. Demais efeitos, ativações e penalidades permanecem descritos para resolução manual.
+- Pressão: contar todos os C do teste durante o evento; depois de concluir, acumular somente C gastos em Inoportunas. C gastos em Singulares não permanecem acumulados.
+- Pressão 10 exibe alerta; mestre conduz a perda de controle, sem bloquear automaticamente o jogador.
+- Mestre pode cancelar antes de qualquer compra. Desfazer avanço somente se os níveis ainda corresponderem ao evento. Recursos que não mudaram voltam ao estado anterior; ajustes posteriores são preservados dentro dos máximos restaurados.
+- Resultados/cartas podem ser corrigidos antes da primeira compra; depois disso usar restauração aprovada. Reenvios não duplicam evento ou aquisição.
+- Histórico preserva eventos, orçamento, cartas, modificadores, mutações e aumentos. Restaurar reconcilia esses registros e os benefícios, incluindo versões antigas sem Assimilação.
+- Investimentos de XP permanecem separados dos aumentos de mutação; uma mutação posterior não impede estornar o último nível de XP, respeitados os requisitos restantes.

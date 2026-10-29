@@ -1,5 +1,7 @@
 module CharacterSheetRestorationRequestsHelper
   LABELS = {
+    "health_per_level" => "Saúde por nível", "mutation_bonuses" => "Aumentos de mutações", "assimilation_pressure" => "Pressão acumulada",
+    "initial_assimilation_level" => "Nível inicial de Assimilação",
     "inventory_items" => "Inventário",
     "name" => "Nome", "age" => "Idade", "generation" => "Geração", "occupation" => "Ocupação",
     "significant_event" => "Evento significativo", "health_points" => "Saúde atual",
@@ -35,7 +37,7 @@ module CharacterSheetRestorationRequestsHelper
     when "initial_artifact_key" then InitialArtifact::CATALOG.dig(value, "name") || value
     when "keen_sense" then Characteristic::SENSES[value] || value
     when "generation" then { "pre_collapse" => "Pré-Colapso", "collapse" => "Colapso", "post_collapse" => "Pós-Colapso" }[value] || value
-    when "initial_aptitude_upgrades", "campaign_aptitude_upgrades"
+    when "initial_aptitude_upgrades", "campaign_aptitude_upgrades", "mutation_bonuses"
       value.map { |key, count| "#{restoration_label(key)}: +#{count}" }.join(", ")
     when "inventory_items"
       value.map { |item| "#{item.fetch('quantity')} × #{item.fetch('name')} (#{InventoryCatalog::QUALITY.fetch(item.fetch('quality'))}) — #{item.fetch('notes')}" }.join("; ")

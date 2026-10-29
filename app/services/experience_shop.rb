@@ -33,7 +33,7 @@ class ExperienceShop
           raise Error, "O nível mudou. Confira os valores atualizados da loja antes de comprar."
         end
         raise Error, "O nível máximo é 5." if level >= 5
-        purchase.assign_attributes(item_name: Characteristic::ATTRIBUTE_LABELS.fetch(key), cost: 2 * (level + 1), from_level: level, to_level: level + 1)
+        purchase.assign_attributes(item_name: Characteristic::ATTRIBUTE_LABELS.fetch(key), cost: 2 * (level + 1), from_level: level, to_level: level + 1, campaign_step: sheet.campaign_upgrade_count(key) + 1)
         sheet.campaign_aptitude_upgrades = sheet.campaign_aptitude_upgrades.merge(key => sheet.campaign_upgrade_count(key) + 1)
       when "characteristic"
         request = sheet.shop_characteristic_requests.lock.find(values["characteristic_request_id"])
@@ -69,7 +69,7 @@ class ExperienceShop
       raise Error, "O saldo excederia a capacidade de armazenamento." if sheet.experience_points + purchase.cost > 2_147_483_647
       before = CharacterSheetSnapshot.capture(sheet)
       if purchase.kind == "aptitude"
-        unless sheet.aptitude_value(purchase.item_key) == purchase.to_level && sheet.campaign_upgrade_count(purchase.item_key).positive?
+        unless (purchase.campaign_step ? sheet.campaign_upgrade_count(purchase.item_key) == purchase.campaign_step : sheet.aptitude_value(purchase.item_key) - sheet.mutation_bonus(purchase.item_key) == purchase.to_level) && sheet.campaign_upgrade_count(purchase.item_key).positive?
           raise Error, "Desfaça primeiro os níveis posteriores deste atributo."
         end
         sheet.campaign_aptitude_upgrades = sheet.campaign_aptitude_upgrades.merge(purchase.item_key => sheet.campaign_upgrade_count(purchase.item_key) - 1)

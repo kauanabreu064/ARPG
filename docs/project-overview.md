@@ -152,7 +152,7 @@ A persistência separa a distribuição básica dos aumentos, em `initial_aptitu
 - O jogador não pode forjar essa aprovação pelo formulário.
 - Sem aprovação, a conclusão é bloqueada.
 - Ao concluir, aumenta Assimilação em 1 e reduz Determinação em 1, uma única vez.
-- A rolagem e a escolha das Assimilações adicionais continuam conduzidas manualmente pelo mestre.
+- Evento inicial registra as rolagens/cartas físicas e compras de mutações sem repetir o avanço já aplicado.
 
 Limitações:
 
@@ -261,7 +261,7 @@ Implementado como formulário separado, acessado por “Ajustar recursos atuais�
 - Permite reduzir ou recuperar até os máximos.
 - Exige inteiros não negativos e impede ultrapassar os limites da ficha.
 - Não permite alterar XP, atributos, níveis, equipamentos ou estado de criação por esse endpoint.
-- Não automatiza consequências narrativas, dano, recuperação ou evolução da Assimilação.
+- O ajuste de recursos não automatiza consequências narrativas, dano ou recuperação; eventos de Assimilação têm fluxo separado.
 
 A tela separada é provisória. A direção aprovada é ajustar diretamente na ficha com controles dinâmicos quando trabalharmos a interação e o visual.
 
@@ -279,7 +279,7 @@ A tela separada é provisória. A direção aprovada é ajustar diretamente na f
 
 ## 11. Validação e situação técnica
 
-Última suíte local funcional: **254 testes, 1478 verificações, sem falhas, erros ou skips**. RuboCop e Brakeman passaram na validação local dessa etapa. A execução adicional de `test:system` foi interrompida ao ficar na descoberta do navegador pelo Selenium Manager; não foi validada localmente nesta entrega.
+Última suíte local funcional: **272 testes, 2469 verificações, sem falhas, erros ou skips**. RuboCop e Brakeman passaram na validação local dessa etapa. A execução adicional de `test:system` foi interrompida ao ficar na descoberta do navegador pelo Selenium Manager; não foi validada localmente nesta entrega.
 
 O CI usa PostgreSQL e executa testes, lint e segurança. A existência de um job `system-test` aprovado não significa, por si só, cobertura completa de todos os fluxos em navegador. O projeto ainda precisa ampliar os testes E2E e os testes de concorrência.
 
@@ -307,7 +307,7 @@ Estas direções estão registradas também em `docs/product-decisions.md`.
 - “Transformar em pontos” significa gastar XP nessas melhorias, sem moeda adicional.
 - Saldo, custos, requisitos e compras devem ser validados no servidor.
 - O jogador não concede XP a si mesmo.
-- Implementado localmente: concessão e retirada em lote; loja na ficha; solicitação, aprovação e confirmação de Características; estorno somente de compras da campanha. Conhecimentos e Práticas custam 2 × nível desejado, até 5. Instintos aguardam Assimilação. Restaurações reconciliam compras sem crédito duplicado; o visual será refinado no bloco H.
+- Implementado localmente: concessão e retirada em lote; loja na ficha; solicitação, aprovação e confirmação de Características; estorno somente de compras da campanha. Conhecimentos e Práticas custam 2 × nível desejado, até 5. Instintos continuam fora da loja de XP; sua evolução por XP precisa de fluxo próprio. Restaurações reconciliam compras sem crédito duplicado; o visual será refinado no bloco H.
 - Não confundir a evolução durante as sessões com o orçamento inicial de 7 XP.
 
 ### Recursos dinâmicos
@@ -332,7 +332,7 @@ Sem prioridade ou ordem de execução definida neste documento:
 - Histórico da ficha com resumo da mudança (por exemplo, −5 de Saúde), consulta do estado completo anterior e solicitação de restauração dessa versão com aprovação do mestre.
 - Evolução de Instintos integrada às Assimilações.
 - Informações e ações do painel do mestre; não presumir acesso ou edição irrestritos.
-- Assimilações e sua evolução, incluindo resultados de Estágio Avançado.
+- Ampliação das automações de efeitos de mutações, hoje com ativações e penalidades resolvidas na mesa.
 - Inventário durante o jogo e artefatos personalizados.
 - Conclusão e arquivamento de campanhas.
 - Cadastro/entrada de contas e operação em produção.
@@ -375,3 +375,16 @@ Não há implementação adicional de produto prevista nesta entrega de document
 - Histórico coletivo com autor e estados antes/depois; alterações atômicas e proteção de formulários desatualizados.
 - Encerramento preserva consulta. Restauração individual não modifica o acampamento coletivo.
 - Fotos, construções e automações permanecem fora desta entrega.
+
+## Eventos de Assimilação — entrega local
+
+- Mestre inicia evento inicial ou avanço. Avanço exige Determinação zerada, ajusta níveis e reservas conforme o livro; inicial não repete Estágio Avançado.
+- Jogador registra resultado físico original, modificadores e justificativa. Validação dos dados originais e cálculo dos totais finais no servidor; Clareza de Propósito anula Pressões.
+- Cartas físicas por categoria, com Singulares autorizadas pelo mestre; sem sorteio digital.
+- Catálogo com 52 cartas e 273 mutações, custos por símbolo e requisitos de nível; compras sem confirmação adicional e separadas do XP.
+- Oito aumentos permanentes de aptidão e Vigoroso aplicados automaticamente; demais efeitos descritos para a mesa. Aumentar Saúde máxima não cura dano atual.
+- Sem repetir mutações; se não houver compras possíveis para gastar tudo, mestre resolve na mesa.
+- Pressão provisória inclui C dos eventos pendentes; ao concluir ficam somente C investidos em Inoportunas. Alerta ao atingir 10, sem bloqueio da ficha.
+- Cancelamento pelo mestre antes da primeira compra; reversão dos níveis exige correspondência com o evento. Recursos posteriores preservados dentro dos máximos restaurados.
+- Histórico completo de eventos, cartas, resultados, modificadores, gastos e mutações; restauração reconcilia o estado sem duplicar benefícios. Estorno de XP distingue aumentos da loja e aumentos de mutação.
+- Testes incluem permissões, reenvios, requisitos, gastos mistos, cancelamento, efeitos numéricos, pressão, falha no histórico e compatibilidade de versões antigas.

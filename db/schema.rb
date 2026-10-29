@@ -10,9 +10,53 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_29_230000) do
+ActiveRecord::Schema[8.1].define(version: 2026_10_30_001000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "acquired_mutations", force: :cascade do |t|
+    t.bigint "assimilation_event_id", null: false
+    t.jsonb "bonuses", default: {}, null: false
+    t.string "card_name", null: false
+    t.bigint "character_sheet_id", null: false
+    t.jsonb "cost", null: false
+    t.datetime "created_at", null: false
+    t.text "description", null: false
+    t.string "mutation_key", null: false
+    t.string "name", null: false
+    t.string "request_token", null: false
+    t.integer "status", default: 0, null: false
+    t.datetime "updated_at", null: false
+    t.index ["assimilation_event_id"], name: "index_acquired_mutations_on_assimilation_event_id"
+    t.index ["character_sheet_id", "mutation_key"], name: "one_active_mutation_per_sheet", unique: true, where: "(status = 0)"
+    t.index ["character_sheet_id", "request_token"], name: "idx_on_character_sheet_id_request_token_afefbcd656", unique: true
+    t.index ["character_sheet_id"], name: "index_acquired_mutations_on_character_sheet_id"
+  end
+
+  create_table "assimilation_events", force: :cascade do |t|
+    t.jsonb "after_levels", null: false
+    t.jsonb "allowed_singular_cards", default: [], null: false
+    t.jsonb "before_levels", null: false
+    t.jsonb "cards", default: {}, null: false
+    t.bigint "character_sheet_id", null: false
+    t.boolean "clarity_of_purpose", default: false, null: false
+    t.datetime "created_at", null: false
+    t.integer "kind", null: false
+    t.integer "level", null: false
+    t.jsonb "raw_symbols", default: {}, null: false
+    t.string "request_token", null: false
+    t.text "roll_justification", default: "", null: false
+    t.jsonb "roll_modifiers", default: {}, null: false
+    t.jsonb "spent", default: {"A" => 0, "B" => 0, "C" => 0}, null: false
+    t.bigint "started_by_id", null: false
+    t.integer "status", default: 0, null: false
+    t.jsonb "symbols", default: {}, null: false
+    t.datetime "updated_at", null: false
+    t.index ["character_sheet_id", "request_token"], name: "idx_on_character_sheet_id_request_token_7749606cfc", unique: true
+    t.index ["character_sheet_id"], name: "index_assimilation_events_on_character_sheet_id"
+    t.index ["character_sheet_id"], name: "one_initial_assimilation_per_sheet", unique: true, where: "((kind = 0) AND (status <> ALL (ARRAY[4, 5])))"
+    t.index ["started_by_id"], name: "index_assimilation_events_on_started_by_id"
+  end
 
   create_table "camp_history_entries", force: :cascade do |t|
     t.bigint "actor_id", null: false
@@ -139,6 +183,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_29_230000) do
     t.integer "age"
     t.integer "assimilation_level", default: 1, null: false
     t.integer "assimilation_points"
+    t.integer "assimilation_pressure", default: 0, null: false
     t.integer "athletics", default: 0, null: false
     t.integer "biology", default: 0, null: false
     t.jsonb "campaign_aptitude_upgrades", default: {}, null: false
@@ -159,12 +204,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_29_230000) do
     t.integer "influence", default: 1, null: false
     t.jsonb "initial_aptitude_upgrades", default: {}, null: false
     t.string "initial_artifact_key"
+    t.integer "initial_assimilation_level"
     t.string "initial_equipment_package"
     t.jsonb "initial_extra_equipment_keys", default: [], null: false
     t.jsonb "inventory_items"
     t.string "keen_sense"
     t.integer "manufacturing", default: 0, null: false
     t.integer "medicine", default: 0, null: false
+    t.jsonb "mutation_bonuses", default: {}, null: false
     t.string "name"
     t.text "occupation"
     t.integer "perception", default: 1, null: false
@@ -274,6 +321,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_29_230000) do
   end
 
   create_table "shop_purchases", force: :cascade do |t|
+    t.integer "campaign_step"
     t.bigint "character_sheet_id", null: false
     t.bigint "characteristic_request_id"
     t.integer "cost", null: false
@@ -301,6 +349,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_29_230000) do
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
+  add_foreign_key "acquired_mutations", "assimilation_events"
+  add_foreign_key "acquired_mutations", "character_sheets"
+  add_foreign_key "assimilation_events", "character_sheets"
+  add_foreign_key "assimilation_events", "users", column: "started_by_id"
   add_foreign_key "camp_history_entries", "camps"
   add_foreign_key "camp_history_entries", "users", column: "actor_id"
   add_foreign_key "camp_npc_requests", "camp_npcs"

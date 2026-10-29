@@ -88,7 +88,7 @@ Aceite: compra válida altera saldo e capacidade; compra inválida não altera n
 
 Aceite: o jogador consulta opções e investe sem editar XP diretamente; custo e saldo exibidos correspondem à regra do servidor.
 
-Característica: jogador solicita, mestre aprova, jogador confirma. Somente compras da loja durante a campanha admitem estorno, respeitando níveis posteriores e requisitos. Instintos aguardam Assimilação.
+Característica: jogador solicita, mestre aprova, jogador confirma. Somente compras da loja durante a campanha admitem estorno, respeitando níveis posteriores e requisitos. Instintos continuam fora da loja de XP; sua evolução por XP requer um fluxo próprio.
 
 ## Bloco C — Catálogo, posse e equipamentos personalizados [F3]
 
@@ -146,7 +146,7 @@ Aceite: informações persistem e respeitam permissões; não há consumo autom�
 
 ## Bloco E — Assimilação assistida [F1]
 
-### E1. Regras e evento iniciado pelo mestre
+### E1. Regras e evento iniciado pelo mestre — implementado localmente
 
 - Conferir no livro a quantidade de dados, resultados e pontos.
 - Definir os estados do evento e as ações de mestre/jogador.
@@ -154,7 +154,7 @@ Aceite: informações persistem e respeitam permissões; não há consumo autom�
 
 Aceite: evento aparece na ficha correta e informa os dados pela regra validada; jogador não inicia o evento como se fosse mestre.
 
-### E2. Registrar rolagens e carta física
+### E2. Registrar rolagens e carta física — implementado localmente
 
 - Campo para resultados das rolagens.
 - Campo ou seleção para a carta sorteada fora do site.
@@ -162,7 +162,7 @@ Aceite: evento aparece na ficha correta e informa os dados pela regra validada; 
 
 Aceite: o site registra e orienta o procedimento sem sortear automaticamente a carta; resultados inválidos não liberam compras.
 
-### E3. Gastar pontos em mutações
+### E3. Gastar pontos em mutações — implementado localmente
 
 - Catálogo e requisitos de mutações conforme o livro.
 - Orçamento próprio do evento.
@@ -170,7 +170,7 @@ Aceite: o site registra e orienta o procedimento sem sortear automaticamente a c
 
 Aceite: pontos não se confundem com XP; não há gasto duplicado nem mutação sem requisito; encerramento preserva os resultados físicos informados.
 
-Dependência adicional: integrar Estágio Avançado ao evento sem repetir o ajuste de níveis já aplicado.
+Entrega local: evento inicial separado do avanço, sem repetir Estágio Avançado; resultados originais, modificadores e justificativa; cartas físicas; 52 cartas/273 mutações com orçamento A/B/C. Oito aumentos de aptidão e Vigoroso aplicados, demais efeitos descritos. Não repetir mutações; mestre resolve cartas sem compra viável. Pressão ao concluir acumula apenas gastos em Inoportunas; 10 exibe alerta sem bloqueio. Cancelamento seguro antes das compras e integração completa com histórico/restauração.
 
 ## Bloco F — Propósitos recorrentes e entrada tardia [F8, F9]
 
@@ -248,4 +248,4 @@ Depois de consolidar os blocos e as prioridades:
 
 ## Próxima decisão recomendada
 
-Histórico, XP, inventário e propostas de equipamentos estão implementados localmente. Acampamento e NPCs também foram implementados conforme as decisões recebidas. A próxima definição do plano é o bloco E: gatilhos e estados do evento de Assimilação, resultados informados, confirmação/correção e catálogo de mutações. A ampliação dos itens prontos do catálogo continua pendente de seleção.
+Histórico, XP, inventário e propostas de equipamentos estão implementados localmente. Acampamento e NPCs também foram implementados conforme as decisões recebidas. O bloco E também está implementado conforme as decisões recebidas. A próxima definição é o bloco F: ciclos de propósitos e entrada de jogadores após o início. A ampliação dos itens prontos do catálogo continua pendente de seleção.

@@ -1,0 +1,28 @@
+<h1>Eventos de Assimilação</h1>
+<% flash.each do |type, message| %><p role="status"><%= message %></p><% end %>
+<% if @viewer.master? && @campaign.in_progress? %>
+  <h2>Iniciar evento para um personagem</h2>
+  <% @players.each do |player| %>
+    <% if player.character_sheet&.creation_completed? %>
+      <%= form_with url: campaign_assimilation_events_path(@campaign), namespace: "player_#{player.id}" do |form| %>
+        <h3><%= player.character_sheet.name %></h3>
+        <%= hidden_field_tag :membership_id, player.id %>
+        <%= hidden_field_tag :request_token, SecureRandom.uuid %>
+        <%= form.label :kind, "Motivo" %>
+        <%= form.select :kind, [["Avanço durante o jogo — exige Determinação atual zero", "advancement"], ["Assimilações iniciais — não avança níveis", "initial"]] %>
+        <fieldset><legend>Cartas Singulares disponibilizadas pelo mestre (opcional)</legend>
+          <% AssimilationCatalog::CARDS.select { |key, card| card.fetch("category") == "I" }.each do |key, card| %>
+            <label><%= check_box_tag "singular_cards[]", key, false, id: "singular_#{player.id}_#{key}" %><%= card.fetch("rank") %> de Paus — <%= card.fetch("name") %></label>
+          <% end %>
+        </fieldset>
+        <%= form.submit "Iniciar Assimilação" %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>
+<% @events.each do |event| %>
+  <p><%= link_to "##{event.id} — #{event.character_sheet.name}", campaign_assimilation_event_path(@campaign, event) %> — <%= AssimilationEvent::STATES.fetch(event.status) %></p>
+<% end %>
+<% if @events.empty? %><p>Nenhum evento registrado.</p><% end %>
+<% if @events.size == 30 %><%= link_to "Eventos anteriores", campaign_assimilation_events_path(@campaign, before: @events.last.id) %><% end %>
+<p><%= link_to "Voltar à campanha", campaign_path(@campaign) %></p>

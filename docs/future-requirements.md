@@ -15,7 +15,7 @@ A aplicação deve apoiar a campanha e a mesa física. Não deve substituir auto
 - Pontos de mutação/Assimilação não devem ser confundidos automaticamente com XP.
 - A implementação deve preservar o registro do evento e das escolhas realizadas.
 
-Antes de implementar: conferir gatilhos, cálculo dos dados, resultados, cartas, pontos, mutações e restrições no livro. Definir quem corrige resultados, o que o mestre confirma e como encerrar/cancelar um evento. Não incluir um rolador ou sorteador digital por inferência.
+Entrega local: mestre inicia evento inicial ou avanço; jogador registra resultados originais, modificadores justificados, cartas físicas e compra mutações sem confirmação adicional. Catálogo de 52 cartas/273 mutações, custos A/B/C e requisitos de nível; aumentos numéricos permanentes aplicados e demais efeitos descritos. Sem repetição de mutações; todos os símbolos precisam ser gastos. Pressão 10 alerta sem bloquear; só C de Inoportunas permanecem após concluir. Cancelamento seguro antes de compras; histórico/restauração preservam orçamento e benefícios. Não há rolador nem sorteador digital.
 
 ## F2 — Acampamento coletivo e NPCs
 

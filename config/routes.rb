@@ -3,6 +3,9 @@ Rails.application.routes.draw do
     patch :start, on: :member
     get "character_sheets/:membership_id/inventory", to: "character_inventories#show", as: :character_inventory
     patch "character_sheets/:membership_id/inventory", to: "character_inventories#update"
+    resources :assimilation_events, only: [ :index, :create, :show, :update ] do
+      post :buy, on: :member
+    end
     resource :camp, only: [ :show, :update ] do
       get :history
       resources :npcs, controller: "camp_npcs", only: [ :create, :update ] do

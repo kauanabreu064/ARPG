@@ -9,9 +9,9 @@ module InitialAptitudeAdvancement
 
   def aptitude_value(attribute)
     base = public_send(attribute)
-    return base unless APTITUDES.include?(attribute.to_s)
+    return base.to_i + mutation_bonus(attribute) unless APTITUDES.include?(attribute.to_s)
 
-    base.to_i + aptitude_upgrade_count(attribute).to_i + campaign_upgrade_count(attribute)
+    base.to_i + aptitude_upgrade_count(attribute).to_i + campaign_upgrade_count(attribute) + mutation_bonus(attribute)
   end
 
   def aptitude_upgrades_cost
@@ -44,7 +44,7 @@ module InitialAptitudeAdvancement
     end
     APTITUDES.each do |attribute|
       count = aptitude_upgrade_count(attribute)
-      unless count && count.between?(0, 5) && aptitude_value(attribute).between?(0, 5)
+      unless count && count.between?(0, 5) && (aptitude_value(attribute) - mutation_bonus(attribute)).between?(0, 5)
         errors.add(:initial_aptitude_upgrades, "deve ter aumentos inteiros não negativos e nível final até 5.")
       end
     end

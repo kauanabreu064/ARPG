@@ -22,6 +22,9 @@ class ReviewCharacterSheetRestoration
           attributes["campaign_aptitude_upgrades"] = target.fetch("attributes").fetch("campaign_aptitude_upgrades", {})
           attributes["campaign_characteristic_keys"] = target.fetch("attributes").fetch("campaign_characteristic_keys", [])
           attributes["inventory_items"] = target.fetch("attributes").fetch("inventory_items", nil)
+          attributes["mutation_bonuses"] = target.fetch("attributes").fetch("mutation_bonuses", {})
+          attributes["assimilation_pressure"] = target.fetch("attributes").fetch("assimilation_pressure", 0)
+          attributes["initial_assimilation_level"] = target.fetch("attributes").fetch("initial_assimilation_level", nil)
           sheet.assign_attributes(attributes)
           sheet.save!(context: :restoration)
           sheet.personal_purposes.destroy_all
@@ -39,6 +42,7 @@ class ReviewCharacterSheetRestoration
             purchase.update!(status: saved ? saved.fetch("status") : :reverted,
               refunded_at: saved ? saved["refunded_at"] : purchase.refunded_at)
           end
+          RestoreAssimilationState.call(sheet: sheet, snapshot: target)
           after = CharacterSheetSnapshot.capture(sheet.reload)
           resource_changes = UpdateCharacterSheetResources::ATTRIBUTES.filter_map do |key|
             values = [ before.fetch("attributes")[key], after.fetch("attributes")[key] ]
