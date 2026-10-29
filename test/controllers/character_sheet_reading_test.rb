@@ -30,7 +30,8 @@ class CharacterSheetReadingTest < ActionDispatch::IntegrationTest
       assert_select "h2", text: "Práticas"
       assert_select "#personal-purposes li", text: "Encontrar minha família"
       assert_select "#collective-purposes p", text: "A adesão coletiva ainda não foi confirmada."
-      assert_select "form", count: 0
+      assert_select "#resources form", count: 0
+      assert_select "form[action=?]", campaign_character_sheet_path(@campaign), count: 0
       assert_equal before, @sheet.reload.attributes
       get campaign_url(@campaign)
       assert_select "a[href=?]", campaign_character_sheet_path(@campaign), text: "Consultar ficha"

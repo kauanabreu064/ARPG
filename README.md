@@ -154,8 +154,8 @@ a campanha estiver em andamento. A edição permite Saúde, Determinação e
 Assimilação atuais, com inteiros não negativos dentro dos máximos da ficha.
 A experiência, os atributos, os níveis e os equipamentos não podem ser alterados
 por esse formulário. Recuperar recursos até o máximo também é permitido.
-A experiência permanece reservada ao mestre; a ferramenta de concessão de XP
-pelo mestre ainda será implementada. Este fluxo registra valores manualmente,
+A experiência permanece reservada ao mestre, que pode conceder e retirar XP
+pela ferramenta de operações da campanha. Este fluxo registra valores manualmente,
 sem executar automaticamente efeitos de dano, recuperação ou Assimilação.
 
 ## Direção das próximas interfaces
@@ -210,3 +210,39 @@ não são reaplicados. O jogador acompanha seu pedido, mas não pode aprová-lo.
 
 Inventário com transferências e outros futuros sistemas ainda não existem;
 seus conflitos e compensações precisam ser tratados quando forem implementados.
+
+## Conceder e corrigir experiência durante a campanha
+
+Na campanha em andamento, o mestre abre “Conceder ou corrigir XP”, seleciona
+jogadores com ficha concluída e informa uma quantidade inteira positiva por
+jogador. Cada operação é registrada e cria uma entrada no histórico de cada
+ficha, com o estado anterior, o autor e a mudança do saldo.
+
+A retirada não admite saldo negativo. Se algum jogador já gastou o XP e não
+tem saldo suficiente, precisa desfazer investimentos antes; essa tela não desfaz
+compras automaticamente. A loja permite estornar compras feitas durante a campanha.
+Se algum alvo for inválido ou não puder receber a alteração,
+a operação inteira é cancelada. As fichas são bloqueadas em ordem consistente
+e o identificador da operação impede duplicação em reenvios do formulário.
+
+Jogadores consultam as mudanças no próprio histórico, sem acesso à operação
+em lote dos demais. O mestre consulta operações anteriores mesmo após o fim
+da campanha, mas só cria operações durante a campanha em andamento.
+O saldo é o valor atual da ficha: aprovações de restauração também podem
+alterá-lo e permanecem registradas separadamente no histórico, sem reescrever
+os registros das operações de XP que já ocorreram.
+
+## Loja de experiência na ficha
+
+Durante a campanha, o jogador abre a loja pelo indicador de XP na própria ficha.
+Conhecimentos e Práticas evoluem um nível por compra, até 5, ao custo de duas
+vezes o nível desejado. Instintos aguardam a integração com Assimilação.
+Para Características, o jogador solicita autorização, o mestre aprova ou rejeita
+e o jogador confirma a compra. Aprovar não gasta XP. Estágio Avançado permanece
+exclusivo da criação; requisitos e saldo são conferidos novamente na compra.
+
+Somente compras feitas na loja podem ser estornadas. É necessário desfazer
+níveis posteriores primeiro e preservar os requisitos das Características restantes.
+Compras e estornos registram o estado completo no histórico. Restaurar uma ficha
+reconcilia também as compras, sem devolver XP em duplicidade, inclusive para
+versões anteriores à existência da loja. A apresentação visual será refinada depois.

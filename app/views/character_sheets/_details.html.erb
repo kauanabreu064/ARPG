@@ -39,7 +39,7 @@
 </section>
 <section id="characteristics">
   <h2>Características</h2>
-  <% if @character_sheet.characteristic_keys.empty? %><p>Nenhuma característica selecionada.</p><% end %>
+  <% if @character_sheet.all_characteristic_keys.empty? %><p>Nenhuma característica selecionada.</p><% end %>
   <ul>
     <% @character_sheet.display_characteristics.each do |entry| %>
       <li><%= entry['name'] %> — <%= entry['cost'] %> ponto(s)

@@ -1,0 +1,7 @@
+<h1>Pedidos de Características</h1>
+<% if @requests.empty? %><p>Nenhum pedido nesta página.</p><% end %>
+<ul><% @requests.each do |request| %>
+  <li><%= link_to "#{request.character_sheet.name} — #{request.item_name}", campaign_shop_characteristic_request_path(@campaign, request) %></li>
+<% end %></ul>
+<% if @requests.size == 50 %><%= link_to "Pedidos anteriores", campaign_shop_characteristic_requests_path(@campaign, before: @requests.last.id) %><% end %>
+<%= link_to "Voltar à campanha", campaign_path(@campaign) %>

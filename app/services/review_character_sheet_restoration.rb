@@ -19,11 +19,24 @@ class ReviewCharacterSheetRestoration
         if decision == "approve"
           target = request.history_entry.before_snapshot
           attributes = target.fetch("attributes").slice(*CharacterSheet.column_names).except(*IMMUTABLE_ATTRIBUTES)
+          attributes["campaign_aptitude_upgrades"] = target.fetch("attributes").fetch("campaign_aptitude_upgrades", {})
+          attributes["campaign_characteristic_keys"] = target.fetch("attributes").fetch("campaign_characteristic_keys", [])
           sheet.assign_attributes(attributes)
           sheet.save!(context: :restoration)
           sheet.personal_purposes.destroy_all
           target.fetch("personal_purposes").each do |purpose|
             sheet.personal_purposes.create!(description: purpose.fetch("description"))
+          end
+          saved_purchases = target.fetch("shop_purchases", []).index_by { |purchase| purchase.fetch("id") }
+          purchases = sheet.shop_purchases.order(:id).lock.to_a
+          unless (saved_purchases.keys - purchases.map(&:id)).empty?
+            request.errors.add(:base, "Uma compra histórica não foi encontrada; a restauração não foi aplicada.")
+            raise ActiveRecord::RecordInvalid.new(request)
+          end
+          purchases.each do |purchase|
+            saved = saved_purchases[purchase.id]
+            purchase.update!(status: saved ? saved.fetch("status") : :reverted,
+              refunded_at: saved ? saved["refunded_at"] : purchase.refunded_at)
           end
           after = CharacterSheetSnapshot.capture(sheet.reload)
           resource_changes = UpdateCharacterSheetResources::ATTRIBUTES.filter_map do |key|

@@ -45,10 +45,12 @@ Antes de implementar: definir os campos do equipamento, a relação com inventá
 - O mestre seleciona os jogadores e informa a quantidade de XP que considera adequada para o momento.
 - Pode conceder XP a vários jogadores em uma operação.
 - Pode retirar XP quando precisar corrigir uma atribuição equivocada.
-- O jogador investe o saldo pela loja na própria ficha, melhorando Práticas ou adquirindo Características.
+- O jogador investe o saldo pela loja na própria ficha, melhorando Conhecimentos e Práticas ou adquirindo Características.
 - Não há moeda intermediária: “transformar em pontos” significa gastar XP para melhorar as Práticas.
 
-Antes de implementar: definir o tratamento de uma retirada quando o XP já foi gasto, possibilidade de saldo negativo, motivo/registro de correções e escopo final dos investimentos. Não desfazer compras ou produzir saldo negativo automaticamente sem decisão do usuário.
+Regra definida pelo usuário: quando o XP já foi gasto, é necessário desfazer os investimentos antes da retirada. Não gerar saldo negativo nem desfazer compras automaticamente.
+
+Situação local: concessão e retirada em lote, loja na própria ficha, autorização de Características e estorno de compras da campanha estão implementados. Custos, saldo e requisitos são validados em transação. A restauração reconcilia as compras sem devolver XP duas vezes. Instintos aguardam Assimilação; acabamento visual fica para o bloco H.
 
 ## F5 — Histórico da ficha e restauração aprovada
 

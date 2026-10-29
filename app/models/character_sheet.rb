@@ -1,5 +1,6 @@
 class CharacterSheet < ApplicationRecord
   include InitialAptitudeAdvancement
+  include CampaignProgression
   include Characteristics
   include InitialExtraEquipment
   validates :initial_equipment_package,
@@ -10,10 +11,12 @@ class CharacterSheet < ApplicationRecord
     InitialEquipmentPackage::CATALOG[initial_equipment_package]
   end
 
+  has_many :shop_purchases
+  has_many :shop_characteristic_requests
   has_many :history_entries, class_name: "CharacterSheetHistoryEntry"
 
   def display_characteristics
-    characteristic_keys.map do |key|
+    all_characteristic_keys.map do |key|
       entry = Characteristic::CATALOG.fetch(key)
       { "name" => entry.fetch("name"), "cost" => entry.fetch("cost"),
         "sense" => key == "sentido_agucado" ? Characteristic::SENSES[keen_sense] : nil }

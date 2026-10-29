@@ -1,0 +1,22 @@
+<h1>Conceder ou corrigir XP</h1>
+<p>Selecione jogadores e informe uma quantidade aplicada a cada um. A retirada exige saldo suficiente; é preciso desfazer investimentos antes de retirar XP já gasto.</p>
+<p>Esta operação não desfaz compras automaticamente. Se algum jogador não puder receber a alteração, a operação inteira será cancelada.</p>
+<% @adjustment.errors.full_messages.each do |message| %><p><%= message %></p><% end %>
+<% if @players.empty? %><p>Nenhum jogador com ficha concluída disponível.</p><% end %>
+<%= form_with model: @adjustment, url: campaign_experience_adjustments_path(@campaign) do |form| %>
+  <%= form.hidden_field :request_token %>
+  <%= hidden_field_tag "experience_adjustment[target_membership_ids][]", "" %>
+  <% @players.each do |player| %>
+    <p>
+      <%= check_box_tag "experience_adjustment[target_membership_ids][]", player.id, Array(@adjustment.target_membership_ids).map(&:to_i).include?(player.id), id: "xp_player_#{player.id}" %>
+      <%= label_tag "xp_player_#{player.id}", "#{player.character_sheet.name} — #{player.user.email_address} — saldo #{player.character_sheet.experience_points} XP" %>
+    </p>
+  <% end %>
+  <p><%= form.label :direction, "Operação" %>
+    <%= form.select :direction, [["Conceder XP", "grant"], ["Retirar XP para corrigir atribuição", "withdraw"]] %></p>
+  <p><%= form.label :amount, "Quantidade de XP por jogador" %>
+    <%= form.number_field :amount, min: 1, step: 1, required: true %></p>
+  <%= form.submit "Aplicar aos jogadores selecionados" %>
+<% end %>
+<%= link_to "Ver operações anteriores", campaign_experience_adjustments_path(@campaign) %>
+<%= link_to "Voltar à campanha", campaign_path(@campaign) %>

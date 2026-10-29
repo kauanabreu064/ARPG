@@ -11,7 +11,7 @@ module InitialAptitudeAdvancement
     base = public_send(attribute)
     return base unless APTITUDES.include?(attribute.to_s)
 
-    base.to_i + aptitude_upgrade_count(attribute).to_i
+    base.to_i + aptitude_upgrade_count(attribute).to_i + campaign_upgrade_count(attribute)
   end
 
   def aptitude_upgrades_cost

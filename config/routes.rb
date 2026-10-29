@@ -1,6 +1,13 @@
 Rails.application.routes.draw do
   resources :campaigns, only: [ :index, :show, :new, :create ] do
     patch :start, on: :member
+    resources :shop_purchases, only: [ :create ] do
+      patch :refund, on: :member
+    end
+    resources :shop_characteristic_requests, only: [ :index, :create, :show ] do
+      patch :review, on: :member
+    end
+    resources :experience_adjustments, only: [ :index, :new, :create, :show ]
     resources :character_sheet_restoration_requests, only: [ :index, :show, :create ] do
       patch :review, on: :member
     end

@@ -15,7 +15,7 @@ module InitialExtraEquipment
   end
 
   def relic?
-    Array(characteristic_keys).include?("reliquia")
+    all_characteristic_keys.include?("reliquia")
   end
 
   private

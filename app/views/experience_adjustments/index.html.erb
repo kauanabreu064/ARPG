@@ -1,0 +1,8 @@
+<h1>Operações de XP</h1>
+<% if @campaign.in_progress? %><%= link_to "Nova operação de XP", new_campaign_experience_adjustment_path(@campaign) %><% end %>
+<% if @adjustments.empty? %><p>Nenhuma operação nesta página.</p><% end %>
+<ul><% @adjustments.each do |adjustment| %>
+  <li><%= link_to "Operação ##{adjustment.id}: #{adjustment.signed_amount.positive? ? '+' : ''}#{adjustment.signed_amount} XP por jogador", campaign_experience_adjustment_path(@campaign, adjustment) %></li>
+<% end %></ul>
+<% if @adjustments.size == 50 %><%= link_to "Operações anteriores", campaign_experience_adjustments_path(@campaign, before: @adjustments.last.id) %><% end %>
+<%= link_to "Voltar à campanha", campaign_path(@campaign) %>

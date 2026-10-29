@@ -19,6 +19,12 @@ class CharacterSheetsController < ApplicationController
 
         selection = @membership.collective_purpose_selection
         @collective_purposes = selection&.confirmed_at.present? ? selection.current_purposes : []
+        if @campaign.in_progress?
+            @shop_requests = @character_sheet.shop_characteristic_requests.where(status: [ :pending, :approved ]).order(:id).to_a
+            purchases = @character_sheet.shop_purchases.order(id: :desc)
+            purchases = purchases.where("id < ?", params[:shop_before].to_i) if params[:shop_before].present?
+            @shop_purchases = purchases.limit(50)
+        end
     end
 
     def new

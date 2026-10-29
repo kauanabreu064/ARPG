@@ -1,0 +1,52 @@
+<details id="experience-shop" <%= 'open' if params[:shop] == 'open' %>>
+  <summary>Experiência: <%= @character_sheet.experience_points %> XP — abrir loja</summary>
+  <h2>Investimentos de campanha</h2>
+  <p>Conhecimentos e Práticas custam duas vezes o novo nível. Cada compra aumenta um nível. Características exigem autorização do mestre e confirmação de compra.</p>
+  <h3>Conhecimentos e Práticas</h3>
+  <% InitialAptitudeAdvancement::APTITUDES.each do |key| %>
+    <% level = @character_sheet.aptitude_value(key) %>
+    <p><%= Characteristic::ATTRIBUTE_LABELS.fetch(key) %>: nível <%= level %></p>
+    <% if level < 5 %>
+      <%= form_with url: campaign_shop_purchases_path(@campaign), scope: :shop_purchase do |form| %>
+        <%= form.hidden_field :kind, value: "aptitude" %>
+        <%= form.hidden_field :item_key, value: key %>
+        <%= form.hidden_field :expected_level, value: level %>
+        <%= form.hidden_field :request_token, value: SecureRandom.uuid %>
+        <%= form.submit "Aumentar para #{level + 1} — #{2 * (level + 1)} XP", disabled: @character_sheet.experience_points < 2 * (level + 1) %>
+      <% end %>
+    <% else %><p>Nível máximo alcançado.</p><% end %>
+  <% end %>
+  <h3>Autorizações de Características</h3>
+  <%= link_to "Consultar meus pedidos", campaign_shop_characteristic_requests_path(@campaign) %>
+  <% @shop_requests.each do |request| %>
+    <p><%= request.item_name %>: <%= request.approved? ? 'Aprovado pelo mestre' : 'Aguardando o mestre' %>
+      <% if request.sense %> — <%= Characteristic::SENSES[request.sense] %><% end %>
+      <%= link_to "Consultar pedido", campaign_shop_characteristic_request_path(@campaign, request) %></p>
+    <% if request.approved? %><%= render "shop_purchases/characteristic_confirmation", request: request, sheet: @character_sheet %><% end %>
+  <% end %>
+  <h3>Solicitar uma Característica</h3>
+  <p>O pedido não gasta XP. A compra só acontece depois da autorização, com saldo e requisitos válidos. Estágio Avançado é exclusivo da criação.</p>
+  <% Characteristic::CATALOG.each do |key, entry| %>
+    <% next if key == 'estagio_avancado' || @character_sheet.all_characteristic_keys.include?(key) || @shop_requests.any? { |request| request.item_key == key } %>
+    <p><strong><%= entry['name'] %></strong> — <%= entry['cost'] %> XP. <%= Characteristic.requirement_text(entry) %>.</p>
+    <%= form_with url: campaign_shop_characteristic_requests_path(@campaign), scope: :characteristic_request do |form| %>
+      <%= form.hidden_field :item_key, value: key %>
+      <% if key == 'sentido_agucado' %>
+        <%= form.label :sense, "Sentido desejado" %>
+        <%= form.select :sense, Characteristic::SENSES.map { |value, label| [label, value] }, include_blank: "Escolha um sentido" %>
+      <% end %>
+      <%= form.submit "Solicitar autorização para #{entry['name']}" %>
+    <% end %>
+  <% end %>
+  <h3>Compras da campanha</h3>
+  <p>Você só pode desfazer compras desta loja. Desfaça os níveis posteriores primeiro; requisitos das Características devem continuar atendidos.</p>
+  <% if @shop_purchases.empty? %><p>Nenhuma compra nesta página.</p><% end %>
+  <ul><% @shop_purchases.each do |purchase| %>
+    <li><%= purchase.item_name %> — <%= purchase.cost %> XP — <%= { 'active' => 'Ativa', 'refunded' => 'Estornada', 'reverted' => 'Revertida por restauração' }[purchase.status] %>
+      <% if purchase.kind == 'aptitude' %> (nível <%= purchase.from_level %> → <%= purchase.to_level %>)<% end %>
+      <% if purchase.active? %><%= button_to "Desfazer compra ##{purchase.id}", refund_campaign_shop_purchase_path(@campaign, purchase), method: :patch %><% end %>
+    </li>
+  <% end %></ul>
+  <% if @shop_purchases.size == 50 %><%= link_to "Compras anteriores", campaign_character_sheet_path(@campaign, shop: 'open', shop_before: @shop_purchases.last.id, anchor: 'experience-shop') %><% end %>
+  <% if params[:shop_before].present? %><%= link_to "Compras mais recentes", campaign_character_sheet_path(@campaign, shop: 'open', anchor: 'experience-shop') %><% end %>
+</details>

@@ -279,7 +279,7 @@ A tela separada é provisória. A direção aprovada é ajustar diretamente na f
 
 ## 11. Validação e situação técnica
 
-Última suíte local funcional: **194 testes, 1047 verificações, sem falhas, erros ou skips**. RuboCop e Brakeman passaram na validação local dessa etapa.
+Última suíte local funcional: **222 testes, 1223 verificações, sem falhas, erros ou skips**. RuboCop e Brakeman passaram na validação local dessa etapa.
 
 O CI usa PostgreSQL e executa testes, lint e segurança. A existência de um job `system-test` aprovado não significa, por si só, cobertura completa de todos os fluxos em navegador. O projeto ainda precisa ampliar os testes E2E e os testes de concorrência.
 
@@ -303,11 +303,11 @@ Estas direções estão registradas também em `docs/product-decisions.md`.
 
 - O mestre disponibiliza XP ao jogador.
 - O jogador clica no indicador de XP e abre uma loja de investimentos na própria ficha.
-- A loja permite investir em melhorias de Práticas e aquisição de Características.
+- A loja permite investir em melhorias de Conhecimentos e Práticas e aquisição de Características.
 - “Transformar em pontos” significa gastar XP nessas melhorias, sem moeda adicional.
 - Saldo, custos, requisitos e compras devem ser validados no servidor.
 - O jogador não concede XP a si mesmo.
-- A loja ainda não existe. O mestre selecionará jogadores para conceder XP e poderá retirar XP para corrigir atribuições; o tratamento de XP já gasto e as opções finais de evolução precisam ser definidos.
+- Implementado localmente: concessão e retirada em lote; loja na ficha; solicitação, aprovação e confirmação de Características; estorno somente de compras da campanha. Conhecimentos e Práticas custam 2 × nível desejado, até 5. Instintos aguardam Assimilação. Restaurações reconciliam compras sem crédito duplicado; o visual será refinado no bloco H.
 - Não confundir a evolução durante as sessões com o orçamento inicial de 7 XP.
 
 ### Recursos dinâmicos
@@ -329,9 +329,8 @@ Estas direções estão registradas também em `docs/product-decisions.md`.
 
 Sem prioridade ou ordem de execução definida neste documento:
 
-- Concessão de XP pelo mestre e histórico de concessões/investimentos.
 - Histórico da ficha com resumo da mudança (por exemplo, −5 de Saúde), consulta do estado completo anterior e solicitação de restauração dessa versão com aprovação do mestre.
-- Escopo da loja: quais aptidões evoluem, limites, custos e confirmações.
+- Evolução de Instintos integrada às Assimilações.
 - Informações e ações do painel do mestre; não presumir acesso ou edição irrestritos.
 - Assimilações e sua evolução, incluindo resultados de Estágio Avançado.
 - Inventário durante o jogo e artefatos personalizados.

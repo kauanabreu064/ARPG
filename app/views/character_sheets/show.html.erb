@@ -1,4 +1,5 @@
 <% if flash[:notice] %><p><%= flash[:notice] %></p><% end %>
 <%= render "details" %>
+<% if @campaign.in_progress? %><%= render "experience_shop" %><% end %>
 <p><%= link_to "Histórico da ficha", campaign_character_sheet_history_path(@campaign, membership_id: @character_sheet.campaign_membership_id) %></p>
 <%= link_to "Voltar à campanha", campaign_path(@campaign) %>

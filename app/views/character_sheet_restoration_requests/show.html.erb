@@ -4,6 +4,7 @@
 <p>Solicitado por <%= @request.requested_by.email_address %> em <%= @request.created_at.in_time_zone("America/Sao_Paulo").strftime("%d/%m/%Y %H:%M:%S %Z") %>.</p>
 <%= link_to "Consultar a ficha completa no estado solicitado", campaign_character_sheet_history_entry_path(@campaign, membership_id: @request.character_sheet.campaign_membership_id, id: @request.history_entry_id) %>
 <p>A aprovação restaura os dados individuais dessa versão, incluindo XP e equipamentos. Os dados coletivos atuais, propostas e adesões da mesa são preservados.</p>
+<p>Compras da campanha também serão conciliadas com a versão solicitada. Compras posteriores ficam revertidas, sem devolver XP além do saldo restaurado.</p>
 <section id="later-changes">
   <h2>Mudanças desde o pedido</h2>
   <%= render "changes", changes: @later_changes, before_label: "Quando solicitou", after_label: "Agora" %>

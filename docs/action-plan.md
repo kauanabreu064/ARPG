@@ -65,26 +65,30 @@ Depende do registro mínimo de A2. A3 pode ser entregue depois, se isso reduzir 
 - Informa quantidade e executa a concessão.
 - Oferecer correção por retirada com registro de autoria.
 
-Decisão bloqueante: o que fazer se o XP a retirar já foi gasto. Escolher explicitamente entre bloquear a retirada, admitir dívida ou outro procedimento; não selecionar uma política implicitamente.
+Decisão recebida: exigir desfazer investimentos antes de retirar XP já gasto. Bloquear retiradas acima do saldo atual, sem dívida ou desfazimento automático.
+
+Situação local de B1: concessão e retirada atômicas em lote, validação de permissões e saldo, deduplicação de reenvios e histórico por ficha implementados. O estorno de compras da campanha foi implementado em B2/B3.
 
 Aceite: valores inválidos e participantes externos são rejeitados; o jogador não concede XP; reenvio não duplica a operação conforme a estratégia definida.
 
-### B2. Investimentos durante a campanha
+### B2. Investimentos durante a campanha — implementado localmente
 
 - Conferir custos e limites de evolução no livro.
 - Diferenciar níveis atuais durante o jogo da distribuição básica e dos aumentos da criação.
-- Permitir investimentos nas Práticas e Características acordadas.
+- Permitir investimentos em Conhecimentos, Práticas e Características acordadas.
 - Validar saldo, requisitos e compra em uma transação.
 
 Aceite: compra válida altera saldo e capacidade; compra inválida não altera nenhum dos dois; duas compras simultâneas não gastam o mesmo saldo.
 
-### B3. Entrada da loja na ficha
+### B3. Entrada da loja na ficha — implementado localmente
 
 - Clicar no indicador de XP abre a interface de investimentos na própria ficha.
 - Mostrar saldo, opções, custos, requisitos e resultado da compra.
 - Começar por um fluxo funcional simples; acabamento visual entra no bloco H.
 
 Aceite: o jogador consulta opções e investe sem editar XP diretamente; custo e saldo exibidos correspondem à regra do servidor.
+
+Característica: jogador solicita, mestre aprova, jogador confirma. Somente compras da loja durante a campanha admitem estorno, respeitando níveis posteriores e requisitos. Instintos aguardam Assimilação.
 
 ## Bloco C — Catálogo, posse e equipamentos personalizados [F3]
 

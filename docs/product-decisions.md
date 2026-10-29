@@ -5,13 +5,16 @@
 Direção definida pelo usuário em 29/10/2026:
 
 - O mestre seleciona jogadores e concede a quantidade de XP que decidir.
-- Também pode retirar XP para corrigir uma atribuição equivocada; o tratamento de XP já gasto ainda será definido.
+- Também pode retirar XP para corrigir uma atribuição equivocada. Se o XP já foi gasto, é necessário desfazer investimentos antes de retirar; não criar saldo negativo nem desfazer compras automaticamente.
 - O jogador clica no indicador de XP na própria ficha para abrir uma loja de investimentos.
-- A loja apresenta investimentos como aumentar os níveis das Práticas e adquirir Características.
+- A loja oferece Conhecimentos, Práticas e Características. Instintos aguardam a integração com Assimilação.
 - “Transformar em pontos” significa gastar XP para melhorar Práticas; não representa uma moeda ou conversão adicional.
 - Custos, requisitos e saldo devem ser validados no servidor ao efetuar um investimento.
 - O jogador não pode conceder experiência a si mesmo.
-- Antes de implementar, conferir no livro os custos e limites da evolução durante a campanha e definir as regras de concessão pelo mestre. A melhoria de Práticas já existe na criação; reutilizar suas regras quando forem aplicáveis, sem presumir que todo o orçamento inicial se aplica durante a campanha.
+- Conhecimentos e Práticas custam duas vezes o nível desejado, até nível 5, conforme o livro (p. 248).
+- Características seguem solicitação do jogador, aprovação do mestre e confirmação da compra pelo jogador. A aprovação não gasta XP; requisitos são revalidados na compra. Estágio Avançado permanece exclusivo da criação.
+- Somente compras feitas na loja durante a campanha podem ser estornadas. Desfazer níveis posteriores primeiro e preservar requisitos das Características restantes.
+- Restaurações reconciliam o registro de compras com a versão restaurada, sem crédito adicional de XP.
 - Esse fluxo de evolução durante a campanha é distinto do orçamento inicial de criação.
 
 ## Ajuste dinâmico dos recursos

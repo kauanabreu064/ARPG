@@ -1,0 +1,20 @@
+<% if flash[:notice] %><p><%= flash[:notice] %></p><% end %>
+<h1>Pedido de <%= @request.item_name %></h1>
+<p>Personagem: <%= @request.character_sheet.name %>. Solicitante: <%= @request.requested_by.email_address %>.</p>
+<p>Situação: <%= { 'pending' => 'Pendente', 'approved' => 'Aprovado', 'rejected' => 'Rejeitado', 'purchased' => 'Compra confirmada' }[@request.status] %>.</p>
+<% entry = Characteristic::CATALOG.fetch(@request.item_key) %>
+<p>Custo atual: <%= entry['cost'] %> XP. <%= Characteristic.requirement_text(entry) %>.</p>
+<% if @request.sense %><p>Sentido: <%= Characteristic::SENSES[@request.sense] %>.</p><% end %>
+<p>Requisitos atuais: <%= Characteristic.eligible?(@request.item_key, @request.character_sheet) ? 'atendidos' : 'ainda não atendidos' %>. A compra será validada novamente na confirmação.</p>
+<% if @request.pending? && @viewer.master? && @campaign.in_progress? %>
+  <p>Aprovar autoriza a aquisição dentro da narrativa; não desconta XP nem concede a Característica automaticamente.</p>
+  <%= form_with url: review_campaign_shop_characteristic_request_path(@campaign, @request), method: :patch do |form| %>
+    <%= form.button "Aprovar", name: "decision", value: "approve" %>
+    <%= form.button "Rejeitar", name: "decision", value: "reject" %>
+  <% end %>
+<% elsif @request.approved? && @viewer.user_id == @request.requested_by_id && @campaign.in_progress? %>
+  <%= render "shop_purchases/characteristic_confirmation", request: @request, sheet: @request.character_sheet %>
+<% end %>
+<% if @request.reviewed_by %><p>Decisão de <%= @request.reviewed_by.email_address %>.</p><% end %>
+<% if @viewer.player? %><%= link_to "Voltar à loja", campaign_character_sheet_path(@campaign, shop: 'open', anchor: 'experience-shop') %><% end %>
+<%= link_to "Ver pedidos", campaign_shop_characteristic_requests_path(@campaign) %>

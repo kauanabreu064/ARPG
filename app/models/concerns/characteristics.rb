@@ -27,22 +27,22 @@ module Characteristics
   end
 
   def validate_characteristics
-    unless characteristic_keys.is_a?(Array) && characteristic_keys.all? { |key| key.is_a?(String) && Characteristic::CATALOG.key?(key) }
+    unless [ characteristic_keys, campaign_characteristic_keys ].all? { |keys| keys.is_a?(Array) && keys.all? { |key| key.is_a?(String) && Characteristic::CATALOG.key?(key) } }
       errors.add(:characteristic_keys, "contém uma característica desconhecida.")
       return
     end
-    if characteristic_keys.uniq.size != characteristic_keys.size
+    if all_characteristic_keys.uniq.size != all_characteristic_keys.size
       errors.add(:characteristic_keys, "não pode conter características repetidas.")
     end
     if completing_creation? && characteristic_keys.include?("estagio_avancado") && !advanced_stage_approved?
       errors.add(:base, "Estágio Avançado exige aprovação do mestre antes de concluir a ficha.")
     end
-    characteristic_keys.each do |key|
+    all_characteristic_keys.each do |key|
       unless Characteristic.eligible?(key, self)
         errors.add(:base, "Requisitos não atendidos: #{Characteristic::CATALOG[key]["name"]}.")
       end
     end
-    if characteristic_keys.include?("sentido_agucado") && !Characteristic::SENSES.key?(keen_sense)
+    if all_characteristic_keys.include?("sentido_agucado") && !Characteristic::SENSES.key?(keen_sense)
       errors.add(:keen_sense, "deve ser escolhido para Sentido Aguçado.")
     end
     if creation_in_progress_or_finishing? && characteristics_cost > 7

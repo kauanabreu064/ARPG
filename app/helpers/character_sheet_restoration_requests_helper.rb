@@ -8,6 +8,7 @@ module CharacterSheetRestorationRequestsHelper
     "keen_sense" => "Sentido escolhido", "initial_equipment_package" => "Pacote inicial",
     "initial_artifact_key" => "Artefato inicial", "initial_extra_equipment_keys" => "Equipamentos extras",
     "initial_aptitude_upgrades" => "Melhorias iniciais", "personal_purposes" => "Propósitos pessoais",
+    "campaign_aptitude_upgrades" => "Melhorias da campanha", "campaign_characteristic_keys" => "Características da campanha",
     "creation_completed" => "Criação concluída", "advanced_stage_approved" => "Estágio Avançado aprovado",
     "advanced_stage_applied" => "Estágio Avançado aplicado"
   }.freeze
@@ -25,7 +26,7 @@ module CharacterSheetRestorationRequestsHelper
     return value ? "Sim" : "Não" if value == true || value == false
 
     case attribute
-    when "characteristic_keys"
+    when "characteristic_keys", "campaign_characteristic_keys"
       value.map { |key| Characteristic::CATALOG.dig(key, "name") || key }.join(", ")
     when "initial_extra_equipment_keys"
       value.map { |key| CommonEquipment::CATALOG.dig(key, "name") || key }.join(", ")
@@ -33,7 +34,7 @@ module CharacterSheetRestorationRequestsHelper
     when "initial_artifact_key" then InitialArtifact::CATALOG.dig(value, "name") || value
     when "keen_sense" then Characteristic::SENSES[value] || value
     when "generation" then { "pre_collapse" => "Pré-Colapso", "collapse" => "Colapso", "post_collapse" => "Pós-Colapso" }[value] || value
-    when "initial_aptitude_upgrades"
+    when "initial_aptitude_upgrades", "campaign_aptitude_upgrades"
       value.map { |key, count| "#{restoration_label(key)}: +#{count}" }.join(", ")
     when "personal_purposes" then value.join("; ")
     else value.to_s

@@ -16,6 +16,7 @@ class CharacterSheetSnapshot
       "schema_version" => 1,
       "attributes" => sheet.attributes,
       "personal_purposes" => sheet.personal_purposes.order(:id).map(&:attributes),
+      "shop_purchases" => sheet.shop_purchases.order(:id).map(&:attributes),
       "membership" => membership.attributes,
       "collective_proposals" => membership.collective_purpose_proposals.order(:id).map(&:attributes),
       "collective_selection" => selection&.attributes,

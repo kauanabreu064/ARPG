@@ -1,0 +1,9 @@
+<% entry = Characteristic::CATALOG.fetch(request.item_key) %>
+<%= form_with url: campaign_shop_purchases_path(@campaign), scope: :shop_purchase do |form| %>
+  <%= form.hidden_field :kind, value: "characteristic" %>
+  <%= form.hidden_field :item_key, value: request.item_key %>
+  <%= form.hidden_field :characteristic_request_id, value: request.id %>
+  <%= form.hidden_field :request_token, value: SecureRandom.uuid %>
+  <%= form.hidden_field :expected_cost, value: entry['cost'] %>
+  <%= form.submit "Confirmar compra de #{entry['name']} — #{entry['cost']} XP", disabled: sheet.experience_points < entry['cost'] || sheet.all_characteristic_keys.include?(request.item_key) || !Characteristic.eligible?(request.item_key, sheet) %>
+<% end %>

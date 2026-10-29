@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_29_012000) do
+ActiveRecord::Schema[8.1].define(version: 2026_10_29_014000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -50,13 +50,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_29_012000) do
     t.bigint "character_sheet_id", null: false
     t.datetime "created_at", null: false
     t.string "event_type", default: "resource_update", null: false
+    t.bigint "experience_adjustment_id"
     t.jsonb "field_changes", default: {}, null: false
     t.jsonb "resource_changes", null: false
     t.bigint "restoration_request_id"
+    t.bigint "shop_purchase_id"
     t.datetime "updated_at", null: false
     t.index ["actor_id"], name: "index_character_sheet_history_entries_on_actor_id"
     t.index ["character_sheet_id"], name: "index_character_sheet_history_entries_on_character_sheet_id"
+    t.index ["experience_adjustment_id"], name: "idx_on_experience_adjustment_id_8e33e64168"
     t.index ["restoration_request_id"], name: "idx_on_restoration_request_id_12da9932de", unique: true
+    t.index ["shop_purchase_id"], name: "index_character_sheet_history_entries_on_shop_purchase_id"
   end
 
   create_table "character_sheet_restoration_requests", force: :cascade do |t|
@@ -85,6 +89,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_29_012000) do
     t.integer "assimilation_points"
     t.integer "athletics", default: 0, null: false
     t.integer "biology", default: 0, null: false
+    t.jsonb "campaign_aptitude_upgrades", default: {}, null: false
+    t.jsonb "campaign_characteristic_keys", default: [], null: false
     t.bigint "campaign_membership_id", null: false
     t.jsonb "characteristic_keys", default: [], null: false
     t.datetime "created_at", null: false
@@ -142,6 +148,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_29_012000) do
     t.index ["replacement_proposal_id"], name: "index_collective_purpose_selections_on_replacement_proposal_id"
   end
 
+  create_table "experience_adjustments", force: :cascade do |t|
+    t.bigint "actor_id", null: false
+    t.integer "amount", null: false
+    t.bigint "campaign_id", null: false
+    t.datetime "created_at", null: false
+    t.string "direction", null: false
+    t.string "request_token", null: false
+    t.jsonb "target_membership_ids", null: false
+    t.datetime "updated_at", null: false
+    t.index ["actor_id"], name: "index_experience_adjustments_on_actor_id"
+    t.index ["campaign_id", "request_token"], name: "index_experience_adjustments_on_campaign_id_and_request_token", unique: true
+    t.index ["campaign_id"], name: "index_experience_adjustments_on_campaign_id"
+  end
+
   create_table "personal_purposes", force: :cascade do |t|
     t.bigint "character_sheet_id", null: false
     t.datetime "created_at", null: false
@@ -159,6 +179,42 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_29_012000) do
     t.index ["user_id"], name: "index_sessions_on_user_id"
   end
 
+  create_table "shop_characteristic_requests", force: :cascade do |t|
+    t.bigint "character_sheet_id", null: false
+    t.datetime "created_at", null: false
+    t.string "item_key", null: false
+    t.bigint "requested_by_id", null: false
+    t.datetime "reviewed_at"
+    t.bigint "reviewed_by_id"
+    t.string "sense"
+    t.integer "status", default: 0, null: false
+    t.datetime "updated_at", null: false
+    t.index ["character_sheet_id", "item_key"], name: "one_open_shop_characteristic_request", unique: true, where: "(status = ANY (ARRAY[0, 1]))"
+    t.index ["character_sheet_id"], name: "index_shop_characteristic_requests_on_character_sheet_id"
+    t.index ["requested_by_id"], name: "index_shop_characteristic_requests_on_requested_by_id"
+    t.index ["reviewed_by_id"], name: "index_shop_characteristic_requests_on_reviewed_by_id"
+  end
+
+  create_table "shop_purchases", force: :cascade do |t|
+    t.bigint "character_sheet_id", null: false
+    t.bigint "characteristic_request_id"
+    t.integer "cost", null: false
+    t.datetime "created_at", null: false
+    t.integer "from_level"
+    t.string "item_key", null: false
+    t.string "item_name", null: false
+    t.string "kind", null: false
+    t.datetime "refunded_at"
+    t.string "request_token", null: false
+    t.string "sense"
+    t.integer "status", default: 0, null: false
+    t.integer "to_level"
+    t.datetime "updated_at", null: false
+    t.index ["character_sheet_id", "request_token"], name: "index_shop_purchases_on_character_sheet_id_and_request_token", unique: true
+    t.index ["character_sheet_id"], name: "index_shop_purchases_on_character_sheet_id"
+    t.index ["characteristic_request_id"], name: "index_shop_purchases_on_characteristic_request_id", unique: true
+  end
+
   create_table "users", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "email_address", null: false
@@ -172,6 +228,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_29_012000) do
   add_foreign_key "campaign_memberships", "users"
   add_foreign_key "character_sheet_history_entries", "character_sheet_restoration_requests", column: "restoration_request_id"
   add_foreign_key "character_sheet_history_entries", "character_sheets"
+  add_foreign_key "character_sheet_history_entries", "experience_adjustments"
+  add_foreign_key "character_sheet_history_entries", "shop_purchases"
   add_foreign_key "character_sheet_history_entries", "users", column: "actor_id"
   add_foreign_key "character_sheet_restoration_requests", "character_sheet_history_entries", column: "history_entry_id"
   add_foreign_key "character_sheet_restoration_requests", "character_sheets"
@@ -182,6 +240,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_29_012000) do
   add_foreign_key "collective_purpose_selections", "campaign_memberships"
   add_foreign_key "collective_purpose_selections", "collective_purpose_proposals"
   add_foreign_key "collective_purpose_selections", "collective_purpose_proposals", column: "replacement_proposal_id"
+  add_foreign_key "experience_adjustments", "campaigns"
+  add_foreign_key "experience_adjustments", "users", column: "actor_id"
   add_foreign_key "personal_purposes", "character_sheets"
   add_foreign_key "sessions", "users"
+  add_foreign_key "shop_characteristic_requests", "character_sheets"
+  add_foreign_key "shop_characteristic_requests", "users", column: "requested_by_id"
+  add_foreign_key "shop_characteristic_requests", "users", column: "reviewed_by_id"
+  add_foreign_key "shop_purchases", "character_sheets"
+  add_foreign_key "shop_purchases", "shop_characteristic_requests", column: "characteristic_request_id"
 end
