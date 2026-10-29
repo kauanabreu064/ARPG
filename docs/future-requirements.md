@@ -53,12 +53,16 @@ Antes de implementar: definir o tratamento de uma retirada quando o XP já foi g
 ## F5 — Histórico da ficha e restauração aprovada
 
 - A ficha tem um histórico das alterações realizadas durante a campanha.
-- O jogador pode solicitar o retorno a um estado anterior.
+- Cada entrada mostra a mudança de forma legível, por exemplo: “−5 de Saúde (20 → 15)”.
+- Cada mudança fica vinculada ao estado completo da ficha imediatamente antes dela, disponível para consulta.
+- Ao abrir a entrada “−5 de Saúde”, o jogador pode visualizar como estava toda a ficha antes do dano, não apenas o valor anterior da Saúde.
+- A partir dessa entrada, o jogador pode solicitar a restauração daquele estado completo anterior. Não se trata apenas de somar 5 à Saúde atual.
+- Exemplo: a ficha tinha Saúde 20 e XP 7; após perder 5 de Saúde e, mais tarde, gastar XP, restaurar o estado anterior ao dano aponta para a ficha com Saúde 20 e XP 7, incluindo os demais dados daquela versão. A decisão depende do mestre e o tratamento dos vínculos externos ainda deve ser definido.
 - O mestre recebe a solicitação e aprova ou rejeita.
 - A restauração não pode ocorrer apenas por ação do jogador.
 - Devem ser preservados tanto o histórico anterior quanto a decisão do mestre e a restauração efetivada.
 
-Antes de implementar: definir quais dados entram em cada estado, quando registrá-lo, como lidar com mudanças após a solicitação e como tratar XP, equipamentos ou vínculos com dados coletivos. Restaurar uma ficha não deve restaurar implicitamente o acampamento ou outros jogadores.
+Antes de implementar: definir como serializar todos os dados individuais da ficha e suas associações, quais ações geram entradas e como lidar com mudanças após a solicitação e como tratar XP, equipamentos ou vínculos com dados coletivos. Restaurar uma ficha não deve restaurar implicitamente o acampamento ou outros jogadores.
 
 ## F6 — Escudo digital do mestre
 

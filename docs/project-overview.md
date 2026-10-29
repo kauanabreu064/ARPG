@@ -318,6 +318,7 @@ Estas direções estão registradas também em `docs/product-decisions.md`.
 Sem prioridade ou ordem de execução definida neste documento:
 
 - Concessão de XP pelo mestre e histórico de concessões/investimentos.
+- Histórico da ficha com resumo da mudança (por exemplo, −5 de Saúde), consulta do estado completo anterior e solicitação de restauração dessa versão com aprovação do mestre.
 - Escopo da loja: quais aptidões evoluem, limites, custos e confirmações.
 - Informações e ações do painel do mestre; não presumir acesso ou edição irrestritos.
 - Assimilações e sua evolução, incluindo resultados de Estágio Avançado.

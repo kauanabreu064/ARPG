@@ -41,3 +41,11 @@ entrada tardia e novos eventos de propósitos.
 
 A proposta de sequência e critérios de aceitação está no [plano de ação](action-plan.md).
 As funcionalidades acima são futuras; a ordem original do usuário não é uma prioridade.
+
+## Detalhamento do histórico da ficha
+
+- Cada entrada exibe a mudança, como “−5 de Saúde (20 → 15)”.
+- O jogador pode abrir essa entrada e consultar o estado completo da ficha imediatamente anterior à alteração.
+- A solicitação de retorno aponta para essa versão completa; não é apenas a reversão isolada do campo alterado.
+- O mestre aprova ou rejeita a restauração. Ela é registrada como uma nova mudança sem apagar o histórico.
+- Vínculos com dados coletivos, itens transferidos e alterações posteriores ainda exigem uma política explícita de conflitos.

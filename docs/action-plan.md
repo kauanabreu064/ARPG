@@ -21,7 +21,7 @@ Por que vem cedo: XP, compras, Assimilações e equipamentos criarão mudanças 
 
 ### A1. Definir o histórico
 
-- Listar os dados individuais da ficha cobertos e os dados coletivos excluídos.
+- Mapear todos os dados individuais e associações necessários para representar o estado completo da ficha; distinguir dados coletivos externos.
 - Definir registro por ação significativa e informações mínimas de autoria e data.
 - Decidir a representação de versões sem assumir que seja necessário reconstruir toda a arquitetura.
 
@@ -29,21 +29,23 @@ Aceite: exemplos de alterar recursos, conceder XP e comprar uma Característica 
 
 ### A2. Registrar e consultar mudanças
 
-- Persistir o registro junto com a mudança correspondente.
-- Exibir uma linha do tempo legível ao dono da ficha e ao mestre autorizado.
+- Persistir o registro da mudança e o estado completo anterior da ficha na mesma transação da alteração.
+- Exibir uma linha do tempo legível ao dono da ficha e ao mestre autorizado, com mudanças como “−5 de Saúde (20 → 15)”.
+- Ao abrir uma mudança, permitir consultar a ficha completa no estado imediatamente anterior, identificada como versão histórica.
 - Registrar alterações futuras de domínio sem depender apenas de callbacks genéricos.
 
-Aceite: operações bem-sucedidas aparecem uma vez; falhas não produzem mudança de estado; uma conta não vê histórico de outra mesa.
+Aceite: operações bem-sucedidas aparecem uma vez; falhas não produzem mudança de estado; uma conta não vê histórico de outra mesa. Uma entrada “−5 de Saúde” permite consultar o estado completo anterior, incluindo atributos, recursos, XP, Características e equipamentos daquele momento. A consulta histórica não altera a ficha atual.
 
 ### A3. Solicitar e aprovar restauração
 
-- Jogador escolhe um estado anterior e solicita restauração.
+- Jogador abre uma mudança, consulta o estado completo anterior e solicita a restauração dessa versão.
+- A solicitação referencia a versão histórica persistida, sem aceitar um estado arbitrário enviado pelo navegador.
 - Mestre consulta diferenças e aprova ou rejeita.
 - Proteger contra aplicação repetida e contra estado desatualizado.
 
-Decisões necessárias: escopo do retorno, efeito sobre XP já gasto e itens transferidos, tratamento de mudanças posteriores ao pedido.
+Escopo definido: restaurar o estado completo individual anterior à mudança, não apenas reverter o campo indicado. Ainda é necessário definir conflitos com itens transferidos, efeitos externos e mudanças posteriores ao pedido.
 
-Aceite: rejeição não altera a ficha; aprovação aplica apenas o escopo acordado e registra uma nova mudança, preservando o histórico.
+Aceite: rejeição não altera a ficha; aprovação restaura a versão individual solicitada e registra uma nova mudança, preservando o histórico. Se houve perda de 5 de Saúde e depois gasto de XP, a restauração anterior ao dano recupera também o XP e os demais dados daquela versão, conforme a política definida para conflitos externos.
 
 ## Bloco B — Concessão de XP e loja funcional [F4]
 
