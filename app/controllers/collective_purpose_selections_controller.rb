@@ -16,6 +16,19 @@ class CollectivePurposeSelectionsController < ApplicationController
     end
   end
 
+  def replace
+    @selection = @membership.collective_purpose_selection
+    raise ActiveRecord::RecordNotFound unless @selection
+
+    attributes = params.expect(collective_purpose_selection: [ :replacement_proposal_id ])
+    if @selection.replace_own_purpose(attributes[:replacement_proposal_id])
+      redirect_to edit_campaign_collective_purpose_selection_path(@campaign), notice: "Propósito inerte substituído."
+    else
+      @selection.restore_attributes([ :replacement_proposal_id ])
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
   private
 
   def set_context

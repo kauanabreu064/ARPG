@@ -91,5 +91,10 @@ a uma proposta de outro participante da mesma campanha. A proposta própria
 contam para a ativação: são necessários dois jogadores, incluindo o autor
 quando ele é jogador. Propostas sem esse apoio são exibidas como inertes.
 
-A troca opcional do propósito próprio inerte por outra proposta ainda será
-implementada em uma etapa posterior.
+Após todos confirmarem as adesões iniciais, durante a preparação da campanha,
+o jogador pode substituir seu propósito próprio caso ele permaneça inerte.
+A substituição é opcional, confirmada ao salvar e preserva a adesão inicial.
+O novo propósito deve ser de outro participante da mesma campanha e diferente
+da adesão já confirmada. A proposta original permanece no grupo, mas deixa
+de contar com o apoio do autor. A tela de adesão mostra os dois propósitos
+atuais e seus estados de ativação.

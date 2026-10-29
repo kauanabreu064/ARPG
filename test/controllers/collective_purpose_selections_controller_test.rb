@@ -108,7 +108,89 @@ class CollectivePurposeSelectionsControllerTest < ActionDispatch::IntegrationTes
     assert @other.active?
   end
 
+  test "inert own purpose can be replaced after all confirmations" do
+    prepare_replacement
+    assert_not @own.active?
+    assert @campaign.reload.all_players_ready?
+    get edit_campaign_collective_purpose_selection_url(@campaign)
+    assert_select "select[name=?]", "collective_purpose_selection[replacement_proposal_id]", count: 1
+
+    replace_with(@alternative)
+    assert_redirected_to edit_campaign_collective_purpose_selection_url(@campaign)
+    selection = @player.reload.collective_purpose_selection
+    assert_equal [ @alternative.id, @other.id ], selection.current_purposes.map(&:id)
+    assert @alternative.reload.active?
+    assert_not @own.reload.active?
+    assert @campaign.reload.all_players_ready?
+    follow_redirect!
+    assert_select "select", count: 0
+
+    replace_with(@alternative)
+    assert_redirected_to edit_campaign_collective_purpose_selection_url(@campaign)
+    assert_equal @alternative.id, selection.reload.replacement_proposal_id
+  end
+
+  test "rejects own, already selected, foreign, missing and blank replacement" do
+    prepare_replacement
+    [ @own, @other, collective_purpose_proposals(:two), nil ].each do |proposal|
+      replace_with(proposal)
+      assert_response :unprocessable_entity
+      assert_nil @player.reload.collective_purpose_selection.replacement_proposal_id
+    end
+  end
+
+  test "replacement waits for everyone's confirmation and remains optional" do
+    prepare_replacement(confirm_other: false)
+    replace_with(@alternative)
+    assert_response :unprocessable_entity
+    assert_nil @player.reload.collective_purpose_selection.replacement_proposal_id
+    assert @additional.save_collective_selection(@other.id, confirm: true)
+    assert @campaign.reload.all_players_ready?
+  end
+
+  test "an active own purpose cannot be abandoned" do
+    prepare_replacement(other_choice: :own)
+    assert @own.active?
+    replace_with(@alternative)
+    assert_response :unprocessable_entity
+    assert_nil @player.reload.collective_purpose_selection.replacement_proposal_id
+  end
+
+  test "master and started campaigns cannot replace purposes" do
+    prepare_replacement
+    sign_in_as(@master.user)
+    replace_with(@alternative)
+    assert_redirected_to campaign_url(@campaign)
+    sign_in_as(@player.user)
+    @campaign.in_progress!
+    replace_with(@alternative)
+    assert_redirected_to campaign_url(@campaign)
+    assert_nil @player.reload.collective_purpose_selection.replacement_proposal_id
+  end
+
   private
+
+  def prepare_replacement(confirm_other: true, other_choice: :master)
+    user = User.create!(email_address: "replacement@example.com", password: "password")
+    @additional = @campaign.campaign_memberships.create!(user: user, role: :player)
+    sheet = @player.character_sheet.dup
+    sheet.campaign_membership = @additional
+    sheet.creation_completed = false
+    sheet.personal_purposes.build(description: "Um")
+    sheet.personal_purposes.build(description: "Dois")
+    sheet.save!
+    sheet.update!(creation_completed: true)
+    @alternative = @additional.collective_purpose_proposals.create!(description: "Explorar a região")
+    @additional.update!(collective_proposals_submitted_at: Time.current)
+    assert @player.save_collective_selection(@other.id, confirm: true)
+    assert @additional.save_collective_selection(other_choice == :own ? @own.id : @other.id, confirm: confirm_other)
+  end
+
+  def replace_with(proposal)
+    patch replace_campaign_collective_purpose_selection_url(@campaign), params: {
+      collective_purpose_selection: { replacement_proposal_id: proposal&.id }
+    }
+  end
 
   def choose(proposal, confirm: false)
     patch campaign_collective_purpose_selection_url(@campaign), params: {

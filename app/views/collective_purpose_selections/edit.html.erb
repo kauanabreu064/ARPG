@@ -1,9 +1,27 @@
 <h1>Adesão a um propósito coletivo</h1>
-<p>Seu propósito é mantido. Escolha também uma proposta de outro participante.</p>
+<p>Escolha uma proposta de outro participante para acompanhar seu propósito.</p>
 <% if flash[:notice] %><p><%= flash[:notice] %></p><% end %>
 <% @selection.errors.full_messages.each do |message| %><p><%= message %></p><% end %>
 <% if @selection.persisted? && @selection.confirmed_at_in_database.present? %>
   <p>Adesão confirmada: <%= @selection.collective_purpose_proposal.description %></p>
+  <h2>Seus propósitos coletivos</h2>
+  <% @selection.current_purposes.each do |proposal| %>
+    <p><%= proposal.description %> — <%= proposal.active? ? "Ativo" : "Inerte" %></p>
+  <% end %>
+  <% if @selection.can_replace_own_purpose? %>
+    <% alternatives = @proposals.where.not(id: @selection.collective_purpose_proposal_id) %>
+    <p>Você pode manter seu propósito inerte ou substituí-lo por outra proposta. A substituição é confirmada ao salvar.</p>
+    <% if alternatives.any? %>
+      <%= form_with model: @selection, url: replace_campaign_collective_purpose_selection_path(@campaign), method: :patch do |form| %>
+        <%= form.label :replacement_proposal_id, "Novo propósito" %>
+        <%= form.collection_select :replacement_proposal_id, alternatives, :id, :description, prompt: "Escolha uma proposta" %>
+        <%= form.submit "Substituir propósito inerte" %>
+      <% end %>
+    <% else %>
+      <p>Não há outra proposta disponível para substituir seu propósito.</p>
+    <% end %>
+  <% end %>
+
 <% else %>
   <%= form_with model: @selection, url: campaign_collective_purpose_selection_path(@campaign), method: :patch do |form| %>
     <% @proposals.each do |proposal| %>

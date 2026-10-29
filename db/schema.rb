@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_29_001000) do
+ActiveRecord::Schema[8.1].define(version: 2026_10_29_002000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -91,9 +91,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_29_001000) do
     t.bigint "collective_purpose_proposal_id", null: false
     t.datetime "confirmed_at"
     t.datetime "created_at", null: false
+    t.bigint "replacement_proposal_id"
     t.datetime "updated_at", null: false
     t.index ["campaign_membership_id"], name: "index_collective_purpose_selections_on_campaign_membership_id", unique: true
     t.index ["collective_purpose_proposal_id"], name: "idx_on_collective_purpose_proposal_id_3d3a0c5aff"
+    t.index ["replacement_proposal_id"], name: "index_collective_purpose_selections_on_replacement_proposal_id"
   end
 
   create_table "personal_purposes", force: :cascade do |t|
@@ -128,6 +130,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_29_001000) do
   add_foreign_key "collective_purpose_proposals", "campaign_memberships"
   add_foreign_key "collective_purpose_selections", "campaign_memberships"
   add_foreign_key "collective_purpose_selections", "collective_purpose_proposals"
+  add_foreign_key "collective_purpose_selections", "collective_purpose_proposals", column: "replacement_proposal_id"
   add_foreign_key "personal_purposes", "character_sheets"
   add_foreign_key "sessions", "users"
 end
