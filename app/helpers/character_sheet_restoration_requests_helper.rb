@@ -1,5 +1,6 @@
 module CharacterSheetRestorationRequestsHelper
   LABELS = {
+    "inventory_items" => "Inventário",
     "name" => "Nome", "age" => "Idade", "generation" => "Geração", "occupation" => "Ocupação",
     "significant_event" => "Evento significativo", "health_points" => "Saúde atual",
     "determination_points" => "Determinação atual", "assimilation_points" => "Assimilação atual",
@@ -36,6 +37,8 @@ module CharacterSheetRestorationRequestsHelper
     when "generation" then { "pre_collapse" => "Pré-Colapso", "collapse" => "Colapso", "post_collapse" => "Pós-Colapso" }[value] || value
     when "initial_aptitude_upgrades", "campaign_aptitude_upgrades"
       value.map { |key, count| "#{restoration_label(key)}: +#{count}" }.join(", ")
+    when "inventory_items"
+      value.map { |item| "#{item.fetch('quantity')} × #{item.fetch('name')} (#{InventoryCatalog::QUALITY.fetch(item.fetch('quality'))}) — #{item.fetch('notes')}" }.join("; ")
     when "personal_purposes" then value.join("; ")
     else value.to_s
     end.presence || "Nenhum"

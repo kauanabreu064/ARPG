@@ -1,6 +1,17 @@
 Rails.application.routes.draw do
   resources :campaigns, only: [ :index, :show, :new, :create ] do
     patch :start, on: :member
+    get "character_sheets/:membership_id/inventory", to: "character_inventories#show", as: :character_inventory
+    patch "character_sheets/:membership_id/inventory", to: "character_inventories#update"
+    resource :camp, only: [ :show, :update ] do
+      get :history
+      resources :npcs, controller: "camp_npcs", only: [ :create, :update ] do
+        resources :requests, controller: "camp_npc_requests", only: [ :create, :update ]
+      end
+    end
+    resources :equipment_proposals, only: [ :index, :new, :create, :show ] do
+      patch :review, on: :member
+    end
     resources :shop_purchases, only: [ :create ] do
       patch :refund, on: :member
     end

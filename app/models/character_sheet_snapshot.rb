@@ -22,6 +22,7 @@ class CharacterSheetSnapshot
       "collective_selection" => selection&.attributes,
       "collective_purposes" => purposes.map { |purpose| purpose.attributes.merge("active" => purpose.active?) },
       "presentation" => {
+        "inventory" => sheet.current_inventory,
         "campaign_name" => membership.campaign.name,
         "actor_name" => membership.user.email_address,
         "equipment_package" => sheet.equipment_package,
@@ -62,6 +63,10 @@ class CharacterSheetSnapshot
     @data = data.deep_dup
     @sheet = CharacterSheet.new(@data.fetch("attributes"))
     @sheet.readonly!
+  end
+
+  def current_inventory
+    presentation.fetch("inventory") { sheet.current_inventory }
   end
 
   def presentation

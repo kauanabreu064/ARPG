@@ -1,0 +1,16 @@
+<h1>Propor equipamento</h1>
+<% if flash[:alert] %><p role="alert"><%= flash[:alert] %></p><% end %>
+<% if @revision %><p>Nova proposta baseada em <%= @revision.name %> (#<%= @revision.id %>). Exemplares e aprovações anteriores serão preservados.</p><% end %>
+<p>O mestre revisa a descrição e os efeitos. A aprovação adiciona uma unidade ao seu inventário e disponibiliza o modelo no catálogo desta campanha.</p>
+<%= form_with model: @proposal, url: campaign_equipment_proposals_path(@campaign) do |form| %>
+  <% if @revision %><%= hidden_field_tag :revision_of_id, @revision.id %><% end %>
+  <%= form.hidden_field :request_token %>
+  <p><%= form.label :name, "Nome" %><%= form.text_field :name, required: true, maxlength: 200 %></p>
+  <p><%= form.label :kind, "Tipo" %><%= form.select :kind, [["Equipamento comum", "common"], ["Artefato", "artifact"]] %></p>
+  <p><%= form.label :description, "Descrição" %><%= form.text_area :description, required: true, maxlength: 4000 %></p>
+  <p><%= form.label :effects, "Características e efeitos (obrigatório para artefatos)" %><%= form.text_area :effects, maxlength: 4000 %></p>
+  <p><%= form.label :scarcity, "Escassez" %><%= form.number_field :scarcity, required: true, min: 0, max: 6 %></p>
+  <p><%= form.label :quality, "Qualidade inicial" %><%= form.select :quality, InventoryCatalog::QUALITY.map { |level, label| ["#{level} — #{label}", level] } %></p>
+  <%= form.submit "Enviar proposta" %>
+<% end %>
+<%= link_to "Ver propostas", campaign_equipment_proposals_path(@campaign) %>

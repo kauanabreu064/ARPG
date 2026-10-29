@@ -1,0 +1,12 @@
+<section id="inventory-state">
+  <h2>Inventário</h2>
+  <% @character_sheet.current_inventory.each do |item| %>
+    <p><%= item.fetch("quantity") %> × <%= item.fetch("name") %> — Qualidade <%= item.fetch("quality") %> (<%= InventoryCatalog::QUALITY.fetch(item.fetch("quality")) %>)</p>
+    <p><%= item.fetch("origin") %><% if item["scarcity"] %> · Escassez <%= item["scarcity"] %><% end %></p>
+    <% if item["description"].present? %><p><%= item["description"] %></p><% end %>
+    <% if item["effects"].present? %><p><%= item["effects"] %></p><% end %>
+    <% if item["traits"].present? %><p><%= item["traits"].join("; ") %></p><% end %>
+    <% if item["notes"].present? %><p><%= item["notes"] %></p><% end %>
+  <% end %>
+  <% if @character_sheet.current_inventory.empty? %><p>Inventário vazio.</p><% end %>
+</section>

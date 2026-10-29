@@ -279,7 +279,7 @@ A tela separada é provisória. A direção aprovada é ajustar diretamente na f
 
 ## 11. Validação e situação técnica
 
-Última suíte local funcional: **222 testes, 1223 verificações, sem falhas, erros ou skips**. RuboCop e Brakeman passaram na validação local dessa etapa.
+Última suíte local funcional: **254 testes, 1478 verificações, sem falhas, erros ou skips**. RuboCop e Brakeman passaram na validação local dessa etapa. A execução adicional de `test:system` foi interrompida ao ficar na descoberta do navegador pelo Selenium Manager; não foi validada localmente nesta entrega.
 
 O CI usa PostgreSQL e executa testes, lint e segurança. A existência de um job `system-test` aprovado não significa, por si só, cobertura completa de todos os fluxos em navegador. O projeto ainda precisa ampliar os testes E2E e os testes de concorrência.
 
@@ -345,3 +345,33 @@ Sem prioridade ou ordem de execução definida neste documento:
 3. Só então elaboramos um plano de ação detalhado, com dependências, entregas pequenas e critérios de aceitação.
 
 Não há implementação adicional de produto prevista nesta entrega de documentação e publicação.
+
+## Inventário operacional — entrega local
+
+- Jogador gerencia a própria ficha; mestre gerencia as fichas de sua campanha.
+- Pacotes são separados em itens e preservam origem; armas do Combatente recebem escolhas do catálogo.
+- Quantidade, anotações e Qualidade 0–6 são editáveis. Qualidade inicial Padrão (3).
+- Adição pelos catálogos comuns e de artefatos existentes; remoção direta, sem transferências.
+- Histórico com autor e estado anterior, consulta histórica sem edição e restauração compatível com versões antigas.
+- Edições exigem campanha em andamento; formulários desatualizados não sobrescrevem mudanças.
+- Busca e filtro comum/artefato implementados. Ampliação dos itens prontos e efeitos automáticos permanecem pendentes.
+
+## Equipamentos personalizados — entrega local
+
+- Jogador propõe; mestre aprova/rejeita. Artefatos têm efeitos em descrição livre para revisão.
+- Aprovação atômica: modelo no catálogo da campanha, uma unidade no inventário e entrada no histórico.
+- Reenvios não duplicam propostas nem entregas. Modelos são isolados por campanha e imutáveis após o envio.
+- Uma definição nova exige outra proposta e não altera exemplares existentes.
+- Restauração individual preserva os modelos coletivos; aprovação não é repetida para compensar a restauração.
+- Testes cobrem permissões, campos inválidos, reenvios, falha no histórico, isolamento entre campanhas e restauração.
+
+## Acampamento coletivo e NPCs — entrega local
+
+- Um registro por campanha, consultado por mestre/jogadores a partir da campanha e das fichas.
+- Atributos de Refúgio configurados pelo mestre; reservas por tipo em níveis, com total calculado. Valores iniciais não são inventados.
+- Reservas e anotações compartilhadas editáveis pelos participantes durante a campanha em andamento.
+- NPCs com Saúde atual/máxima, satisfação livre e anotações; mestre gerencia esses dados e requisições abertas/concluídas/canceladas.
+- Base sem Saúde própria. Produção, consumo, crises e excedentes continuam sob resolução física.
+- Histórico coletivo com autor e estados antes/depois; alterações atômicas e proteção de formulários desatualizados.
+- Encerramento preserva consulta. Restauração individual não modifica o acampamento coletivo.
+- Fotos, construções e automações permanecem fora desta entrega.

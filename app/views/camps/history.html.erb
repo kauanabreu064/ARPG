@@ -1,0 +1,14 @@
+<h1>Histórico do acampamento</h1>
+<p>Registros coletivos para consulta. Restaurar uma ficha individual mantém o acampamento atual.</p>
+<% @entries.each do |entry| %>
+  <article>
+    <h2><%= entry.event_label %></h2>
+    <p><%= entry.actor_name %> — <%= entry.created_at.in_time_zone("America/Sao_Paulo").strftime("%d/%m/%Y %H:%M:%S") %></p>
+    <details><summary>Estado anterior</summary><%= render "state", state: entry.before_state %></details>
+    <details><summary>Estado após a alteração</summary><%= render "state", state: entry.after_state %></details>
+  </article>
+<% end %>
+<% if @entries.empty? %><p>Nenhuma alteração registrada.</p><% end %>
+<% if @entries.size == 30 %><%= link_to "Registros anteriores", history_campaign_camp_path(@campaign, before: @entries.last.id) %><% end %>
+<%= link_to "Mais recentes", history_campaign_camp_path(@campaign) if params[:before].present? %>
+<p><%= link_to "Voltar ao acampamento", campaign_camp_path(@campaign) %></p>

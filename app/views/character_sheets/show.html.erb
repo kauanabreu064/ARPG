@@ -3,3 +3,7 @@
 <% if @campaign.in_progress? %><%= render "experience_shop" %><% end %>
 <p><%= link_to "Histórico da ficha", campaign_character_sheet_history_path(@campaign, membership_id: @character_sheet.campaign_membership_id) %></p>
 <%= link_to "Voltar à campanha", campaign_path(@campaign) %>
+
+<p><%= link_to "Inventário", campaign_character_inventory_path(@campaign, membership_id: @character_sheet.campaign_membership_id) %></p>
+
+<p><%= link_to "Acampamento da campanha", campaign_camp_path(@campaign) %></p>

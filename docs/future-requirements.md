@@ -27,7 +27,7 @@ Antes de implementar: conferir gatilhos, cálculo dos dados, resultados, cartas,
 - Jogadores devem poder registrar informações e gerenciar a base de forma simples.
 - O recurso serve de apoio à mesa física, sem automatizar todo o processo de sobrevivência.
 
-Antes de implementar: definir os campos e unidades, o significado de Saúde na base, quem pode editar cada informação, como registrar variações de recursos e o ciclo de requisições dos NPCs. Conferir as regras de Refúgio/acampamento no livro sem presumir que todos os seus mecanismos precisam ser automatizados.
+Entrega local: ficha coletiva com os seis atributos de Refúgio e reservas separadas por tipo, expressas em níveis. Jogadores editam reservas/anotações; mestre edita atributos, NPCs e requisições. Base sem Saúde própria; NPCs têm Saúde atual/máxima numérica e satisfação livre. Requisições abertas/concluídas/canceladas, controladas pelo mestre. Histórico coletivo com estados antes/depois e proteção de formulários desatualizados. Consumo, produção, crises, excedentes e efeitos continuam resolvidos na mesa. Fotos, construções e demais extensões ficam para etapas posteriores.
 
 ## F3 — Catálogo e equipamentos personalizados
 
@@ -38,7 +38,9 @@ Antes de implementar: definir os campos e unidades, o significado de Saúde na b
 
 Bases existentes: pacotes iniciais, catálogo limitado de extras comuns, artefatos prontos, Escassez e autorização do mestre.
 
-Antes de implementar: definir os campos do equipamento, a relação com inventário e posse, quantidade, Qualidade e artefatos, quem cria itens globais ou restritos à mesa e se editar um item aprovado exige nova aprovação.
+Decisões recebidas: modelos restritos à campanha, com nome, tipo, descrição, Escassez, Qualidade e efeitos em texto livre. Aprovação disponibiliza no catálogo e concede uma unidade ao solicitante. Alterações exigem nova proposta e preservam os exemplares existentes.
+
+Entrega local de F3: inventário operacional com itens iniciais separados, seleção de armas do Combatente, adição pelos catálogos atuais e edição direta por jogador/mestre. Quantidade, anotações e Qualidade (0–6) integram o histórico e a restauração. Busca por nome e tipo e propostas de equipamentos personalizados também foram implementadas localmente. Transferências e ampliação dos itens prontos seguem pendentes.
 
 ## F4 — Concessão e correção de XP pelo mestre
 

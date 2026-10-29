@@ -1,0 +1,74 @@
+<h1>Acampamento da campanha — <%= @campaign.name %></h1>
+<% flash.each do |type, message| %><p role="status"><%= message %></p><% end %>
+<p>Esta ficha é compartilhada pela campanha. Jogadores ajustam recursos e anotações; mestre configura a base, os NPCs e suas requisições.</p>
+<p>População e Mobilidade são níveis do Refúgio; cada nível representa aproximadamente dez pessoas. A base não tem pontos de Saúde próprios.</p>
+<%= render "state", state: @camp.snapshot %>
+<% if @camp.population && @camp.population_capacity && @camp.population > @camp.population_capacity %><p>População acima da capacidade. Resolva as consequências na mesa.</p><% end %>
+<% if @camp.reserves_capacity && @camp.reserves_total > @camp.reserves_capacity %><p>Reservas acima da capacidade. O sistema preserva o registro; resolva o excedente na mesa.</p><% end %>
+<% if @campaign.in_progress? %>
+  <% revision = @camp.revision %>
+  <% if @viewer.master? %>
+    <h2>Configurar atributos da base</h2>
+    <%= form_with url: campaign_camp_path(@campaign), method: :patch, scope: :camp, namespace: :base do |form| %>
+      <%= hidden_field_tag :operation, "base" %><%= hidden_field_tag :revision, revision %>
+      <% Camp::FIELD_LABELS.each do |key, label| %>
+        <p><%= form.label key, label %>
+        <% if %w[name location].include?(key) %>
+          <%= form.text_field key, value: @camp.public_send(key), maxlength: key == "name" ? 200 : 500 %>
+        <% else %>
+          <%= form.number_field key, value: @camp.public_send(key), min: 0, max: %w[defense morale belligerence].include?(key) ? 6 : 2147483647 %>
+        <% end %></p>
+      <% end %>
+      <%= form.submit "Salvar atributos da base" %>
+    <% end %>
+  <% end %>
+  <h2>Ajustar reservas de recursos</h2>
+  <p>Campos vazios significam recurso ainda não informado. Zero registra ausência daquele recurso.</p>
+  <%= form_with url: campaign_camp_path(@campaign), method: :patch, scope: :camp, namespace: :resources do |form| %>
+    <%= hidden_field_tag :operation, "resources" %><%= hidden_field_tag :revision, revision %>
+    <% Camp::RESOURCE_LABELS.each do |key, label| %>
+      <p><%= form.label key, label %><%= form.number_field key, value: @camp.resources[key], min: 0, max: 2147483647 %></p>
+    <% end %>
+    <%= form.submit "Salvar reservas" %>
+  <% end %>
+  <h2>Editar anotações compartilhadas</h2>
+  <%= form_with url: campaign_camp_path(@campaign), method: :patch, scope: :camp, namespace: :shared_notes do |form| %>
+    <%= hidden_field_tag :operation, "notes" %><%= hidden_field_tag :revision, revision %>
+    <%= form.label :notes, "Anotações" %><%= form.text_area :notes, value: @camp.notes, maxlength: 4000 %>
+    <%= form.submit "Salvar anotações" %>
+  <% end %>
+  <% if @viewer.master? %>
+    <h2 id="npcs">Gerenciar NPCs e requisições</h2>
+    <% @npcs.each do |npc| %>
+      <h3><%= npc.name %></h3>
+      <%= form_with url: campaign_camp_npc_path(@campaign, npc), method: :patch, scope: :camp_npc, namespace: "npc_#{npc.id}" do |form| %>
+        <%= hidden_field_tag :revision, revision %>
+        <%= render "npc_fields", form: form, npc: npc %>
+        <%= form.submit "Salvar NPC" %>
+      <% end %>
+      <% npc.camp_npc_requests.each do |request| %>
+        <%= form_with url: campaign_camp_npc_request_path(@campaign, npc, request), method: :patch, scope: :camp_npc_request, namespace: "request_#{request.id}" do |form| %>
+          <%= hidden_field_tag :revision, revision %>
+          <%= form.label :description, "Requisição" %><%= form.text_area :description, value: request.description, required: true, maxlength: 4000 %>
+          <%= form.label :status, "Situação" %><%= form.select :status, CampNpcRequest::STATUSES.map { |key, label| [label, key] }, selected: request.status %>
+          <%= form.submit "Salvar requisição" %>
+        <% end %>
+      <% end %>
+      <%= form_with url: campaign_camp_npc_requests_path(@campaign, npc), scope: :camp_npc_request, namespace: "new_request_#{npc.id}" do |form| %>
+        <%= hidden_field_tag :revision, revision %>
+        <%= form.label :description, "Nova requisição" %><%= form.text_area :description, required: true, maxlength: 4000 %>
+        <%= form.submit "Registrar requisição" %>
+      <% end %>
+    <% end %>
+    <h3>Cadastrar NPC</h3>
+    <%= form_with url: campaign_camp_npcs_path(@campaign), scope: :camp_npc, namespace: :new_npc do |form| %>
+      <%= hidden_field_tag :revision, revision %>
+      <%= render "npc_fields", form: form, npc: CampNpc.new %>
+      <%= form.submit "Cadastrar NPC" %>
+    <% end %>
+  <% end %>
+<% else %>
+  <p>Alterações ficam disponíveis durante a campanha em andamento.</p>
+<% end %>
+<p><%= link_to "Histórico do acampamento", history_campaign_camp_path(@campaign) %></p>
+<%= link_to "Voltar à campanha", campaign_path(@campaign) %>

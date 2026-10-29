@@ -56,3 +56,43 @@ As funcionalidades acima são futuras; a ordem original do usuário não é uma 
 - Uma mudança ocorrida durante a análise exige conferir e confirmar a análise atualizada, sem exigir novo pedido do jogador.
 - Pedidos e decisões de restauração só são permitidos enquanto a campanha estiver em andamento. Após o encerramento, histórico e decisões continuam consultáveis.
 - Transferências de itens ainda não existem; seus efeitos serão definidos quando o inventário operacional for implementado.
+
+## Inventário durante a campanha
+
+Decisões recebidas em 29/10/2026 para o bloco C:
+
+- Jogador gerencia diretamente o inventário da própria ficha; mestre gerencia os inventários dos jogadores da própria campanha.
+- Pacotes iniciais aparecem separados em itens individuais, preservando a origem e sem duplicar equipamentos de fichas existentes.
+- Transferências entre jogadores ficam para uma etapa posterior.
+- Combatente mostra duas escolhas independentes de armas brancas do catálogo existente (faca, lança, facão, machado, espada e canivete), sem escolher pelo jogador.
+- Quantidade, anotações e Qualidade são editáveis já nesta versão. Qualidade segue os níveis 0 a 6 do livro (p. 95), com Padrão (3) quando não informada pelo mestre.
+- Desgaste, reparos, bônus e consumo continuam resolvidos na mesa, com registro manual dos resultados.
+- A implementação local permite consultar, adicionar itens dos catálogos atuais, editar e remover; registra autor e estado anterior no histórico. O inventário integra a restauração, inclusive para versões anteriores ao recurso.
+- Alterações só ocorrem durante a campanha em andamento. Depois, a consulta permanece disponível. Propostas de equipamentos personalizados foram implementadas em C3.
+
+## Equipamentos personalizados
+
+- Jogador com ficha concluída propõe nome, tipo, descrição, Escassez (0–6), Qualidade inicial (0–6) e efeitos. Artefatos exigem efeitos em descrição livre, revisados pelo mestre.
+- Proposta pendente não concede item. Somente mestre da campanha aprova ou rejeita, com observação opcional; a decisão registra autoria e data.
+- Ao aprovar, disponibilizar no catálogo da campanha e adicionar uma unidade ao inventário do solicitante, na mesma transação do histórico. Reenviar não concede outra unidade.
+- Quantidade, anotações e Qualidade seguem os ajustes de inventário já autorizados. Os efeitos especiais continuam resolvidos fisicamente, sem automação.
+- Para mudar a definição de um equipamento aprovado, criar nova proposta. Manter aprovação e exemplares antigos; modelos aprovados permanecem distintos e imutáveis.
+- Catálogo aprovado é compartilhado apenas com a própria campanha. Jogadores veem suas propostas e os modelos aprovados; mestre vê todas as propostas da campanha.
+- Restaurar a ficha pode remover um exemplar concedido, preservando o modelo aprovado no catálogo coletivo; reenviar a aprovação não concede outro exemplar. Adições manuais continuam seguindo as permissões do inventário.
+- Propostas e decisões exigem campanha em andamento; consultas permanecem após o encerramento.
+
+## Acampamento e NPCs
+
+Decisões recebidas e implementadas localmente em 29/10/2026:
+
+- Um acampamento por campanha, acessível pela campanha e pelas fichas; todos consultam os mesmos dados.
+- Jogadores editam reservas e anotações compartilhadas. Mestre também pode fazer esses ajustes e é o único que edita atributos da base, NPCs e requisições.
+- Base usa População atual/capacidade, Reservas atuais calculadas pelos recursos/capacidade, Mobilidade, Defesa, Moral e Beligerância, além de nome e localização.
+- Reservas registram níveis separados de Água, Plantas, Animais, Madeira, Minerais, Biomassa, Alimento, Vestuário, Munição, Combustível, Medicamento e Material de Construção.
+- Não atribuir valores de jogo sem definição da mesa: campos não informados permanecem vazios. Zero é um valor registrado, distinto de não informado.
+- Base não tem Saúde própria. NPCs têm Saúde atual/máxima numérica, satisfação em texto livre e anotações. Saúde atual não pode superar a máxima informada.
+- Mestre registra e altera requisições entre aberta, concluída e cancelada; jogadores consultam.
+- Consumo, produção, crises e perdas não são automáticos. Excedentes são sinalizados sem descartar recursos ou alterar População.
+- Histórico coletivo registra autoria, data e estados completos antes/depois. Falha no histórico cancela a alteração; formulário desatualizado não sobrescreve alterações de outro participante.
+- Alterações somente em campanha em andamento; consulta permanece após encerramento. Restaurar ficha individual preserva o acampamento atual.
+- Construções, crises, tragédias, automações e fotos da mesa ficam para definições e entregas posteriores.

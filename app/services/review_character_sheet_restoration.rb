@@ -21,6 +21,7 @@ class ReviewCharacterSheetRestoration
           attributes = target.fetch("attributes").slice(*CharacterSheet.column_names).except(*IMMUTABLE_ATTRIBUTES)
           attributes["campaign_aptitude_upgrades"] = target.fetch("attributes").fetch("campaign_aptitude_upgrades", {})
           attributes["campaign_characteristic_keys"] = target.fetch("attributes").fetch("campaign_characteristic_keys", [])
+          attributes["inventory_items"] = target.fetch("attributes").fetch("inventory_items", nil)
           sheet.assign_attributes(attributes)
           sheet.save!(context: :restoration)
           sheet.personal_purposes.destroy_all

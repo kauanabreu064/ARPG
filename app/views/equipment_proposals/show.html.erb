@@ -1,0 +1,26 @@
+<h1><%= @proposal.name %></h1>
+<% flash.each do |type, message| %><p role="status"><%= message %></p><% end %>
+<p>Situação: <%= { "pending" => "Pendente", "approved" => "Aprovado", "rejected" => "Rejeitado" }.fetch(@proposal.status) %></p>
+<p>Solicitante: <%= @proposal.requested_by.email_address %> — <%= @proposal.character_sheet.name %></p>
+<p>Tipo: <%= @proposal.artifact? ? "Artefato" : "Equipamento comum" %> · Escassez <%= @proposal.scarcity %> · Qualidade <%= InventoryCatalog::QUALITY.fetch(@proposal.quality) %></p>
+<h2>Descrição</h2>
+<%= simple_format @proposal.description %>
+<h2>Características e efeitos</h2>
+<%= simple_format @proposal.effects.presence || "Nenhum efeito especial informado." %>
+<p>Os efeitos são resolvidos na mesa; o sistema guarda a descrição aprovada.</p>
+<% if @proposal.revision_of %><p>Baseada na proposta <%= link_to "##{@proposal.revision_of_id}", campaign_equipment_proposal_path(@campaign, @proposal.revision_of_id) %>. Os exemplares existentes não são alterados.</p><% end %>
+<% if @proposal.reviewed_by %>
+  <p>Decisão de <%= @proposal.reviewed_by.email_address %> em <%= @proposal.reviewed_at.in_time_zone("America/Sao_Paulo").strftime("%d/%m/%Y %H:%M") %>.</p>
+  <%= simple_format @proposal.review_comment %>
+<% end %>
+<% if @proposal.pending? && @viewer.master? && @campaign.in_progress? %>
+  <%= form_with url: review_campaign_equipment_proposal_path(@campaign, @proposal), method: :patch do |form| %>
+    <%= form.label :review_comment, "Observação do mestre (opcional)" %>
+    <%= form.text_area :review_comment, maxlength: 2000 %>
+    <%= form.button "Aprovar e adicionar ao inventário", name: "decision", value: "approve" %>
+    <%= form.button "Rejeitar", name: "decision", value: "reject" %>
+  <% end %>
+<% elsif @proposal.approved? && @viewer.player? && @campaign.in_progress? %>
+  <p><%= link_to "Criar nova proposta a partir deste equipamento", new_campaign_equipment_proposal_path(@campaign, revision_of_id: @proposal.id) %></p>
+<% end %>
+<%= link_to "Ver propostas", campaign_equipment_proposals_path(@campaign) %>

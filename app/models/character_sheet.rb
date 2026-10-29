@@ -1,5 +1,6 @@
 class CharacterSheet < ApplicationRecord
   include InitialAptitudeAdvancement
+  include CharacterInventory
   include CampaignProgression
   include Characteristics
   include InitialExtraEquipment
@@ -11,6 +12,7 @@ class CharacterSheet < ApplicationRecord
     InitialEquipmentPackage::CATALOG[initial_equipment_package]
   end
 
+  has_many :equipment_proposals
   has_many :shop_purchases
   has_many :shop_characteristic_requests
   has_many :history_entries, class_name: "CharacterSheetHistoryEntry"

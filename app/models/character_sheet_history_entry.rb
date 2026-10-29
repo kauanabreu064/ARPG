@@ -7,13 +7,35 @@ class CharacterSheetHistoryEntry < ApplicationRecord
   belongs_to :shop_purchase, optional: true
   validates :before_snapshot, presence: true
   validates :resource_changes, presence: true, if: -> { event_type == "resource_update" }
-  validates :event_type, inclusion: { in: %w[resource_update restoration experience_adjustment shop_purchase shop_refund] }
+  validates :event_type, inclusion: { in: %w[resource_update restoration experience_adjustment shop_purchase shop_refund inventory_update] }
 
   def actor_label
     actor_name.presence || before_snapshot.dig("presentation", "actor_name") || actor.email_address
   end
 
   def change_lines
+    if event_type == "inventory_update"
+      before, after = field_changes.fetch("inventory_items")
+      left = before.index_by { |item| item.fetch("id") }
+      right = after.index_by { |item| item.fetch("id") }
+      return (left.keys | right.keys).filter_map do |id|
+        old = left[id]
+        item = right[id]
+        if old.nil?
+          "Adicionado: #{item.fetch('quantity')} × #{item.fetch('name')}"
+        elsif item.nil?
+          "Removido: #{old.fetch('quantity')} × #{old.fetch('name')}"
+        elsif old != item
+          changes = %w[name quantity quality notes].filter_map do |key|
+            next if old[key] == item[key]
+
+            label = { "name" => "Arma", "quantity" => "Quantidade", "quality" => "Qualidade", "notes" => "Anotações" }.fetch(key)
+            "#{label}: #{old[key]} → #{item[key]}"
+          end
+          "#{item.fetch('name')}: #{changes.join('; ')}"
+        end
+      end
+    end
     if event_type == "restoration"
       return [ "Restauração aprovada — solicitação ##{restoration_request_id}" ]
     end

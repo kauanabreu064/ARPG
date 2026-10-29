@@ -92,7 +92,11 @@ Característica: jogador solicita, mestre aprova, jogador confirma. Somente comp
 
 ## Bloco C — Catálogo, posse e equipamentos personalizados [F3]
 
-### C1. Definir item e inventário
+### C1. Definir item e inventário — implementado localmente
+
+Decisões recebidas e implementadas: jogador e mestre gerenciam diretamente; pacotes separados em itens; duas escolhas de armas do catálogo para Combatente; quantidade, anotações e Qualidade editáveis. Transferências ficam para depois.
+
+Inventário preserva a origem, não duplica pacotes ao editar, cria histórico e participa da restauração. Qualidade 0–6, padrão 3; efeitos e desgaste resolvidos na mesa.
 
 - Distinguir definição do item, exemplar possuído, quantidade, Qualidade e origem inicial ou obtida em jogo.
 - Decidir como pacotes e extras já registrados aparecem no inventário, preservando fichas existentes.
@@ -100,41 +104,43 @@ Característica: jogador solicita, mestre aprova, jogador confirma. Somente comp
 
 Aceite: um exemplo de item comum e um de artefato têm representação consistente e migração sem duplicação.
 
-### C2. Ampliar o catálogo e adicionar itens ao jogo
+### C2. Ampliar o catálogo e adicionar itens ao jogo — entrega parcial
 
-- Permitir busca e seleção no catálogo.
+- Busca por nome sem distinção de acentos, filtro comum/artefato e seleção dos catálogos atuais implementados; ampliação permanece pendente.
 - Definir quem adiciona itens à campanha e à posse do personagem.
 - Manter Escassez e regras de autorização aplicáveis.
 
 Aceite: adicionar e remover/transferir itens segue a política definida e gera histórico quando afetar a ficha.
 
-### C3. Propor e aprovar equipamento
+### C3. Propor e aprovar equipamento — implementado localmente
 
 - Jogador cria proposta com os campos definidos.
 - Mestre da campanha aprova ou rejeita.
 - Registrar item disponível somente após a aprovação necessária.
 
-Decisões: campos obrigatórios, validade da aprovação após edição, regras de artefatos personalizados e onde o item aprovado fica disponível.
+Decisões recebidas e implementadas: nome, tipo comum/artefato, descrição, Escassez e Qualidade inicial; efeitos em texto livre, obrigatórios para artefatos. Mestre revisa e aprova/rejeita, com observação opcional. Aprovação adiciona uma unidade ao solicitante e um modelo imutável ao catálogo da campanha. Alterações posteriores exigem nova proposta e preservam exemplares anteriores.
+
+Envio e aprovação resistem a reenvios. Aprovação, entrega e histórico ocorrem na mesma transação. Restaurar a ficha mantém a aprovação coletiva e não repete a entrega automática. Modelos não atravessam campanhas.
 
 Aceite: proposta pendente não concede efeitos; mestre externo não aprova; alterações e decisões ficam registradas.
 
 ## Bloco D — Acampamento e NPCs [F2]
 
-### D1. Ficha coletiva do acampamento
+### D1. Ficha coletiva do acampamento — implementado localmente
 
 - Criar registro pertencente à campanha.
 - Abrir a mesma ficha coletiva a partir das fichas dos jogadores e da área do mestre.
 - Implementar primeiro os campos acordados de base, segurança e recursos.
 
-Decisões: unidades, significado de Saúde da base, edição por jogadores e mestre e registro de alterações.
+Decisões recebidas e implementadas: seis atributos de Refúgio; recursos separados em níveis; jogadores editam recursos/anotações; mestre edita atributos da base. Base sem Saúde própria. Histórico coletivo com estados antes/depois, autoria e proteção contra sobrescrita por formulários antigos. Consumo, produção e consequências resolvidos na mesa.
 
 Aceite: todos os membros autorizados veem os mesmos dados; uma mesa não acessa o acampamento de outra; alterações não geram acampamentos individuais duplicados.
 
-### D2. NPCs e requisições
+### D2. NPCs e requisições — implementado localmente
 
 - Associar NPCs ao acampamento.
 - Registrar os campos acordados, incluindo Saúde, satisfação e requisições.
-- Definir estados das requisições e responsáveis por criar, atualizar e encerrar.
+- Mestre cadastra/edita NPCs, Saúde atual/máxima e satisfação livre; cria e atualiza requisições abertas/concluídas/canceladas. Jogadores consultam.
 
 Aceite: informações persistem e respeitam permissões; não há consumo automático de recursos sem regra aprovada.
 
@@ -242,4 +248,4 @@ Depois de consolidar os blocos e as prioridades:
 
 ## Próxima decisão recomendada
 
-Começar pela definição mínima do histórico e das movimentações de XP, para sustentar a loja e as correções do mestre. Se o usuário preferir uma entrega mais visível primeiro, acampamento ou escudo digital podem avançar independentemente após suas definições específicas.
+Histórico, XP, inventário e propostas de equipamentos estão implementados localmente. Acampamento e NPCs também foram implementados conforme as decisões recebidas. A próxima definição do plano é o bloco E: gatilhos e estados do evento de Assimilação, resultados informados, confirmação/correção e catálogo de mutações. A ampliação dos itens prontos do catálogo continua pendente de seleção.

@@ -121,3 +121,16 @@
 <% if @membership.master? %>
   <p><%= link_to "Pedidos de Características", campaign_shop_characteristic_requests_path(@campaign) %></p>
 <% end %>
+
+<% if @membership.master? %>
+  <h2>Inventários dos jogadores</h2>
+  <% @campaign.campaign_memberships.where(role: :player).includes(:character_sheet).each do |player| %>
+    <% if player.character_sheet&.creation_completed? %>
+      <p><%= link_to "Inventário de #{player.character_sheet.name}", campaign_character_inventory_path(@campaign, membership_id: player.id) %></p>
+    <% end %>
+  <% end %>
+<% end %>
+
+<p><%= link_to "Equipamentos personalizados e propostas", campaign_equipment_proposals_path(@campaign) %></p>
+
+<p><%= link_to "Acampamento da campanha", campaign_camp_path(@campaign) %></p>

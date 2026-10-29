@@ -1,0 +1,28 @@
+<dl>
+  <% Camp::FIELD_LABELS.each do |key, label| %>
+    <dt><%= label %></dt><dd><%= state.fetch("base")[key].presence || "Não informado" %></dd>
+  <% end %>
+</dl>
+<h3>Reservas por tipo de recurso</h3>
+<p>Níveis de recurso, conforme o livro; consumo e produção são resolvidos na mesa.</p>
+<ul>
+  <% Camp::RESOURCE_LABELS.each do |key, label| %>
+    <li><%= label %>: <%= state.fetch("resources").fetch(key, "Não informado") %></li>
+  <% end %>
+</ul>
+<p>Total dos níveis registrados: <%= state.fetch("resources").values.sum %>.</p>
+<h3>Anotações compartilhadas</h3>
+<p><%= state.fetch("notes").presence || "Nenhuma anotação." %></p>
+<h3>NPCs</h3>
+<% state.fetch("npcs").each do |npc| %>
+  <h4><%= npc.fetch("name") %></h4>
+  <p>Saúde: <%= npc["health_current"] || "?" %> / <%= npc["health_maximum"] || "?" %></p>
+  <p>Satisfação: <%= npc.fetch("satisfaction").presence || "Não informada" %></p>
+  <p><%= npc.fetch("notes") %></p>
+  <ul>
+    <% npc.fetch("requests").each do |request| %>
+      <li><%= request.fetch("description") %> — <%= CampNpcRequest::STATUSES.fetch(request.fetch("status")) %></li>
+    <% end %>
+  </ul>
+<% end %>
+<% if state.fetch("npcs").empty? %><p>Nenhum NPC cadastrado.</p><% end %>

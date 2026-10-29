@@ -1,0 +1,71 @@
+<h1>Inventário de <%= @sheet.name %></h1>
+<% flash.each do |type, message| %><p role="status"><%= message %></p><% end %>
+<p>Qualidade inicial: Padrão (3). Ajustes, desgaste e reparos são registrados conforme o que acontecer na mesa.</p>
+<% revision = @sheet.inventory_revision %>
+<% @sheet.current_inventory.each do |item| %>
+  <section>
+    <h2><%= item.fetch("name") %></h2>
+    <p>Origem: <%= item.fetch("origin") %></p>
+    <% if item["scarcity"] %><p>Escassez: <%= item["scarcity"] %></p><% end %>
+    <% if item["description"].present? %><p><%= item["description"] %></p><% end %>
+    <% if item["effects"].present? %><p><%= item["effects"] %></p><% end %>
+    <% if item["traits"].present? %><p><%= item["traits"].join("; ") %></p><% end %>
+    <% if @campaign.in_progress? %>
+      <% if item["weapon_choice"] %>
+        <%= form_with url: campaign_character_inventory_path(@campaign, membership_id: @member.id), method: :patch, scope: :inventory do |form| %>
+          <%= hidden_field_tag :operation, "choose_weapon" %>
+          <%= form.hidden_field :revision, value: revision %>
+          <%= form.hidden_field :item_id, value: item.fetch("id") %>
+          <%= form.label :weapon_key, "Escolher arma branca", for: "weapon-#{item.fetch('id')}" %>
+          <%= form.select :weapon_key, InventoryCatalog::MELEE_KEYS.map { |key| [CommonEquipment::CATALOG.fetch(key).fetch("name"), key] }, {}, id: "weapon-#{item.fetch('id')}" %>
+          <%= form.submit "Confirmar arma" %>
+        <% end %>
+      <% end %>
+      <%= form_with url: campaign_character_inventory_path(@campaign, membership_id: @member.id), method: :patch, scope: :inventory do |form| %>
+        <%= hidden_field_tag :operation, "update" %>
+        <%= form.hidden_field :revision, value: revision %>
+        <%= form.hidden_field :item_id, value: item.fetch("id") %>
+        <%= form.label :quantity, "Quantidade", for: "quantity-#{item.fetch('id')}" %>
+        <%= form.number_field :quantity, value: item.fetch("quantity"), min: 1, max: 1000000, id: "quantity-#{item.fetch('id')}" %>
+        <%= form.label :quality, "Qualidade", for: "quality-#{item.fetch('id')}" %>
+        <%= form.select :quality, InventoryCatalog::QUALITY.map { |level, label| ["#{level} — #{label}", level] }, { selected: item.fetch("quality") }, id: "quality-#{item.fetch('id')}" %>
+        <%= form.label :notes, "Anotações", for: "notes-#{item.fetch('id')}" %>
+        <%= form.text_area :notes, value: item.fetch("notes"), maxlength: 2000, id: "notes-#{item.fetch('id')}" %>
+        <%= form.submit "Salvar item" %>
+      <% end %>
+      <%= button_to "Remover item", campaign_character_inventory_path(@campaign, membership_id: @member.id), method: :patch, params: { operation: "remove", inventory: { revision: revision, item_id: item.fetch("id") } } %>
+    <% else %>
+      <p>Quantidade: <%= item.fetch("quantity") %> · Qualidade: <%= InventoryCatalog::QUALITY.fetch(item.fetch("quality")) %></p>
+      <p><%= item.fetch("notes") %></p>
+    <% end %>
+  </section>
+<% end %>
+<% if @sheet.current_inventory.empty? %><p>Inventário vazio.</p><% end %>
+<% if @campaign.in_progress? %>
+  <h2 id="catalog">Adicionar equipamento do catálogo</h2>
+  <%= form_with url: campaign_character_inventory_path(@campaign, membership_id: @member.id, anchor: "catalog"), method: :get do |form| %>
+    <%= form.label :q, "Buscar equipamento" %>
+    <%= form.search_field :q, value: @catalog_query, maxlength: 200 %>
+    <%= form.label :kind, "Tipo de equipamento" %>
+    <%= form.select :kind, [["Todos", ""], ["Comum", "common"], ["Artefato", "artifact"]], selected: @catalog_kind %>
+    <%= form.submit "Buscar" %>
+  <% end %>
+  <p><%= link_to "Limpar busca", campaign_character_inventory_path(@campaign, membership_id: @member.id, anchor: "catalog") %></p>
+  <% if @catalog_items.empty? %>
+    <p>Nenhum equipamento encontrado. Ajuste os filtros.</p>
+  <% else %>
+  <%= form_with url: campaign_character_inventory_path(@campaign, membership_id: @member.id), method: :patch, scope: :inventory do |form| %>
+    <%= hidden_field_tag :operation, "add" %>
+    <%= form.hidden_field :revision, value: revision %>
+    <%= form.label :catalog_key, "Equipamento" %>
+    <%= form.select :catalog_key, @catalog_items.map { |key, item| ["#{(item['kind'] == 'artifact' || key.start_with?('artifact:')) ? 'Artefato' : 'Comum'} — #{item.fetch('name')}#{item['proposal_id'] ? " — personalizado ##{item['proposal_id']}" : ''}", key] } %>
+    <%= form.label :quantity, "Quantidade" %>
+    <%= form.number_field :quantity, value: 1, min: 1, max: 1000000 %>
+    <%= form.submit "Adicionar item" %>
+  <% end %>
+  <% end %>
+<% end %>
+<p><%= link_to "Histórico da ficha", campaign_character_sheet_history_path(@campaign, membership_id: @member.id) %></p>
+<%= link_to "Voltar à campanha", campaign_path(@campaign) %>
+
+<p><%= link_to "Equipamentos personalizados e propostas", campaign_equipment_proposals_path(@campaign) %></p>

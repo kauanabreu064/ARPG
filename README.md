@@ -246,3 +246,51 @@ níveis posteriores primeiro e preservar os requisitos das Características rest
 Compras e estornos registram o estado completo no histórico. Restaurar uma ficha
 reconcilia também as compras, sem devolver XP em duplicidade, inclusive para
 versões anteriores à existência da loja. A apresentação visual será refinada depois.
+
+## Inventário durante a campanha
+
+O jogador abre “Inventário” pela própria ficha; o mestre acessa os inventários
+pela campanha. Ambos podem adicionar equipamentos dos catálogos atuais, remover
+itens e editar quantidade, anotações e Qualidade (0 a 6). Itens começam em
+Padrão (3); desgaste, reparos, consumo e bônus continuam resolvidos na mesa.
+Pacotes iniciais aparecem separados, sem duplicação ao salvar; o Combatente
+escolhe suas duas armas entre as opções exibidas. A origem inicial é preservada.
+
+Mudanças registram autor e estado anterior no histórico e podem ser restauradas
+pelo fluxo de aprovação já existente, incluindo versões anteriores ao inventário.
+Formulários desatualizados são bloqueados para preservar alterações posteriores.
+Campanhas encerradas permitem consulta. A busca ignora acentos e permite filtrar
+equipamentos comuns e artefatos. Transferências ficam para as próximas entregas.
+
+## Propostas de equipamentos personalizados
+
+Abra “Equipamentos personalizados e propostas” pela campanha ou pelo inventário.
+O jogador envia nome, tipo comum/artefato, descrição, Escassez, Qualidade inicial
+e efeitos em texto livre (obrigatórios para artefatos). O mestre revisa e aprova
+ou rejeita. Uma aprovação adiciona uma unidade ao inventário do solicitante e
+um modelo ao catálogo da campanha; reenvios não duplicam a entrega.
+
+Os modelos aprovados são imutáveis. A opção de criar uma proposta baseada em
+um modelo anterior copia os dados para nova análise, preservando os exemplares
+existentes. O catálogo e as propostas respeitam os limites da campanha; propostas
+pendentes de outro jogador ficam visíveis somente para o mestre. Restaurar uma
+ficha preserva o catálogo coletivo e não repete a concessão automática.
+
+## Acampamento coletivo e NPCs
+
+A campanha e as fichas concluídas têm o link “Acampamento da campanha”. Todos
+os participantes consultam a mesma base. Jogadores e mestre ajustam reservas
+por tipo de recurso e anotações compartilhadas. Somente o mestre edita nome,
+localização, População atual/capacidade, capacidade de Reservas, Mobilidade,
+Defesa, Moral e Beligerância. Valores ainda não definidos ficam sem informação;
+o total das Reservas é a soma dos níveis de recurso registrados.
+
+O mestre cadastra e atualiza NPCs com Saúde atual e máxima, satisfação em texto
+livre e anotações. Também registra as requisições e muda sua situação entre
+aberta, concluída e cancelada. Jogadores consultam esses dados.
+
+As mudanças exigem campanha em andamento e registram autor, data, estado anterior
+e estado posterior no histórico coletivo. Formulários desatualizados são rejeitados.
+O acampamento continua consultável depois do encerramento e não é revertido ao
+restaurar uma ficha individual. Consumo, produção, crises, excedentes, desgaste
+e efeitos continuam resolvidos na mesa. A base não possui Saúde própria.

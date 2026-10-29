@@ -1,0 +1,12 @@
+<h1>Equipamentos personalizados</h1>
+<p>Propostas pendentes não concedem equipamentos. Aprovações adicionam uma unidade ao solicitante e um modelo ao catálogo da campanha.</p>
+<% if @viewer.player? && @viewer.character_sheet&.creation_completed? && @campaign.in_progress? %>
+  <p><%= link_to "Propor equipamento", new_campaign_equipment_proposal_path(@campaign) %></p>
+<% end %>
+<% @proposals.each do |proposal| %>
+  <p><%= link_to proposal.name, campaign_equipment_proposal_path(@campaign, proposal) %> — <%= { "pending" => "Pendente", "approved" => "Aprovado", "rejected" => "Rejeitado" }.fetch(proposal.status) %> — <%= proposal.requested_by.email_address %></p>
+<% end %>
+<% if @proposals.empty? %><p>Nenhuma proposta disponível.</p><% end %>
+<% if @proposals.size == 50 %><%= link_to "Propostas anteriores", campaign_equipment_proposals_path(@campaign, before: @proposals.last.id) %><% end %>
+<%= link_to "Mais recentes", campaign_equipment_proposals_path(@campaign) if params[:before].present? %>
+<p><%= link_to "Voltar à campanha", campaign_path(@campaign) %></p>
