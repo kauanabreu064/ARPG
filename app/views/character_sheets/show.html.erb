@@ -1,3 +1,4 @@
+<% if flash[:notice] %><p><%= flash[:notice] %></p><% end %>
 <h1><%= @character_sheet.name %></h1>
 <p>Campanha: <%= @campaign.name %></p>
 <section aria-labelledby="identity-heading">
@@ -22,6 +23,9 @@
       <% end %>
     </dl>
   </section>
+<% end %>
+<% if @campaign.in_progress? %>
+  <p><%= link_to "Ajustar recursos atuais", edit_campaign_character_sheet_resources_path(@campaign) %></p>
 <% end %>
 <section id="resources">
   <h2>Recursos atuais</h2>
@@ -55,6 +59,23 @@
     <p>Pacote inicial não registrado nesta ficha.</p>
   <% end %>
   <p>Posses básicas: vestuário, cantil e mochila.</p>
+</section>
+<section id="extra-equipment">
+  <h2>Equipamentos comuns extras</h2>
+  <% if @character_sheet.initial_extra_equipment.empty? %><p>Nenhum equipamento extra registrado.</p><% end %>
+  <ul><% @character_sheet.initial_extra_equipment.each do |item| %>
+    <li><%= item['name'] %> — Escassez <%= item['scarcity'] %></li>
+  <% end %></ul>
+</section>
+<section id="initial-artifact">
+  <h2>Artefato inicial</h2>
+  <% if @character_sheet.initial_artifact %>
+    <% artifact = @character_sheet.initial_artifact %>
+    <h3><%= artifact['name'] %></h3>
+    <p>Escassez: <%= artifact['scarcity'] %></p>
+    <ul><% artifact['traits'].each do |trait| %><li><%= trait %></li><% end %></ul>
+    <% if @character_sheet.relic? %><p>Relíquia: vínculo emocional com o personagem; isenta do teto inicial de Escassez.</p><% end %>
+  <% else %><p>Nenhum artefato inicial registrado.</p><% end %>
 </section>
 <section id="personal-purposes">
   <h2>Propósitos pessoais</h2>

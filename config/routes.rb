@@ -10,6 +10,8 @@ Rails.application.routes.draw do
 
     resources :campaign_invitations, only: [ :create ]
 
+    resource :character_sheet_resources, only: [ :edit, :update ]
+
     resource :character_sheet,
              only: [ :show, :new, :create, :edit, :update ]
   end

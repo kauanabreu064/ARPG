@@ -1,6 +1,7 @@
 class CharacterSheet < ApplicationRecord
   include InitialAptitudeAdvancement
   include Characteristics
+  include InitialExtraEquipment
   validates :initial_equipment_package,
             inclusion: { in: InitialEquipmentPackage::CATALOG.keys }, allow_blank: true
   validates :initial_equipment_package, presence: true, if: :completing_creation?
@@ -37,6 +38,10 @@ class CharacterSheet < ApplicationRecord
   # Experiência
   validates :experience_points,
             numericality: { greater_than_or_equal_to: 0 }
+
+  validates :health_points, :determination_points, :assimilation_points,
+            numericality: { only_integer: true, greater_than_or_equal_to: 0 },
+            on: :resource_update
 
   # Saúde
   validates :health_points,

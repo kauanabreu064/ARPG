@@ -109,6 +109,29 @@ class CharacterSheetReadingTest < ActionDispatch::IntegrationTest
     assert_select "#initial-equipment li", count: 0
   end
 
+  test "granted extras remain visible on completed sheet after rules change" do
+    @sheet.update!(initial_extra_equipment_keys: %w[faca faca curativos])
+    get campaign_character_sheet_url(@campaign)
+    assert_response :success
+    assert_select "#extra-equipment li", count: 3
+    assert_select "#extra-equipment li", text: "Faca — Escassez 1", count: 2
+    patch campaign_character_sheet_url(@campaign), params: {
+      character_sheet: { initial_extra_equipment_keys: %w[bussola] }
+    }
+    assert_equal %w[faca faca curativos], @sheet.reload.initial_extra_equipment_keys
+  end
+
+  test "completed sheet displays artifact and relic without granting edit access" do
+    @sheet.update!(initial_artifact_key: "katana", characteristic_keys: %w[reliquia])
+    get campaign_character_sheet_url(@campaign)
+    assert_response :success
+    assert_select "#initial-artifact h3", text: "Katana"
+    assert_select "#initial-artifact li", text: "Ágil"
+    assert_select "#initial-artifact p", text: /Relíquia/
+    patch campaign_character_sheet_url(@campaign), params: { character_sheet: { initial_artifact_key: "granada" } }
+    assert_equal "katana", @sheet.reload.initial_artifact_key
+  end
+
   test "shows current resources including zero rather than initialization values" do
     @sheet.update!(health_points: 0, determination_points: 0, assimilation_points: 0, experience_points: 12)
     get campaign_character_sheet_url(@campaign)

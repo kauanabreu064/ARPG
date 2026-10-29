@@ -65,7 +65,8 @@ bin/rails test test/models/campaign_invitation_test.rb test/controllers/campaign
 
 ## Estado do projeto
 
-Consulte [REVIEW.md](REVIEW.md) para os achados da revisão inicial e prioridades.
+Consulte [o panorama atual](docs/project-overview.md) para funcionalidades, limitações e direções futuras.
+[REVIEW.md](REVIEW.md) preserva a revisão inicial como registro histórico.
 A configuração de produção ainda requer preparação antes de uma implantação.
 
 ## Ambiente local preparado neste checkout
@@ -124,4 +125,40 @@ do pacote e as posses básicas (vestuário, cantil e mochila).
 A migration não atribui pacotes a fichas antigas: as já concluídas continuam
 acessíveis e indicam quando não há pacote registrado. Os itens são uma lista
 inicial de referência, sem controle de consumo ou movimentação de inventário.
-Equipamentos extras, artefatos e teto de Escassez serão configurados em outra etapa.
+O mestre pode permitir extras e definir o teto de Escassez durante a preparação.
+
+### Equipamentos comuns extras
+
+Se autorizados pelo mestre, jogadores podem escolher até três itens do catálogo
+`config/common_equipment.json` no rascunho, respeitando o teto de Escassez.
+Cópias repetidas ocupam escolhas separadas; nenhum XP é gasto em equipamentos.
+O catálogo registra exemplos de equipamentos ordinários da página 94 do livro.
+Itens comuns fora desse catálogo ainda não estão disponíveis.
+Se a autorização ou o teto mudar, rascunhos devem ser corrigidos antes de salvar
+ou concluir. Equipamentos de fichas concluídas permanecem como foram registrados.
+
+### Artefato inicial
+
+O jogador pode escolher um dos 18 artefatos prontos das páginas 96–97 do livro,
+registrados em `config/initial_artifacts.json`, em vez dos equipamentos comuns
+extras. A autorização do mestre continua obrigatória. Relíquia dispensa apenas
+o teto de Escassez do artefato, sem liberar os itens comuns acima do teto.
+A consulta da ficha mostra as características do artefato. Efeitos, munição,
+cargas, dano e desgaste são administrados manualmente nesta versão; a montagem
+de artefatos personalizados e a criação por etapas ficam para trabalhos futuros.
+
+## Recursos durante a campanha
+
+O jogador com ficha concluída pode acessar “Ajustar recursos atuais” enquanto
+a campanha estiver em andamento. A edição permite Saúde, Determinação e
+Assimilação atuais, com inteiros não negativos dentro dos máximos da ficha.
+A experiência, os atributos, os níveis e os equipamentos não podem ser alterados
+por esse formulário. Recuperar recursos até o máximo também é permitido.
+A experiência permanece reservada ao mestre; a ferramenta de concessão de XP
+pelo mestre ainda será implementada. Este fluxo registra valores manualmente,
+sem executar automaticamente efeitos de dano, recuperação ou Assimilação.
+
+## Direção das próximas interfaces
+
+Consulte [as decisões de produto](docs/product-decisions.md) para a loja de XP
+na ficha, os controles dinâmicos de recursos e a criação por etapas.

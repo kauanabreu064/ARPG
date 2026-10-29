@@ -199,6 +199,40 @@
       <ul><% package['items'].each do |item| %><li><%= item %></li><% end %></ul>
     <% end %>
   </details>
+  <h2>Equipamentos comuns extras</h2>
+  <% selected_extras = Array(@character_sheet.initial_extra_equipment_keys) %>
+  <% if @campaign.initial_equipment_extras_allowed? || selected_extras.any? %>
+    <p>Escolha até três itens. Para retirar um item, escolha “Nenhum”. Cópias repetidas contam como itens separados.</p>
+    <% if @campaign.initial_equipment_extras_allowed? %>
+      <p>Teto de Escassez do mestre: <%= @campaign.initial_equipment_scarcity_limit %>.</p>
+    <% else %>
+      <p>O mestre desativou os extras. Retire os itens do rascunho para continuar.</p>
+    <% end %>
+    <% options = CommonEquipment::CATALOG.select { |key, item| (@campaign.initial_equipment_extras_allowed? && item['scarcity'] <= @campaign.initial_equipment_scarcity_limit.to_i) || selected_extras.include?(key) }.map { |key, item| ["#{item['name']} — Escassez #{item['scarcity']}", key] } %>
+    <% [3, selected_extras.size].max.times do |index| %>
+      <p>
+        <%= label_tag "extra_equipment_#{index}", "Equipamento extra #{index + 1}" %>
+        <%= select_tag "character_sheet[initial_extra_equipment_keys][]", options_for_select([["Nenhum", ""]] + options, selected_extras[index]), id: "extra_equipment_#{index}" %>
+      </p>
+    <% end %>
+  <% else %>
+    <p>O mestre não autorizou equipamentos extras.</p>
+  <% end %>
+  <h2>Artefato inicial (alternativa aos extras comuns)</h2>
+  <% if @campaign.initial_equipment_extras_allowed? || @character_sheet.initial_artifact_key.present? %>
+    <p>Escolha um artefato e retire os extras comuns, ou escolha “Nenhum” para usar os extras comuns.</p>
+    <p>Relíquia ignora o teto de Escassez do artefato, mas mantém a autorização de extras do mestre. Consulte as regras dos efeitos no livro, páginas 96–98.</p>
+    <% artifact_options = InitialArtifact::CATALOG.select { |key, item| (@campaign.initial_equipment_extras_allowed? && (@character_sheet.relic? || item['scarcity'] <= @campaign.initial_equipment_scarcity_limit.to_i)) || key == @character_sheet.initial_artifact_key }.map { |key, item| ["#{item['name']} — Escassez #{item['scarcity']}", key] } %>
+    <%= form.label :initial_artifact_key, "Artefato" %>
+    <%= form.select :initial_artifact_key, artifact_options, include_blank: "Nenhum" %>
+    <details><summary>Consultar artefatos e suas características</summary>
+      <% InitialArtifact::CATALOG.each_value do |artifact| %>
+        <p><strong><%= artifact['name'] %></strong> — Escassez <%= artifact['scarcity'] %>: <%= artifact['traits'].join(", ") %>.</p>
+      <% end %>
+    </details>
+  <% else %>
+    <p>O mestre não autorizou um artefato inicial extra.</p>
+  <% end %>
   <%= form.submit "Salvar e continuar" %>
 
     <%= form.button "Concluir criação",

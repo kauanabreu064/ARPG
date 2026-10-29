@@ -1,0 +1,16 @@
+<h1>Recursos atuais de <%= @character_sheet.name %></h1>
+<p>Atualize os valores após as ações da sessão. A experiência é controlada pelo mestre.</p>
+<% if @character_sheet.errors.any? %>
+  <h2>Corrija os valores</h2>
+  <ul><% @character_sheet.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul>
+<% end %>
+<%= form_with model: @character_sheet, url: campaign_character_sheet_resources_path(@campaign), method: :patch do |form| %>
+  <p><%= form.label :health_points, "Saúde atual (máximo #{@character_sheet.maximum_health})" %>
+    <%= form.number_field :health_points, min: 0, max: @character_sheet.maximum_health, step: 1, required: true %></p>
+  <p><%= form.label :determination_points, "Determinação atual (máximo #{@character_sheet.determination_level})" %>
+    <%= form.number_field :determination_points, min: 0, max: @character_sheet.determination_level, step: 1, required: true %></p>
+  <p><%= form.label :assimilation_points, "Assimilação atual (máximo #{@character_sheet.assimilation_level})" %>
+    <%= form.number_field :assimilation_points, min: 0, max: @character_sheet.assimilation_level, step: 1, required: true %></p>
+  <%= form.submit "Salvar recursos" %>
+<% end %>
+<%= link_to "Voltar à ficha", campaign_character_sheet_path(@campaign) %>

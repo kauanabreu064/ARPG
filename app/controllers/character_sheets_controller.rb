@@ -82,6 +82,7 @@ class CharacterSheetsController < ApplicationController
         :significant_event,
         :occupation,
         :initial_equipment_package,
+        :initial_artifact_key,
         :keen_sense,
         :influence,
         :perception,
@@ -104,6 +105,7 @@ class CharacterSheetsController < ApplicationController
         :determination_level,
         :assimilation_level,
         characteristic_keys: [],
+        initial_extra_equipment_keys: [],
         initial_aptitude_upgrades: InitialAptitudeAdvancement::APTITUDES.map(&:to_sym),
         personal_purposes_attributes: [ [
             :id,
@@ -112,6 +114,9 @@ class CharacterSheetsController < ApplicationController
         ]
     )
     attributes[:characteristic_keys] = attributes[:characteristic_keys].reject(&:blank?) if attributes[:characteristic_keys]
+    if attributes[:initial_extra_equipment_keys]
+      attributes[:initial_extra_equipment_keys] = attributes[:initial_extra_equipment_keys].reject(&:blank?)
+    end
     attributes
     end
 

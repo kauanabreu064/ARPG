@@ -1,0 +1,158 @@
+{
+  "pau": {
+    "name": "Pedaço de pau",
+    "scarcity": 0
+  },
+  "tijolo": {
+    "name": "Tijolo",
+    "scarcity": 0
+  },
+  "pedra": {
+    "name": "Pedra",
+    "scarcity": 0
+  },
+  "osso": {
+    "name": "Osso",
+    "scarcity": 0
+  },
+  "amuleto": {
+    "name": "Amuleto",
+    "scarcity": 1
+  },
+  "faca": {
+    "name": "Faca",
+    "scarcity": 1
+  },
+  "lanca": {
+    "name": "Lança",
+    "scarcity": 1
+  },
+  "cano": {
+    "name": "Cano metálico",
+    "scarcity": 1
+  },
+  "corda": {
+    "name": "Corda (15 metros)",
+    "scarcity": 1
+  },
+  "rede_dormir": {
+    "name": "Rede de dormir",
+    "scarcity": 1
+  },
+  "rede_pesca": {
+    "name": "Rede de pesca",
+    "scarcity": 1
+  },
+  "facao": {
+    "name": "Facão",
+    "scarcity": 2
+  },
+  "aljava": {
+    "name": "Aljava",
+    "scarcity": 2
+  },
+  "caderno": {
+    "name": "Caderno de notas",
+    "scarcity": 2
+  },
+  "pe_cabra": {
+    "name": "Pé de cabra",
+    "scarcity": 2
+  },
+  "machado": {
+    "name": "Machado",
+    "scarcity": 2
+  },
+  "velas": {
+    "name": "Caixa de velas",
+    "scarcity": 2
+  },
+  "bebida": {
+    "name": "Bebida",
+    "scarcity": 2
+  },
+  "curativos": {
+    "name": "Curativos",
+    "scarcity": 2
+  },
+  "balanca": {
+    "name": "Balança",
+    "scarcity": 2
+  },
+  "gazuas": {
+    "name": "Gazuas",
+    "scarcity": 2
+  },
+  "escrita": {
+    "name": "Kit de escrita",
+    "scarcity": 2
+  },
+  "costura": {
+    "name": "Kit de costura",
+    "scarcity": 2
+  },
+  "pederneira": {
+    "name": "Pederneira",
+    "scarcity": 2
+  },
+  "saco_dormir": {
+    "name": "Saco de dormir",
+    "scarcity": 2
+  },
+  "espelho": {
+    "name": "Espelho",
+    "scarcity": 3
+  },
+  "bussola": {
+    "name": "Bússola",
+    "scarcity": 3
+  },
+  "livro": {
+    "name": "Livro",
+    "scarcity": 3
+  },
+  "abaco": {
+    "name": "Ábaco",
+    "scarcity": 3
+  },
+  "revolver": {
+    "name": "Revólver rudimentar",
+    "scarcity": 3
+  },
+  "espada": {
+    "name": "Espada",
+    "scarcity": 3
+  },
+  "mapas": {
+    "name": "Mapas",
+    "scarcity": 3
+  },
+  "sinalizador": {
+    "name": "Sinalizador",
+    "scarcity": 3
+  },
+  "tenda": {
+    "name": "Tenda desmontável",
+    "scarcity": 3
+  },
+  "canivete": {
+    "name": "Canivete",
+    "scarcity": 4
+  },
+  "laptop": {
+    "name": "Laptop rudimentar",
+    "scarcity": 4
+  },
+  "manto": {
+    "name": "Manto camuflado",
+    "scarcity": 4
+  },
+  "cirurgia": {
+    "name": "Kit completo de cirurgia",
+    "scarcity": 5
+  },
+  "aviao": {
+    "name": "Avião",
+    "scarcity": 6
+  }
+}

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_29_008000) do
+ActiveRecord::Schema[8.1].define(version: 2026_10_29_010000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -66,7 +66,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_29_008000) do
     t.integer "health_points"
     t.integer "influence", default: 1, null: false
     t.jsonb "initial_aptitude_upgrades", default: {}, null: false
+    t.string "initial_artifact_key"
     t.string "initial_equipment_package"
+    t.jsonb "initial_extra_equipment_keys", default: [], null: false
     t.string "keen_sense"
     t.integer "manufacturing", default: 0, null: false
     t.integer "medicine", default: 0, null: false

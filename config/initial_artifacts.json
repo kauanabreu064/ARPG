@@ -1,0 +1,138 @@
+{
+  "taco_pregos": {
+    "name": "Taco de Baseball com Pregos",
+    "scarcity": 0,
+    "traits": [
+      "Improvisado",
+      "Letal"
+    ]
+  },
+  "escudo_barril": {
+    "name": "Escudo de Tampa de Barril",
+    "scarcity": 0,
+    "traits": [
+      "Frágil",
+      "Protetivo"
+    ]
+  },
+  "barras_nutrientes": {
+    "name": "Barras de Nutrientes Especiais",
+    "scarcity": 1,
+    "traits": [
+      "Restaurador — seis usos"
+    ]
+  },
+  "escudo_antitumulto": {
+    "name": "Escudo Anti-tumulto",
+    "scarcity": 1,
+    "traits": [
+      "Protetivo"
+    ]
+  },
+  "faca_combate": {
+    "name": "Faca de Combate",
+    "scarcity": 1,
+    "traits": [
+      "Ágil"
+    ]
+  },
+  "machado_guerra": {
+    "name": "Machado de Guerra",
+    "scarcity": 1,
+    "traits": [
+      "Letal"
+    ]
+  },
+  "cota_malha": {
+    "name": "Cota de Malha Longa",
+    "scarcity": 2,
+    "traits": [
+      "Armadura",
+      "Pesado"
+    ]
+  },
+  "lanterna": {
+    "name": "Lanterna",
+    "scarcity": 2,
+    "traits": [
+      "Iluminador — 18 metros em qualidade Padrão",
+      "Discreto"
+    ]
+  },
+  "mochila_acampamento": {
+    "name": "Mochila de Acampamento",
+    "scarcity": 2,
+    "traits": [
+      "Espaçoso ×2 — 10 espaços de inventário em vez de 6"
+    ]
+  },
+  "adrenalina": {
+    "name": "Caneta de Adrenalina",
+    "scarcity": 3,
+    "traits": [
+      "Adrenalina — seis usos"
+    ]
+  },
+  "colete_tatico": {
+    "name": "Colete Tático",
+    "scarcity": 3,
+    "traits": [
+      "Armadura"
+    ]
+  },
+  "escudo_tatico": {
+    "name": "Escudo Tático",
+    "scarcity": 3,
+    "traits": [
+      "Protetivo",
+      "Durável"
+    ]
+  },
+  "katana": {
+    "name": "Katana",
+    "scarcity": 3,
+    "traits": [
+      "Ágil",
+      "Eficiente"
+    ]
+  },
+  "primeiros_socorros": {
+    "name": "Kit de Primeiros Socorros",
+    "scarcity": 3,
+    "traits": [
+      "Uso Único",
+      "Medicinal"
+    ]
+  },
+  "revolver": {
+    "name": "Revólver",
+    "scarcity": 3,
+    "traits": [
+      "Letal",
+      "Eficiente",
+      "Exige munição"
+    ]
+  },
+  "granada": {
+    "name": "Granada",
+    "scarcity": 4,
+    "traits": [
+      "Explosivo",
+      "Uso Único"
+    ]
+  },
+  "lanca_chamas": {
+    "name": "Lança-chamas",
+    "scarcity": 4,
+    "traits": [
+      "Inflamável"
+    ]
+  },
+  "mala_medico": {
+    "name": "Mala de Médico de Combate",
+    "scarcity": 4,
+    "traits": [
+      "Medicinal — seis usos"
+    ]
+  }
+}
