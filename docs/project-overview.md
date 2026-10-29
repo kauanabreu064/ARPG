@@ -1,6 +1,12 @@
 # ARPG — panorama para revisão do projeto
 
-Data: 29/10/2026. Documento preparado para o usuário corrigir o estado atual e atualizar os planos futuros. Não é um plano de ação fechado: prioridades, escopo e sequência serão definidos depois dessa revisão.
+Data: 29/10/2026.
+
+**Revisão dos planos futuros:** a nova lista do usuário foi consolidada em
+[Requisitos futuros](future-requirements.md), com uma proposta por dependências
+em [Plano de ação](action-plan.md). Esses documentos atualizam as seções de
+planos e decisões abertas abaixo, sem alterar o estado funcional descrito.
+ Documento preparado para o usuário corrigir o estado atual e atualizar os planos futuros. Não é um plano de ação fechado: prioridades, escopo e sequência serão definidos depois dessa revisão.
 
 ## 1. Objetivo e estágio atual
 
@@ -289,7 +295,7 @@ Estas direções estão registradas também em `docs/product-decisions.md`.
 - “Transformar em pontos” significa gastar XP nessas melhorias, sem moeda adicional.
 - Saldo, custos, requisitos e compras devem ser validados no servidor.
 - O jogador não concede XP a si mesmo.
-- A loja ainda não existe. Regras de concessão e opções finais de evolução serão detalhadas antes da implementação.
+- A loja ainda não existe. O mestre selecionará jogadores para conceder XP e poderá retirar XP para corrigir atribuições; o tratamento de XP já gasto e as opções finais de evolução precisam ser definidos.
 - Não confundir a evolução durante as sessões com o orçamento inicial de 7 XP.
 
 ### Recursos dinâmicos

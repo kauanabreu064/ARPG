@@ -4,7 +4,8 @@
 
 Direção definida pelo usuário em 29/10/2026:
 
-- O mestre disponibiliza pontos de experiência ao jogador.
+- O mestre seleciona jogadores e concede a quantidade de XP que decidir.
+- Também pode retirar XP para corrigir uma atribuição equivocada; o tratamento de XP já gasto ainda será definido.
 - O jogador clica no indicador de XP na própria ficha para abrir uma loja de investimentos.
 - A loja apresenta investimentos como aumentar os níveis das Práticas e adquirir Características.
 - “Transformar em pontos” significa gastar XP para melhorar Práticas; não representa uma moeda ou conversão adicional.
@@ -29,3 +30,14 @@ Direção definida pelo usuário em 29/10/2026:
 ## Escopo
 
 Estas são decisões para trabalho futuro. Este registro não autoriza inventar regras do RPG, implementar painel amplo do mestre ou alterar agora os fluxos de compra e edição.
+
+## Revisão de requisitos de 29/10/2026
+
+A lista completa das nove adições está em [Requisitos futuros](future-requirements.md).
+Ela inclui Assimilação iniciada pelo mestre com registro de rolagens e carta física,
+acampamento coletivo e NPCs, catálogo e aprovação de equipamentos, concessão/correção
+de XP, histórico e restauração aprovada, escudo digital, fotos de perfil,
+entrada tardia e novos eventos de propósitos.
+
+A proposta de sequência e critérios de aceitação está no [plano de ação](action-plan.md).
+As funcionalidades acima são futuras; a ordem original do usuário não é uma prioridade.

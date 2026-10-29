@@ -162,3 +162,10 @@ sem executar automaticamente efeitos de dano, recuperação ou Assimilação.
 
 Consulte [as decisões de produto](docs/product-decisions.md) para a loja de XP
 na ficha, os controles dinâmicos de recursos e a criação por etapas.
+
+## Revisão dos planos futuros
+
+- [Requisitos revisados pelo usuário](docs/future-requirements.md).
+- [Plano de ação proposto para discussão](docs/action-plan.md).
+
+Esses documentos descrevem trabalho futuro; não indicam recursos já implementados.

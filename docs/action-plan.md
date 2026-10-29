@@ -1,0 +1,231 @@
+# Plano de ação proposto — ARPG
+
+Versão para revisão em 29/10/2026. Este plano organiza os requisitos de `future-requirements.md` por dependências. A lista original do usuário não tem ordem de execução. A sequência abaixo é uma proposta técnica, não uma nova prioridade já aprovada.
+
+Nenhuma das funcionalidades futuras é implementada por este documento. Questões abertas são fechadas antes do incremento que depende delas; não é necessário resolver todas de uma vez.
+
+## Princípios e critérios comuns
+
+- Entregas pequenas que possam ser testadas isoladamente.
+- Models guardam regras e transições; controllers guardam autorização e escopo; views apresentam o fluxo.
+- Todas as ações são limitadas à campanha e à participação autorizadas.
+- Operações financeiras, compras, aprovações e restaurações devem ser transacionais e resistir a reenvio ou execução concorrente.
+- Cada incremento inclui testes de regras e permissões e passa por `bin/rails test` e `bin/rubocop`.
+- Verificar migrações em banco existente e instalação limpa quando houver mudanças de persistência.
+- Adicionar testes de navegador para os novos fluxos principais; o job atual não representa cobertura completa de interação.
+- Commits e push seguem autorização do usuário. Não incluir contas, senhas ou dados locais nos commits.
+
+## Bloco A — Histórico e decisões do mestre [F5]
+
+Por que vem cedo: XP, compras, Assimilações e equipamentos criarão mudanças que precisam de rastreabilidade. Isso reduz o retrabalho de adicionar histórico depois.
+
+### A1. Definir o histórico
+
+- Listar os dados individuais da ficha cobertos e os dados coletivos excluídos.
+- Definir registro por ação significativa e informações mínimas de autoria e data.
+- Decidir a representação de versões sem assumir que seja necessário reconstruir toda a arquitetura.
+
+Aceite: exemplos de alterar recursos, conceder XP e comprar uma Característica têm estados e autoria definidos; nenhum exemplo altera outros jogadores por consequência.
+
+### A2. Registrar e consultar mudanças
+
+- Persistir o registro junto com a mudança correspondente.
+- Exibir uma linha do tempo legível ao dono da ficha e ao mestre autorizado.
+- Registrar alterações futuras de domínio sem depender apenas de callbacks genéricos.
+
+Aceite: operações bem-sucedidas aparecem uma vez; falhas não produzem mudança de estado; uma conta não vê histórico de outra mesa.
+
+### A3. Solicitar e aprovar restauração
+
+- Jogador escolhe um estado anterior e solicita restauração.
+- Mestre consulta diferenças e aprova ou rejeita.
+- Proteger contra aplicação repetida e contra estado desatualizado.
+
+Decisões necessárias: escopo do retorno, efeito sobre XP já gasto e itens transferidos, tratamento de mudanças posteriores ao pedido.
+
+Aceite: rejeição não altera a ficha; aprovação aplica apenas o escopo acordado e registra uma nova mudança, preservando o histórico.
+
+## Bloco B — Concessão de XP e loja funcional [F4]
+
+Depende do registro mínimo de A2. A3 pode ser entregue depois, se isso reduzir o primeiro incremento.
+
+### B1. Conceder e retirar XP
+
+- Mestre seleciona um ou mais jogadores da própria campanha.
+- Informa quantidade e executa a concessão.
+- Oferecer correção por retirada com registro de autoria.
+
+Decisão bloqueante: o que fazer se o XP a retirar já foi gasto. Escolher explicitamente entre bloquear a retirada, admitir dívida ou outro procedimento; não selecionar uma política implicitamente.
+
+Aceite: valores inválidos e participantes externos são rejeitados; o jogador não concede XP; reenvio não duplica a operação conforme a estratégia definida.
+
+### B2. Investimentos durante a campanha
+
+- Conferir custos e limites de evolução no livro.
+- Diferenciar níveis atuais durante o jogo da distribuição básica e dos aumentos da criação.
+- Permitir investimentos nas Práticas e Características acordadas.
+- Validar saldo, requisitos e compra em uma transação.
+
+Aceite: compra válida altera saldo e capacidade; compra inválida não altera nenhum dos dois; duas compras simultâneas não gastam o mesmo saldo.
+
+### B3. Entrada da loja na ficha
+
+- Clicar no indicador de XP abre a interface de investimentos na própria ficha.
+- Mostrar saldo, opções, custos, requisitos e resultado da compra.
+- Começar por um fluxo funcional simples; acabamento visual entra no bloco H.
+
+Aceite: o jogador consulta opções e investe sem editar XP diretamente; custo e saldo exibidos correspondem à regra do servidor.
+
+## Bloco C — Catálogo, posse e equipamentos personalizados [F3]
+
+### C1. Definir item e inventário
+
+- Distinguir definição do item, exemplar possuído, quantidade, Qualidade e origem inicial ou obtida em jogo.
+- Decidir como pacotes e extras já registrados aparecem no inventário, preservando fichas existentes.
+- Definir o primeiro escopo de gerenciamento, sem automatizar consumo ou capacidade por suposição.
+
+Aceite: um exemplo de item comum e um de artefato têm representação consistente e migração sem duplicação.
+
+### C2. Ampliar o catálogo e adicionar itens ao jogo
+
+- Permitir busca e seleção no catálogo.
+- Definir quem adiciona itens à campanha e à posse do personagem.
+- Manter Escassez e regras de autorização aplicáveis.
+
+Aceite: adicionar e remover/transferir itens segue a política definida e gera histórico quando afetar a ficha.
+
+### C3. Propor e aprovar equipamento
+
+- Jogador cria proposta com os campos definidos.
+- Mestre da campanha aprova ou rejeita.
+- Registrar item disponível somente após a aprovação necessária.
+
+Decisões: campos obrigatórios, validade da aprovação após edição, regras de artefatos personalizados e onde o item aprovado fica disponível.
+
+Aceite: proposta pendente não concede efeitos; mestre externo não aprova; alterações e decisões ficam registradas.
+
+## Bloco D — Acampamento e NPCs [F2]
+
+### D1. Ficha coletiva do acampamento
+
+- Criar registro pertencente à campanha.
+- Abrir a mesma ficha coletiva a partir das fichas dos jogadores e da área do mestre.
+- Implementar primeiro os campos acordados de base, segurança e recursos.
+
+Decisões: unidades, significado de Saúde da base, edição por jogadores e mestre e registro de alterações.
+
+Aceite: todos os membros autorizados veem os mesmos dados; uma mesa não acessa o acampamento de outra; alterações não geram acampamentos individuais duplicados.
+
+### D2. NPCs e requisições
+
+- Associar NPCs ao acampamento.
+- Registrar os campos acordados, incluindo Saúde, satisfação e requisições.
+- Definir estados das requisições e responsáveis por criar, atualizar e encerrar.
+
+Aceite: informações persistem e respeitam permissões; não há consumo automático de recursos sem regra aprovada.
+
+## Bloco E — Assimilação assistida [F1]
+
+### E1. Regras e evento iniciado pelo mestre
+
+- Conferir no livro a quantidade de dados, resultados e pontos.
+- Definir os estados do evento e as ações de mestre/jogador.
+- Mestre inicia o evento para um personagem da campanha.
+
+Aceite: evento aparece na ficha correta e informa os dados pela regra validada; jogador não inicia o evento como se fosse mestre.
+
+### E2. Registrar rolagens e carta física
+
+- Campo para resultados das rolagens.
+- Campo ou seleção para a carta sorteada fora do site.
+- Validar formato, correções e quem confirma os registros.
+
+Aceite: o site registra e orienta o procedimento sem sortear automaticamente a carta; resultados inválidos não liberam compras.
+
+### E3. Gastar pontos em mutações
+
+- Catálogo e requisitos de mutações conforme o livro.
+- Orçamento próprio do evento.
+- Compra e conclusão com persistência transacional e histórico.
+
+Aceite: pontos não se confundem com XP; não há gasto duplicado nem mutação sem requisito; encerramento preserva os resultados físicos informados.
+
+Dependência adicional: integrar Estágio Avançado ao evento sem repetir o ajuste de níveis já aplicado.
+
+## Bloco F — Propósitos recorrentes e entrada tardia [F8, F9]
+
+### F1. Definir ciclos de propósitos
+
+- Separar propósito ativo, inerte e cumprido.
+- Preservar as propostas e escolhas atuais como primeiro ciclo.
+- Definir regras de encerramento de um ciclo e abertura de outro.
+
+Aceite: iniciar um novo ciclo não apaga a história nem altera silenciosamente as escolhas anteriores.
+
+### F2. Área do mestre e novo evento
+
+- Mestre consulta propósitos individuais e da mesa conforme o escopo aprovado.
+- Implementar o registro de cumprimento e o início de novo evento.
+- Repetir proposição/adesão sem permitir escolher a própria proposta.
+
+Decisões: quem inicia, quem propõe, quantos propósitos permanecem, momento de ativação das novas escolhas e efeito nas anteriores.
+
+Aceite: todas as etapas têm estados claros; uma campanha em andamento consegue repetir o fluxo sem retornar à criação inicial.
+
+### F3. Entrada de jogador em campanha em andamento
+
+- Permitir convite/entrada autorizado pelo mestre depois do início.
+- Definir política de preparação para o jogador tardio.
+- Dispensar a proposta coletiva inicial indicada pelo usuário e listar as demais exceções expressamente.
+- Adaptar a prontidão atual, hoje ligada aos membros e propostas, para não reiniciar a preparação dos jogadores antigos.
+
+Aceite: jogador novo cria sua ficha segundo as exceções acordadas; não bloqueia a mesa já em andamento; participação nos ciclos seguintes segue a política definida.
+
+## Bloco G — Escudo digital [F6]
+
+Pode avançar de forma independente quando as regras prioritárias forem escolhidas.
+
+- Selecionar os tópicos de consulta rápida.
+- Organizar resumos/tabelas com referências de página.
+- Implementar acesso prático na área do mestre, com busca ou navegação conforme o conteúdo.
+
+Aceite: o mestre chega às regras selecionadas com poucos passos; resumos mantêm o significado do livro e não são confundidos com regras já automatizadas.
+
+## Bloco H — Identidade visual, fotos e interação [F7 e decisões anteriores]
+
+### H1. Estrutura visual e criação em etapas
+
+- Definir design system e navegação entre ficha, acampamento, história e eventos.
+- Organizar a criação em etapas, com rascunho e validação coerentes.
+- Preservar o acesso a personagens já concluídos e às campanhas existentes.
+
+Aceite: retomar o rascunho mantém os dados; voltar entre etapas não perde investimentos; layout funciona em celular e computador.
+
+### H2. Recursos dinâmicos e acabamento da loja
+
+- Substituir o botão/tela provisória por controles de Saúde, Determinação e Assimilação na ficha.
+- Definir salvamento, retorno visual, falha de rede e múltiplos cliques.
+- Integrar a loja de XP ao mesmo padrão visual.
+
+Aceite: limites e permissões continuam no servidor; falha não aparece como sucesso; experiência continua controlada pela concessão do mestre e pelo investimento autorizado.
+
+### H3. Fotos e identidade da mesa
+
+- Definir foto de conta versus retrato de personagem.
+- Implementar upload, substituição e remoção.
+- Mostrar participantes da campanha com suas fotos na aba de acampamento.
+
+Aceite: somente o dono altera sua imagem; formatos/tamanhos seguem os limites definidos; fotos exibidas correspondem aos membros da mesa correta.
+
+## Revisão final e publicação
+
+Depois de consolidar os blocos e as prioridades:
+
+- Testar uma campanha completa com mestre e jogadores, incluindo entrada tardia, gasto/correção de XP, histórico, Assimilação e novo ciclo de propósitos.
+- Revisar cadastro, recuperação de conta, mailer, uploads e operação em produção.
+- Validar build, migrações, backup e recuperação dos dados no ambiente escolhido.
+- Publicar apenas quando o destino e os requisitos operacionais estiverem definidos pelo usuário.
+
+## Próxima decisão recomendada
+
+Começar pela definição mínima do histórico e das movimentações de XP, para sustentar a loja e as correções do mestre. Se o usuário preferir uma entrega mais visível primeiro, acampamento ou escudo digital podem avançar independentemente após suas definições específicas.

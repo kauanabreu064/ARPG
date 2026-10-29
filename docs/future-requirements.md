@@ -1,0 +1,103 @@
+# Requisitos futuros revisados pelo usuário
+
+Atualização de 29/10/2026. Os identificadores abaixo correspondem à lista recebida; **não indicam ordem de execução**. Todos estes recursos são futuros, salvo as bases já existentes descritas no panorama do projeto.
+
+A aplicação deve apoiar a campanha e a mesa física. Não deve substituir automaticamente as rolagens, o sorteio de cartas e as decisões narrativas que o grupo quer realizar fora do site.
+
+## F1 — Evento de Assimilação
+
+- O mestre tem uma ação por jogador para iniciar a Assimilação quando o personagem a sofrer.
+- A ação cria um evento na ficha daquele personagem.
+- O evento informa quantos dados devem ser rolados, calculando essa quantidade pelas regras do livro.
+- O jogador registra no evento os resultados das rolagens.
+- O sorteio da carta ocorre fisicamente, fora do site; o jogador informa qual carta saiu.
+- O jogador gasta os pontos resultantes para adquirir mutações, com os custos e condições previstos no livro.
+- Pontos de mutação/Assimilação não devem ser confundidos automaticamente com XP.
+- A implementação deve preservar o registro do evento e das escolhas realizadas.
+
+Antes de implementar: conferir gatilhos, cálculo dos dados, resultados, cartas, pontos, mutações e restrições no livro. Definir quem corrige resultados, o que o mestre confirma e como encerrar/cancelar um evento. Não incluir um rolador ou sorteador digital por inferência.
+
+## F2 — Acampamento coletivo e NPCs
+
+- Todas as fichas devem oferecer uma aba de acampamento da própria campanha.
+- O acampamento pertence à campanha, não a um personagem individual.
+- Jogadores e mestre acessam a mesma ficha coletiva da base.
+- A aba registra informações como segurança, comida, água, saúde e recursos.
+- Haverá uma área de NPCs ligados ao acampamento, com informações como Saúde, satisfação e requisições em andamento.
+- Jogadores devem poder registrar informações e gerenciar a base de forma simples.
+- O recurso serve de apoio à mesa física, sem automatizar todo o processo de sobrevivência.
+
+Antes de implementar: definir os campos e unidades, o significado de Saúde na base, quem pode editar cada informação, como registrar variações de recursos e o ciclo de requisições dos NPCs. Conferir as regras de Refúgio/acampamento no livro sem presumir que todos os seus mecanismos precisam ser automatizados.
+
+## F3 — Catálogo e equipamentos personalizados
+
+- Ampliar a lista de itens que podem ser adicionados ao jogo.
+- Permitir que o jogador proponha seu próprio equipamento.
+- O equipamento personalizado depende de aprovação do mestre.
+- O fluxo deve distinguir proposta pendente de item aprovado e disponível na campanha.
+
+Bases existentes: pacotes iniciais, catálogo limitado de extras comuns, artefatos prontos, Escassez e autorização do mestre.
+
+Antes de implementar: definir os campos do equipamento, a relação com inventário e posse, quantidade, Qualidade e artefatos, quem cria itens globais ou restritos à mesa e se editar um item aprovado exige nova aprovação.
+
+## F4 — Concessão e correção de XP pelo mestre
+
+- O mestre seleciona os jogadores e informa a quantidade de XP que considera adequada para o momento.
+- Pode conceder XP a vários jogadores em uma operação.
+- Pode retirar XP quando precisar corrigir uma atribuição equivocada.
+- O jogador investe o saldo pela loja na própria ficha, melhorando Práticas ou adquirindo Características.
+- Não há moeda intermediária: “transformar em pontos” significa gastar XP para melhorar as Práticas.
+
+Antes de implementar: definir o tratamento de uma retirada quando o XP já foi gasto, possibilidade de saldo negativo, motivo/registro de correções e escopo final dos investimentos. Não desfazer compras ou produzir saldo negativo automaticamente sem decisão do usuário.
+
+## F5 — Histórico da ficha e restauração aprovada
+
+- A ficha tem um histórico das alterações realizadas durante a campanha.
+- O jogador pode solicitar o retorno a um estado anterior.
+- O mestre recebe a solicitação e aprova ou rejeita.
+- A restauração não pode ocorrer apenas por ação do jogador.
+- Devem ser preservados tanto o histórico anterior quanto a decisão do mestre e a restauração efetivada.
+
+Antes de implementar: definir quais dados entram em cada estado, quando registrá-lo, como lidar com mudanças após a solicitação e como tratar XP, equipamentos ou vínculos com dados coletivos. Restaurar uma ficha não deve restaurar implicitamente o acampamento ou outros jogadores.
+
+## F6 — Escudo digital do mestre
+
+- Oferecer algumas regras do livro para consulta rápida na área do mestre.
+- Funcionar como um escudo mais prático para apoiar a condução da sessão.
+- Organização e acesso rápido têm prioridade sobre reprodução do livro inteiro.
+
+Antes de implementar: selecionar quais regras são prioritárias e definir formato, busca, referências de página e apresentação de tabelas/resumos. Não pressupor quais regras o mestre quer consultar primeiro.
+
+## F7 — Fotos e identidade da mesa
+
+- Jogadores podem colocar foto de perfil.
+- Na aba de acampamento, aparecem as fotos dos outros jogadores da mesma mesa.
+- A apresentação deve dar identidade e maior imersão à campanha.
+
+Antes de implementar: definir se foto de conta e retrato de personagem são o mesmo recurso, limites de upload, recorte e visibilidade. A galeria da campanha não pode expor contas de outras mesas.
+
+## F8 — Entrada de jogadores depois do início
+
+- O mestre pode adicionar jogadores depois de iniciar a campanha.
+- O jogador tardio não apresenta aquele propósito coletivo inicial ao grupo.
+- Algumas escolhas de preparação serão dispensadas porque a mesa já está funcionando.
+- A entrada não deve obrigar os participantes antigos a refazer a preparação inicial.
+
+Antes de implementar: listar exatamente quais escolhas são dispensadas, como o jogador tardio conclui a ficha, se adere a propósitos existentes e como participa dos próximos eventos de propósitos. Não dispensar automaticamente todas as validações de personagem.
+
+## F9 — Propósitos no mestre e novos eventos coletivos
+
+- O mestre tem uma área com propósitos de cada jogador e propósitos da mesa.
+- Quando um propósito da mesa é cumprido, deve ser possível iniciar um novo evento de propósitos.
+- O novo evento repete a dinâmica de escolher uma proposta que não seja a própria.
+- Não tratar os propósitos coletivos como uma etapa que só pode existir uma vez na vida da campanha.
+
+Antes de implementar: definir quem marca cumprimento e inicia o novo evento, se todos propõem novamente, quais propósitos são substituídos ou mantidos, participação do mestre e dos jogadores tardios e quando as escolhas anteriores deixam de valer. Preservar a distinção entre ativo, inerte e cumprido.
+
+## Direções já estabelecidas que continuam válidas
+
+- Loja de XP acessada pelo indicador de experiência na própria ficha.
+- Recursos atuais ajustados dinamicamente na própria ficha, substituindo a tela provisória separada.
+- Criação por etapas será trabalhada junto com o visual.
+- Identidade visual sombria e pós-colapso, inspirada em documento de campo, responsiva e simples de usar.
+- Não inventar regras do RPG nem requisitos de produto onde a decisão ainda estiver em aberto.
