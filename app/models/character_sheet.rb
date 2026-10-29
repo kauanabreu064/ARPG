@@ -1,4 +1,6 @@
 class CharacterSheet < ApplicationRecord
+  include InitialAptitudeAdvancement
+  include Characteristics
   belongs_to :campaign_membership
   has_many :personal_purposes, dependent: :destroy
   accepts_nested_attributes_for :personal_purposes,

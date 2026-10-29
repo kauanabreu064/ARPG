@@ -74,13 +74,14 @@ class CharacterSheetsController < ApplicationController
     private
 
     def character_sheet_params
-    params.expect(
+    attributes = params.expect(
         character_sheet: [
         :name,
         :age,
         :generation,
         :significant_event,
         :occupation,
+        :keen_sense,
         :influence,
         :perception,
         :potency,
@@ -101,12 +102,16 @@ class CharacterSheetsController < ApplicationController
         :survival,
         :determination_level,
         :assimilation_level,
+        characteristic_keys: [],
+        initial_aptitude_upgrades: InitialAptitudeAdvancement::APTITUDES.map(&:to_sym),
         personal_purposes_attributes: [ [
             :id,
             :description
         ] ]
         ]
     )
+    attributes[:characteristic_keys] = attributes[:characteristic_keys].reject(&:blank?) if attributes[:characteristic_keys]
+    attributes
     end
 
     def build_missing_personal_purposes

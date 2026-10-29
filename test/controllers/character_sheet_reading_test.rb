@@ -37,6 +37,33 @@ class CharacterSheetReadingTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "all eighteen aptitudes are shown with their actual values" do
+    @sheet.update!(influence: 4, biology: 3, weapons: 4)
+    get campaign_character_sheet_url(@campaign)
+    assert_response :success
+    {
+      "Influência" => 4, "Percepção" => 2, "Potência" => 2,
+      "Reação" => 1, "Resolução" => 1, "Sagacidade" => 1,
+      "Biologia" => 3, "Erudição" => 2, "Engenharia" => 1,
+      "Geografia" => 1, "Medicina" => 1, "Segurança" => 0,
+      "Armas" => 4, "Atletismo" => 0, "Expressão" => 0,
+      "Furtividade" => 0, "Manufatura" => 0, "Sobrevivência" => 0
+    }.each do |label, value|
+      assert_select "dt", text: label do |elements|
+        assert_equal value.to_s, elements.first.next_element.text.strip
+      end
+    end
+  end
+
+  test "missing resources are not mistaken for death or zero" do
+    @sheet.update!(health_points: nil, determination_points: nil, assimilation_points: nil)
+    get campaign_character_sheet_url(@campaign)
+    assert_response :success
+    assert_select "#resources dd", text: "Não informado"
+    assert_select "#resources dd", text: "Não informada / 24"
+    assert_select "#resources dd", text: "Morto", count: 0
+  end
+
   test "completed character cannot be changed through creation endpoints" do
     get edit_campaign_character_sheet_url(@campaign)
     assert_redirected_to campaign_character_sheet_url(@campaign)
@@ -46,6 +73,26 @@ class CharacterSheetReadingTest < ActionDispatch::IntegrationTest
     }
     assert_redirected_to campaign_character_sheet_url(@campaign)
     assert_equal before, @sheet.reload.attributes
+  end
+
+  test "completed sheet displays selected characteristics and remaining experience" do
+    @sheet.update!(characteristic_keys: %w[piloto frugal], experience_points: 4)
+    get campaign_character_sheet_url(@campaign)
+    assert_response :success
+    assert_select "#characteristics li", count: 2
+    assert_select "#characteristics li", text: /Piloto/
+    assert_select "#characteristics li", text: /Frugal/
+    assert_select "#resources dd", text: "4"
+  end
+
+  test "consultation displays upgraded knowledge instead of base allocation" do
+    @sheet.update!(initial_aptitude_upgrades: { biology: 1 }, experience_points: 1)
+    get campaign_character_sheet_url(@campaign)
+    assert_response :success
+    assert_select "dt", text: "Biologia" do |elements|
+      assert_equal "3", elements.first.next_element.text.strip
+    end
+    assert_select "#resources dd", text: "1"
   end
 
   test "shows current resources including zero rather than initialization values" do

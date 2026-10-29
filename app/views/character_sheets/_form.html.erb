@@ -38,14 +38,14 @@
     <%= form.label :occupation, "Ocupação" %>
     <%= form.text_field :occupation %>
   </p>
-  
+
   <h2> Instintos </h2>
 
   <p>
     <%= form.label :influence, "Influência" %>
     <%= form.number_field :influence, min: 1, max: 3 %>
   </p>
-                
+
   <p>
     <%= form.label :perception, "Percepção" %>
     <%= form.number_field :perception, min: 1, max: 3 %>
@@ -55,7 +55,7 @@
     <%= form.label :potency, "Potência" %>
     <%= form.number_field :potency, min: 1, max: 3 %>
   </p>
-  
+
   <p>
     <%= form.label :reaction, "Reação" %>
     <%= form.number_field :reaction, min: 1, max: 3 %>
@@ -104,7 +104,7 @@
   </p>
 
   <h2> Práticas </h2>
-  
+
   <p>
     <%= form.label :weapons, "Armas" %>
     <%= form.number_field :weapons, min: 0, max: 2 %>
@@ -141,7 +141,7 @@
     <%= form.label :determination_level, "Nível de Determinação" %>
     <%= form.number_field :determination_level, min: 0, max: 10 %>
   </p>
-  
+
   <p>
     <%= form.label :assimilation_level, "Nível de Assimilação" %>
     <%= form.number_field :assimilation_level, min: 0, max: 10 %>
@@ -156,6 +156,38 @@
     </p>
   <% end %>
 
+  <h2>Melhorias com experiência</h2>
+  <p>Os valores acima são a distribuição básica: 7 pontos, até 2 por Conhecimento ou Prática.
+    Cada aumento comprado custa duas vezes o novo nível. Exemplo: 2 → 3 custa 6 XP; 0 → 2 custa 2 + 4 = 6 XP.</p>
+  <p>Informe quantos níveis adicionais quer comprar. O nível final pode chegar a 5, respeitando o saldo.</p>
+  <% InitialAptitudeAdvancement::APTITUDES.each do |attribute| %>
+    <p>
+      <%= label_tag "upgrade_#{attribute}", "#{Characteristic::ATTRIBUTE_LABELS.fetch(attribute, attribute.humanize)} — aumentos comprados" %>
+      <%= number_field_tag "character_sheet[initial_aptitude_upgrades][#{attribute}]", @character_sheet.initial_aptitude_upgrades.is_a?(Hash) ? @character_sheet.initial_aptitude_upgrades.fetch(attribute, 0) : 0, min: 0, max: 5, step: 1, id: "upgrade_#{attribute}" %>
+      Nível final: <%= @character_sheet.aptitude_value(attribute) %>
+    </p>
+  <% end %>
+  <p>Custo das melhorias: <%= @character_sheet.aptitude_upgrades_cost %> XP.
+    Saldo após Características e melhorias: <%= 7 - @character_sheet.characteristics_cost - @character_sheet.aptitude_upgrades_cost %> XP.
+    Salve o rascunho para atualizar os valores.</p>
+  <h2>Características</h2>
+  <p>Consulte os efeitos completos no livro, páginas 84–89. Esta etapa registra as escolhas, custos e requisitos.</p>
+  <p>Estágio Avançado exige aprovação do mestre. Após selecionar, salve o rascunho para solicitar aprovação.
+    Aprovação atual: <%= @character_sheet.advanced_stage_approved? ? "Aprovado" : "Pendente" %>.
+    O mestre conduz a rolagem e a escolha das Assimilações adicionais.</p>
+  <p>Você tem 7 pontos iniciais. Custo selecionado: <%= @character_sheet.characteristics_cost %>. Características e melhorias usam o mesmo saldo; os pontos não gastos ficam disponíveis como experiência.</p>
+  <%= hidden_field_tag "character_sheet[characteristic_keys][]", "" %>
+  <% Characteristic::CATALOG.each do |key, entry| %>
+    <p>
+      <%= check_box_tag "character_sheet[characteristic_keys][]", key, Array(@character_sheet.characteristic_keys).include?(key), id: "characteristic_#{key}" %>
+      <%= label_tag "characteristic_#{key}", "#{entry['name']} — #{entry['cost']} ponto(s)" %>
+      <span><%= Characteristic.requirement_text(entry) %></span>
+    </p>
+  <% end %>
+  <p>
+    <%= form.label :keen_sense, "Sentido escolhido para Sentido Aguçado" %>
+    <%= form.select :keen_sense, Characteristic::SENSES.map { |key, label| [label, key] }, include_blank: "Selecione um sentido" %>
+  </p>
   <%= form.submit "Salvar e continuar" %>
 
     <%= form.button "Concluir criação",

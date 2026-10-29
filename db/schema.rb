@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_29_002000) do
+ActiveRecord::Schema[8.1].define(version: 2026_10_29_006000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -42,12 +42,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_29_002000) do
   end
 
   create_table "character_sheets", force: :cascade do |t|
+    t.boolean "advanced_stage_applied", default: false, null: false
+    t.boolean "advanced_stage_approved", default: false, null: false
     t.integer "age"
     t.integer "assimilation_level", default: 1, null: false
     t.integer "assimilation_points"
     t.integer "athletics", default: 0, null: false
     t.integer "biology", default: 0, null: false
     t.bigint "campaign_membership_id", null: false
+    t.jsonb "characteristic_keys", default: [], null: false
     t.datetime "created_at", null: false
     t.boolean "creation_completed", default: false, null: false
     t.integer "determination_level", default: 9, null: false
@@ -60,6 +63,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_29_002000) do
     t.integer "geography", default: 0, null: false
     t.integer "health_points"
     t.integer "influence", default: 1, null: false
+    t.jsonb "initial_aptitude_upgrades", default: {}, null: false
+    t.string "keen_sense"
     t.integer "manufacturing", default: 0, null: false
     t.integer "medicine", default: 0, null: false
     t.string "name"

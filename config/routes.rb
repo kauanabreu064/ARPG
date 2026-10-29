@@ -1,6 +1,7 @@
 Rails.application.routes.draw do
   resources :campaigns, only: [ :index, :show, :new, :create ] do
     patch :start, on: :member
+    patch "character_sheets/:membership_id/approve_advanced_stage", to: "characteristic_approvals#update", as: :approve_advanced_stage
     resource :collective_purpose_selection, only: [ :edit, :update ] do
       patch :replace
     end

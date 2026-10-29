@@ -98,3 +98,18 @@ O novo propósito deve ser de outro participante da mesma campanha e diferente
 da adesão já confirmada. A proposta original permanece no grupo, mas deixa
 de contar com o apoio do autor. A tela de adesão mostra os dois propósitos
 atuais e seus estados de ativação.
+
+## Experiência inicial e aptidões
+
+Durante o rascunho, a distribuição básica de Conhecimentos e Práticas soma
+7 pontos, com máximo 2 por atributo. A seção de melhorias permite comprar
+níveis adicionais com os mesmos 7 XP usados nas Características. Cada nível
+custa o dobro do valor alcançado; todos os níveis intermediários são cobrados.
+O saldo é recalculado ao salvar o rascunho, evitando cobrança duplicada.
+
+Os aumentos ficam em `initial_aptitude_upgrades`, separados da distribuição
+básica. Use `CharacterSheet#aptitude_value` para consultar o nível efetivo;
+as colunas de aptidões mantêm a distribuição básica. O nível efetivo valida os
+requisitos das Características e é exibido na consulta da ficha. A conclusão
+bloqueia a edição de criação e preserva o saldo. Evolução durante a campanha
+é um fluxo separado, ainda não implementado.

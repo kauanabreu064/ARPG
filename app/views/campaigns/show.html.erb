@@ -1,3 +1,4 @@
+<% if flash[:notice] %><p><%= flash[:notice] %></p><% end %>
 <% @campaign.campaign_memberships.each do |membership| %>
   <p><%= membership.user.email_address %> - <%= membership.role %></p>
 <% end %>
@@ -71,4 +72,19 @@
   <% end %>
 <% elsif @membership.collective_proposals_submitted_at? %>
   <p>Aguardando o envio das propostas de todos os participantes, incluindo o mestre.</p>
+<% end %>
+
+<% if @membership.master? && @campaign.character_creation? %>
+  <h2>Aprovações de Características</h2>
+  <% @campaign.campaign_memberships.where(role: :player).each do |player| %>
+    <% sheet = player.character_sheet %>
+    <% if sheet && !sheet.creation_completed? && sheet.characteristic_keys.include?("estagio_avancado") %>
+      <p><%= player.user.email_address %> solicitou Estágio Avançado.</p>
+      <% if sheet.advanced_stage_approved? %>
+        <p>Aprovado. Conduza a rolagem e a escolha das Assimilações adicionais com o jogador.</p>
+      <% else %>
+        <%= button_to "Aprovar Estágio Avançado", campaign_approve_advanced_stage_path(@campaign, membership_id: player.id), method: :patch %>
+      <% end %>
+    <% end %>
+  <% end %>
 <% end %>

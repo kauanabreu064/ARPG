@@ -1,0 +1,439 @@
+{
+  "agricultor": {
+    "name": "Agricultor",
+    "cost": 1,
+    "requirements": [
+      {
+        "geography": 1
+      }
+    ]
+  },
+  "cavaleiro": {
+    "name": "Cavaleiro",
+    "cost": 1,
+    "requirements": [
+      {}
+    ]
+  },
+  "investigador_assimilacao": {
+    "name": "Investigador da Assimilação",
+    "cost": 1,
+    "requirements": [
+      {
+        "biology": 1
+      }
+    ]
+  },
+  "pegada_forte": {
+    "name": "Pegada Forte",
+    "cost": 1,
+    "requirements": [
+      {
+        "potency": 2
+      }
+    ]
+  },
+  "piloto": {
+    "name": "Piloto",
+    "cost": 1,
+    "requirements": [
+      {}
+    ]
+  },
+  "punhos_ferro": {
+    "name": "Punhos de Ferro",
+    "cost": 1,
+    "requirements": [
+      {
+        "potency": 2,
+        "resolution": 2
+      }
+    ]
+  },
+  "saque_rapido": {
+    "name": "Saque Rápido",
+    "cost": 1,
+    "requirements": [
+      {
+        "reaction": 2
+      }
+    ]
+  },
+  "sono_leve": {
+    "name": "Sono Leve",
+    "cost": 1,
+    "requirements": [
+      {}
+    ]
+  },
+  "trato_animais": {
+    "name": "Trato com Animais",
+    "cost": 1,
+    "requirements": [
+      {
+        "influence": 2
+      }
+    ]
+  },
+  "viajado": {
+    "name": "Viajado",
+    "cost": 1,
+    "requirements": [
+      {}
+    ]
+  },
+  "antecedente_marcante": {
+    "name": "Antecedente Marcante",
+    "cost": 2,
+    "requirements": [
+      {}
+    ]
+  },
+  "aparencia_inofensiva": {
+    "name": "Aparência Inofensiva",
+    "cost": 2,
+    "requirements": [
+      {
+        "influence": 2
+      }
+    ]
+  },
+  "artes_marciais": {
+    "name": "Artes Marciais",
+    "cost": 2,
+    "requirements": [
+      {
+        "athletics": 2,
+        "reaction": 2
+      }
+    ]
+  },
+  "atencao_redobrada": {
+    "name": "Atenção Redobrada",
+    "cost": 2,
+    "requirements": [
+      {
+        "perception": 2
+      }
+    ]
+  },
+  "atirador_astuto": {
+    "name": "Atirador Astuto",
+    "cost": 2,
+    "requirements": [
+      {
+        "stealth": 2
+      }
+    ]
+  },
+  "batedor": {
+    "name": "Batedor",
+    "cost": 2,
+    "requirements": [
+      {
+        "geography": 2
+      }
+    ]
+  },
+  "disciplinado": {
+    "name": "Disciplinado",
+    "cost": 2,
+    "requirements": [
+      {}
+    ]
+  },
+  "dissimulado": {
+    "name": "Dissimulado",
+    "cost": 2,
+    "requirements": [
+      {
+        "influence": 2,
+        "expression": 1
+      },
+      {
+        "influence": 2,
+        "stealth": 1
+      }
+    ]
+  },
+  "escaldado": {
+    "name": "Escaldado",
+    "cost": 2,
+    "requirements": [
+      {
+        "sagacity": 2
+      }
+    ]
+  },
+  "frugal": {
+    "name": "Frugal",
+    "cost": 2,
+    "requirements": [
+      {}
+    ]
+  },
+  "intimidador": {
+    "name": "Intimidador",
+    "cost": 2,
+    "requirements": [
+      {}
+    ]
+  },
+  "maos_leves": {
+    "name": "Mãos-Leves",
+    "cost": 2,
+    "requirements": [
+      {
+        "reaction": 2,
+        "stealth": 2
+      }
+    ]
+  },
+  "memoria_afiada": {
+    "name": "Memória Afiada",
+    "cost": 2,
+    "requirements": [
+      {
+        "sagacity": 2
+      }
+    ]
+  },
+  "presenca_encantadora": {
+    "name": "Presença Encantadora",
+    "cost": 2,
+    "requirements": [
+      {
+        "influence": 3
+      }
+    ]
+  },
+  "reliquia": {
+    "name": "Relíquia",
+    "cost": 2,
+    "requirements": [
+      {}
+    ]
+  },
+  "sacrificio_heroico": {
+    "name": "Sacrifício Heroico",
+    "cost": 2,
+    "requirements": [
+      {}
+    ]
+  },
+  "sentido_agucado": {
+    "name": "Sentido Aguçado",
+    "cost": 2,
+    "requirements": [
+      {
+        "perception": 2
+      }
+    ]
+  },
+  "companheiro_animal": {
+    "name": "Companheiro Animal",
+    "cost": 3,
+    "requirements": [
+      {
+        "survival": 1
+      }
+    ]
+  },
+  "construtor": {
+    "name": "Construtor",
+    "cost": 3,
+    "requirements": [
+      {
+        "engineering": 3
+      }
+    ]
+  },
+  "contra_ataque": {
+    "name": "Contra-Ataque",
+    "cost": 3,
+    "requirements": [
+      {
+        "reaction": 2
+      }
+    ]
+  },
+  "corpo_grande": {
+    "name": "Corpo Grande",
+    "cost": 3,
+    "requirements": [
+      {
+        "athletics": 2
+      }
+    ]
+  },
+  "determinacao_inabalavel": {
+    "name": "Determinação Inabalável",
+    "cost": 3,
+    "requirements": [
+      {
+        "resolution": 3
+      }
+    ]
+  },
+  "esquiva_precisa": {
+    "name": "Esquiva Precisa",
+    "cost": 3,
+    "requirements": [
+      {
+        "reaction": 2
+      }
+    ]
+  },
+  "gambiarra": {
+    "name": "Gambiarra",
+    "cost": 3,
+    "requirements": [
+      {
+        "sagacity": 2
+      }
+    ]
+  },
+  "inabalavel": {
+    "name": "Inabalável",
+    "cost": 3,
+    "requirements": [
+      {
+        "resolution": 3
+      }
+    ]
+  },
+  "olhar_minucioso": {
+    "name": "Olhar Minucioso",
+    "cost": 3,
+    "requirements": [
+      {
+        "perception": 2
+      }
+    ]
+  },
+  "orientacao": {
+    "name": "Orientação",
+    "cost": 3,
+    "requirements": [
+      {
+        "geography": 2
+      },
+      {
+        "survival": 2
+      }
+    ]
+  },
+  "parkour": {
+    "name": "Parkour",
+    "cost": 3,
+    "requirements": [
+      {
+        "reaction": 2
+      }
+    ]
+  },
+  "primeiros_socorros": {
+    "name": "Primeiros Socorros",
+    "cost": 3,
+    "requirements": [
+      {
+        "medicine": 2
+      }
+    ]
+  },
+  "racional": {
+    "name": "Racional",
+    "cost": 3,
+    "requirements": [
+      {
+        "erudition": 2
+      }
+    ]
+  },
+  "recuperacao_rapida": {
+    "name": "Recuperação Rápida",
+    "cost": 3,
+    "requirements": [
+      {
+        "resolution": 2
+      }
+    ]
+  },
+  "resiliente": {
+    "name": "Resiliente",
+    "cost": 3,
+    "requirements": [
+      {
+        "assimilation_level": 2
+      }
+    ]
+  },
+  "vaso_ruim": {
+    "name": "Vaso Ruim",
+    "cost": 3,
+    "requirements": [
+      {
+        "resolution": 2
+      }
+    ]
+  },
+  "heroi_local": {
+    "name": "Herói Local",
+    "cost": 4,
+    "requirements": [
+      {
+        "influence": 3
+      }
+    ]
+  },
+  "macgyver": {
+    "name": "MacGyver",
+    "cost": 4,
+    "requirements": [
+      {
+        "sagacity": 2,
+        "manufacturing": 2
+      }
+    ]
+  },
+  "suporte": {
+    "name": "Suporte",
+    "cost": 4,
+    "requirements": [
+      {
+        "influence": 2,
+        "reaction": 2
+      }
+    ]
+  },
+  "mira_fatal": {
+    "name": "Mira Fatal",
+    "cost": 5,
+    "requirements": [
+      {
+        "weapons": 3,
+        "perception": 3
+      },
+      {
+        "weapons": 3,
+        "reaction": 3
+      }
+    ]
+  },
+  "motivar_aliado": {
+    "name": "Motivar Aliado",
+    "cost": 5,
+    "requirements": [
+      {
+        "expression": 3
+      }
+    ]
+  },
+  "estagio_avancado": {
+    "name": "Estágio Avançado",
+    "cost": 1,
+    "requirements": [
+      {}
+    ]
+  }
+}

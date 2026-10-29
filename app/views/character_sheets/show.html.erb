@@ -18,7 +18,7 @@
     <h2><%= section %></h2>
     <dl>
       <% attributes.each do |attribute, label| %>
-        <dt><%= label %></dt><dd><%= @character_sheet.public_send(attribute) %></dd>
+        <dt><%= label %></dt><dd><%= @character_sheet.aptitude_value(attribute) %></dd>
       <% end %>
     </dl>
   </section>
@@ -27,11 +27,24 @@
   <h2>Recursos atuais</h2>
   <dl>
     <dt>Saúde atual / máxima</dt><dd><%= @character_sheet.health_points || "Não informada" %> / <%= @character_sheet.maximum_health %></dd>
+    <dt>Pontos de Saúde por nível</dt><dd><%= @character_sheet.health_per_level %></dd>
     <dt>Estado de saúde</dt><dd><%= @character_sheet.health_points.nil? ? "Não informado" : @character_sheet.health_status %></dd>
     <dt>Determinação atual / nível</dt><dd><%= @character_sheet.determination_points || "Não informada" %> / <%= @character_sheet.determination_level %></dd>
     <dt>Assimilação atual / nível</dt><dd><%= @character_sheet.assimilation_points || "Não informada" %> / <%= @character_sheet.assimilation_level %></dd>
     <dt>Experiência</dt><dd><%= @character_sheet.experience_points %></dd>
   </dl>
+</section>
+<section id="characteristics">
+  <h2>Características</h2>
+  <% if @character_sheet.characteristic_keys.empty? %><p>Nenhuma característica selecionada.</p><% end %>
+  <ul>
+    <% @character_sheet.characteristic_keys.each do |key| %>
+      <% entry = Characteristic::CATALOG.fetch(key) %>
+      <li><%= entry['name'] %> — <%= entry['cost'] %> ponto(s)
+        <% if key == "sentido_agucado" %> — <%= Characteristic::SENSES[@character_sheet.keen_sense] %><% end %>
+      </li>
+    <% end %>
+  </ul>
 </section>
 <section id="personal-purposes">
   <h2>Propósitos pessoais</h2>
@@ -45,6 +58,9 @@
   <h2>Propósitos coletivos</h2>
   <% if @collective_purposes.empty? %>
     <p>A adesão coletiva ainda não foi confirmada.</p>
+    <% if @campaign.character_creation? %>
+      <%= link_to "Continuar preparação coletiva", edit_campaign_collective_purposes_path(@campaign) %>
+    <% end %>
   <% else %>
     <ul>
       <% @collective_purposes.each do |purpose| %>
