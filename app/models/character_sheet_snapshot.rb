@@ -25,6 +25,7 @@ class CharacterSheetSnapshot
       "collective_selection" => selection&.attributes,
       "collective_purposes" => purposes.map { |purpose| purpose.attributes.merge("active" => purpose.active?) },
       "presentation" => {
+        "late_arrival_setup" => LateArrivalSetup.find_by(campaign_membership_id: membership.id)&.attributes,
         "assimilation_events" => sheet.assimilation_events.order(:id).map { |event| event.attributes.slice("id", "kind", "status", "level", "symbols", "spent", "cards", "raw_symbols", "roll_modifiers", "roll_justification") },
         "mutations" => sheet.acquired_mutations.active.order(:id).map { |mutation| mutation.attributes.slice("name", "card_name", "description", "cost", "bonuses") },
         "inventory" => sheet.current_inventory,

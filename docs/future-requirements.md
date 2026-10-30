@@ -89,14 +89,15 @@ Antes de implementar: selecionar quais regras são prioritárias e definir forma
 
 Antes de implementar: definir se foto de conta e retrato de personagem são o mesmo recurso, limites de upload, recorte e visibilidade. A galeria da campanha não pode expor contas de outras mesas.
 
-## F8 — Entrada de jogadores depois do início
+## F8 — Entrada de jogadores depois do início — implementado localmente
 
-- O mestre pode adicionar jogadores depois de iniciar a campanha.
-- O jogador tardio não apresenta aquele propósito coletivo inicial ao grupo.
-- Algumas escolhas de preparação serão dispensadas porque a mesa já está funcionando.
-- A entrada não deve obrigar os participantes antigos a refazer a preparação inicial.
-
-Antes de implementar: listar exatamente quais escolhas são dispensadas, como o jogador tardio conclui a ficha, se adere a propósitos existentes e como participa dos próximos eventos de propósitos. Não dispensar automaticamente todas as validações de personagem.
+- O mestre pode gerar convites durante a campanha; campanhas encerradas recusam novos convites e aceitações.
+- O jogador mantém todas as escolhas individuais e dispensa proposta e adesão coletivas iniciais.
+- Participa somente de ciclos abertos após concluir a ficha; ciclos já abertos e preparação dos antigos participantes são preservados.
+- O mestre configura XP adicional e equipamentos especiais antes da conclusão. Os 7 XP normais continuam sendo o orçamento da criação; os adicionais ficam disponíveis na loja depois.
+- Equipamentos especiais complementam o pacote e os extras normais. Podem vir do catálogo ou ser definidos pelo mestre para aquele jogador.
+- A confirmação do mestre é obrigatória, inclusive com zero XP e lista vazia; alterações exigem nova confirmação.
+- Conclusão, concessão única e histórico são atômicos. Depois da conclusão, mudanças usam os controles de XP e inventário. Restaurar o estado anterior à concessão não reabre a criação nem repete a entrega.
 
 ## F9 — Propósitos no mestre e novos eventos coletivos
 
@@ -105,7 +106,7 @@ Antes de implementar: listar exatamente quais escolhas são dispensadas, como o 
 - O novo evento repete a dinâmica de escolher uma proposta que não seja a própria.
 - Não tratar os propósitos coletivos como uma etapa que só pode existir uma vez na vida da campanha.
 
-Implementado conforme as decisões recebidas: mestre marca cumprimento e abre ciclo; todos propõem e jogadores aderem a uma proposta alheia. Cada confirmação soma novos propósitos aos anteriores não cumpridos. Cumpridos permanecem consultáveis e não entram na lista atual. Primeiro ciclo preservado, com histórico coletivo. A participação de jogadores que entram depois ainda depende de F8.
+Implementado conforme as decisões recebidas: mestre marca cumprimento e abre ciclo; todos propõem e jogadores aderem a uma proposta alheia. Cada confirmação soma novos propósitos aos anteriores não cumpridos. Cumpridos permanecem consultáveis e não entram na lista atual. Primeiro ciclo preservado, com histórico coletivo. Jogadores novos participam somente dos ciclos abertos após concluir sua ficha (F8).
 
 ## Direções já estabelecidas que continuam válidas
 

@@ -1,5 +1,6 @@
 class CampaignMembership < ApplicationRecord
   has_one :collective_purpose_selection, dependent: :destroy
+  has_one :late_arrival_setup, dependent: :destroy
   has_one :character_sheet
 
   has_many :collective_purpose_proposals,

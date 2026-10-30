@@ -4,6 +4,7 @@ class InitialArtifactFlowTest < ActionDispatch::IntegrationTest
   setup do
     @sheet = character_sheets(:one)
     @campaign = @sheet.campaign_membership.campaign
+    @campaign.character_creation!
     @campaign.update!(initial_equipment_extras_allowed: true, initial_equipment_scarcity_limit: 1)
     sign_in_as(@sheet.campaign_membership.user)
   end

@@ -104,3 +104,16 @@
 <%= render "character_sheets/inventory_reading" %>
 
 <%= render "character_sheets/mutations" %>
+
+
+<% entry_setup = @historical ? @character_sheet.presentation["late_arrival_setup"] : @character_sheet.campaign_membership.late_arrival_setup&.attributes %>
+<% if entry_setup %>
+  <section>
+    <h2>Ajustes de entrada na campanha</h2>
+    <p>XP adicional definido pelo mestre: <%= entry_setup["additional_xp"] %>.</p>
+    <p><%= @character_sheet.late_arrival_bonus_applied? ? "Adicionais entregues ao concluir a ficha." : "Este estado da ficha não inclui a entrega dos adicionais." %></p>
+    <% entry_setup.fetch("items", []).each do |item| %>
+      <p><%= item["quantity"] %> × <%= item["name"] %> — Qualidade <%= item["quality"] %>.</p>
+    <% end %>
+  </section>
+<% end %>

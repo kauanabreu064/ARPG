@@ -1,6 +1,6 @@
 # Plano de ação — ARPG
 
-Atualizado em 29/10/2026 após os ciclos de propósitos. Este plano acompanha os requisitos de `future-requirements.md`, as decisões recebidas e as entregas verificadas. As etapas pendentes ainda exigem suas definições antes da implementação.
+Atualizado em 30/10/2026 após a entrada de jogadores durante a campanha. Este plano acompanha os requisitos de `future-requirements.md`, as decisões recebidas e as entregas verificadas. As etapas pendentes ainda exigem suas definições antes da implementação.
 
 Nenhuma das funcionalidades futuras é implementada por este documento. Questões abertas são fechadas antes do incremento que depende delas; não é necessário resolver todas de uma vez.
 
@@ -14,11 +14,11 @@ Nenhuma das funcionalidades futuras é implementada por este documento. Questõe
 | D — Acampamento e NPCs | Implementado; construções, fotos e automações não incluídas |
 | E — Assimilação assistida | Implementado; ativações, penalidades e efeitos condicionais continuam na mesa |
 | F1/F2 — Propósitos recorrentes | Implementado nesta entrega, com novos propósitos somados aos não cumpridos |
-| F3 — Entrada após o início | Próxima etapa; exceções e participação em propósitos ainda precisam ser definidas |
+| F3 — Entrada após o início | Implementado localmente conforme as decisões de criação, adicionais e ciclos |
 | G — Escudo digital | Pendente de seleção das regras prioritárias |
 | H — Visual, criação em etapas, recursos dinâmicos e fotos | Pendente das definições de interação e identidade |
 
-Validação local mais recente: 284 testes e 2.556 verificações, sem falhas; RuboCop e Brakeman aprovados. O CI desta publicação será conferido no GitHub. Publicação de código não significa implantação de um site em produção.
+Validação local mais recente: 297 testes e 2.646 verificações, sem falhas; RuboCop e Brakeman aprovados. Esta etapa ainda não foi enviada; o CI será conferido quando houver publicação. Publicação de código não significa implantação de um site em produção.
 
 ## Princípios e critérios comuns
 
@@ -210,21 +210,17 @@ Painel do mestre inclui propósitos pessoais por jogador e coletivos. Rodadas e 
 
 Aceite: todas as etapas têm estados claros; uma campanha em andamento consegue repetir o fluxo sem retornar à criação inicial.
 
-### F3. Entrada de jogador em campanha em andamento — próxima etapa
+### F3. Entrada de jogador em campanha em andamento — implementado localmente
 
-- Permitir convite/entrada autorizado pelo mestre depois do início.
-- Definir política de preparação para o jogador tardio.
-- Dispensar a proposta coletiva inicial indicada pelo usuário e listar as demais exceções expressamente.
-- Adaptar a prontidão atual, hoje ligada aos membros e propostas, para não reiniciar a preparação dos jogadores antigos.
+- O mestre pode gerar convites durante a campanha; campanhas encerradas recusam novos convites e aceitações.
+- O jogador mantém todas as escolhas individuais e dispensa proposta e adesão coletivas iniciais.
+- Participa somente de ciclos abertos após concluir a ficha; ciclos já abertos e preparação dos antigos participantes são preservados.
+- O mestre configura XP adicional e equipamentos especiais antes da conclusão. Os 7 XP normais continuam sendo o orçamento da criação; os adicionais ficam disponíveis na loja depois.
+- Equipamentos especiais complementam o pacote e os extras normais. Podem vir do catálogo ou ser definidos pelo mestre para aquele jogador.
+- A confirmação do mestre é obrigatória, inclusive com zero XP e lista vazia; alterações exigem nova confirmação.
+- Conclusão, concessão única e histórico são atômicos. Depois da conclusão, mudanças usam os controles de XP e inventário. Restaurar o estado anterior à concessão não reabre a criação nem repete a entrega.
 
-Antes de programar, receber decisões sobre:
-
-1. Quais escolhas da ficha continuam obrigatórias e quais etapas coletivas são dispensadas, além da proposta inicial já dispensada.
-2. Se o jogador escolhe propósitos existentes ao entrar ou começa a participar somente no próximo ciclo.
-3. Se participa de um ciclo já aberto ou somente dos ciclos iniciados após sua entrada.
-4. Como o mestre configura XP e equipamentos iniciais do jogador tardio, caso haja diferenças em relação à criação normal.
-
-Aceite: jogador novo cria sua ficha segundo as exceções acordadas; não bloqueia a mesa em andamento nem reabre adesões antigas; participa conforme a política definida. Validar convite, permissões, ingresso, ficha, prontidão e preservação dos ciclos existentes.
+Aceite verificado por testes: convite, permissões, confirmação obrigatória, limite inicial de XP, concessão única, histórico transacional, restauração e preservação da prontidão/ciclos existentes.
 
 ## Bloco G — Escudo digital [F6]
 
@@ -273,4 +269,4 @@ Depois de consolidar os blocos e as prioridades:
 
 ## Próxima decisão recomendada
 
-Histórico, XP, inventário e propostas de equipamentos estão implementados localmente. Acampamento e NPCs também foram implementados conforme as decisões recebidas. O bloco E também está implementado conforme as decisões recebidas. Os ciclos de propósitos (F1/F2) também estão implementados. A próxima definição é F3: exceções na preparação e participação em propósitos para jogadores que entram após o início. A ampliação dos itens prontos do catálogo continua pendente de seleção.
+Histórico, XP, inventário e propostas de equipamentos estão implementados localmente. Acampamento e NPCs também foram implementados conforme as decisões recebidas. O bloco E também está implementado conforme as decisões recebidas. Os ciclos de propósitos (F1/F2) também estão implementados. F3 está implementado localmente. O próximo bloco é G, escudo digital, que exige selecionar as regras prioritárias com o usuário. A ampliação dos itens prontos do catálogo continua pendente de seleção.

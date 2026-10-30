@@ -4,6 +4,7 @@ class InitialEquipmentFlowTest < ActionDispatch::IntegrationTest
   setup do
     @sheet = character_sheets(:one)
     @campaign = @sheet.campaign_membership.campaign
+    @campaign.character_creation!
     sign_in_as(@sheet.campaign_membership.user)
   end
 

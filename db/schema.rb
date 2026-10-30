@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_30_010000) do
+ActiveRecord::Schema[8.1].define(version: 2026_10_30_021000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -104,6 +104,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_30_010000) do
     t.bigint "campaign_id", null: false
     t.datetime "collective_proposals_submitted_at"
     t.datetime "created_at", null: false
+    t.boolean "joined_after_start", default: false, null: false
     t.integer "role", null: false
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
@@ -209,6 +210,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_30_010000) do
     t.jsonb "initial_extra_equipment_keys", default: [], null: false
     t.jsonb "inventory_items"
     t.string "keen_sense"
+    t.boolean "late_arrival_bonus_applied", default: false, null: false
     t.integer "manufacturing", default: 0, null: false
     t.integer "medicine", default: 0, null: false
     t.jsonb "mutation_bonuses", default: {}, null: false
@@ -290,6 +292,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_30_010000) do
     t.index ["actor_id"], name: "index_experience_adjustments_on_actor_id"
     t.index ["campaign_id", "request_token"], name: "index_experience_adjustments_on_campaign_id_and_request_token", unique: true
     t.index ["campaign_id"], name: "index_experience_adjustments_on_campaign_id"
+  end
+
+  create_table "late_arrival_setups", force: :cascade do |t|
+    t.integer "additional_xp", default: 0, null: false
+    t.bigint "campaign_membership_id", null: false
+    t.datetime "confirmed_at"
+    t.bigint "confirmed_by_id"
+    t.datetime "created_at", null: false
+    t.jsonb "items", default: [], null: false
+    t.datetime "updated_at", null: false
+    t.bigint "updated_by_id", null: false
+    t.index ["campaign_membership_id"], name: "index_late_arrival_setups_on_campaign_membership_id", unique: true
+    t.index ["confirmed_by_id"], name: "index_late_arrival_setups_on_confirmed_by_id"
+    t.index ["updated_by_id"], name: "index_late_arrival_setups_on_updated_by_id"
   end
 
   create_table "personal_purposes", force: :cascade do |t|
@@ -438,6 +454,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_30_010000) do
   add_foreign_key "equipment_proposals", "users", column: "reviewed_by_id"
   add_foreign_key "experience_adjustments", "campaigns"
   add_foreign_key "experience_adjustments", "users", column: "actor_id"
+  add_foreign_key "late_arrival_setups", "campaign_memberships"
+  add_foreign_key "late_arrival_setups", "users", column: "confirmed_by_id"
+  add_foreign_key "late_arrival_setups", "users", column: "updated_by_id"
   add_foreign_key "personal_purposes", "character_sheets"
   add_foreign_key "purpose_activity_entries", "campaigns"
   add_foreign_key "purpose_activity_entries", "users", column: "actor_id"

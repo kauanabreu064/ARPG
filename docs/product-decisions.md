@@ -132,3 +132,13 @@ Decisões recebidas e implementadas localmente em 29/10/2026:
 - Restauração individual mantém ciclos, cumprimentos e escolhas coletivas atuais; snapshots guardam os propósitos que estavam na ficha e a participação nos ciclos naquela versão.
 - Alterações somente em campanha em andamento; encerramento preserva consulta.
 - Entrada de novos jogadores após o início permanece para a próxima entrega, com exceções de preparação a definir.
+
+## Entrada durante a campanha — 30/10/2026
+
+- O mestre pode gerar convites durante a campanha; campanhas encerradas recusam novos convites e aceitações.
+- O jogador mantém todas as escolhas individuais e dispensa proposta e adesão coletivas iniciais.
+- Participa somente de ciclos abertos após concluir a ficha; ciclos já abertos e preparação dos antigos participantes são preservados.
+- O mestre configura XP adicional e equipamentos especiais antes da conclusão. Os 7 XP normais continuam sendo o orçamento da criação; os adicionais ficam disponíveis na loja depois.
+- Equipamentos especiais complementam o pacote e os extras normais. Podem vir do catálogo ou ser definidos pelo mestre para aquele jogador.
+- A confirmação do mestre é obrigatória, inclusive com zero XP e lista vazia; alterações exigem nova confirmação.
+- Conclusão, concessão única e histórico são atômicos. Depois da conclusão, mudanças usam os controles de XP e inventário. Restaurar o estado anterior à concessão não reabre a criação nem repete a entrega.

@@ -6,7 +6,7 @@
 <% if @membership.master? %>
   <p>Mestre</p>
 
-  <% if @campaign.character_creation? %>
+  <% unless @campaign.finished? %>
     <%= button_to "Gerar convite",
                   campaign_campaign_invitations_path(@campaign),
                   method: :post %>
@@ -18,7 +18,7 @@
   <% end %>
 
   <% if @campaign.all_players_ready? %>
-    <p>Todos os jogadores concluíram suas fichas e a etapa coletiva.</p>
+    <p>Os jogadores da preparação inicial concluíram suas fichas e a etapa coletiva.</p>
 
     <% if @campaign.character_creation? %>
       <%= button_to "Iniciar campanha",
@@ -74,11 +74,11 @@
   <p>Aguardando o envio das propostas de todos os participantes, incluindo o mestre.</p>
 <% end %>
 
-<% if @membership.master? && @campaign.character_creation? %>
+<% if @membership.master? && !@campaign.finished? %>
   <h2>Aprovações de Características</h2>
   <% @campaign.campaign_memberships.where(role: :player).each do |player| %>
     <% sheet = player.character_sheet %>
-    <% if sheet && !sheet.creation_completed? && sheet.characteristic_keys.include?("estagio_avancado") %>
+    <% if (@campaign.character_creation? || player.joined_after_start?) && sheet && !sheet.creation_completed? && sheet.characteristic_keys.include?("estagio_avancado") %>
       <p><%= player.user.email_address %> solicitou Estágio Avançado.</p>
       <% if sheet.advanced_stage_approved? %>
         <p>Aprovado. Conduza a rolagem e a escolha das Assimilações adicionais com o jogador.</p>
@@ -138,3 +138,15 @@
 <p><%= link_to "Eventos de Assimilação", campaign_assimilation_events_path(@campaign) %></p>
 
 <p><%= link_to "Propósitos e novos ciclos", campaign_purpose_cycles_path(@campaign) %></p>
+
+<% if @membership.master? %>
+  <section id="late-arrivals">
+    <h2>Jogadores que entraram durante a campanha</h2>
+    <% @campaign.campaign_memberships.where(role: :player, joined_after_start: true).each do |player| %>
+      <p><%= player.user.email_address %> —
+        <%= player.character_sheet&.creation_completed? ? "Ficha concluída" : "Ficha em criação" %>.
+        <%= link_to "Ajustes de entrada", campaign_edit_late_arrival_setup_path(@campaign, membership_id: player.id) %>
+      </p>
+    <% end %>
+  </section>
+<% end %>

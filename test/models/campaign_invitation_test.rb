@@ -51,4 +51,17 @@ class CampaignInvitationTest < ActiveSupport::TestCase
 
     assert_nil @invitation.reload.used_at
   end
+  test "invitation created before start marks new membership as late when accepted during play" do
+    @campaign.in_progress!
+    assert_equal :accepted, @invitation.accept_by(users(:one))
+    assert @campaign.campaign_memberships.find_by!(user: users(:one)).joined_after_start?
+  end
+
+  test "finished campaign does not consume invitation or create membership" do
+    @campaign.finished!
+    assert_no_difference("CampaignMembership.count") do
+      assert_equal :campaign_unavailable, @invitation.accept_by(users(:one))
+    end
+    assert_nil @invitation.reload.used_at
+  end
 end

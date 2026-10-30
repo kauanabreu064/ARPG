@@ -3,6 +3,8 @@ Rails.application.routes.draw do
     patch :start, on: :member
     get "character_sheets/:membership_id/inventory", to: "character_inventories#show", as: :character_inventory
     patch "character_sheets/:membership_id/inventory", to: "character_inventories#update"
+    get "late_arrivals/:membership_id/setup", to: "late_arrival_setups#edit", as: :edit_late_arrival_setup
+    patch "late_arrivals/:membership_id/setup", to: "late_arrival_setups#update", as: :late_arrival_setup
     resources :purpose_cycles, only: [ :index, :create, :show, :update ] do
       get :history, on: :collection
       patch :fulfill, on: :collection

@@ -62,7 +62,7 @@ Implementado:
 Limitações:
 
 - Não há cadastro público de contas nem seeds permanentes de usuários de demonstração.
-- O ciclo completo de convites, entrada tardia e alterações na composição de uma campanha já iniciada ainda merece revisão.
+- Convites e entrada tardia estão implementados; remoção de participantes e outras mudanças de composição não fazem parte desta entrega.
 - Testes de instância desatualizada do convite não substituem uma bateria de concorrência real.
 
 ## 5. Campanhas
@@ -279,7 +279,7 @@ A tela separada é provisória. A direção aprovada é ajustar diretamente na f
 
 ## 11. Validação e situação técnica
 
-Última suíte local funcional: **284 testes, 2556 verificações, sem falhas, erros ou skips**. RuboCop e Brakeman passaram na validação local dessa etapa. A execução adicional de `test:system` foi interrompida ao ficar na descoberta do navegador pelo Selenium Manager; não foi validada localmente nesta entrega.
+Última suíte local funcional: **297 testes, 2646 verificações, sem falhas, erros ou skips**. RuboCop e Brakeman passaram na validação local dessa etapa. Uma tentativa anterior de `test:system` ficou na descoberta do navegador pelo Selenium Manager. Não houve nova validação de navegador nesta entrega; os testes executados são de modelo e integração HTTP.
 
 O CI usa PostgreSQL e executa testes, lint e segurança. A existência de um job `system-test` aprovado não significa, por si só, cobertura completa de todos os fluxos em navegador. O projeto ainda precisa ampliar os testes E2E e os testes de concorrência.
 
@@ -339,7 +339,7 @@ Sem prioridade ou ordem de execução definida neste documento:
 
 ## 14. Próxima etapa de implementação
 
-A próxima etapa do plano é a entrada de jogadores depois do início da campanha (F3 no plano de ação; F8 na lista original). Antes de implementar, definir as exceções de criação, a adesão a propósitos existentes e a participação em ciclos abertos ou futuros. Convites e ingresso devem preservar fichas e escolhas dos participantes antigos.
+A entrada tardia está implementada localmente (F3 do plano; F8 da lista original). O próximo bloco é o escudo digital; selecionar as regras prioritárias com o usuário antes de implementar.
 
 Depois seguem as pendências de catálogo, escudo digital e identidade visual conforme as definições recebidas. O acabamento visual inclui criação em etapas, recursos dinâmicos e fotos; não antecipar suas decisões de interação. Operação em produção exige configuração e validação próprias.
 
@@ -398,4 +398,14 @@ Depois seguem as pendências de catálogo, escudo digital e identidade visual co
 - Histórico coletivo atômico, proteção contra duplicação de abertura/cumprimento e isolamento por campanha.
 - Snapshots guardam propósitos e participação nos ciclos; restauração individual preserva escolhas coletivas atuais.
 - Testes cobrem ativação imediata, retenção dos anteriores, apoio, papéis, privacidade, falha no histórico, encerramento e restauração.
-- Entrada tardia (F3) ainda depende das exceções de preparação e participação nos ciclos.
+- Entrada tardia (F3) implementada conforme as decisões de criação individual, adicionais do mestre e ciclos futuros.
+
+## Entrada de jogadores durante a campanha — 30/10/2026
+
+- O mestre pode gerar convites durante a campanha; campanhas encerradas recusam novos convites e aceitações.
+- O jogador mantém todas as escolhas individuais e dispensa proposta e adesão coletivas iniciais.
+- Participa somente de ciclos abertos após concluir a ficha; ciclos já abertos e preparação dos antigos participantes são preservados.
+- O mestre configura XP adicional e equipamentos especiais antes da conclusão. Os 7 XP normais continuam sendo o orçamento da criação; os adicionais ficam disponíveis na loja depois.
+- Equipamentos especiais complementam o pacote e os extras normais. Podem vir do catálogo ou ser definidos pelo mestre para aquele jogador.
+- A confirmação do mestre é obrigatória, inclusive com zero XP e lista vazia; alterações exigem nova confirmação.
+- Conclusão, concessão única e histórico são atômicos. Depois da conclusão, mudanças usam os controles de XP e inventário. Restaurar o estado anterior à concessão não reabre a criação nem repete a entrega.

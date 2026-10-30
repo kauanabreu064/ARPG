@@ -15,7 +15,7 @@ class Campaign < ApplicationRecord
     }
 
     def all_players_ready?
-      players = campaign_memberships.select do |membership|
+      players = campaign_memberships.where(joined_after_start: false).select do |membership|
         membership.player?
       end
 
@@ -27,7 +27,7 @@ class Campaign < ApplicationRecord
     end
 
     def collective_proposals_ready?
-      members = campaign_memberships.to_a
+      members = campaign_memberships.where(joined_after_start: false).to_a
       members.any?(&:player?) && members.any?(&:master?) && members.all? do |member|
         member.collective_proposals_submitted_at.present? && member.collective_purpose_proposals.size == 1
       end

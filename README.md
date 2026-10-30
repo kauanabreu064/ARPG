@@ -363,3 +363,13 @@ ator, data, propostas, adesões e substituições; falha no registro cancela a m
 Restaurar uma ficha individual preserva o estado coletivo atual. Somente campanhas
 em andamento permitem mudanças; encerradas preservam consulta. Propósitos pessoais
 de outros jogadores são exibidos apenas ao mestre.
+
+
+## Entrada durante a campanha
+
+O mestre pode gerar convites com a campanha em andamento. Em **Ajustes de entrada**,
+configura e confirma XP adicional e equipamentos especiais, inclusive quando não houver
+adicionais. O jogador preenche a ficha normal, mantendo os 7 XP iniciais; os benefícios
+são entregues uma vez ao concluir e ficam registrados no histórico.
+A preparação coletiva inicial é dispensada, e o novo jogador participa somente dos
+ciclos abertos após concluir sua ficha. Campanhas encerradas não aceitam novas entradas.

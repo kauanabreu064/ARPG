@@ -40,7 +40,7 @@ class CharacterSheetsController < ApplicationController
 
         @character_sheet = @membership.build_character_sheet(attributes)
 
-        if @character_sheet.save
+        if @membership.with_lock { @character_sheet.save }
             if @character_sheet.creation_completed?
                 redirect_to campaign_path(@campaign)
             else
@@ -65,7 +65,10 @@ class CharacterSheetsController < ApplicationController
             attributes = attributes.merge(creation_completed: true)
         end
 
-        if @character_sheet.update(attributes)
+        if @membership.with_lock {
+          @character_sheet.reload
+          @character_sheet.creation_completed? || @character_sheet.update(attributes)
+        }
             if @character_sheet.creation_completed?
                 redirect_to campaign_path(@campaign)
             else
@@ -142,6 +145,10 @@ class CharacterSheetsController < ApplicationController
     end
 
     def validate_character_sheet_creation
+        unless @campaign.character_creation? || (@campaign.in_progress? && @membership.joined_after_start?)
+            redirect_to campaign_path(@campaign), alert: "A criação de ficha não está disponível nesta fase da campanha."
+            return
+        end
         if !@membership.player?
             redirect_to campaign_path(@campaign),
                         alert: "Apenas jogadores podem criar uma ficha."
@@ -171,6 +178,11 @@ class CharacterSheetsController < ApplicationController
         if @membership.character_sheet.creation_completed?
             redirect_to campaign_character_sheet_path(@campaign),
                         alert: "A criação desta ficha já foi concluída."
+            return
+        end
+        unless @campaign.character_creation? || (@campaign.in_progress? && @membership.joined_after_start?)
+            redirect_to campaign_path(@campaign), alert: "A criação de ficha não está disponível nesta fase da campanha."
+            nil
         end
     end
 end

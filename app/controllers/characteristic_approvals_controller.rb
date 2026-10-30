@@ -2,11 +2,15 @@ class CharacteristicApprovalsController < ApplicationController
   def update
     campaign = Current.user.campaigns.find(params[:campaign_id])
     membership = campaign.campaign_memberships.find_by!(user: Current.user)
-    unless membership.master? && campaign.character_creation?
+    unless membership.master? && !campaign.finished?
       redirect_to campaign_path(campaign), alert: "Apenas o mestre pode aprovar durante a preparação."
       return
     end
     player = campaign.campaign_memberships.where(role: :player).find(params[:membership_id])
+    unless campaign.character_creation? || (campaign.in_progress? && player.joined_after_start?)
+      redirect_to campaign_path(campaign), alert: "A aprovação só está disponível durante a criação da ficha."
+      return
+    end
     sheet = player.character_sheet
     raise ActiveRecord::RecordNotFound unless sheet
 

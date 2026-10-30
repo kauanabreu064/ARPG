@@ -1,3 +1,18 @@
+<% if @membership.joined_after_start? %>
+  <section>
+    <h2>Entrada na campanha em andamento</h2>
+    <p>Preencha todas as escolhas individuais. A preparação coletiva inicial está dispensada; você participará dos ciclos abertos após concluir sua ficha.</p>
+    <p>O orçamento de criação continua em 7 XP. O XP adicional ficará disponível na loja após concluir a ficha; os equipamentos especiais serão somados ao pacote e aos extras normais.</p>
+    <% setup = @membership.late_arrival_setup %>
+    <p><%= setup&.confirmed? ? "Ajustes confirmados pelo mestre." : "Aguarde o mestre confirmar os ajustes para concluir, mesmo sem adicionais." %></p>
+    <% if setup %>
+      <p>XP adicional: <%= setup.additional_xp %></p>
+      <% setup.items.each do |item| %>
+        <p><%= item["quantity"] %> × <%= item["name"] %> — Qualidade <%= item["quality"] %>. <%= item["notes"] %></p>
+      <% end %>
+    <% end %>
+  </section>
+<% end %>
 <% if @character_sheet.errors.any? %>
   <h2>Corrija os erros abaixo:</h2>
 

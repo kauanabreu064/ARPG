@@ -7,13 +7,18 @@ class CharacterSheetHistoryEntry < ApplicationRecord
   belongs_to :shop_purchase, optional: true
   validates :before_snapshot, presence: true
   validates :resource_changes, presence: true, if: -> { event_type == "resource_update" }
-  validates :event_type, inclusion: { in: %w[resource_update restoration experience_adjustment shop_purchase shop_refund inventory_update assimilation] }
+  validates :event_type, inclusion: { in: %w[resource_update restoration experience_adjustment shop_purchase shop_refund inventory_update assimilation late_arrival] }
 
   def actor_label
     actor_name.presence || before_snapshot.dig("presentation", "actor_name") || actor.email_address
   end
 
   def change_lines
+    if event_type == "late_arrival"
+      before, after = field_changes.fetch("experience_points")
+      items_before, items_after = field_changes.fetch("inventory_items")
+      return [ "Entrada tardia: +#{after - before} XP; #{items_after.size - items_before.size} equipamento(s) adicional(is) definido(s) pelo mestre" ]
+    end
     return [ field_changes.fetch("assimilation_event").last ] if event_type == "assimilation"
 
     if event_type == "inventory_update"

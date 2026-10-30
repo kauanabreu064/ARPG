@@ -1,5 +1,6 @@
 module CharacterSheetRestorationRequestsHelper
   LABELS = {
+    "late_arrival_bonus_applied" => "Adicionais de entrada entregues",
     "health_per_level" => "Saúde por nível", "mutation_bonuses" => "Aumentos de mutações", "assimilation_pressure" => "Pressão acumulada",
     "initial_assimilation_level" => "Nível inicial de Assimilação",
     "inventory_items" => "Inventário",

@@ -432,6 +432,7 @@ class CharacterSheetsControllerTest < ActionDispatch::IntegrationTest
   end
   test "blank numeric fields render validation errors without changing the sheet" do
     sheet = character_sheets(:one)
+    sheet.campaign_membership.campaign.character_creation!
     sign_in_as(sheet.campaign_membership.user)
     original_potency = sheet.potency
 

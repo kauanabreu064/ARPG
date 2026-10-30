@@ -136,4 +136,26 @@ class PurposeCycleTest < ActiveSupport::TestCase
     assert_raises(ManagePurposeCycles::Error) { propose_all }
     assert_raises(ManagePurposeCycles::Error) { ManagePurposeCycles.fulfill(campaign: @campaign, actor: @master.user, reference: @other_legacy.reference) }
   end
+  test "late arrival preserves initial readiness and joins only cycles opened after completion" do
+    assert @campaign.all_players_ready?
+    user = User.create!(email_address: "late-purpose@example.com", password: "password")
+    late = @campaign.campaign_memberships.create!(user: user, role: :player, joined_after_start: true)
+    assert @campaign.reload.all_players_ready?
+    assert @campaign.collective_proposals_ready?
+    fulfill_and_start
+    assert_not @cycle.participants.exists?(campaign_membership: late)
+    late.create_late_arrival_setup!(updated_by: @master.user, confirmed_by: @master.user, confirmed_at: Time.current)
+    attrs = @sheet.attributes.except("id", "campaign_membership_id", "created_at", "updated_at")
+    sheet = late.create_character_sheet!(attrs.merge("personal_purposes_attributes" => [ { description: "Abrigo" }, { description: "Família" } ]))
+    assert sheet.creation_completed?
+    assert_not @cycle.participants.exists?(campaign_membership: late)
+    assert_empty late.current_collective_purposes
+    propose_all
+    choose_for(@member, @other)
+    choose_for(@other, @member)
+    ManagePurposeCycles.fulfill(campaign: @campaign, actor: @master.user, reference: @other_legacy.reference)
+    next_cycle = ManagePurposeCycles.start(campaign: @campaign, actor: @master.user, token: SecureRandom.uuid)
+    assert next_cycle.participants.exists?(campaign_membership: late)
+    assert @campaign.reload.all_players_ready?
+  end
 end

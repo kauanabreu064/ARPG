@@ -7,6 +7,8 @@ class CampaignInvitationsController < ApplicationController
 
   def accept
     case @invitation.accept_by(Current.user)
+    when :campaign_unavailable
+      redirect_to campaigns_path, alert: "A campanha foi encerrada e não aceita novos participantes."
     when :already_used
       redirect_to campaigns_path, alert: "Este convite já foi utilizado."
     when :already_member
@@ -29,7 +31,13 @@ class CampaignInvitationsController < ApplicationController
       return
     end
 
-    @invitation = @campaign.campaign_invitations.create!
+    @invitation = @campaign.with_lock do
+      if @campaign.finished?
+        redirect_to campaign_path(@campaign), alert: "A campanha foi encerrada e não aceita novos participantes."
+        return
+      end
+      @campaign.campaign_invitations.create!
+    end
 
     token = @invitation.signed_id(
       purpose: :campaign_invitation
@@ -54,6 +62,10 @@ class CampaignInvitationsController < ApplicationController
   def validate_invitation
     if @invitation.nil?
       redirect_to campaigns_path, alert: "Convite inválido."
+      return
+    end
+    if @invitation.campaign.finished?
+      redirect_to campaigns_path, alert: "A campanha foi encerrada e não aceita novos participantes."
       return
     end
     if @invitation.used_at.present?

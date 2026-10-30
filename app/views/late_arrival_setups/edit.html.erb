@@ -1,0 +1,47 @@
+<h1>Ajustes de entrada — <%= @member.user.email_address %></h1>
+<p><%= link_to "Voltar à campanha", campaign_path(@campaign) %></p>
+<p>O jogador mantém as escolhas individuais e os 7 XP da criação. Estes adicionais serão entregues uma única vez após concluir a ficha.</p>
+<p><%= @setup.confirmed? ? "Configuração confirmada." : "Confirmação pendente; a conclusão da ficha está bloqueada." %></p>
+<p>XP adicional: <%= @setup.additional_xp %></p>
+<% editable = @campaign.in_progress? && !@member.character_sheet&.creation_completed? %>
+<% endpoint = campaign_late_arrival_setup_path(@campaign, membership_id: @member.id) %>
+<% @setup.items.each do |item| %>
+  <p><%= item["quantity"] %> × <%= item["name"] %> — Qualidade <%= item["quality"] %></p>
+  <p><%= item["description"] %> <%= item["effects"] %> <%= item["notes"] %></p>
+  <% if editable %>
+    <%= button_to "Remover #{item["name"]}", endpoint, method: :patch, params: { operation: "remove", revision: @setup.revision, late_arrival_setup: { item_id: item["id"] } } %>
+  <% end %>
+<% end %>
+<% if editable %>
+  <%= form_with url: endpoint, method: :patch, scope: :late_arrival_setup do |form| %>
+    <%= hidden_field_tag :operation, "xp" %>
+    <%= hidden_field_tag :revision, @setup.revision %>
+    <%= form.label :additional_xp, "XP adicional disponível após a criação" %>
+    <%= form.number_field :additional_xp, value: @setup.additional_xp, min: 0, required: true %>
+    <%= form.submit "Salvar XP adicional" %>
+  <% end %>
+  <% ["add_catalog", "add_custom"].each do |operation| %>
+    <h2><%= operation == "add_catalog" ? "Adicionar do catálogo" : "Equipamento especial definido pelo mestre" %></h2>
+    <%= form_with url: endpoint, method: :patch, scope: :late_arrival_setup do |form| %>
+      <%= hidden_field_tag :operation, operation %>
+      <%= hidden_field_tag :revision, @setup.revision %>
+      <% if operation == "add_catalog" %>
+        <%= form.label :catalog_key, "Equipamento" %>
+        <%= form.select :catalog_key, @catalog.map { |key, item| [item.fetch("name"), key] } %>
+      <% else %>
+        <%= form.label :name, "Nome" %><%= form.text_field :name, required: true, maxlength: 200 %>
+        <%= form.label :description, "Descrição" %><%= form.text_area :description, maxlength: 4000 %>
+        <%= form.label :effects, "Efeitos" %><%= form.text_area :effects, maxlength: 4000 %>
+        <%= form.label :scarcity, "Escassez (opcional)" %><%= form.number_field :scarcity, min: 0, max: 6 %>
+      <% end %>
+      <%= form.label :quantity, "Quantidade" %><%= form.number_field :quantity, value: 1, min: 1, max: 1000000, required: true %>
+      <%= form.label :quality, "Qualidade" %><%= form.select :quality, InventoryCatalog::QUALITY.map { |value, label| [label, value] }, selected: 3 %>
+      <%= form.label :notes, "Anotações" %><%= form.text_area :notes, maxlength: 2000 %>
+      <%= form.submit "Adicionar equipamento" %>
+    <% end %>
+  <% end %>
+  <p>Qualquer alteração exige nova confirmação. Confirme também quando forem zero XP e nenhum equipamento.</p>
+  <%= button_to "Confirmar ajustes e liberar conclusão", endpoint, method: :patch, params: { operation: "confirm", revision: @setup.revision, late_arrival_setup: { additional_xp: @setup.additional_xp } } %>
+<% else %>
+  <p>A configuração está encerrada. Durante a campanha, use os ajustes de XP e inventário para mudanças posteriores.</p>
+<% end %>
