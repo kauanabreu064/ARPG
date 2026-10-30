@@ -18,7 +18,7 @@ class CampaignMembership < ApplicationRecord
   end
 
   def collective_purposes_available?
-    campaign.character_creation? && (master? || character_sheet&.creation_completed?)
+    campaign.character_creation? && campaign.collective_preparation_authorized_at.present? && campaign.individual_sheets_ready? && (master? || character_sheet&.creation_completed?)
   end
 
   def can_edit_collective_purposes?

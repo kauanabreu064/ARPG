@@ -1,0 +1,80 @@
+<% if @membership.master? && !@campaign.finished? %>
+  <h2>Aprovações de Características</h2>
+  <% @campaign.campaign_memberships.where(role: :player).each do |player| %>
+    <% sheet = player.character_sheet %>
+    <% if (@campaign.character_creation? || player.joined_after_start?) && sheet && !sheet.creation_completed? && sheet.characteristic_keys.include?("estagio_avancado") %>
+      <p><%= player.user.email_address %> solicitou Estágio Avançado.</p>
+      <% if sheet.advanced_stage_approved? %>
+        <p>Aprovado. Conduza a rolagem e a escolha das Assimilações adicionais com o jogador.</p>
+      <% else %>
+        <%= button_to "Aprovar Estágio Avançado", campaign_approve_advanced_stage_path(@campaign, membership_id: player.id), method: :patch %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>
+
+<section id="initial-equipment-rules">
+  <h2>Equipamentos extras</h2>
+  <% if @campaign.initial_equipment_extras_allowed? %>
+    <p>O mestre permite até três equipamentos comuns ou um artefato adicional. Teto de Escassez: <%= @campaign.initial_equipment_scarcity_limit %>.</p>
+  <% else %>
+    <p>Equipamentos extras não autorizados.</p>
+  <% end %>
+  <% if @membership.master? && @campaign.character_creation? %>
+    <%= link_to "Configurar equipamentos extras", edit_campaign_initial_equipment_rules_path(@campaign) %>
+  <% end %>
+</section>
+
+<% if @membership.master? %>
+  <h2>Histórico dos personagens</h2>
+  <% @campaign.campaign_memberships.where(role: :player).each do |player| %>
+    <% if player.character_sheet %>
+      <p><%= link_to "Histórico de #{player.character_sheet.name.presence || player.user.email_address}", campaign_character_sheet_history_path(@campaign, membership_id: player.id) %></p>
+    <% end %>
+  <% end %>
+<% end %>
+
+<p><%= link_to "Pedidos de restauração", campaign_character_sheet_restoration_requests_path(@campaign) %></p>
+
+<% if @membership.master? %>
+  <h2>Experiência dos jogadores</h2>
+  <% if @campaign.in_progress? %><%= link_to "Conceder ou corrigir XP", new_campaign_experience_adjustment_path(@campaign) %><% end %>
+  <%= link_to "Consultar operações de XP", campaign_experience_adjustments_path(@campaign) %>
+<% end %>
+
+<% if @membership.master? %>
+  <p><%= link_to "Pedidos de Características", campaign_shop_characteristic_requests_path(@campaign) %></p>
+<% end %>
+
+<% if @membership.master? %>
+  <h2>Inventários dos jogadores</h2>
+  <% @campaign.campaign_memberships.where(role: :player).includes(:character_sheet).each do |player| %>
+    <% if player.character_sheet&.creation_completed? %>
+      <p><%= link_to "Inventário de #{player.character_sheet.name}", campaign_character_inventory_path(@campaign, membership_id: player.id) %></p>
+    <% end %>
+  <% end %>
+<% end %>
+
+<p><%= link_to "Equipamentos personalizados e propostas", campaign_equipment_proposals_path(@campaign) %></p>
+
+<p><%= link_to "Acampamento da campanha", campaign_camp_path(@campaign) %></p>
+
+<p><%= link_to "Eventos de Assimilação", campaign_assimilation_events_path(@campaign) %></p>
+
+<p><%= link_to "Propósitos e novos ciclos", campaign_purpose_cycles_path(@campaign) %></p>
+
+<% if @membership.master? %>
+  <section id="late-arrivals">
+    <h2>Jogadores que entraram durante a campanha</h2>
+    <% @campaign.campaign_memberships.where(role: :player, joined_after_start: true).each do |player| %>
+      <p><%= player.user.email_address %> —
+        <%= player.character_sheet&.creation_completed? ? "Ficha concluída" : "Ficha em criação" %>.
+        <%= link_to "Ajustes de entrada", campaign_edit_late_arrival_setup_path(@campaign, membership_id: player.id) %>
+      </p>
+    <% end %>
+  </section>
+<% end %>
+
+<% if @membership.master? %>
+  <p><%= link_to "Escudo do mestre", campaign_master_screen_path(@campaign) %></p>
+<% end %>

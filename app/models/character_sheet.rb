@@ -278,7 +278,7 @@ class CharacterSheet < ApplicationRecord
   end
 
   def personal_purposes_total_on_completion
-    return if personal_purposes.size == 2
+    return if personal_purposes.count { |purpose| purpose.description.present? } == 2
 
     errors.add(
       :base,

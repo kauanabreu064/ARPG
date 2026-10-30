@@ -149,6 +149,7 @@ class CampaignsControllerTest < ActionDispatch::IntegrationTest
       }
     )
 
+    campaign.update!(collective_preparation_authorized_at: Time.current)
     master_membership = campaign.campaign_memberships.find_by!(user: master)
     master_membership.save_collective_draft(
       { collective_purpose_proposals_attributes: [ { description: "Reconstruir" } ] }, submit: true

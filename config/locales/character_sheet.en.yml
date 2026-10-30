@@ -1,0 +1,8 @@
+en:
+  activerecord:
+    attributes:
+      personal_purpose:
+        description: "Propósito pessoal"
+      character_sheet:
+        personal_purposes: "Propósitos pessoais"
+        "personal_purposes.description": "Propósito pessoal"

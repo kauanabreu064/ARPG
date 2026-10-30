@@ -14,6 +14,11 @@ class Campaign < ApplicationRecord
       finished: 2
     }
 
+    def individual_sheets_ready?
+      players = campaign_memberships.where(role: :player, joined_after_start: false).includes(:character_sheet).to_a
+      players.any? && players.all? { |player| player.character_sheet&.creation_completed? }
+    end
+
     def all_players_ready?
       players = campaign_memberships.where(joined_after_start: false).select do |membership|
         membership.player?

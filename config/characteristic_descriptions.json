@@ -1,0 +1,198 @@
+{
+  "agricultor": {
+    "description": "Em todas as Jogadas do(a) Infectado(a) oriundas de questões agrárias ou biológicas acerca da vida vegetal comumente cultivadas pelo ser humano, como identificação de grãos, frutos, vegetais, mudas ou pragas agrícolas, o(a) Infectado(a) ganha um A adicional.",
+    "page": 84
+  },
+  "cavaleiro": {
+    "description": "Todos os testes para conduzir animais de montaria podem transformar uma B em A em seu resultado.",
+    "page": 84
+  },
+  "estagio_avancado": {
+    "description": "Esta Característica só pode ser selecionada na criação da Ficha inicial do(a) Infectado(a). Aumenta em 1 o Nível de Assimilação inicial, reduzindo consequentemente em 1 o Nível de Determinação. O(a) Assimilador(a) deve aprovar o uso desta Característica e, se o fizer, conduzir a rolagem de dados e a escolha de Assimilações adicionais (ver “Evoluindo e Assimilando” – pag. 124).",
+    "page": 84
+  },
+  "investigador_assimilacao": {
+    "description": "Em todo teste relacionado ao entendimento sobre o funcionamento da Assimilação, o(a) Infectado(a) pode transformar uma B em um A.",
+    "page": 84
+  },
+  "pegada_forte": {
+    "description": "Todos os testes do(a) Infectado(a) envolvendo firmeza para se segurar em algo ou não deixar que uma pessoa ou objeto escape das suas mãos permitem transformar uma B em um A em seu resultado.",
+    "page": 84
+  },
+  "piloto": {
+    "description": "Todos os testes para condução de veículos permitem transformar uma B em um A em seu resultado.",
+    "page": 84
+  },
+  "punhos_ferro": {
+    "description": "Quando usar um Ponto de Determinação para manter um dado adicional realizando ações relacionadas a combate desarmado, o(a) Infectado(a) adicionalmente pode transformar uma B em um A.",
+    "page": 84
+  },
+  "saque_rapido": {
+    "description": "O(a) Infectado(a) não gasta B para sacar ou guardar um Equipamento, mesmo quando em Conflito.",
+    "page": 84
+  },
+  "sono_leve": {
+    "description": "Esta característica permite ao(à) Infectado(a) fazer um teste de Percepção para não ser surpreendido(a) quando está dormindo.",
+    "page": 84
+  },
+  "trato_animais": {
+    "description": "Sempre que o(a) Infectado(a) fizer alguma jogada para influenciar amistosamente o comportamento de um ou mais animais pode transformar uma B em um A em seu resultado.",
+    "page": 84
+  },
+  "viajado": {
+    "description": "Todas as jogadas do(a) Infectado(a) que envolvem o contato com outras culturas e outros povos permitem anular uma C no resultado.",
+    "page": 84
+  },
+  "antecedente_marcante": {
+    "description": "Quando o(a) Infectado(a) ativar o seu Evento Marcante adicione um dado de Conhecimento ou Prática na rolagem, sem alterar a quantidade de dados mantidos.",
+    "page": 85
+  },
+  "aparencia_inofensiva": {
+    "description": "Em seu teste em Conflito, o(a) Infectado(a) pode gastar B ou A para aumentar o custo das ativações de Ameaças do(a) Assimilador(a) que o(a) tenham como alvo durante o próximo turno. Cada B e A usados, aumentam em uma B e uma C os custos das Ativações respectivamente.",
+    "page": 85
+  },
+  "artes_marciais": {
+    "description": "Todo teste do(a) Infectado(a) que envolva diretamente práticas de artes marciais (seja aplicando golpes ou se defendendo deles) permite remover uma C no resultado das jogadas do(a) Infectado(a).",
+    "page": 85
+  },
+  "atencao_redobrada": {
+    "description": "Sempre que um(a) Infectado(a) precisa reagir a um perigo súbito, como uma pedra caindo sobre si, uma armadilha, um ataque surpresa ou outro tipo de emboscada, pode transformar um número de B em A equivalente até o seu valor em Reação.",
+    "page": 85
+  },
+  "atirador_astuto": {
+    "description": "Em ações que testem sua pontaria para fazer um ataque, desde que esteja protegido(a) por uma cobertura onde consiga se esconder, o(a) Infectado(a) pode transformar uma B em um A.",
+    "page": 85
+  },
+  "batedor": {
+    "description": "O(a) Infectado(a) é capaz de explorar a Região na metade do tempo e consegue encontrar um marco geográfico arbitrado pelo(a) Assimilador(a) caso tenha êxito em teste de Geografia ou Sobrevivência.",
+    "page": 85
+  },
+  "disciplinado": {
+    "description": "Desde que não seja atacado(a) ou perturbado(a) por um elemento externo em uma ação fora de Conflito, pode ignorar uma C no resultado do teste contanto que a faça com calma e leve o dobro do tempo para realizá-lo.",
+    "page": 85
+  },
+  "dissimulado": {
+    "description": "O(a) Infectado(a) tem facilidade para se passar por um(a) residente de um outro Refúgio, desde que tenha acesso ao vestuário local, se obtiver êxito em um teste de Influência e Expressão ou Influência e Furtividade, a depender da situação. Quanto menor o Refúgio infiltrado, mais sucessos serão necessários no teste.",
+    "page": 85
+  },
+  "escaldado": {
+    "description": "Quando o(a) Infectado(a) realiza testes de Percepção para perceber segundas intenções, pode transformar uma B em um A por teste. Vale lembrar que quem pede esse tipo de teste é o(a) Assimilador(a) e não o(a) jogador(a).",
+    "page": 85
+  },
+  "frugal": {
+    "description": "A não ser que possua uma Assimilação que diga o contrário, o(a) Infectado(a) necessita de menos água e alimento que o normal, podendo ficar o dobro do tempo sem os mesmos até sofrer alguma penalidade pela falta. Caso adquira alguma Assimilação que exija o dobro de consumo de recursos, o(a) Infectado(a) passa a necessitar do regular, equilibre essa Característica com outras desvantagens.",
+    "page": 85
+  },
+  "intimidador": {
+    "description": "Em todos os testes para intimidar alguém, o(a) Infectado(a) pode gastar um Ponto de Determinação para substituir a quantidade de dados de Expressão pelo valor de um Instinto que deve ser aprovado pelo(a) Assimilador(a) para a ação. Esta característica não muda o tipo de dado rolado, somente a quantidade.",
+    "page": 85
+  },
+  "maos_leves": {
+    "description": "Sempre que o(a) Infectado(a) fizer alguma jogada para roubar ou ocultar objetos à vista das pessoas, pode adicionar uma B ao resultado.",
+    "page": 86
+  },
+  "memoria_afiada": {
+    "description": "Todos os testes do(a) Infectado(a) que tenham relação com a lembrança de alguma informação garantem a ele um A em seus resultados.",
+    "page": 86
+  },
+  "presenca_encantadora": {
+    "description": "O(a) Infectado(a) pode gastar um Ponto de Determinação antes de rolar os dados para anular todas as C do resultado do teste em interações sociais.",
+    "page": 86
+  },
+  "reliquia": {
+    "description": "O Artefato inicial do(a) Infectado(a) é um item valioso que ele sempre carrega consigo. Ele não é limitado pelo nível de Escassez arbitrado pelo(a) Assimilador(a) na construção do(a) Infectado(a) e pode ser consertado mesmo quando chega ao nível de qualidade Quebrado, porém guarda vínculo emocional com o(a) Infectado(a) e sua perda causaria perda de um Ponto de Determinação.",
+    "page": 86
+  },
+  "sacrificio_heroico": {
+    "description": "Ao(à) Infectado(a) é permitido sofrer todo o dano no lugar de um aliado próximo, uma vez por sessão de jogo.",
+    "page": 86
+  },
+  "sentido_agucado": {
+    "description": "O(a) jogador(a) deve escolher um dos sentidos - visão, audição, tato, paladar e olfato - e todo teste de Percepção para identificar algo com o sentido escolhido permite adicionar um A ao resultado.",
+    "page": 86
+  },
+  "companheiro_animal": {
+    "description": "O(a) Infectado(a) é acompanhado por um animal de pequeno ou médio porte (como um cão, rato ou pássaro) que pode o auxiliá-la quando possível. Quando seu animal o ajuda a realizar uma ação, ele adiciona uma B ao resultado do teste.",
+    "page": 87
+  },
+  "construtor": {
+    "description": "O(a) Infectado(a) tem conhecimento para realizar Construções de forma mais eficiente, sem necessidade de testes de Engenharia semanais para obter pontos de obra (pag. 104).",
+    "page": 87
+  },
+  "contra_ataque": {
+    "description": "Após sofrer um ataque em Conflito, o próximo teste do(a) Infectado(a) para Neutralizar aquela Ameaça adiciona um A ao resultado.",
+    "page": 87
+  },
+  "corpo_grande": {
+    "description": "Todos os testes de Resolução do(a) Infectado(a) que estejam relacionados com resistência física podem ser realizados com Potência. Não afeta os testes mentais ou emocionais de Resolução.",
+    "page": 87
+  },
+  "determinacao_inabalavel": {
+    "description": "Todos os testes relacionados ao Propósito do(a) Infectado(a) permitem transformar uma B em um A no resultado.",
+    "page": 87
+  },
+  "esquiva_precisa": {
+    "description": "O(a) Infectado(a) pode investir um ou mais A do resultado de sua Ação para que ataques contra si sofram a mesma quantidade de P até seja paga ou que se encerre o Conflito.",
+    "page": 87
+  },
+  "gambiarra": {
+    "description": "O(a) Infectado(a) pode mudar Características de Artefatos (pag. 97), o que não é possível fazer sem essa Característica.",
+    "page": 87
+  },
+  "inabalavel": {
+    "description": "Todos os testes do(a) Infectado(a) de resistência mental e emocional que poderiam abalá-la garantem que as B em seu resultado possam ser transformadas em A uma quantidade de vezes até o seu valor de Resolução por sessão de jogo.",
+    "page": 87
+  },
+  "olhar_minucioso": {
+    "description": "Todas as jogadas de Percepção ou Sagacidade para encontrar algo novo que esteja escondido ou oculto pode adicionar um A em seus resultados para investigar.",
+    "page": 87
+  },
+  "orientacao": {
+    "description": "O(a) Infectado(a) dificilmente se perde, portanto todo teste de Geografia ou Sobrevivência para recuperar um rastro ou ter ciência da sua localização permite adicionar uma B no seu resultado.",
+    "page": 88
+  },
+  "parkour": {
+    "description": "Sempre que o(a) Infectado(a) realizar testes de escalada, equilíbrio, saltos, corridas curtas, acrobacias ou passar por lugares apertados, permite adicionar uma B ao resultado.",
+    "page": 88
+  },
+  "primeiros_socorros": {
+    "description": "Sempre que o(a) Infectado(a) realizar jogadas que tenham como objetivo auxiliar nos cuidados de ferimentos e doenças, adiciona um A em seu resultado.",
+    "page": 88
+  },
+  "racional": {
+    "description": "Todos os testes de Resolução do(a) Infectado(a) que estejam relacionados com resistência mental podem ser realizados com Sagacidade. Não afeta os testes físicos de Resolução.",
+    "page": 88
+  },
+  "recuperacao_rapida": {
+    "description": "Toda vez que o(a) Infectado(a) ativa a Recuperação (pag. 67) sua Saúde aumenta em dois pontos adicionais.",
+    "page": 88
+  },
+  "resiliente": {
+    "description": "Uma vez por Conflito, ao sofrer dano, o(a) Infectado(a) pode gastar Pontos de Assimilação para reduzir o dano sofrido proporcionalmente ao número de Pontos gastos.",
+    "page": 88
+  },
+  "vaso_ruim": {
+    "description": "O(a) Infectado(a) anula uma primeira ativação que levaria à sua morte. Esta característica só poderá ser usada novamente depois que o(a) Infectado(a) cumprir uma Clareza de Propósito (pag. 62).",
+    "page": 88
+  },
+  "heroi_local": {
+    "description": "O(a) Infectado(a) é conhecido por um ato heroico que mudou sua história e contribuiu com a comunidade. Uma vez por arco de história, pode gastar seu uso de Evento Marcante para evitar que o Refúgio sofra perda de um nível de Moral (pag. 103).",
+    "page": 89
+  },
+  "macgyver": {
+    "description": "Uma vez por sessão de jogo, o(a) Infectado(a) pode construir um Artefato com a característica Improvisado (pag. 97) e outra característica de equipamento de categoria 1 à sua escolha, usando apenas uma coleção de componentes materiais tirados de onde menos se espera. Este Artefato perdura até o final da cena.",
+    "page": 89
+  },
+  "suporte": {
+    "description": "Sempre que usar a ação Ajudar Aliado para transferir A a outros Infectados, adicione um A a mais.",
+    "page": 89
+  },
+  "mira_fatal": {
+    "description": "Em testes de ataque que dependem de pontaria, o(a) Infectado(a) pode gastar 2 Pontos de Determinação para dobrar o número de A investidos em Neutralização de Ameaça.",
+    "page": 89
+  },
+  "motivar_aliado": {
+    "description": "Sempre que usar a ação Apoiar Aliado, cada B anula CC do mesmo aliado alvo. Esta característica pode ser ativada uma quantidade de vezes igual ao seu total de Influência por sessão de jogo.",
+    "page": 89
+  }
+}

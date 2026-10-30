@@ -6,13 +6,13 @@
       <h1>Gerencie suas<br>campanhas.</h1>
       <p>Organize suas sessões e acompanhe o progresso das suas campanhas em um só lugar.</p>
     </div>
-    <small class="eyebrow">ARQUIVO DE FICHAS <span>—</span> GERENCIAMENTO</small>
+    <small class="eyebrow">MESAS <span>—</span> PERSONAGENS <span>—</span> HISTÓRIAS</small>
   </aside>
   <main class="login-access">
     <p class="eyebrow access-label">▪ ÁREA DE ACESSO</p>
     <div class="login-form">
       <h2>Acesse sua conta.</h2>
-      <p>Use seu e-mail e senha para entrar no gerenciamento de fichas.</p>
+      <p>Entre para acessar suas mesas, seus personagens e as histórias em andamento.</p>
       <% if flash[:notice] %><p role="status"><%= flash[:notice] %></p><% end %>
       <%= form_with url: session_path do |form| %>
         <%= form.label :email_address, "E-mail" %>

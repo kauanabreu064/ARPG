@@ -1,3 +1,4 @@
+<% if @historical %>
 <h1><%= @character_sheet.name %></h1>
 <p>Campanha: <%= @historical ? @character_sheet.campaign_name : @campaign.name %></p>
 <section aria-labelledby="identity-heading">
@@ -9,45 +10,147 @@
     <dt>Evento significativo</dt><dd><%= simple_format(@character_sheet.significant_event) %></dd>
   </dl>
 </section>
+<% else %>
+<section class="sheet-profile" aria-labelledby="identity-heading">
+  <div class="sheet-profile-main">
+    <p class="sheet-profile-campaign"><%= @campaign.name %> <span>· Ficha de personagem</span></p>
+    <h1><%= @character_sheet.name %></h1>
+    <h2 id="identity-heading" class="visually-hidden">Identidade</h2>
+    <dl class="sheet-profile-facts">
+      <div><dt>Ocupação</dt><dd><%= @character_sheet.occupation %></dd></div>
+      <div><dt>Idade</dt><dd><%= @character_sheet.age %> anos</dd></div>
+      <div><dt>Geração</dt><dd><%= { "pre_collapse" => "Pré-Colapso", "collapse" => "Colapso", "post_collapse" => "Pós-Colapso" }[@character_sheet.generation] %></dd></div>
+    </dl>
+  </div>
+  <dl class="sheet-profile-origin">
+    <dt>Evento significativo</dt>
+    <dd><%= simple_format(@character_sheet.significant_event) %></dd>
+  </dl>
+</section>
+<% end %>
+<div class="sheet-aptitude-group">
 <% {
   "Instintos" => { influence: "Influência", perception: "Percepção", potency: "Potência", reaction: "Reação", resolution: "Resolução", sagacity: "Sagacidade" },
   "Conhecimentos" => { biology: "Biologia", erudition: "Erudição", engineering: "Engenharia", geography: "Geografia", medicine: "Medicina", security: "Segurança" },
   "Práticas" => { weapons: "Armas", athletics: "Atletismo", expression: "Expressão", stealth: "Furtividade", manufacturing: "Manufatura", survival: "Sobrevivência" }
 }.each do |section, attributes| %>
-  <section>
+  <section class="sheet-aptitudes" data-aptitude-kind="<%= section == "Instintos" ? "instinct" : "learned" %>" data-aptitude-color="<%= { "Instintos" => "instinct", "Conhecimentos" => "knowledge", "Práticas" => "practice" }.fetch(section) %>">
     <h2><%= section %></h2>
     <dl>
       <% attributes.each do |attribute, label| %>
-        <dt><%= label %></dt><dd><%= @character_sheet.aptitude_value(attribute) %></dd>
+        <% reference = section == "Instintos" ? InstinctReference::ENTRIES.fetch(attribute.to_s) : nil %>
+        <% name, page, description, levels = reference ? [reference[:name], reference[:page], reference[:description], reference[:levels]] : AptitudeReference::ENTRIES.fetch(attribute.to_s) %>
+        <dt><button type="button" class="sheet-aptitude-name" data-sheet-aptitude-reference="<%= { name: name, page: page, description: description, levels: levels, instinct: section == "Instintos", current: @character_sheet.aptitude_value(attribute), explanations: InstinctReference::LEVEL_DESCRIPTIONS[attribute.to_s] }.to_json %>"><%= label %></button></dt><dd><span class="aptitude-number"><%= @character_sheet.aptitude_value(attribute) %></span><span class="sheet-aptitude-marks" aria-hidden="true"><% 5.times do |point| %><span class="<%= "filled" if point < @character_sheet.aptitude_value(attribute) %>" data-distance="<%= [point + 1 - @character_sheet.aptitude_value(attribute), 0].max %>"></span><% end %></span></dd>
       <% end %>
     </dl>
   </section>
 <% end %>
+</div>
 <% if !@historical && @campaign.in_progress? %>
   <p><%= link_to "Ajustar recursos atuais", edit_campaign_character_sheet_resources_path(@campaign) %></p>
 <% end %>
 <section id="resources">
   <h2><%= @historical ? "Recursos nesta versão" : "Recursos atuais" %></h2>
+  <div class="sheet-health-levels" aria-label="Níveis de Saúde">
+    <% { 6 => "Saudável", 5 => "Escoriação", 4 => "Laceração", 3 => "Ferimentos", 2 => "Debilitação", 1 => "Incapacitação" }.each do |level, label| %>
+      <% points = @character_sheet.health_per_level %>
+      <% available = @character_sheet.health_points.nil? ? 0 : [[@character_sheet.health_points - ((level - 1) * points), 0].max, points].min %>
+      <details class="sheet-health-row health-band-<%= level %> <%= "health-current" if @character_sheet.health_level == level %>">
+        <summary><strong><span class="health-level-number"><%= level %></span></strong><span><%= label %></span><span class="health-disclosure" aria-hidden="true">⌄</span>
+        <div class="sheet-health-marks" aria-label="<%= available %> de <%= points %> pontos neste nível">
+          <% [points, 30].min.times do |point| %><span class="<%= "filled" if point < available %>" aria-hidden="true"></span><% end %>
+          <% if points > 30 %><small><%= available %> / <%= points %></small><% end %>
+        </div>
+        </summary>
+        <p class="health-explanation"><%= HealthReference::DETAILS.fetch(level) %><small>Livro · páginas 66–67</small></p>
+
+      </details>
+    <% end %>
+  </div>
   <dl>
-    <dt>Saúde atual / máxima</dt><dd><%= @character_sheet.health_points || "Não informada" %> / <%= @character_sheet.maximum_health %></dd>
-    <dt>Pontos de Saúde por nível</dt><dd><%= @character_sheet.health_per_level %></dd>
-    <dt>Estado de saúde</dt><dd><%= @character_sheet.health_points.nil? ? "Não informado" : @character_sheet.health_status %></dd>
-    <dt>Determinação atual / nível</dt><dd><%= @character_sheet.determination_points || "Não informada" %> / <%= @character_sheet.determination_level %></dd>
-    <dt>Assimilação atual / nível</dt><dd><%= @character_sheet.assimilation_points || "Não informada" %> / <%= @character_sheet.assimilation_level %></dd>
-    <dt>Experiência</dt><dd><%= @character_sheet.experience_points %></dd>
+    <dt>Saúde <small>atual / máxima</small></dt><dd><%= @character_sheet.health_points || "Não informada" %> / <%= @character_sheet.maximum_health %></dd>
+    <dt>Saúde por nível</dt><dd><%= @character_sheet.health_per_level %></dd>
+    <dt>Condição atual</dt><dd><%= @character_sheet.health_points.nil? ? "Não informado" : @character_sheet.health_status %></dd>
+    <dt>Determinação <small>atual / limite</small></dt><dd><%= @character_sheet.determination_points || "Não informada" %> / <%= @character_sheet.determination_level %></dd>
+    <dt>Assimilação <small>atual / limite</small></dt><dd><%= @character_sheet.assimilation_points || "Não informada" %> / <%= @character_sheet.assimilation_level %></dd>
+    <dt>XP</dt><dd><%= @character_sheet.experience_points %></dd>
   </dl>
+</section>
+<section class="sheet-tug" style="--sheet-tug-balance: <%= @character_sheet.determination_level * 10 %>%;">
+  <div class="sheet-tug-heading">
+    <h2>Determinação <strong aria-label="Máximo de Determinação"><%= @character_sheet.determination_level %></strong></h2>
+    <h2>Assimilação <strong aria-label="Máximo de Assimilação"><%= @character_sheet.assimilation_level %></strong></h2>
+  </div>
+  <div class="sheet-tug-current-row">
+    <strong class="tug-current-red" aria-label="Determinação atual"><%= @character_sheet.determination_points || "—" %></strong>
+  <div class="sheet-tug-track" aria-hidden="true">
+    <% 10.times do |point| %>
+      <svg viewBox="0 0 56 32"><path class="tug-red <%= "active" if point < @character_sheet.determination_level %>" d="M3 3 L28 16 L3 29 Z"/><path class="tug-blue <%= "active" if point >= @character_sheet.determination_level %>" d="M53 3 L28 16 L53 29 Z"/></svg>
+    <% end %>
+  </div>
+    <strong class="tug-current-blue" aria-label="Assimilação atual"><%= @character_sheet.assimilation_points || "—" %></strong>
+  </div>
 </section>
 <section id="characteristics">
   <h2>Características</h2>
   <% if @character_sheet.all_characteristic_keys.empty? %><p>Nenhuma característica selecionada.</p><% end %>
-  <ul>
+  <ul class="sheet-trait-cards">
     <% @character_sheet.display_characteristics.each do |entry| %>
-      <li><%= entry['name'] %> — <%= entry['cost'] %> ponto(s)
-        <% if entry['sense'] %> — <%= entry['sense'] %><% end %>
+      <% key = Characteristic::CATALOG.find { |_key, trait| trait["name"] == entry["name"] }&.first %>
+      <% reference = Characteristic::DESCRIPTIONS[key] %>
+      <li class="sheet-trait-card">
+        <header><h3><%= entry["name"] %><% if entry["sense"] %> · <%= entry["sense"] %><% end %></h3><span><%= entry["cost"] %> XP</span></header>
+        <% if reference %><h4>Descrição e vantagem</h4><p><%= reference["description"] %></p><small>Livro · página <%= reference["page"] %></small><% end %>
       </li>
     <% end %>
   </ul>
 </section>
+<section id="personal-purposes">
+  <h2>Propósitos pessoais</h2>
+  <ul>
+    <% @character_sheet.personal_purposes.each do |purpose| %>
+      <li><%= purpose.description %></li>
+    <% end %>
+  </ul>
+</section>
+<section id="collective-purposes">
+  <h2>Propósitos coletivos</h2>
+  <% if @collective_purposes.empty? %>
+    <% confirmed = !@historical && (@membership.collective_purpose_selection&.confirmed_at.present? || PurposeCycleParticipant.where(campaign_membership: @membership).where.not(confirmed_at: nil).exists?) %>
+    <p><%= confirmed ? "Não há propósitos coletivos pendentes nesta ficha. Consulte os novos ciclos." : "A adesão coletiva ainda não foi confirmada." %></p>
+    <% if !@historical && @membership.collective_purposes_available? %>
+      <%= link_to "Continuar preparação coletiva", edit_campaign_collective_purposes_path(@campaign) %>
+    <% end %>
+  <% else %>
+    <ul>
+      <% @collective_purposes.each do |purpose| %>
+        <li><%= purpose.description %> — <%= purpose.active? ? "Ativo" : "Inerte" %></li>
+      <% end %>
+    </ul>
+  <% end %>
+</section>
+
+
+<%= render "character_sheets/inventory_reading" %>
+
+<%= render "character_sheets/mutations" %>
+
+
+
+
+<% entry_setup = @historical ? @character_sheet.presentation["late_arrival_setup"] : @character_sheet.campaign_membership.late_arrival_setup&.attributes %>
+<% if entry_setup %>
+  <section>
+    <h2>Ajustes de entrada na campanha</h2>
+    <p>XP adicional definido pelo mestre: <%= entry_setup["additional_xp"] %>.</p>
+    <p><%= @character_sheet.late_arrival_bonus_applied? ? "Adicionais entregues ao concluir a ficha." : "Este estado da ficha não inclui a entrega dos adicionais." %></p>
+    <% entry_setup.fetch("items", []).each do |item| %>
+      <p><%= item["quantity"] %> × <%= item["name"] %> — Qualidade <%= item["quality"] %>.</p>
+    <% end %>
+  </section>
+<% end %>
+
+<% if @historical %>
 <section id="initial-equipment">
   <h2>Equipamentos iniciais</h2>
   <% if @character_sheet.equipment_package %>
@@ -75,45 +178,4 @@
     <% if @character_sheet.relic? %><p>Relíquia: vínculo emocional com o personagem; isenta do teto inicial de Escassez.</p><% end %>
   <% else %><p>Nenhum artefato inicial registrado.</p><% end %>
 </section>
-<section id="personal-purposes">
-  <h2>Propósitos pessoais</h2>
-  <ul>
-    <% @character_sheet.personal_purposes.each do |purpose| %>
-      <li><%= purpose.description %></li>
-    <% end %>
-  </ul>
-</section>
-<section id="collective-purposes">
-  <h2>Propósitos coletivos</h2>
-  <% if @collective_purposes.empty? %>
-    <% confirmed = !@historical && (@membership.collective_purpose_selection&.confirmed_at.present? || PurposeCycleParticipant.where(campaign_membership: @membership).where.not(confirmed_at: nil).exists?) %>
-    <p><%= confirmed ? "Não há propósitos coletivos pendentes nesta ficha. Consulte os novos ciclos." : "A adesão coletiva ainda não foi confirmada." %></p>
-    <% if !@historical && @campaign.character_creation? %>
-      <%= link_to "Continuar preparação coletiva", edit_campaign_collective_purposes_path(@campaign) %>
-    <% end %>
-  <% else %>
-    <ul>
-      <% @collective_purposes.each do |purpose| %>
-        <li><%= purpose.description %> — <%= purpose.active? ? "Ativo" : "Inerte" %></li>
-      <% end %>
-    </ul>
-  <% end %>
-</section>
-
-
-<%= render "character_sheets/inventory_reading" %>
-
-<%= render "character_sheets/mutations" %>
-
-
-<% entry_setup = @historical ? @character_sheet.presentation["late_arrival_setup"] : @character_sheet.campaign_membership.late_arrival_setup&.attributes %>
-<% if entry_setup %>
-  <section>
-    <h2>Ajustes de entrada na campanha</h2>
-    <p>XP adicional definido pelo mestre: <%= entry_setup["additional_xp"] %>.</p>
-    <p><%= @character_sheet.late_arrival_bonus_applied? ? "Adicionais entregues ao concluir a ficha." : "Este estado da ficha não inclui a entrega dos adicionais." %></p>
-    <% entry_setup.fetch("items", []).each do |item| %>
-      <p><%= item["quantity"] %> × <%= item["name"] %> — Qualidade <%= item["quality"] %>.</p>
-    <% end %>
-  </section>
 <% end %>

@@ -20,6 +20,20 @@ class CampaignsController < ApplicationController
     end
   end
 
+  def authorize_collective_preparation
+    campaign = Current.user.campaigns.find(params[:id])
+    raise ActiveRecord::RecordNotFound unless campaign.campaign_memberships.find_by!(user: Current.user).master?
+
+    campaign.with_lock do
+      unless campaign.character_creation? && campaign.individual_sheets_ready?
+        redirect_to campaign_path(campaign), alert: "Aguarde todos concluírem suas fichas."
+        return
+      end
+      campaign.update!(collective_preparation_authorized_at: Time.current) unless campaign.collective_preparation_authorized_at?
+    end
+    redirect_to campaign_path(campaign), notice: "Preparação coletiva autorizada."
+  end
+
   def new
     @campaign = Campaign.new
   end

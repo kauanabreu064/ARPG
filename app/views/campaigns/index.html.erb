@@ -1,4 +1,4 @@
-<% content_for :body_class, "figma-page campaigns-page" %>
+<% content_for :body_class, "figma-page campaigns-page directory-page" %>
 <header class="campaigns-header">
   <div class="arpg-brand">ASSIMILAÇÃO <small>FICHAS</small></div>
   <nav aria-label="Navegação principal"><%= link_to "Minhas mesas", campaigns_path, aria: { current: "page" } %></nav>
@@ -7,7 +7,7 @@
 <main class="campaigns-main">
   <div class="campaigns-title">
     <div><p class="eyebrow">SEU ESPAÇO DE CAMPANHAS</p><h1>Minhas mesas</h1><p>Suas campanhas e histórias em andamento.</p></div>
-    <%= link_to "+ Criar mesa", new_campaign_path, class: "primary-link" %>
+    <%= link_to new_campaign_path, class: "primary-link" do %><span aria-hidden="true">＋</span> Criar mesa<% end %>
   </div>
   <%= form_with url: campaigns_path, method: :get, class: "campaign-filters" do |form| %>
     <div class="role-filters">
@@ -30,10 +30,12 @@
     <% @campaigns.each do |campaign| %>
       <% member = campaign.campaign_memberships.find { |item| item.user_id == Current.user.id } %>
       <article class="campaign-card">
-        <div class="campaign-cover"><span class="role-badge"><%= member.master? ? "♔ Mestre" : "♙ Jogador" %></span></div>
+        <div class="campaign-cover campaign-art-<%= %w[ruins station refuge][(campaign.id - 1) % 3] %>">
+          <span class="role-badge"><%= member.master? ? "Mestre" : "Jogador" %></span>
+          <span class="campaign-status" data-status="<%= campaign.status %>"><%= { "character_creation" => "Criação de ficha", "in_progress" => "Em andamento", "finished" => "Finalizada" }.fetch(campaign.status) %></span>
+        </div>
         <div class="campaign-card-content">
-          <div class="campaign-card-heading"><span class="campaign-status">• <%= { "character_creation" => "Em preparação", "in_progress" => "Em andamento", "finished" => "Finalizada" }.fetch(campaign.status) %></span>
-          <h2><%= link_to campaign.name, campaign_path(campaign) %></h2></div>
+          <div class="campaign-card-heading"><h2><%= link_to campaign.name, campaign_path(campaign) %></h2></div>
           <p class="campaign-metadata">Mestre: <%= member.master? ? "Você" : (campaign.campaign_memberships.find(&:master?)&.user&.email_address || "Não definido") %> <span>·</span> <%= campaign.campaign_memberships.size %> participante(s)</p>
         </div>
         <footer><%= link_to member.master? ? "Gerenciar mesa →" : "Acessar mesa →", campaign_path(campaign) %></footer>

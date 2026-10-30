@@ -57,4 +57,18 @@ class CharacterSheetAutosaveTest < ActionDispatch::IntegrationTest
     assert response.parsed_body.fetch("errors").any?
     assert_equal 1, sheet.reload.potency
   end
+  test "existing purpose may be cleared and rewritten in a draft" do
+    sheet = @member.create_character_sheet!(name: "Lia", personal_purposes_attributes: [ { description: "Abrigo" } ])
+    purpose = sheet.personal_purposes.sole
+    patch campaign_character_sheet_url(@campaign), params: {
+      draft_revision: sheet.draft_revision,
+      character_sheet: { personal_purposes_attributes: [ { id: purpose.id, description: "" } ] }
+    }, as: :json
+    assert_response :success
+    assert_empty purpose.reload.description
+    sheet.reload.creation_completed = true
+    assert_not sheet.valid?
+    assert_includes sheet.errors.full_messages.join(" "), "A ficha deve possuir exatamente 2 propósitos pessoais"
+    assert_not_includes sheet.errors.full_messages.join(" "), "Personal purposes description can't be blank"
+  end
 end

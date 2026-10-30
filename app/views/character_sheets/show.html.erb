@@ -1,13 +1,36 @@
-<% if flash[:notice] %><p><%= flash[:notice] %></p><% end %>
-<%= render "details" %>
-<% if @campaign.in_progress? %><%= render "experience_shop" %><% end %>
-<p><%= link_to "Histórico da ficha", campaign_character_sheet_history_path(@campaign, membership_id: @character_sheet.campaign_membership_id) %></p>
-<%= link_to "Voltar à campanha", campaign_path(@campaign) %>
+<% content_for :body_class, "figma-page completed-sheet-page" %>
+<% health_maximum = @character_sheet.maximum_health %>
+<% injury = @character_sheet.health_points.nil? || health_maximum <= 0 ? 0.0 : (1.0 - @character_sheet.health_points.fdiv(health_maximum)).clamp(0.0, 1.0) %>
+<% preview_health = Rails.env.development? && params[:preview_health].present? ? params[:preview_health].to_i.clamp(0, 100) : nil %>
+<% injury = 1.0 - preview_health / 100.0 if preview_health %>
+<div class="sheet-injury-atmosphere" aria-hidden="true" style="--injury-strength: <%= injury.round(4) %>; --injury-pulse-low: <%= (injury * 0.28).round(4) %>; --injury-pulse-high: <%= (injury * 0.7).round(4) %>; --injury-period: <%= (7 - injury * 4).round(2) %>s;"></div>
+<header class="completed-sheet-header">
+  <%= link_to campaigns_path, class: "arpg-brand" do %>ASSIMILAÇÃO <small>FICHAS</small><% end %>
+  <%= link_to "← Voltar à mesa", campaign_path(@campaign) %>
+</header>
+<main class="completed-sheet-main">
+  <% unless preview_health.nil? %>
+    <aside class="health-preview-bar" aria-label="Prévia visual de Saúde">
+      <strong>Prévia · Saúde <%= preview_health %>%</strong>
+      <span>Os pontos reais da ficha não mudam.</span>
+      <nav><% [100, 75, 50, 25, 0].each do |percent| %><%= link_to "#{percent}%", campaign_character_sheet_path(@campaign, preview_health: percent), aria: { current: preview_health == percent ? "page" : nil } %><% end %><%= link_to "Sair da prévia", campaign_character_sheet_path(@campaign) %></nav>
+    </aside>
+  <% end %>
+  <nav class="sheet-toolbar" aria-label="Acessos da ficha">
+    <%= link_to campaign_path(@campaign) do %><span aria-hidden="true">⌂</span> Mesa<% end %>
+    <%= link_to campaign_character_sheet_history_path(@campaign, membership_id: @character_sheet.campaign_membership_id), data: { sheet_history_open: true } do %><span aria-hidden="true">◷</span> Histórico da ficha<% end %>
+    <% if @campaign.in_progress? %>
+      <%= link_to campaign_camp_path(@campaign) do %><span aria-hidden="true">⌁</span> Acampamento da campanha<% end %>
+      <%= link_to campaign_assimilation_events_path(@campaign) do %><span aria-hidden="true">◈</span> Eventos de Assimilação<% end %>
+      <%= link_to campaign_purpose_cycles_path(@campaign) do %><span aria-hidden="true">⚑</span> Propósitos e novos ciclos<% end %>
+    <% end %>
+  </nav>
+  <% if flash[:notice] %><p><%= flash[:notice] %></p><% end %>
+  <div class="character-dashboard"><%= render "details" %></div>
+  <% if @campaign.in_progress? %><%= render "experience_shop" %><% end %>
+</main>
 
-<p><%= link_to "Inventário", campaign_character_inventory_path(@campaign, membership_id: @character_sheet.campaign_membership_id) %></p>
-
-<p><%= link_to "Acampamento da campanha", campaign_camp_path(@campaign) %></p>
-
-<p><%= link_to "Eventos de Assimilação", campaign_assimilation_events_path(@campaign) %></p>
-
-<p><%= link_to "Propósitos e novos ciclos", campaign_purpose_cycles_path(@campaign) %></p>
+<dialog class="sheet-history-dialog" data-sheet-history-dialog aria-labelledby="sheet-history-title">
+  <header><h2 id="sheet-history-title">Histórico da ficha</h2><button type="button" data-sheet-history-close aria-label="Fechar histórico">×</button></header>
+  <div class="sheet-history-content" data-sheet-history-content aria-live="polite"></div>
+</dialog>

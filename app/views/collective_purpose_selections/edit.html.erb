@@ -1,15 +1,42 @@
-<h1>Adesão a um propósito coletivo</h1>
-<p>Escolha uma proposta de outro participante para acompanhar seu propósito.</p>
-<% if flash[:notice] %><p><%= flash[:notice] %></p><% end %>
-<% @selection.errors.full_messages.each do |message| %><p><%= message %></p><% end %>
-<% if @selection.persisted? && @selection.confirmed_at_in_database.present? %>
-  <p>Adesão confirmada: <%= @selection.collective_purpose_proposal.description %></p>
-  <h2>Seus propósitos coletivos</h2>
-  <% @selection.current_purposes.each do |proposal| %>
-    <p><%= proposal.description %> — <%= proposal.active? ? "Ativo" : "Inerte" %></p>
-  <% end %>
+<% confirmed = @selection.persisted? && @selection.confirmed_at_in_database.present? %>
+<% content_for :body_class, "figma-page collective-creation-page collective-selection-page" %>
+<header class="completed-sheet-header">
+  <%= link_to campaigns_path, class: "arpg-brand" do %>ASSIMILAÇÃO <small>FICHAS</small><% end %>
+  <%= link_to "← Voltar à mesa", campaign_path(@campaign) %>
+</header>
+<main class="collective-creation-main collective-selection-main">
+  <header class="collective-intro">
+    <p class="collective-eyebrow"><%= @campaign.name %> · Adesão coletiva</p>
+    <h1><%= confirmed ? "Um propósito em comum" : "Escolha pelo que lutar" %></h1>
+    <% if confirmed %>
+      <p>Sua adesão está confirmada. Estes são os objetivos que acompanham seu personagem na história do grupo.</p>
+    <% else %>
+      <p>Escolha a proposta de outro participante para acompanhar o seu propósito. Sua escolha dá força a um objetivo compartilhado pelo grupo.</p>
+    <% end %>
+  </header>
+<% if flash[:notice] %><p class="collective-feedback" role="status"><%= flash[:notice] %></p><% end %>
+<% @selection.errors.full_messages.each do |message| %><p class="collective-errors" role="alert"><%= message %></p><% end %>
+<% if confirmed %>
+  <div class="collective-confirmed-badge"><span aria-hidden="true">✓</span> Adesão confirmada</div>
+  <section class="collective-result" aria-labelledby="collective-result-heading">
+    <h2 id="collective-result-heading">Seus propósitos coletivos</h2>
+    <div class="collective-result-grid">
+      <% @selection.current_purposes.each do |proposal| %>
+        <article class="collective-result-purpose <%= proposal.active? ? "purpose-active" : "purpose-inert" %>">
+          <header><span><%= proposal.id == @selection.collective_purpose_proposal_id ? "Sua adesão" : (@selection.replacement_proposal_id ? "Propósito substituído" : "Sua proposta") %></span><span class="purpose-state"><%= proposal.active? ? "Ativo" : "Inerte" %></span></header>
+          <p><%= proposal.description %></p>
+          <small><%= proposal.active? ? "Objetivo compartilhado com o grupo." : "Ainda sem adesão de outro jogador." %></small>
+        </article>
+      <% end %>
+    </div>
+  </section>
+  <aside class="collective-result-next">
+    <h2><%= @campaign.all_players_ready? ? "O grupo está pronto" : "Aguardando o grupo" %></h2>
+    <p><%= @campaign.all_players_ready? ? "Todos confirmaram suas escolhas. O mestre já pode iniciar a campanha." : "As escolhas dos demais jogadores ainda estão em andamento. A situação dos propósitos será atualizada conforme eles confirmarem." %></p>
+  </aside>
   <% if @selection.can_replace_own_purpose? %>
     <% alternatives = @proposals.where.not(id: @selection.collective_purpose_proposal_id) %>
+    <section class="collective-replacement"><h2>Um novo caminho</h2>
     <p>Você pode manter seu propósito inerte ou substituí-lo por outra proposta. A substituição é confirmada ao salvar.</p>
     <% if alternatives.any? %>
       <%= form_with model: @selection, url: replace_campaign_collective_purpose_selection_path(@campaign), method: :patch do |form| %>
@@ -20,18 +47,29 @@
     <% else %>
       <p>Não há outra proposta disponível para substituir seu propósito.</p>
     <% end %>
+    </section>
   <% end %>
+  <% if @campaign.all_players_ready? %>
+    <p class="collective-ready-note">Você pode revisar seus objetivos enquanto aguarda. O início da campanha depende do mestre.</p>
+  <% end %>
+  <div class="collective-result-back"><%= link_to "Voltar à mesa →", campaign_path(@campaign) %></div>
 
 <% else %>
-  <%= form_with model: @selection, url: campaign_collective_purpose_selection_path(@campaign), method: :patch do |form| %>
+  <%= form_with model: @selection, url: campaign_collective_purpose_selection_path(@campaign), method: :patch, class: "collective-choice-form" do |form| %>
+    <div class="collective-choice-grid">
     <% @proposals.each do |proposal| %>
-      <p>
+      <label class="collective-choice-card" for="collective_purpose_selection_collective_purpose_proposal_id_<%= proposal.id %>">
         <%= form.radio_button :collective_purpose_proposal_id, proposal.id %>
-        <%= form.label :collective_purpose_proposal_id, proposal.description, value: proposal.id %>
-      </p>
+        <span class="collective-choice-text"><%= proposal.description %></span>
+        <span class="collective-choice-indicator">Selecionar propósito</span>
+      </label>
     <% end %>
-    <%= form.submit "Salvar escolha" %>
-    <%= form.button "Confirmar adesão", name: "confirm", value: "true" %>
+    </div>
+    <div class="collective-actions">
+      <%= form.submit "Salvar escolha", class: "collective-save" %>
+      <%= form.button "Confirmar adesão", name: "confirm", value: "true", class: "collective-confirm" %>
+    </div>
+    <p class="collective-confirm-note">Você pode salvar e decidir depois. Ao confirmar, a adesão fica registrada e não poderá ser alterada.</p>
   <% end %>
 <% end %>
-<%= link_to "Voltar à campanha", campaign_path(@campaign) %>
+</main>

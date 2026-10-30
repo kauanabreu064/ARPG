@@ -1,32 +1,42 @@
-<h1>Propósitos coletivos</h1>
-<p>Escreva uma proposta. Salvar mantém suas propostas em rascunho.</p>
-<% if flash[:notice] %><p><%= flash[:notice] %></p><% end %>
-<% if @membership.errors.any? %>
-  <ul>
-    <% @membership.errors.full_messages.each do |message| %>
-      <li><%= message %></li>
-    <% end %>
-  </ul>
-<% end %>
-<% if @membership.collective_proposals_submitted_at? %>
-  <p>Proposta enviada. Aguarde a etapa de adesão do grupo.</p>
-  <% @membership.collective_purpose_proposals.each do |proposal| %>
-    <p><%= proposal.description %></p>
+<% content_for :body_class, "figma-page collective-creation-page" %>
+<header class="completed-sheet-header">
+  <%= link_to campaigns_path, class: "arpg-brand" do %>ASSIMILAÇÃO <small>FICHAS</small><% end %>
+  <%= link_to "← Voltar à mesa", campaign_path(@campaign) %>
+</header>
+<main class="collective-creation-main">
+  <header class="collective-intro">
+    <p class="collective-eyebrow"><%= @campaign.name %> · Preparação coletiva</p>
+    <h1>O que une o grupo?</h1>
+    <p>Proponha um objetivo que vocês possam perseguir juntos. Algo que dê ao grupo uma razão para continuar, além da própria sobrevivência.</p>
+  </header>
+  <% if flash[:notice] %><p class="collective-feedback" role="status"><%= flash[:notice] %></p><% end %>
+  <% if @membership.errors.any? %>
+    <ul class="collective-errors" role="alert"><% @membership.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul>
   <% end %>
-<% else %>
-<%= form_with model: @membership, url: campaign_collective_purposes_path(@campaign), method: :patch do |form| %>
-  <%= form.fields_for :collective_purpose_proposals do |proposal_form| %>
-    <p>
-      <%= proposal_form.label :description, "Proposta de propósito coletivo" %>
-      <%= proposal_form.text_area :description %>
-      <% if proposal_form.object.persisted? %>
-        <%= proposal_form.check_box :_destroy %>
-        <%= proposal_form.label :_destroy, "Remover proposta do rascunho" %>
+  <% if @membership.collective_proposals_submitted_at? %>
+    <section class="collective-submitted" aria-label="Proposta enviada">
+      <span class="collective-eyebrow">Sua proposta</span>
+      <% @membership.collective_purpose_proposals.each do |proposal| %><p><%= proposal.description %></p><% end %>
+      <div>✓ Proposta enviada</div>
+    </section>
+    <p class="collective-next">Aguarde a etapa de adesão do grupo. Depois que todos enviarem, cada jogador escolherá a proposta de outro participante.</p>
+  <% else %>
+    <%= form_with model: @membership, url: campaign_collective_purposes_path(@campaign), method: :patch, class: "collective-writing" do |form| %>
+      <%= form.fields_for :collective_purpose_proposals do |proposal_form| %>
+        <div class="collective-writing-field">
+          <%= proposal_form.label :description, "Sua proposta para o grupo" %>
+          <%= proposal_form.text_area :description, rows: 3, placeholder: "Reconstruir um refúgio para quem perdeu seu lar…", aria: { describedby: "collective-writing-help" } %>
+          <% if proposal_form.object.persisted? %>
+            <div class="collective-remove"><%= proposal_form.check_box :_destroy %><%= proposal_form.label :_destroy, "Remover proposta do rascunho" %></div>
+          <% end %>
+        </div>
       <% end %>
-    </p>
+      <p id="collective-writing-help">Pense em uma conquista compartilhada: encontrar um lugar seguro, proteger uma comunidade ou descobrir o que aconteceu com alguém.</p>
+      <div class="collective-actions">
+        <%= form.submit "Salvar rascunho", class: "collective-save" %>
+        <%= form.button "Confirmar envio", name: "submit_proposal", value: "true", class: "collective-confirm" %>
+      </div>
+      <p class="collective-confirm-note">O rascunho pode ser editado. Após confirmar o envio, sua proposta fica registrada para a escolha do grupo.</p>
+    <% end %>
   <% end %>
-  <%= form.submit "Salvar rascunho" %>
-  <%= form.button "Confirmar envio", name: "submit_proposal", value: "true" %>
-<% end %>
-<% end %>
-<%= link_to "Voltar à campanha", campaign_path(@campaign) %>
+</main>

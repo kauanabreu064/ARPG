@@ -1,5 +1,6 @@
 class Characteristic
   CATALOG = JSON.parse(Rails.root.join("config/characteristics.json").read).freeze
+  DESCRIPTIONS = JSON.parse(Rails.root.join("config/characteristic_descriptions.json").read).freeze
   SENSES = { "vision" => "Visão", "hearing" => "Audição", "touch" => "Tato", "taste" => "Paladar", "smell" => "Olfato" }.freeze
   ATTRIBUTE_LABELS = {
     "influence" => "Influência", "perception" => "Percepção", "potency" => "Potência",

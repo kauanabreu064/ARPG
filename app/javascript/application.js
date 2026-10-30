@@ -17,6 +17,8 @@ function initializeCreation() {
     function display() {
       steps.forEach((step, i) => { step.hidden = i !== index; });
       document.body.classList.toggle("tug-active", steps[index].classList.contains("tug-step"));
+      document.body.classList.toggle("investment-active", steps[index].dataset.creationStep === "Investimentos");
+      document.body.dataset.creationTheme = ["identity", "purpose", "instinct", "knowledge", "practice", "tug", "investment", "equipment"][index];
       steps[index].classList.remove("step-enter");
       void steps[index].offsetWidth;
       steps[index].classList.add("step-enter");
@@ -28,17 +30,52 @@ function initializeCreation() {
       finish.hidden = index !== steps.length - 1;
       try { sessionStorage.setItem(key, index); } catch (_) {}
     }
+    let changingStep = false;
+    async function changeStep(target) {
+      if (changingStep || target === index || target < 0 || target >= steps.length) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        index = target;
+        display();
+        return;
+      }
+      changingStep = true;
+      const outgoing = steps[index];
+      const direction = target > index ? 1 : -1;
+      const oldHeight = form.getBoundingClientRect().height;
+      try {
+        await outgoing.animate([
+          { opacity: 1, transform: "translateX(0)" },
+          { opacity: 0, transform: "translateX(" + (-direction * 8) + "px)" }
+        ], { duration: 130, easing: "ease-in", fill: "forwards" }).finished;
+        outgoing.getAnimations().forEach((animation) => animation.cancel());
+        index = target;
+        display();
+        const incoming = steps[index];
+        incoming.classList.remove("step-enter");
+        const newHeight = form.getBoundingClientRect().height;
+        const heightAnimation = form.animate([
+          { height: oldHeight + "px" }, { height: newHeight + "px" }
+        ], { duration: 280, easing: "cubic-bezier(.22,1,.36,1)" });
+        const entryAnimation = incoming.animate([
+          { opacity: 0, transform: "translateX(" + (direction * 8) + "px)" },
+          { opacity: 1, transform: "translateX(0)" }
+        ], { duration: 280, easing: "cubic-bezier(.22,1,.36,1)" });
+        await Promise.all([heightAnimation.finished, entryAnimation.finished]);
+      } finally {
+        changingStep = false;
+      }
+    }
     steps.forEach((step, i) => {
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = (i + 1) + ". " + step.dataset.creationStep;
       button.setAttribute("aria-label", "Etapa " + (i + 1) + ": " + step.dataset.creationStep);
       button.dataset.stepTooltip = step.dataset.creationStep;
-      button.onclick = () => { index = i; display(); };
+      button.onclick = () => changeStep(i);
       navigation.append(button);
     });
-    previous.onclick = () => { index--; display(); };
-    next.onclick = () => { index++; display(); };
+    previous.onclick = () => changeStep(index - 1);
+    next.onclick = () => changeStep(index + 1);
     form.querySelector(".wizard-toolbar").hidden = false;
     form.querySelector('input[type="submit"]').hidden = true;
     async function save() {
@@ -192,6 +229,7 @@ function initializeCreation() {
     const instinctNames = ["influence", "perception", "potency", "reaction", "resolution", "sagacity"];
     form.querySelectorAll("input:not([type=hidden]):not([type=submit]), select, textarea").forEach((field, helpIndex) => {
       const name = field.name;
+      if (name.includes("[characteristic_keys]") || field.hasAttribute("data-sense-choice")) return;
       const attribute = name.match(/^character_sheet\[([^\]]+)\]$/)?.[1];
       let explanation = fieldHelp[attribute];
       if (instinctNames.includes(attribute)) explanation = "Distribua de 1 a 3 pontos neste Instinto. Os seis Instintos devem somar 9. Consulte o nome do Instinto para ver sua descrição no livro.";
@@ -253,6 +291,95 @@ function initializeCreation() {
       };
     });
     form.addEventListener("input", refreshInstincts);
+    form.querySelectorAll("[data-sense-choice]").forEach((choice) => {
+      choice.addEventListener("change", () => {
+        form.querySelectorAll("[data-sense-choice]").forEach((other) => {
+          if (other !== choice) other.checked = false;
+        });
+        form.querySelector("[data-sense-selected]").checked = choice.checked;
+        form.querySelector("[data-chosen-sense]").value = choice.checked ? choice.dataset.senseChoice : "";
+      });
+    });
+    const floatingXP = document.createElement("div");
+    floatingXP.className = "floating-xp";
+    floatingXP.hidden = true;
+    floatingXP.setAttribute("aria-label", "XP disponíveis");
+    floatingXP.innerHTML = '<span>XP disponíveis</span><strong data-floating-xp></strong>';
+    document.body.append(floatingXP);
+    const walletObserver = new IntersectionObserver(([entry]) => {
+      floatingXP.hidden = entry.isIntersecting;
+    }, { threshold: 0 });
+    walletObserver.observe(form.querySelector(".investment-wallet"));
+    function refreshInvestments() {
+      let spent = 0;
+      form.querySelectorAll("[data-investment-card]").forEach((card) => {
+        const attribute = card.dataset.investmentCard;
+        const base = Number(form.querySelector('[name="character_sheet[' + attribute + ']"]').value || 0);
+        const input = card.querySelector("[data-investment-upgrade]");
+        const count = Number(input.value || 0);
+        let cost = 0;
+        for (let step = 1; step <= Math.min(count, 5); step++) cost += 2 * (base + step);
+        spent += cost;
+        card.querySelector("[data-investment-base]").textContent = base;
+        card.querySelector("[data-investment-final]").textContent = base + count;
+        card.querySelector("[data-investment-cost]").textContent = "Investido: " + cost + " XP";
+        card.querySelector("[data-investment-next]").textContent = base + count >= 5 ? "Nível máximo" : "Próximo: " + (2 * (base + count + 1)) + " XP";
+        input.max = Math.max(0, 5 - base);
+        card.classList.toggle("investment-selected", count > 0);
+      });
+      form.querySelectorAll("[data-characteristic-cost]:checked").forEach((field) => { spent += Number(field.dataset.characteristicCost); });
+      const balance = form.querySelector("[data-investment-balance]");
+      balance.textContent = 7 - spent;
+      balance.classList.toggle("points-exceeded", spent > 7);
+      floatingXP.querySelector("[data-floating-xp]").textContent = 7 - spent;
+      floatingXP.classList.toggle("points-exceeded", spent > 7);
+      form.querySelectorAll("[data-trait-requirements]").forEach((card) => {
+        const actual = {};
+        card.querySelectorAll("[data-requirement-attribute]").forEach((requirement) => {
+          const attribute = requirement.dataset.requirementAttribute;
+          const base = form.querySelector('[name="character_sheet[' + attribute + ']"]');
+          const upgrades = form.querySelector('[data-investment-upgrade="' + attribute + '"]');
+          const value = Number(base?.value || 0) + Number(upgrades?.value || 0) + Number(requirement.dataset.requirementBonus || 0);
+          actual[attribute] = value;
+          const met = value >= Number(requirement.dataset.requirementMinimum);
+          requirement.classList.toggle("requirement-met", met);
+          requirement.classList.toggle("requirement-missing", !met);
+          requirement.querySelector("[data-requirement-icon]").textContent = met ? "✓" : "✕";
+          requirement.querySelector("[data-requirement-current]").textContent = "(atual: " + value + ")";
+        });
+        const eligible = JSON.parse(card.dataset.traitRequirements).some((alternative) =>
+          Object.entries(alternative).every(([attribute, minimum]) => actual[attribute] >= minimum)
+        );
+        const selected = card.querySelector("input[type=checkbox]").checked;
+        const affordable = selected || Number(card.dataset.traitCost) <= 7 - spent;
+        card.classList.toggle("trait-missing-requirement", !eligible);
+
+        card.classList.toggle("trait-available", eligible);
+        card.querySelector("[data-trait-availability]").textContent = !eligible ? "Requisitos não atendidos" : !affordable ? "XP insuficiente" : selected ? "Selecionada" : "Disponível";
+      });
+    }
+    form.addEventListener("input", refreshInvestments);
+    form.addEventListener("change", refreshInvestments);
+    refreshInvestments();
+    const packageSelect = form.querySelector('[name="character_sheet[initial_equipment_package]"]');
+    function refreshPackages() {
+      form.querySelectorAll("[data-package-card]").forEach((card) => {
+        const selected = card.dataset.packageCard === packageSelect.value;
+        card.classList.toggle("equipment-selected", selected);
+        const button = card.querySelector("[data-choose-package]");
+        button.setAttribute("aria-pressed", String(selected));
+        button.textContent = selected ? "✓ Pacote escolhido" : "Escolher pacote";
+      });
+    }
+    form.querySelector(".equipment-package-fallback").hidden = true;
+    form.querySelectorAll("[data-choose-package]").forEach((button) => {
+      button.onclick = () => {
+        packageSelect.value = button.dataset.choosePackage;
+        packageSelect.dispatchEvent(new Event("input", { bubbles: true }));
+      };
+    });
+    packageSelect.addEventListener("input", refreshPackages);
+    refreshPackages();
     const tugSlider = form.querySelector("[data-tug-balance]");
     const determinationField = form.querySelector('[name="character_sheet[determination_level]"]');
     const assimilationField = form.querySelector('[name="character_sheet[assimilation_level]"]');
@@ -305,4 +432,90 @@ document.querySelectorAll(".account-menu").forEach((menu) => {
       menu.querySelector("summary").focus();
     }
   });
+});
+
+if (document.body.classList.contains("directory-page")) {
+  document.body.dataset.directoryArt = "hero";
+}
+
+
+const historyDialog = document.querySelector("[data-sheet-history-dialog]");
+if (historyDialog) {
+  const content = historyDialog.querySelector("[data-sheet-history-content]");
+  const opener = document.querySelector("[data-sheet-history-open]");
+  let request;
+  async function loadHistory(url) {
+    request?.abort();
+    request = new AbortController();
+    content.setAttribute("aria-busy", "true");
+    content.textContent = "Carregando histórico…";
+    try {
+      const response = await fetch(url, { signal: request.signal, headers: { "Accept": "text/html" } });
+      if (!response.ok || response.redirected) throw new Error("history");
+      const page = new DOMParser().parseFromString(await response.text(), "text/html");
+      content.innerHTML = page.body.innerHTML;
+      content.scrollTop = 0;
+    } catch (error) {
+      if (error.name !== "AbortError") content.textContent = "Não foi possível carregar o histórico. Feche e tente novamente.";
+    } finally { content.removeAttribute("aria-busy"); }
+  }
+  opener.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    historyDialog.showModal();
+    loadHistory(opener.href);
+  });
+  content.addEventListener("click", (event) => {
+    const link = event.target.closest("a");
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const url = new URL(link.href);
+    if (url.origin === location.origin && url.pathname === location.pathname) {
+      event.preventDefault();
+      historyDialog.close();
+      return;
+    }
+    if (url.origin === location.origin && url.pathname.startsWith(new URL(opener.href).pathname)) {
+      event.preventDefault();
+      loadHistory(url.href);
+    }
+  });
+  historyDialog.querySelector("[data-sheet-history-close]").addEventListener("click", () => historyDialog.close());
+  historyDialog.addEventListener("click", (event) => { if (event.target === historyDialog) historyDialog.close(); });
+  historyDialog.addEventListener("close", () => { request?.abort(); opener.focus(); });
+}
+
+
+// Delegation also supports aptitude names inside a historical version.
+document.addEventListener("click", (event) => {
+  const trigger = event.target.closest("[data-sheet-aptitude-reference]");
+  if (!trigger) return;
+  const reference = JSON.parse(trigger.dataset.sheetAptitudeReference);
+  const dialog = document.createElement("dialog");
+  dialog.className = "instinct-dialog sheet-aptitude-dialog";
+  dialog.setAttribute("aria-label", reference.name);
+  const close = document.createElement("button");
+  close.type = "button"; close.className = "reference-close";
+  close.textContent = "×"; close.setAttribute("aria-label", "Fechar descrição");
+  dialog.append(close);
+  const title = document.createElement("h3"); title.textContent = reference.name; dialog.append(title);
+  const description = document.createElement("p"); description.textContent = reference.description; dialog.append(description);
+  const scale = document.createElement("ol"); scale.className = "instinct-scale";
+  reference.levels.forEach((label, index) => {
+    const level = reference.instinct ? index + 1 : index;
+    const row = document.createElement("li");
+    if (level === reference.current) row.classList.add("reference-current");
+    const marks = document.createElement("div"); marks.className = "reference-squares" + (reference.instinct ? "" : " aptitude-diamonds"); marks.setAttribute("aria-hidden", "true");
+    for (let point = 0; point < 5; point++) { const mark = document.createElement("span"); if (point < level) mark.className = "filled"; marks.append(mark); }
+    const name = document.createElement("strong"); name.textContent = level + " · " + label;
+    row.append(marks, name);
+    if (reference.explanations) { const text = document.createElement("p"); text.textContent = reference.explanations[index]; row.append(text); }
+    scale.append(row);
+  });
+  dialog.append(scale);
+  const source = document.createElement("small"); source.textContent = "Assimilação RPG · página " + reference.page; dialog.append(source);
+  (trigger.closest("dialog") || document.body).append(dialog);
+  close.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener("close", () => { dialog.remove(); trigger.focus(); });
+  dialog.showModal();
 });

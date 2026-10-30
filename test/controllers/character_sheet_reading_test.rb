@@ -100,13 +100,11 @@ class CharacterSheetReadingTest < ActionDispatch::IntegrationTest
     @sheet.update!(initial_equipment_package: "nomade")
     get campaign_character_sheet_url(@campaign)
     assert_response :success
-    assert_select "#initial-equipment h3", text: "Pacote Nômade"
-    assert_select "#initial-equipment li", text: "Aljava com 10 flechas"
-    assert_select "#initial-equipment li", count: 5
+    assert_select "#initial-equipment", count: 0
     @sheet.update!(initial_equipment_package: nil)
     get campaign_character_sheet_url(@campaign)
     assert_response :success
-    assert_select "#initial-equipment p", text: "Pacote inicial não registrado nesta ficha."
+    assert_select "#initial-equipment", count: 0
     assert_select "#initial-equipment li", count: 0
   end
 
@@ -114,8 +112,7 @@ class CharacterSheetReadingTest < ActionDispatch::IntegrationTest
     @sheet.update!(initial_extra_equipment_keys: %w[faca faca curativos])
     get campaign_character_sheet_url(@campaign)
     assert_response :success
-    assert_select "#extra-equipment li", count: 3
-    assert_select "#extra-equipment li", text: "Faca — Escassez 1", count: 2
+    assert_select "#extra-equipment", count: 0
     patch campaign_character_sheet_url(@campaign), params: {
       character_sheet: { initial_extra_equipment_keys: %w[bussola] }
     }
@@ -126,9 +123,7 @@ class CharacterSheetReadingTest < ActionDispatch::IntegrationTest
     @sheet.update!(initial_artifact_key: "katana", characteristic_keys: %w[reliquia])
     get campaign_character_sheet_url(@campaign)
     assert_response :success
-    assert_select "#initial-artifact h3", text: "Katana"
-    assert_select "#initial-artifact li", text: "Ágil"
-    assert_select "#initial-artifact p", text: /Relíquia/
+    assert_select "#initial-artifact", count: 0
     patch campaign_character_sheet_url(@campaign), params: { character_sheet: { initial_artifact_key: "granada" } }
     assert_equal "katana", @sheet.reload.initial_artifact_key
   end

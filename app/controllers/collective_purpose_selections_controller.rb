@@ -42,5 +42,6 @@ class CollectivePurposeSelectionsController < ApplicationController
     @proposals = CollectivePurposeProposal.joins(:campaign_membership)
       .where(campaign_memberships: { campaign_id: @campaign.id })
       .where.not(campaign_membership_id: @membership.id)
+      .includes(campaign_membership: :character_sheet).order(:id)
   end
 end

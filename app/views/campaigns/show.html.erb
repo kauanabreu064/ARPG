@@ -1,8 +1,32 @@
+<% workspace_available = @membership.master? || !@campaign.character_creation? %>
+<% players = @campaign.campaign_memberships.where(role: :player).includes(:character_sheet).to_a %>
+<% sheets_ready = players.any? && players.all? { |player| player.character_sheet&.creation_completed? } %>
+<% preparation_complete = @campaign.character_creation? && @campaign.all_players_ready? %>
+<% content_for :body_class, "figma-page campaigns-page campaign-workspace#{workspace_available ? "" : " workspace-onboarding"}" %>
+<header class="campaigns-header">
+  <%= link_to campaigns_path, class: "arpg-brand" do %>ASSIMILAÇÃO <small>FICHAS</small><% end %>
+  <nav aria-label="Navegação principal"><%= link_to "Minhas mesas", campaigns_path %></nav>
+  <span class="workspace-role"><%= @membership.master? ? "Mestre" : "Jogador" %></span>
+</header>
+<main class="workspace-main">
+  <div class="workspace-heading">
+    <p class="eyebrow">SUA CAMPANHA</p>
+    <h1><%= @campaign.name %></h1>
+    <span class="workspace-status"><%= { "character_creation" => (preparation_complete ? "Pronta para começar" : "Criação de ficha"), "in_progress" => "Em andamento", "finished" => "Finalizada" }.fetch(@campaign.status) %></span>
+  </div>
+  <% if workspace_available %>
+  <nav class="workspace-shortcuts" aria-label="Áreas da campanha">
+    <%= link_to campaign_camp_path(@campaign) do %><span>01 · REFÚGIO</span><strong>Acampamento</strong><small>Base, recursos e habitantes ↗</small><% end %>
+    <%= link_to campaign_purpose_cycles_path(@campaign) do %><span>02 · OBJETIVOS</span><strong>Propósitos</strong><small>Histórias e novos ciclos ↗</small><% end %>
+    <%= link_to campaign_assimilation_events_path(@campaign) do %><span>03 · TRANSFORMAÇÃO</span><strong>Assimilação</strong><small>Eventos e mutações ↗</small><% end %>
+    <%= link_to campaign_equipment_proposals_path(@campaign) do %><span>04 · EQUIPAMENTO</span><strong>Catálogo e propostas</strong><small>Equipamentos personalizados ↗</small><% end %>
+  </nav>
+  <% end %>
+  <div class="workspace-columns">
+    <section class="workspace-panel workspace-character">
+      <% if @membership.master? %><p class="eyebrow">CONDUZA A HISTÓRIA</p><% end %>
+      <h2><%= @membership.master? ? "Preparação da mesa" : (@character_sheet&.name.presence || "Dê vida ao seu personagem") %></h2>
 <% if flash[:notice] %><p><%= flash[:notice] %></p><% end %>
-<% @campaign.campaign_memberships.each do |membership| %>
-  <p><%= membership.user.email_address %> - <%= membership.role %></p>
-<% end %>
-
 <% if @membership.master? %>
   <p>Mestre</p>
 
@@ -23,7 +47,7 @@
     <% if @campaign.character_creation? %>
       <%= button_to "Iniciar campanha",
                     start_campaign_path(@campaign),
-                    method: :patch %>
+                    method: :patch, class: "workspace-start-campaign" %>
     <% elsif @campaign.in_progress? %>
       <p>Campanha em andamento.</p>
     <% end %>
@@ -34,16 +58,24 @@
 <% else %>
 
   <% if @character_sheet %>
-    <p><%= @character_sheet.name %></p>
 
     <% if !@character_sheet.creation_completed? %>
       <%= link_to "Continuar criação",
                   edit_campaign_character_sheet_path(@campaign) %>
 
     <% else %>
-      <%= link_to "Consultar ficha", campaign_character_sheet_path(@campaign) %>
+      <% if @membership.collective_purposes_available? %>
+        <% if @campaign.collective_proposals_ready? %>
+          <%= link_to (@membership.collective_purpose_selection&.confirmed_at? ? "Ver seus propósitos" : "Escolher propósito coletivo"), edit_campaign_collective_purpose_selection_path(@campaign) %>
+        <% else %>
+          <%= link_to "Propósito coletivo", edit_campaign_collective_purposes_path(@campaign) %>
+        <% end %>
+      <% else %>
+        <%= link_to "Consultar ficha", campaign_character_sheet_path(@campaign) %>
+      <% end %>
       <% if @campaign.character_creation? %>
-        <p>Ficha concluída. Continue a preparação coletiva da campanha.</p>
+        <p class="sheet-complete-status">✓ Ficha concluída</p>
+        <p><%= preparation_complete ? "Todos confirmaram seus propósitos. Aguarde o mestre iniciar a campanha." : sheets_ready ? (@campaign.collective_preparation_authorized_at? ? "Preparação coletiva autorizada. Definam os propósitos do grupo." : "Todas as fichas estão prontas. Aguarde o mestre autorizar a preparação coletiva.") : "Aguarde todos criarem suas fichas para começarmos os propósitos coletivos." %></p>
       <% end %>
     <% end %>
 
@@ -55,102 +87,32 @@
   <% end %>
 
 <% end %>
-<% if @membership.collective_purposes_available? %>
-  <p><%= link_to "Propósito coletivo", edit_campaign_collective_purposes_path(@campaign) %></p>
-<% end %>
-
-<% if @campaign.collective_proposals_ready? %>
-  <h2>Propósitos do grupo</h2>
-  <p>Propósitos sem adesão suficiente permanecem inertes. As adesões confirmadas atualizam esta lista.</p>
-  <% @campaign.campaign_memberships.each do |member| %>
-    <% member.collective_purpose_proposals.each do |proposal| %>
-      <p><%= proposal.description %> — <%= proposal.fulfilled? ? "Cumprido" : (proposal.active? ? "Ativo" : "Inerte") %></p>
-    <% end %>
+    </section>
+    <section class="workspace-panel">
+      <p class="eyebrow">QUEM ESTÁ À MESA</p><h2>Participantes</h2>
+      <div class="workspace-members">
+        <% @campaign.campaign_memberships.includes(:user, :character_sheet, :collective_purpose_selection).each do |member| %>
+          <div class="workspace-member">
+            <span class="account-avatar" aria-hidden="true"><%= member.user.email_address.first(2).upcase %></span>
+            <div><strong><%= member.character_sheet&.name.presence || member.user.email_address %></strong>
+              <small><%= member.master? ? "Mestre" : "Jogador" %><% if member.player? %> · <%= member.collective_purpose_selection&.confirmed_at? ? "✓ Preparação concluída" : member.character_sheet&.creation_completed? ? "✓ Ficha concluída" : (member.character_sheet ? "Ficha em criação" : "Ainda não criou a ficha") %><% end %></small>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </section>
+  </div>
+  <% if @campaign.character_creation? && !@campaign.collective_preparation_authorized_at? && @membership.master? %>
+    <section class="workspace-panel">
+      <h2>Preparação coletiva</h2>
+      <p><%= preparation_complete ? "Todos confirmaram seus propósitos. Aguarde o mestre iniciar a campanha." : sheets_ready ? "Todas as fichas estão concluídas. Você pode autorizar a próxima etapa." : "Aguardando todos os jogadores concluírem suas fichas." %></p>
+      <% if sheets_ready %><%= button_to "Autorizar preparação coletiva", authorize_collective_preparation_campaign_path(@campaign), method: :patch %><% end %>
+    </section>
   <% end %>
-  <% if @membership.player? && @campaign.character_creation? && @membership.character_sheet&.creation_completed? %>
-    <%= link_to "Escolher adesão", edit_campaign_collective_purpose_selection_path(@campaign) %>
-  <% end %>
-<% elsif @membership.collective_proposals_submitted_at? %>
-  <p>Aguardando o envio das propostas de todos os participantes, incluindo o mestre.</p>
-<% end %>
-
-<% if @membership.master? && !@campaign.finished? %>
-  <h2>Aprovações de Características</h2>
-  <% @campaign.campaign_memberships.where(role: :player).each do |player| %>
-    <% sheet = player.character_sheet %>
-    <% if (@campaign.character_creation? || player.joined_after_start?) && sheet && !sheet.creation_completed? && sheet.characteristic_keys.include?("estagio_avancado") %>
-      <p><%= player.user.email_address %> solicitou Estágio Avançado.</p>
-      <% if sheet.advanced_stage_approved? %>
-        <p>Aprovado. Conduza a rolagem e a escolha das Assimilações adicionais com o jogador.</p>
-      <% else %>
-        <%= button_to "Aprovar Estágio Avançado", campaign_approve_advanced_stage_path(@campaign, membership_id: player.id), method: :patch %>
-      <% end %>
-    <% end %>
-  <% end %>
-<% end %>
-
-<section id="initial-equipment-rules">
-  <h2>Equipamentos extras</h2>
-  <% if @campaign.initial_equipment_extras_allowed? %>
-    <p>O mestre permite até três equipamentos comuns ou um artefato adicional. Teto de Escassez: <%= @campaign.initial_equipment_scarcity_limit %>.</p>
-  <% else %>
-    <p>Equipamentos extras não autorizados.</p>
-  <% end %>
-  <% if @membership.master? && @campaign.character_creation? %>
-    <%= link_to "Configurar equipamentos extras", edit_campaign_initial_equipment_rules_path(@campaign) %>
-  <% end %>
-</section>
-
-<% if @membership.master? %>
-  <h2>Histórico dos personagens</h2>
-  <% @campaign.campaign_memberships.where(role: :player).each do |player| %>
-    <% if player.character_sheet %>
-      <p><%= link_to "Histórico de #{player.character_sheet.name.presence || player.user.email_address}", campaign_character_sheet_history_path(@campaign, membership_id: player.id) %></p>
-    <% end %>
-  <% end %>
-<% end %>
-
-<p><%= link_to "Pedidos de restauração", campaign_character_sheet_restoration_requests_path(@campaign) %></p>
-
-<% if @membership.master? %>
-  <h2>Experiência dos jogadores</h2>
-  <% if @campaign.in_progress? %><%= link_to "Conceder ou corrigir XP", new_campaign_experience_adjustment_path(@campaign) %><% end %>
-  <%= link_to "Consultar operações de XP", campaign_experience_adjustments_path(@campaign) %>
-<% end %>
-
-<% if @membership.master? %>
-  <p><%= link_to "Pedidos de Características", campaign_shop_characteristic_requests_path(@campaign) %></p>
-<% end %>
-
-<% if @membership.master? %>
-  <h2>Inventários dos jogadores</h2>
-  <% @campaign.campaign_memberships.where(role: :player).includes(:character_sheet).each do |player| %>
-    <% if player.character_sheet&.creation_completed? %>
-      <p><%= link_to "Inventário de #{player.character_sheet.name}", campaign_character_inventory_path(@campaign, membership_id: player.id) %></p>
-    <% end %>
-  <% end %>
-<% end %>
-
-<p><%= link_to "Equipamentos personalizados e propostas", campaign_equipment_proposals_path(@campaign) %></p>
-
-<p><%= link_to "Acampamento da campanha", campaign_camp_path(@campaign) %></p>
-
-<p><%= link_to "Eventos de Assimilação", campaign_assimilation_events_path(@campaign) %></p>
-
-<p><%= link_to "Propósitos e novos ciclos", campaign_purpose_cycles_path(@campaign) %></p>
-
-<% if @membership.master? %>
-  <section id="late-arrivals">
-    <h2>Jogadores que entraram durante a campanha</h2>
-    <% @campaign.campaign_memberships.where(role: :player, joined_after_start: true).each do |player| %>
-      <p><%= player.user.email_address %> —
-        <%= player.character_sheet&.creation_completed? ? "Ficha concluída" : "Ficha em criação" %>.
-        <%= link_to "Ajustes de entrada", campaign_edit_late_arrival_setup_path(@campaign, membership_id: player.id) %>
-      </p>
-    <% end %>
+  <% if workspace_available %>
+  <section class="workspace-panel workspace-management">
+    <p class="eyebrow">RECURSOS DA CAMPANHA</p><h2><%= @membership.master? ? "Área do mestre" : "Informações da mesa" %></h2>
+    <%= render "management_tools" %>
   </section>
-<% end %>
-
-<% if @membership.master? %>
-  <p><%= link_to "Escudo do mestre", campaign_master_screen_path(@campaign) %></p>
-<% end %>
+  <% end %>
+</main>

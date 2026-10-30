@@ -4,7 +4,7 @@ class CollectivePurposesControllerTest < ActionDispatch::IntegrationTest
   setup do
     @membership = campaign_memberships(:one)
     @campaign = @membership.campaign
-    @campaign.update!(status: :character_creation)
+    @campaign.update!(status: :character_creation, collective_preparation_authorized_at: Time.current)
     @membership.collective_purpose_proposals.destroy_all
     @membership.character_sheet.update!(
       name: "Explorador", age: 30, initial_equipment_package: "sobrevivente", generation: :pre_collapse,
@@ -56,6 +56,8 @@ class CollectivePurposesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "master without a sheet can submit a proposal" do
+    other = @campaign.campaign_memberships.create!(user: users(:two), role: :player)
+    other.create_character_sheet!(name: "Outra ficha").update_columns(creation_completed: true)
     @membership.character_sheet.destroy!
     @membership.update!(role: :master)
     save_draft([ { description: "Reconstruir a comunidade" } ], submit: true)
