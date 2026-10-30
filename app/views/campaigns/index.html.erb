@@ -1,5 +1,45 @@
-<h1>Minhas Mesas</h1>
-<% @campaigns.each do |campaign| %>
-  <h2><%= link_to campaign.name, campaign_path(campaign) %></h2>
-<% end %>
-<h2><%= link_to "Nova Mesa", new_campaign_path %></h2>
+<% content_for :body_class, "figma-page campaigns-page" %>
+<header class="campaigns-header">
+  <div class="arpg-brand">ASSIMILAÇÃO <small>FICHAS</small></div>
+  <nav aria-label="Navegação principal"><%= link_to "Minhas mesas", campaigns_path, aria: { current: "page" } %></nav>
+  <details class="account-menu"><summary><span class="account-avatar" aria-hidden="true"><%= Current.user.email_address.first(2).upcase %></span><%= Current.user.email_address %></summary><%= button_to "Sair", session_path, method: :delete %></details>
+</header>
+<main class="campaigns-main">
+  <div class="campaigns-title">
+    <div><p class="eyebrow">SEU ESPAÇO DE CAMPANHAS</p><h1>Minhas mesas</h1><p>Suas campanhas e histórias em andamento.</p></div>
+    <%= link_to "+ Criar mesa", new_campaign_path, class: "primary-link" %>
+  </div>
+  <%= form_with url: campaigns_path, method: :get, class: "campaign-filters" do |form| %>
+    <div class="role-filters">
+      <% { "all" => "Todas", "master" => "Como mestre", "player" => "Como jogador" }.each do |role, label| %>
+        <%= link_to "#{label}  #{@role_counts.fetch(role)}", campaigns_path(role: role, q: params[:q], sort: @sort), aria: { current: @role == role ? "page" : nil } %>
+      <% end %>
+    </div>
+    <%= form.hidden_field :role, value: @role %>
+    <%= form.label :q, "Buscar mesa", class: "visually-hidden" %>
+    <div class="directory-search">
+      <%= form.search_field :q, value: params[:q], placeholder: "Buscar mesa" %>
+      <%= form.button "⌕", type: "submit", aria: { label: "Buscar mesas" } %>
+    </div>
+    <%= form.label :sort, "Ordenar mesas", class: "visually-hidden" %>
+    <%= form.select :sort, [["Atualizadas recentemente", "recent"], ["Nome da mesa", "name"]], { selected: @sort }, { data: { directory_sort: true } } %>
+    <noscript><%= form.submit "Aplicar" %></noscript>
+  <% end %>
+  <p class="campaign-count"><%= @campaigns.size %> mesa(s) no seu espaço <span>Seu papel está indicado em cada mesa.</span></p>
+  <div class="campaign-grid">
+    <% @campaigns.each do |campaign| %>
+      <% member = campaign.campaign_memberships.find { |item| item.user_id == Current.user.id } %>
+      <article class="campaign-card">
+        <div class="campaign-cover"><span class="role-badge"><%= member.master? ? "♔ Mestre" : "♙ Jogador" %></span></div>
+        <div class="campaign-card-content">
+          <div class="campaign-card-heading"><span class="campaign-status">• <%= { "character_creation" => "Em preparação", "in_progress" => "Em andamento", "finished" => "Finalizada" }.fetch(campaign.status) %></span>
+          <h2><%= link_to campaign.name, campaign_path(campaign) %></h2></div>
+          <p class="campaign-metadata">Mestre: <%= member.master? ? "Você" : (campaign.campaign_memberships.find(&:master?)&.user&.email_address || "Não definido") %> <span>·</span> <%= campaign.campaign_memberships.size %> participante(s)</p>
+        </div>
+        <footer><%= link_to member.master? ? "Gerenciar mesa →" : "Acessar mesa →", campaign_path(campaign) %></footer>
+      </article>
+    <% end %>
+  </div>
+  <% if @campaigns.empty? %><div class="campaign-empty"><h2>Nenhuma mesa encontrada</h2><p>Crie uma mesa ou entre pelo link de convite enviado pelo mestre.</p></div><% end %>
+  <p class="campaign-footnote">Cada mesa reúne as fichas e os registros da campanha.</p>
+</main>

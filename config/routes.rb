@@ -1,5 +1,6 @@
 Rails.application.routes.draw do
   resources :campaigns, only: [ :index, :show, :new, :create ] do
+    get "master_screen", to: "master_screens#show", as: :master_screen
     patch :start, on: :member
     get "character_sheets/:membership_id/inventory", to: "character_inventories#show", as: :character_inventory
     patch "character_sheets/:membership_id/inventory", to: "character_inventories#update"

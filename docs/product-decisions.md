@@ -142,3 +142,26 @@ Decisões recebidas e implementadas localmente em 29/10/2026:
 - Equipamentos especiais complementam o pacote e os extras normais. Podem vir do catálogo ou ser definidos pelo mestre para aquele jogador.
 - A confirmação do mestre é obrigatória, inclusive com zero XP e lista vazia; alterações exigem nova confirmação.
 - Conclusão, concessão única e histórico são atômicos. Depois da conclusão, mudanças usam os controles de XP e inventário. Restaurar o estado anterior à concessão não reabre a criação nem repete a entrega.
+
+## Criação em etapas e visual — 30/10/2026
+
+- Direção escolhida: pós-apocalíptico discreto, escuro e legível, com detalhes de desgaste.
+- Salvamento automático enquanto preenche, com retorno de salvando, salvo ou falha.
+- Primeira versão mantém validações no servidor e impede que uma aba sobrescreva um rascunho alterado em outra.
+
+### Sequência inicial da ficha
+
+- Identidade → propósitos pessoais → Instintos, com transição suave e respeito à preferência de reduzir movimentos.
+- Instintos em grade de três colunas, inspirada na página 44: cinco marcadores, com níveis 4 e 5 indisponíveis na criação.
+- Descrições introdutórias transcritas das páginas 45–48, acessíveis por mouse, teclado e toque.
+
+## Referência visual do Figma — 30/10/2026
+
+- Page 1 corresponde ao login; Page 2 à listagem de mesas após autenticação.
+- Aplicada primeira versão local da composição escura, títulos com serifa, login em duas colunas e cartões de mesas com busca e filtros por papel.
+- Imagens originais ainda não importadas. Cadastro público, agenda de sessões e capas de campanhas exigem definições próprias; não foram simulados com dados fictícios.
+
+### Conhecimentos e Práticas na criação
+
+- Mesmo padrão visual dos Instintos, com marcadores, degradê por distância, saldo animado e cards de referência do livro.
+- As duas etapas compartilham o orçamento básico de 7 pontos; cada aptidão permite 0 a 2 na distribuição inicial. Clicar novamente no nível selecionado retorna a zero. Melhorias com XP seguem na etapa de investimentos.

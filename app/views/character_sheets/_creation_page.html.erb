@@ -1,0 +1,11 @@
+<% content_for :body_class, "figma-page creation-page" %>
+<header class="creation-header">
+  <%= link_to campaigns_path, class: "arpg-brand" do %>ASSIMILAÇÃO <small>FICHAS</small><% end %>
+  <%= link_to "← Voltar à mesa", campaign_path(@campaign), class: "creation-back" %>
+</header>
+<main class="creation-main">
+  <div class="creation-title">
+    <h1>Criação de ficha</h1>
+  </div>
+  <%= render "form" %>
+</main>

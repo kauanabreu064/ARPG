@@ -24,153 +24,134 @@
 <% end %>
 
 <%= form_with model: @character_sheet,
-              url: campaign_character_sheet_path(@campaign) do |form| %>
-  <p>
-    <%= form.label :name, "Nome" %>
-    <%= form.text_field :name %>
-  </p>
-
-  <p>
-    <%= form.label :age, "Idade" %>
-    <%= form.number_field :age %>
-  </p>
-
-  <p>
-    <%= form.label :generation, "Geração" %>
-    <%= form.select :generation, [
-      ["Pré-Colapso", "pre_collapse"],
-      ["Colapso", "collapse"],
-      ["Pós-Colapso", "post_collapse"]
-    ] %>
-  </p>
-
-  <p>
-    <%= form.label :significant_event, "Evento significativo" %>
-    <%= form.text_area :significant_event %>
-  </p>
-
-  <p>
-    <%= form.label :occupation, "Ocupação" %>
-    <%= form.text_field :occupation %>
-  </p>
-
-  <h2> Instintos </h2>
-
-  <p>
-    <%= form.label :influence, "Influência" %>
-    <%= form.number_field :influence, min: 1, max: 3 %>
-  </p>
-
-  <p>
-    <%= form.label :perception, "Percepção" %>
-    <%= form.number_field :perception, min: 1, max: 3 %>
-  </p>
-
-  <p>
-    <%= form.label :potency, "Potência" %>
-    <%= form.number_field :potency, min: 1, max: 3 %>
-  </p>
-
-  <p>
-    <%= form.label :reaction, "Reação" %>
-    <%= form.number_field :reaction, min: 1, max: 3 %>
-  </p>
-
-  <p>
-    <%= form.label :resolution, "Resolução" %>
-    <%= form.number_field :resolution, min: 1, max: 3 %>
-  </p>
-
-  <p>
-    <%= form.label :sagacity, "Sagacidade" %>
-    <%= form.number_field :sagacity, min: 1, max: 3 %>
-  </p>
-
-  <h2> Conhecimentos </h2>
-
-  <p>
-    <%= form.label :biology, "Biologia" %>
-    <%= form.number_field :biology, min: 0, max: 2 %>
-  </p>
-
-  <p>
-    <%= form.label :erudition, "Erudição" %>
-    <%= form.number_field :erudition, min: 0, max: 2 %>
-  </p>
-
-  <p>
-    <%= form.label :engineering, "Engenharia" %>
-    <%= form.number_field :engineering, min: 0, max: 2 %>
-  </p>
-
-  <p>
-    <%= form.label :geography, "Geografia" %>
-    <%= form.number_field :geography, min: 0, max: 2 %>
-  </p>
-
-  <p>
-    <%= form.label :medicine, "Medicina" %>
-    <%= form.number_field :medicine, min: 0, max: 2 %>
-  </p>
-
-  <p>
-    <%= form.label :security, "Segurança" %>
-    <%= form.number_field :security, min: 0, max: 2 %>
-  </p>
-
-  <h2> Práticas </h2>
-
-  <p>
-    <%= form.label :weapons, "Armas" %>
-    <%= form.number_field :weapons, min: 0, max: 2 %>
-  </p>
-
-  <p>
-    <%= form.label :athletics, "Atletismo" %>
-    <%= form.number_field :athletics, min: 0, max: 2 %>
-  </p>
-
-  <p>
-    <%= form.label :expression, "Expressão" %>
-    <%= form.number_field :expression, min: 0, max: 2 %>
-  </p>
-
-  <p>
-    <%= form.label :stealth, "Furtividade" %>
-    <%= form.number_field :stealth, min: 0, max: 2 %>
-  </p>
-
-  <p>
-    <%= form.label :manufacturing, "Manufatura" %>
-    <%= form.number_field :manufacturing, min: 0, max: 2 %>
-  </p>
-
-  <p>
-    <%= form.label :survival, "Sobrevivência" %>
-    <%= form.number_field :survival, min: 0, max: 2 %>
-  </p>
-
-  <h2>Cabo de Guerra</h2>
-
-  <p>
-    <%= form.label :determination_level, "Nível de Determinação" %>
-    <%= form.number_field :determination_level, min: 0, max: 10 %>
-  </p>
-
-  <p>
-    <%= form.label :assimilation_level, "Nível de Assimilação" %>
-    <%= form.number_field :assimilation_level, min: 0, max: 10 %>
-  </p>
-
-  <h2>Propósitos pessoais</h2>
-
-  <%= form.fields_for :personal_purposes do |purpose_form| %>
-    <p>
-      <%= purpose_form.label :description, "Propósito pessoal" %>
-      <%= purpose_form.text_area :description %>
-    </p>
-  <% end %>
-
+              url: campaign_character_sheet_path(@campaign), data: { creation_wizard: true, revision: @character_sheet.draft_revision, persisted: @character_sheet.persisted? } do |form| %>
+  <div class="wizard-toolbar" hidden>
+    <p class="eyebrow">CRIAÇÃO DA FICHA</p>
+    <p role="status" aria-live="polite" data-save-status></p>
+    <button type="button" data-retry-save hidden>Tentar salvar novamente</button>
+  </div>
+  <section data-creation-step="Identidade" class="identity-step">
+    <h2>Quem é você?</h2>
+    <p class="identity-intro">Antes dos números, uma pessoa. Dê um nome, um passado e um lugar no mundo ao seu personagem.</p>
+    <div class="identity-composition">
+      <div class="identity-name">
+        <%= form.label :name, "Seu nome" %>
+        <%= form.text_field :name, placeholder: "Como te chamam?", autocomplete: "off" %>
+      </div>
+      <div class="identity-occupation">
+        <%= form.label :occupation, "O que você faz?" %>
+        <%= form.text_field :occupation, placeholder: "Sua ocupação", autocomplete: "off" %>
+      </div>
+      <div class="identity-context">
+        <div>
+          <%= form.label :age, "Idade" %>
+          <%= form.number_field :age, placeholder: "Anos" %>
+        </div>
+        <div>
+          <%= form.label :generation, "Geração" %>
+          <%= form.select :generation, [
+            ["Pré-Colapso", "pre_collapse"],
+            ["Colapso", "collapse"],
+            ["Pós-Colapso", "post_collapse"]
+          ] %>
+        </div>
+      </div>
+      <div class="identity-memory">
+        <%= form.label :significant_event, "O que marcou sua vida?" %>
+        <%= form.text_area :significant_event, placeholder: "Um acontecimento que mudou quem você é…", rows: 3 %>
+      </div>
+    </div>
+  </section>
+  <section data-creation-step="Propósitos" class="purpose-step">
+    <h2>O que te move?</h2>
+    <p class="purpose-intro">Mesmo depois do Colapso, existe algo pelo qual vale a pena continuar. Escolha dois objetivos que importam para o seu personagem.</p>
+    <div class="purpose-composition">
+      <% purpose_index = 0 %>
+      <%= form.fields_for :personal_purposes do |purpose_form| %>
+        <% purpose_index += 1 %>
+        <div class="purpose-entry">
+          <span class="purpose-number" aria-hidden="true"><%= purpose_index.to_s.rjust(2, "0") %></span>
+          <div class="purpose-writing">
+            <%= purpose_form.label :description, "#{purpose_index == 1 ? "Primeiro" : "Segundo"} propósito pessoal" %>
+            <%= purpose_form.text_area :description, placeholder: purpose_index == 1 ? "Algo que você quer encontrar, proteger ou conquistar…" : "Outra razão para seguir em frente…", rows: 3 %>
+          </div>
+        </div>
+      <% end %>
+      <div class="purpose-guidance">
+        <h3>Um objetivo que pode virar história.</h3>
+        <p>Escreva o que você deseja alcançar, não apenas uma qualidade do personagem. “Encontrar minha irmã” ou “construir um abrigo para minha comunidade” dão à mesa caminhos para explorar.</p>
+        <p>São escolhas pessoais. Os propósitos do grupo são definidos em outro momento, junto à mesa.</p>
+      </div>
+    </div>
+  </section>
+  <section data-creation-step="Instintos">
+  <h2>Instintos</h2>
+  <p>Instintos são as capacidades naturais do personagem: perceber o perigo, reagir depressa, exercer força, resistir, raciocinar e influenciar pessoas. Eles são a base das ações e se combinam com um Conhecimento ou uma Prática nos testes.</p>
+  <p>Distribua 9 pontos no total, com pelo menos 1 e no máximo 3 em cada Instinto. Clique nos quadrados para ajustar e passe o mouse sobre os nomes para conhecer cada um.</p>
+  <p class="instinct-points" data-instinct-total aria-live="polite"><span>Pontos</span> <strong data-instinct-remaining></strong></p>
+  <div class="instinct-grid">
+    <% InstinctReference::ENTRIES.each do |attribute, reference| %>
+      <div class="instinct-card">
+        <details class="instinct-reference">
+          <summary><%= reference[:name] %></summary>
+          <div class="instinct-popover">
+            <h3><%= reference[:name] %></h3>
+            <p><%= reference[:description] %></p>
+            <ol class="instinct-scale">
+              <% reference[:levels].each_with_index do |level, index| %>
+                <li data-reference-level="<%= index + 1 %>">
+                  <div class="reference-squares" aria-label="<%= index + 1 %> de 5">
+                    <% 5.times do |square| %><span class="<%= "filled" if square <= index %>" aria-hidden="true"></span><% end %>
+                  </div>
+                  <strong><%= level %></strong>
+                  <p><%= InstinctReference::LEVEL_DESCRIPTIONS.fetch(attribute)[index] %></p>
+                </li>
+              <% end %>
+            </ol>
+            <small>Assimilação RPG, página <%= reference[:page] %>.</small>
+          </div>
+        </details>
+        <%= form.label attribute, "Pontos de #{reference[:name]}", class: "visually-hidden" %>
+        <%= form.number_field attribute, min: 1, max: 3, hidden: true, data: { instinct_value: true } %>
+        <div class="instinct-markers" data-instinct-markers="<%= attribute %>" aria-label="Selecionar pontos de <%= reference[:name] %>">
+          <% (1..5).each do |level| %>
+            <button type="button" data-instinct-level="<%= level %>" aria-label="<%= reference[:name] %>: <%= level %> ponto(s)" <%= "disabled" if level > 3 %>><span aria-hidden="true"></span></button>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+  </section>
+  <%= render "aptitude_step", form: form, title: "Conhecimentos", attributes: %w[biology erudition engineering geography medicine security] %>
+  <%= render "aptitude_step", form: form, title: "Práticas", attributes: %w[weapons athletics expression stealth manufacturing survival] %>
+  <section data-creation-step="Cabo de Guerra" class="tug-step">
+    <h2>Cabo de Guerra</h2>
+    <p class="tug-intro">Sua vontade e a força do parasita disputam o mesmo espaço. Quando uma avança, a outra recua.</p>
+    <div class="tug-labels">
+      <div class="determination-side"><span>Determinação</span><strong data-determination-display></strong><p>Sua vontade. Sua humanidade.</p></div>
+      <div class="tug-center" aria-hidden="true">⇄</div>
+      <div class="assimilation-side"><span>Assimilação</span><strong data-assimilation-display></strong><p>A mutação. O impulso do parasita.</p></div>
+    </div>
+    <%= form.number_field :determination_level, min: 0, max: 10, hidden: true %>
+    <%= form.number_field :assimilation_level, min: 0, max: 10, hidden: true %>
+    <div class="tug-track" aria-hidden="true">
+      <% 10.times do |index| %>
+        <svg viewBox="0 0 56 32" data-tug-cell="<%= index %>" focusable="false">
+          <path class="tug-red" d="M3 3 L28 16 L3 29 Z"/>
+          <path class="tug-blue" d="M53 3 L28 16 L53 29 Z"/>
+        </svg>
+      <% end %>
+    </div>
+    <label for="tug-balance" class="visually-hidden">Nível de Determinação; Assimilação será 10 menos este valor</label>
+    <input id="tug-balance" class="tug-slider" type="range" min="0" max="10" step="1" value="<%= @character_sheet.determination_level %>" data-tug-balance>
+    <p class="tug-instruction">Deslize para definir o equilíbrio inicial.</p>
+    <div class="tug-explanation">
+      <p><strong>A soma é sempre 10.</strong> A recomendação do livro é começar com Determinação 9 e Assimilação 1. Combine mudanças nesse início com o mestre.</p>
+      <p>Aqui você define os <strong>níveis</strong>. Os pontos disponíveis para gastar durante o jogo são recursos separados, preenchidos ao concluir a ficha.</p>
+    </div>
+    <small class="tug-source">Assimilação RPG · páginas 58 e 81</small>
+  </section>
+  <section data-creation-step="Investimentos">
   <h2>Melhorias com experiência</h2>
   <p>Os valores acima são a distribuição básica: 7 pontos, até 2 por Conhecimento ou Prática.
     Cada aumento comprado custa duas vezes o novo nível. Exemplo: 2 → 3 custa 6 XP; 0 → 2 custa 2 + 4 = 6 XP.</p>
@@ -184,7 +165,7 @@
   <% end %>
   <p>Custo das melhorias: <%= @character_sheet.aptitude_upgrades_cost %> XP.
     Saldo após Características e melhorias: <%= 7 - @character_sheet.characteristics_cost - @character_sheet.aptitude_upgrades_cost %> XP.
-    Salve o rascunho para atualizar os valores.</p>
+    <span data-xp-balance>O salvamento atualiza o saldo.</span></p>
   <h2>Características</h2>
   <p>Consulte os efeitos completos no livro, páginas 84–89. Esta etapa registra as escolhas, custos e requisitos.</p>
   <p>Estágio Avançado exige aprovação do mestre. Após selecionar, salve o rascunho para solicitar aprovação.
@@ -203,6 +184,8 @@
     <%= form.label :keen_sense, "Sentido escolhido para Sentido Aguçado" %>
     <%= form.select :keen_sense, Characteristic::SENSES.map { |key, label| [label, key] }, include_blank: "Selecione um sentido" %>
   </p>
+  </section>
+  <section data-creation-step="Equipamentos">
   <h2>Equipamentos iniciais</h2>
   <p>Escolha um pacote para concluir a criação. Vestuário, cantil e mochila já fazem parte das posses básicas.</p>
   <%= form.label :initial_equipment_package, "Pacote de equipamentos" %>
@@ -248,9 +231,15 @@
   <% else %>
     <p>O mestre não autorizou um artefato inicial extra.</p>
   <% end %>
-  <%= form.submit "Salvar e continuar" %>
+  </section>
+  <div class="wizard-actions">
+    <button type="button" data-previous-step aria-label="Etapa anterior" hidden>←</button>
+    <nav class="creation-dots" aria-label="Etapas da criação" data-step-navigation></nav>
+    <button type="button" data-next-step aria-label="Próxima etapa" hidden>→</button>
+    <%= form.submit "Salvar e continuar" %>
 
     <%= form.button "Concluir criação",
                 name: "complete",
                 value: "true" %>
+  </div>
 <% end %>

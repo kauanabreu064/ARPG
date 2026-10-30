@@ -15,7 +15,7 @@ Nenhuma das funcionalidades futuras é implementada por este documento. Questõe
 | E — Assimilação assistida | Implementado; ativações, penalidades e efeitos condicionais continuam na mesa |
 | F1/F2 — Propósitos recorrentes | Implementado nesta entrega, com novos propósitos somados aos não cumpridos |
 | F3 — Entrada após o início | Implementado localmente conforme as decisões de criação, adicionais e ciclos |
-| G — Escudo digital | Pendente de seleção das regras prioritárias |
+| G — Escudo digital | Primeira consulta implementada localmente: testes, combate, dano e recuperação |
 | H — Visual, criação em etapas, recursos dinâmicos e fotos | Pendente das definições de interação e identidade |
 
 Validação local mais recente: 297 testes e 2.646 verificações, sem falhas; RuboCop e Brakeman aprovados. Esta etapa ainda não foi enviada; o CI será conferido quando houver publicação. Publicação de código não significa implantação de um site em produção.
@@ -224,7 +224,7 @@ Aceite verificado por testes: convite, permissões, confirmação obrigatória, 
 
 ## Bloco G — Escudo digital [F6]
 
-Pode avançar de forma independente quando as regras prioritárias forem escolhidas.
+Primeira versão local implementada conforme a seleção do usuário: testes, combate, dano e recuperação. Acesso restrito ao mestre, navegação por tópicos e páginas impressas do livro. Validação: 2 testes de integração, 20 verificações; RuboCop aprovado.
 
 - Selecionar os tópicos de consulta rápida.
 - Organizar resumos/tabelas com referências de página.
@@ -234,10 +234,10 @@ Aceite: o mestre chega às regras selecionadas com poucos passos; resumos mantê
 
 ## Bloco H — Identidade visual, fotos e interação [F7 e decisões anteriores]
 
-### H1. Estrutura visual e criação em etapas
+### H1. Estrutura visual e criação em etapas — primeira versão local
 
-- Definir design system e navegação entre ficha, acampamento, história e eventos.
-- Organizar a criação em etapas, com rascunho e validação coerentes.
+- Aplicado tema pós-apocalíptico discreto: escuro, legível e com desgaste sutil. Navegação geral entre áreas ainda pode ser aprimorada.
+- Criação dividida em oito etapas, com salvamento automático, indicação de falhas e proteção contra sobrescrita entre abas. Campos inválidos permanecem na tela até correção; apenas salvamentos confirmados são persistidos.
 - Preservar o acesso a personagens já concluídos e às campanhas existentes.
 
 Aceite: retomar o rascunho mantém os dados; voltar entre etapas não perde investimentos; layout funciona em celular e computador.
@@ -269,4 +269,4 @@ Depois de consolidar os blocos e as prioridades:
 
 ## Próxima decisão recomendada
 
-Histórico, XP, inventário e propostas de equipamentos estão implementados localmente. Acampamento e NPCs também foram implementados conforme as decisões recebidas. O bloco E também está implementado conforme as decisões recebidas. Os ciclos de propósitos (F1/F2) também estão implementados. F3 está implementado localmente. O próximo bloco é G, escudo digital, que exige selecionar as regras prioritárias com o usuário. A ampliação dos itens prontos do catálogo continua pendente de seleção.
+Histórico, XP, inventário e propostas de equipamentos estão implementados localmente. Acampamento e NPCs também foram implementados conforme as decisões recebidas. O bloco E também está implementado conforme as decisões recebidas. Os ciclos de propósitos (F1/F2) também estão implementados. F3 está implementado localmente. A primeira consulta do escudo digital (G) está implementada localmente com testes, combate, dano e recuperação. A etapa atual é H1: estrutura visual e criação em etapas; direção escura pós-apocalíptica e salvamento automático foram escolhidos e implementados na primeira versão local. A ampliação dos itens prontos do catálogo continua pendente de seleção.

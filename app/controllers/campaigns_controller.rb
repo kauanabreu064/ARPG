@@ -1,6 +1,15 @@
 class CampaignsController < ApplicationController
   def index
-    @campaigns = Current.user.campaigns
+    memberships = Current.user.campaign_memberships
+    @role_counts = { "all" => memberships.count, "master" => memberships.where(role: :master).count, "player" => memberships.where(role: :player).count }
+    @sort = params[:sort] == "name" ? "name" : "recent"
+    @role = %w[master player].include?(params[:role]) ? params[:role] : "all"
+    @campaigns = Current.user.campaigns.includes(campaign_memberships: :user).order(@sort == "name" ? { name: :asc } : { updated_at: :desc })
+    @campaigns = @campaigns.where(id: Current.user.campaign_memberships.where(role: @role).select(:campaign_id)) unless @role == "all"
+    if params[:q].present?
+      @campaigns = @campaigns.where("campaigns.name ILIKE ?", "%#{Campaign.sanitize_sql_like(params[:q])}%")
+    end
+    @campaigns = @campaigns.to_a
   end
 
   def show

@@ -1,11 +1,28 @@
-<%= tag.div(flash[:alert], style: "color:red") if flash[:alert] %>
-<%= tag.div(flash[:notice], style: "color:green") if flash[:notice] %>
-
-<%= form_with url: session_path do |form| %>
-  <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your email address", value: params[:email_address] %><br>
-  <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Enter your password", maxlength: 72 %><br>
-  <%= form.submit "Sign in" %>
-<% end %>
-<br>
-
-<%= link_to "Forgot password?", new_password_path %>
+<% content_for :body_class, "figma-page login-page" %>
+<div class="login-shell">
+  <aside class="login-story">
+    <div class="arpg-brand">ASSIMILAÇÃO <small>FICHAS</small></div>
+    <div class="login-message">
+      <h1>Gerencie suas<br>campanhas.</h1>
+      <p>Organize suas sessões e acompanhe o progresso das suas campanhas em um só lugar.</p>
+    </div>
+    <small class="eyebrow">ARQUIVO DE FICHAS <span>—</span> GERENCIAMENTO</small>
+  </aside>
+  <main class="login-access">
+    <p class="eyebrow access-label">▪ ÁREA DE ACESSO</p>
+    <div class="login-form">
+      <h2>Acesse sua conta.</h2>
+      <p>Use seu e-mail e senha para entrar no gerenciamento de fichas.</p>
+      <% if flash[:notice] %><p role="status"><%= flash[:notice] %></p><% end %>
+      <%= form_with url: session_path do |form| %>
+        <%= form.label :email_address, "E-mail" %>
+        <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "seu@email.com", value: params[:email_address] %>
+        <%= form.label :password, "Senha" %>
+        <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Digite sua senha", maxlength: 72 %>
+        <div class="password-recovery"><%= link_to "Esqueci minha senha", new_password_path %></div>
+        <%= form.submit "Entrar →", class: "login-submit" %>
+      <% end %>
+    </div>
+    <small class="eyebrow">◎ PT-BR</small>
+  </main>
+</div>

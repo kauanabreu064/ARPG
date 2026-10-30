@@ -279,7 +279,7 @@ A tela separada é provisória. A direção aprovada é ajustar diretamente na f
 
 ## 11. Validação e situação técnica
 
-Última suíte local funcional: **297 testes, 2646 verificações, sem falhas, erros ou skips**. RuboCop e Brakeman passaram na validação local dessa etapa. Uma tentativa anterior de `test:system` ficou na descoberta do navegador pelo Selenium Manager. Não houve nova validação de navegador nesta entrega; os testes executados são de modelo e integração HTTP.
+Última suíte local funcional: **303 testes, 2695 verificações, sem falhas, erros ou skips**. RuboCop e Brakeman passaram na validação local dessa etapa. Uma tentativa anterior de `test:system` ficou na descoberta do navegador pelo Selenium Manager. Não houve nova validação de navegador nesta entrega; os testes executados são de modelo e integração HTTP.
 
 O CI usa PostgreSQL e executa testes, lint e segurança. A existência de um job `system-test` aprovado não significa, por si só, cobertura completa de todos os fluxos em navegador. O projeto ainda precisa ampliar os testes E2E e os testes de concorrência.
 
@@ -339,7 +339,7 @@ Sem prioridade ou ordem de execução definida neste documento:
 
 ## 14. Próxima etapa de implementação
 
-A entrada tardia está implementada localmente (F3 do plano; F8 da lista original). O próximo bloco é o escudo digital; selecionar as regras prioritárias com o usuário antes de implementar.
+A entrada tardia está implementada localmente (F3 do plano; F8 da lista original). A primeira versão do escudo digital foi implementada localmente com os tópicos escolhidos: testes, combate, dano e recuperação.
 
 Depois seguem as pendências de catálogo, escudo digital e identidade visual conforme as definições recebidas. O acabamento visual inclui criação em etapas, recursos dinâmicos e fotos; não antecipar suas decisões de interação. Operação em produção exige configuração e validação próprias.
 
@@ -409,3 +409,15 @@ Depois seguem as pendências de catálogo, escudo digital e identidade visual co
 - Equipamentos especiais complementam o pacote e os extras normais. Podem vir do catálogo ou ser definidos pelo mestre para aquele jogador.
 - A confirmação do mestre é obrigatória, inclusive com zero XP e lista vazia; alterações exigem nova confirmação.
 - Conclusão, concessão única e histórico são atômicos. Depois da conclusão, mudanças usam os controles de XP e inventário. Restaurar o estado anterior à concessão não reabre a criação nem repete a entrega.
+
+
+## Interface e criação em etapas — 30/10/2026
+
+- Login e diretório de mesas seguem as referências Page 1 e Page 2 do Figma: fontes locais licenciadas, paleta escura, filtros por papel, busca e ordenação.
+- Criação centralizada, sem painel externo ou barra lateral, com bolinhas identificadas por tooltip e setas de navegação.
+- Identidade e propósitos têm campos abertos e orientação narrativa.
+- Instintos usam quadrados; Conhecimentos e Práticas usam losangos. Saldo restante animado, limites originais e cards de referência com destaque do nível atual.
+- Cabo de Guerra ajusta os dois níveis juntos; fundo vermelho, azul e roxo responde ao equilíbrio.
+- Salvamento automático serializado, proteção contra abas desatualizadas e token CSRF global para a transição de criação para atualização.
+- Escudo do mestre: testes, conflitos, dano e recuperação, com referências de página.
+- A imagem gerada para o login foi retirada por solicitação do usuário; o fundo permanece sem imagem.

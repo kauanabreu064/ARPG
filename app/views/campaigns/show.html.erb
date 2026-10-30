@@ -150,3 +150,7 @@
     <% end %>
   </section>
 <% end %>
+
+<% if @membership.master? %>
+  <p><%= link_to "Escudo do mestre", campaign_master_screen_path(@campaign) %></p>
+<% end %>

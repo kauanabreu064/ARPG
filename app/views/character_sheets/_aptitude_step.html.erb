@@ -1,0 +1,41 @@
+<section data-creation-step="<%= title %>">
+  <h2><%= title %></h2>
+  <% if title == "Conhecimentos" %>
+    <p>Conhecimentos são os saberes adquiridos por estudo e investigação. Mostram o que o personagem entende sobre o mundo e sabe aplicar: Medicina para diagnosticar um ferimento, Engenharia para projetar uma estrutura ou Geografia para interpretar um mapa.</p>
+  <% else %>
+    <p>Práticas são habilidades desenvolvidas pelo treino e pela experiência. Mostram o que o personagem aprendeu a fazer: usar uma arma, nadar, se mover sem chamar atenção ou construir um abrigo. Enquanto Conhecimentos representam saberes estudados, Práticas representam habilidades exercitadas.</p>
+  <% end %>
+  <p>Conhecimentos e Práticas compartilham 7 pontos. Cada aptidão começa em 0 e pode chegar a 2 na distribuição inicial. Clique no ponto já selecionado para voltar a 0; passe o mouse sobre o nome para saber mais.</p>
+  <p class="instinct-points" aria-live="polite"><span>Pontos</span> <strong data-aptitude-remaining></strong></p>
+  <div class="instinct-grid">
+    <% attributes.each do |attribute| %>
+      <% name, page, description, levels = AptitudeReference::ENTRIES.fetch(attribute) %>
+      <div class="instinct-card aptitude-card">
+        <details class="instinct-reference">
+          <summary><%= name %></summary>
+          <div class="instinct-popover">
+            <h3><%= name %></h3>
+            <p><%= description %></p>
+            <ol class="instinct-scale">
+              <% levels.each_with_index do |level, index| %>
+                <li>
+                  <div class="reference-squares aptitude-diamonds" aria-label="<%= index %> de 5">
+                    <% 5.times do |square| %><span class="<%= "filled" if square < index %>" aria-hidden="true"></span><% end %>
+                  </div>
+                  <strong><%= index %> · <%= level %></strong>
+                </li>
+              <% end %>
+            </ol>
+            <small>Assimilação RPG, página <%= page %>. Trechos e escala de referência.</small>
+          </div>
+        </details>
+        <%= form.number_field attribute, min: 0, max: 2, hidden: true, data: { instinct_value: true, aptitude_value: true } %>
+        <div class="instinct-markers" aria-label="Selecionar pontos de <%= name %>">
+          <% (1..5).each do |level| %>
+            <button type="button" data-instinct-level="<%= level %>" aria-label="<%= name %>: <%= level %> ponto(s)" <%= "disabled" if level > 2 %>></button>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</section>

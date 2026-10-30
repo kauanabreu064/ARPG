@@ -1,0 +1,53 @@
+<h1>Escudo do mestre</h1>
+<p><%= link_to "Voltar à campanha", campaign_path(@campaign) %></p>
+<p>Consulta rápida do livro Assimilação RPG. As páginas indicadas são as impressas no livro. Rolagens, decisões e aplicação destas regras são conduzidas na mesa.</p>
+<nav aria-label="Tópicos do escudo">
+  <a href="#tests">Testes</a> · <a href="#combat">Combate e conflitos</a> · <a href="#damage">Dano e Saúde</a> · <a href="#recovery">Recuperação</a>
+</nav>
+<section id="tests">
+  <h2>Testes de ação — páginas 31–33</h2>
+  <p>Em narrativa fluida, peça teste quando houver possibilidade de falha e o resultado afetar a história. Em Conflito, toda ação exige rolagem.</p>
+  <ol>
+    <li>O jogador descreve a intenção e sugere Instinto e Conhecimento ou Prática; o mestre valida a combinação.</li>
+    <li>Monte a pilha com os dados correspondentes aos valores dessas aptidões e role juntos.</li>
+    <li>Por padrão, mantenha um dado. Determinação, Origens e Rolagens Assimiladas podem alterar os dados mantidos; consulte suas regras específicas.</li>
+    <li>Leia os símbolos mantidos: A (Sucessos), B (Adaptações) e C (Pressões).</li>
+  </ol>
+  <p>A sustenta o controle narrativo do jogador; B permite adaptar a ação; C permite limitações ou consequências conduzidas pelo mestre.</p>
+  <p>Origens: cada uma pode manter um dado adicional uma vez por sessão quando fizer sentido na ação. Esse dado pode ser descartado se não for vantajoso (páginas 63–64).</p>
+</section>
+<section id="combat">
+  <h2>Combate como Conflito — páginas 31 e 68–69</h2>
+  <p>Defina objetivos principais, que podem encerrar a cena, e objetivos secundários, que podem gerar vantagens ou recompensas. Determine a contribuição da ação para esses objetivos.</p>
+  <p>Neutralizar uma ameaça pode ser objetivo principal ou secundário. No segundo caso, neutralizá-la retira suas rolagens e ativações, mas não encerra automaticamente o Conflito.</p>
+  <p>O mestre conduz as rolagens e ativações das ameaças separadamente das do cenário. Registre os resultados que não forem usados em ativações imediatas para acompanhar o progresso da cena.</p>
+</section>
+<section id="damage">
+  <h2>Dano e Saúde — páginas 65–67</h2>
+  <p>São seis níveis de Saúde. Cada nível tem 1 + Potência + Resolução pontos, antes dos efeitos específicos da ficha. Dano consome pontos e continua nos níveis seguintes; esgotar todos os pontos representa a morte.</p>
+  <p>Em rolagens de dano, cada símbolo conta um ponto, seja A, B ou C. Uma ativação pode determinar outro dado; a contagem dos símbolos permanece. Para ameaças menos relevantes, o mestre pode usar dano fixo por ativação.</p>
+  <table>
+    <caption>Penalidades por nível de Saúde</caption>
+    <thead><tr><th>Nível</th><th>Efeito</th><th>Possibilidades de contornar</th></tr></thead>
+    <tbody>
+      <tr><td>6 e 5</td><td>Sem penalidade de Saúde.</td><td>—</td></tr>
+      <tr><td>4 e 3</td><td>Perde um A nos testes.</td><td>Gastar B no teste ou um ponto de Determinação para ignorar a penalidade.</td></tr>
+      <tr><td>2</td><td>Perde dois A; exige um ponto de Determinação para agir.</td><td>B ignora a penalidade; o custo de Determinação para agir permanece.</td></tr>
+      <tr><td>1</td><td>Perde dois A; estado crítico. Um ponto de Determinação por rodada mantém consciência e comunicação.</td><td>Uma ação com teste exige também BB para superar o estado crítico; requer atendimento médico.</td></tr>
+    </tbody>
+  </table>
+</section>
+<section id="recovery">
+  <h2>Recuperação — páginas 65–67</h2>
+  <p>Cada recuperação regenera Potência + 1 pontos de Saúde. O intervalo depende do nível atual e exige boas condições de alimentação, hidratação e segurança.</p>
+  <table>
+    <caption>Intervalos de recuperação natural</caption>
+    <thead><tr><th>Níveis de Saúde</th><th>Tempo</th></tr></thead>
+    <tbody>
+      <tr><td>6 e 5</td><td>Repouso completo de 8 horas.</td></tr>
+      <tr><td>4 e 3</td><td>Uma semana na cronologia do jogo.</td></tr>
+      <tr><td>2 e 1</td><td>Sem recuperação natural. Exige tratamento médico ou outra regeneração até alcançar nível 3 ou superior.</td></tr>
+    </tbody>
+  </table>
+  <p>Tratamento médico pode afetar a recuperação: consulte Medicina, página 52. Características e mutações podem trazer efeitos específicos.</p>
+</section>

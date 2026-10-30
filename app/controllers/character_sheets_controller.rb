@@ -41,12 +41,14 @@ class CharacterSheetsController < ApplicationController
         @character_sheet = @membership.build_character_sheet(attributes)
 
         if @membership.with_lock { @character_sheet.save }
+            return render_draft_result if request.format.json?
             if @character_sheet.creation_completed?
                 redirect_to campaign_path(@campaign)
             else
                 redirect_to edit_campaign_character_sheet_path(@campaign)
             end
         else
+            return render_draft_result(status: :unprocessable_entity) if request.format.json?
             build_missing_personal_purposes
             render :new, status: :unprocessable_entity
         end
@@ -67,19 +69,38 @@ class CharacterSheetsController < ApplicationController
 
         if @membership.with_lock {
           @character_sheet.reload
-          @character_sheet.creation_completed? || @character_sheet.update(attributes)
+          if request.format.json? && params[:draft_revision] != @character_sheet.draft_revision
+            @draft_conflict = true
+            false
+          else
+            @character_sheet.creation_completed? || @character_sheet.update(attributes)
+          end
         }
+            return render_draft_result if request.format.json?
             if @character_sheet.creation_completed?
                 redirect_to campaign_path(@campaign)
             else
                 redirect_to edit_campaign_character_sheet_path(@campaign)
             end
         else
+            if request.format.json?
+              return render_draft_result(status: @draft_conflict ? :conflict : :unprocessable_entity)
+            end
             build_missing_personal_purposes
             render :edit, status: :unprocessable_entity
         end
     end
     private
+
+    def render_draft_result(status: :ok)
+      render json: {
+        revision: @character_sheet.draft_revision,
+        errors: @draft_conflict ? [ "A ficha mudou em outra aba. Recarregue antes de continuar." ] : @character_sheet.errors.full_messages,
+        purposes: @character_sheet.personal_purposes.map { |purpose| { id: purpose.id, description: purpose.description } },
+        completed: @character_sheet.creation_completed?,
+        balance: 7 - @character_sheet.characteristics_cost - @character_sheet.aptitude_upgrades_cost
+      }, status: status
+    end
 
     def character_sheet_params
     attributes = params.expect(
