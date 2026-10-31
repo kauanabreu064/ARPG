@@ -1,4 +1,4 @@
-<% workspace_available = @membership.master? || !@campaign.character_creation? %>
+<% workspace_available = @membership.master? %>
 <% players = @campaign.campaign_memberships.where(role: :player).includes(:character_sheet).to_a %>
 <% sheets_ready = players.any? && players.all? { |player| player.character_sheet&.creation_completed? } %>
 <% preparation_complete = @campaign.character_creation? && @campaign.all_players_ready? %>
@@ -16,7 +16,7 @@
   </div>
   <% if workspace_available %>
   <nav class="workspace-shortcuts" aria-label="Áreas da campanha">
-    <%= link_to campaign_camp_path(@campaign) do %><span>01 · REFÚGIO</span><strong>Acampamento</strong><small>Base, recursos e habitantes ↗</small><% end %>
+    <% if @membership.master? %><%= link_to campaign_camp_path(@campaign) do %><span>01 · REFÚGIO</span><strong>Acampamento</strong><small>Base, recursos e habitantes ↗</small><% end %><% end %>
     <%= link_to campaign_purpose_cycles_path(@campaign) do %><span>02 · OBJETIVOS</span><strong>Propósitos</strong><small>Histórias e novos ciclos ↗</small><% end %>
     <%= link_to campaign_assimilation_events_path(@campaign) do %><span>03 · TRANSFORMAÇÃO</span><strong>Assimilação</strong><small>Eventos e mutações ↗</small><% end %>
     <%= link_to campaign_equipment_proposals_path(@campaign) do %><span>04 · EQUIPAMENTO</span><strong>Catálogo e propostas</strong><small>Equipamentos personalizados ↗</small><% end %>

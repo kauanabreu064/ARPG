@@ -1,6 +1,5 @@
-<p>
-  You can reset your password on
-  <%= link_to "this password reset page", edit_password_url(@user.password_reset_token) %>.
-
-  This link will expire in <%= distance_of_time_in_words(0, @user.password_reset_token_expires_in) %>.
-</p>
+<h1>Recupere seu acesso</h1>
+<p>Recebemos uma solicitação para redefinir a senha da sua conta no Assimilação.</p>
+<p><%= link_to "Definir nova senha", edit_password_url(@user.password_reset_token) %></p>
+<p>Este link expira em <%= (@user.password_reset_token_expires_in / 60).to_i %> minutos.</p>
+<p>Se você não fez essa solicitação, pode ignorar este e-mail. Sua senha continua a mesma.</p>

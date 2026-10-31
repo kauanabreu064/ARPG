@@ -57,7 +57,7 @@
 
 <p><%= link_to "Equipamentos personalizados e propostas", campaign_equipment_proposals_path(@campaign) %></p>
 
-<p><%= link_to "Acampamento da campanha", campaign_camp_path(@campaign) %></p>
+<% if @membership.master? %><p><%= link_to "Acampamento da campanha", campaign_camp_path(@campaign) %></p><% end %>
 
 <p><%= link_to "Eventos de Assimilação", campaign_assimilation_events_path(@campaign) %></p>
 

@@ -7,6 +7,8 @@ class Camp < ApplicationRecord
     "minerals" => "Minerais", "biomass" => "Biomassa", "food" => "Alimento", "clothing" => "Vestuário",
     "ammunition" => "Munição", "fuel" => "Combustível", "medicine" => "Medicamento", "building_material" => "Material de Construção" }.freeze
 
+  attribute :resources, default: -> { RESOURCE_LABELS.keys.index_with { 0 } }
+
   belongs_to :campaign
   has_many :camp_npcs, dependent: :destroy
   has_many :history_entries, class_name: "CampHistoryEntry", dependent: :destroy

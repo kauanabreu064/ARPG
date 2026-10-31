@@ -1,28 +1,58 @@
-<dl>
-  <% Camp::FIELD_LABELS.each do |key, label| %>
-    <dt><%= label %></dt><dd><%= state.fetch("base")[key].presence || "Não informado" %></dd>
-  <% end %>
-</dl>
-<h3>Reservas por tipo de recurso</h3>
-<p>Níveis de recurso, conforme o livro; consumo e produção são resolvidos na mesa.</p>
-<ul>
-  <% Camp::RESOURCE_LABELS.each do |key, label| %>
-    <li><%= label %>: <%= state.fetch("resources").fetch(key, "Não informado") %></li>
-  <% end %>
-</ul>
-<p>Total dos níveis registrados: <%= state.fetch("resources").values.sum %>.</p>
-<h3>Anotações compartilhadas</h3>
-<p><%= state.fetch("notes").presence || "Nenhuma anotação." %></p>
-<h3>NPCs</h3>
-<% state.fetch("npcs").each do |npc| %>
-  <h4><%= npc.fetch("name") %></h4>
-  <p>Saúde: <%= npc["health_current"] || "?" %> / <%= npc["health_maximum"] || "?" %></p>
-  <p>Satisfação: <%= npc.fetch("satisfaction").presence || "Não informada" %></p>
-  <p><%= npc.fetch("notes") %></p>
-  <ul>
-    <% npc.fetch("requests").each do |request| %>
-      <li><%= request.fetch("description") %> — <%= CampNpcRequest::STATUSES.fetch(request.fetch("status")) %></li>
+<% editable = local_assigns.fetch(:editable, false) %>
+<% players = local_assigns.fetch(:players, []) %>
+<div class="camp-state">
+  <section class="camp-base-overview">
+    <header><span class="camp-eyebrow">Nosso refúgio</span><h2><%= state.fetch("base")["name"].presence || "Acampamento" %></h2><p><%= state.fetch("base")["location"].presence || "Localização ainda não registrada" %></p></header>
+    <dl class="camp-base-attributes">
+      <% Camp::FIELD_LABELS.except("name", "location").each do |key, label| %>
+        <div><dt><%= label %></dt><dd><%= state.fetch("base")[key].presence || "—" %></dd></div>
+      <% end %>
+    </dl>
+    <p class="camp-rule-note">População e Mobilidade são níveis do Refúgio; cada nível representa aproximadamente dez pessoas.</p>
+  </section>
+  <section class="camp-reserves">
+    <header class="camp-section-heading"><div><span class="camp-eyebrow">Suprimentos da comunidade</span><h3>Reservas</h3></div><span class="camp-total"><strong><%= state.fetch("resources").values.sum %></strong> níveis registrados</span></header>
+    <p class="camp-rule-note">Consumo e produção são resolvidos na mesa. Altere os valores para registrar as reservas.</p>
+    <% if editable %>
+      <%= form_with url: campaign_camp_path(@campaign), method: :patch, scope: :camp, id: "camp-reserves-form", data: { camp_autosave: true } do |form| %>
+        <%= hidden_field_tag :operation, "resources" %><%= hidden_field_tag :revision, @camp.revision %>
+      <% end %>
     <% end %>
-  </ul>
-<% end %>
-<% if state.fetch("npcs").empty? %><p>Nenhum NPC cadastrado.</p><% end %>
+    <dl class="camp-reserve-grid">
+      <% Camp::RESOURCE_LABELS.each do |key, label| %>
+        <div class="camp-reserve <%= "camp-reserve-empty" if state.fetch("resources")[key].to_i.zero? %>" data-camp-resource="<%= key %>"><dt><% if editable %><%= label_tag "camp-reserve-#{key}", label %><% else %><%= label %><% end %></dt><dd><% if editable %><%= number_field_tag "camp[#{key}]", state.fetch("resources").fetch(key, 0), min: 0, max: 2147483647, required: true, id: "camp-reserve-#{key}", form: "camp-reserves-form" %><% else %><%= state.fetch("resources").fetch(key, "—") %><% end %></dd></div>
+      <% end %>
+    </dl>
+  </section>
+  <div class="camp-community">
+    <section class="camp-shared-notes"><span class="camp-eyebrow">Memória da base</span><h3>Anotações compartilhadas</h3><% if editable %>
+      <%= form_with url: campaign_camp_path(@campaign), method: :patch, scope: :camp, data: { camp_autosave: true } do |form| %>
+        <%= hidden_field_tag :operation, "notes" %><%= hidden_field_tag :revision, @camp.revision %>
+        <%= form.label :notes, "Anotações compartilhadas", class: "visually-hidden", for: "camp-inline-notes" %><%= form.text_area :notes, value: state.fetch("notes"), maxlength: 4000, rows: 6, id: "camp-inline-notes", placeholder: "Planos, descobertas e tarefas da comunidade…" %>
+      <% end %>
+    <% else %><p><%= state.fetch("notes").presence || "Nenhuma anotação." %></p><% end %></section>
+    <section class="camp-inhabitants"><span class="camp-eyebrow">Quem vive aqui</span><h3>Habitantes</h3>
+      <% players.each do |player| %>
+        <% sheet = player.character_sheet %>
+        <% condition = sheet&.creation_completed? ? (sheet.health_points.nil? ? "Saúde não informada" : sheet.health_status) : "Ficha em criação" %>
+        <div class="camp-player-record" data-inhabitant-player="<%= player.id %>" data-health-level="<%= sheet&.creation_completed? && !sheet.health_points.nil? ? sheet.health_level : "unknown" %>">
+          <div class="camp-inhabitant-avatar" aria-hidden="true"><%= (sheet&.name.presence || "Jogador").first(2).upcase %></div>
+          <div class="camp-inhabitant-identity"><h4><%= sheet&.name.presence || "Jogador sem personagem" %></h4><span>Jogador</span></div>
+          <span class="camp-inhabitant-condition"><span aria-hidden="true">●</span> <%= condition %></span>
+        </div>
+      <% end %>
+      <% if players.any? && state.fetch("npcs").any? %><h4 class="camp-npc-divider">Outros habitantes</h4><% end %>
+      <% state.fetch("npcs").each do |npc| %>
+        <div class="camp-npc-record">
+          <header><h4><%= npc.fetch("name") %></h4><span class="camp-npc-health">Saúde <strong><%= npc["health_current"] || "?" %> / <%= npc["health_maximum"] || "?" %></strong></span></header>
+          <p class="camp-npc-mood"><span>Satisfação</span> <%= npc.fetch("satisfaction").presence || "Não informada" %></p>
+          <% if npc.fetch("notes").present? %><p><%= npc.fetch("notes") %></p><% end %>
+          <% if npc.fetch("requests").any? %><ul class="camp-npc-requests"><% npc.fetch("requests").each do |request| %><li data-request-state="<%= request.fetch("status") %>"><%= request.fetch("description") %> — <span><%= CampNpcRequest::STATUSES.fetch(request.fetch("status")) %></span></li><% end %></ul><% end %>
+        </div>
+      <% end %>
+      <% if players.empty? && state.fetch("npcs").empty? %><p class="camp-empty-state">Nenhum habitante registrado.</p><% end %>
+    </section>
+  </div>
+</div>
+
+<% if editable %><p class="camp-autosave-status" data-camp-autosave-status role="status" aria-live="polite"></p><% end %>

@@ -5,9 +5,17 @@ class CampTest < ActiveSupport::TestCase
   include CampTestHelper
   setup { prepare_camp }
 
+  test "history identifies increases decreases and previously unknown values" do
+    entry = CampHistoryEntry.new(before_state: { "resources" => { "water" => 5, "wood" => 1 }, "base" => { "defense" => nil } },
+      after_state: { "resources" => { "water" => 2, "wood" => 4 }, "base" => { "defense" => 2 } })
+    assert_includes entry.change_lines, { text: "−3 Água · 5 → 2", direction: "decrease" }
+    assert_includes entry.change_lines, { text: "+3 Madeira · 1 → 4", direction: "increase" }
+    assert_includes entry.change_lines, { text: "Defesa: Não informado → 2", direction: "neutral" }
+  end
+
   test "one shared camp records unknown values without invented base statistics" do
     assert_nil current_camp.population
-    assert_empty current_camp.resources
+    assert_equal Camp::RESOURCE_LABELS.keys.index_with { 0 }, current_camp.resources
     assert_equal 0, Camp.where(campaign: @campaign).count
     camp_change("notes", actor: @player, notes: "Rio perto da base")
     camp_change("base", name: "Abrigo", population: "2", population_capacity: "4", reserves_capacity: "5",
@@ -22,7 +30,7 @@ class CampTest < ActiveSupport::TestCase
     assert_equal 3, camp.history_entries.count
     entry = camp.history_entries.last
     assert_equal @player, entry.actor
-    assert_equal({}, entry.before_state.fetch("resources"))
+    assert_equal Camp::RESOURCE_LABELS.keys.index_with { 0 }, entry.before_state.fetch("resources")
     assert_equal({ "water" => 2, "food" => 3, "medicine" => 0 }, entry.after_state.fetch("resources"))
   end
 

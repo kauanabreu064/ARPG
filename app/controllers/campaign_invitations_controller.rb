@@ -53,6 +53,11 @@ class CampaignInvitationsController < ApplicationController
   private
 
   def set_invitation
+    if Rails.env.development? && action_name == "show" && params[:id] == "preview"
+      @preview_invitation = true
+      @invitation = Current.user.campaigns.find(params[:campaign_id]).campaign_invitations.build
+      return
+    end
     @invitation = CampaignInvitation.find_signed(
       params[:id],
       purpose: :campaign_invitation

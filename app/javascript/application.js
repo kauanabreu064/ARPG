@@ -439,11 +439,25 @@ if (document.body.classList.contains("directory-page")) {
 }
 
 
+function animateSheetPanel(element, opening = true) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return Promise.resolve();
+  return element.animate(opening ? [{ opacity: 0, transform: "translateY(7px)" }, { opacity: 1, transform: "translateY(0)" }] : [{ opacity: 1 }, { opacity: 0 }], { duration: opening ? 220 : 120, easing: "ease-out" }).finished.catch(() => {});
+}
+const returnToSheet = document.querySelector("[data-sheet-return]");
 const historyDialog = document.querySelector("[data-sheet-history-dialog]");
 if (historyDialog) {
   const content = historyDialog.querySelector("[data-sheet-history-content]");
   const opener = document.querySelector("[data-sheet-history-open]");
   let request;
+  let closingHistory = false;
+  async function closeHistory(backToSheet = false) {
+    if (closingHistory || !historyDialog.open) return;
+    closingHistory = true;
+    await animateSheetPanel(historyDialog, false);
+    historyDialog.close();
+    closingHistory = false;
+    if (backToSheet) returnToSheet?.click();
+  }
   async function loadHistory(url) {
     request?.abort();
     request = new AbortController();
@@ -455,6 +469,7 @@ if (historyDialog) {
       const page = new DOMParser().parseFromString(await response.text(), "text/html");
       content.innerHTML = page.body.innerHTML;
       content.scrollTop = 0;
+      animateSheetPanel(content);
     } catch (error) {
       if (error.name !== "AbortError") content.textContent = "Não foi possível carregar o histórico. Feche e tente novamente.";
     } finally { content.removeAttribute("aria-busy"); }
@@ -463,6 +478,7 @@ if (historyDialog) {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     historyDialog.showModal();
+    animateSheetPanel(historyDialog);
     loadHistory(opener.href);
   });
   content.addEventListener("click", (event) => {
@@ -471,7 +487,7 @@ if (historyDialog) {
     const url = new URL(link.href);
     if (url.origin === location.origin && url.pathname === location.pathname) {
       event.preventDefault();
-      historyDialog.close();
+      closeHistory(true);
       return;
     }
     if (url.origin === location.origin && url.pathname.startsWith(new URL(opener.href).pathname)) {
@@ -479,8 +495,10 @@ if (historyDialog) {
       loadHistory(url.href);
     }
   });
-  historyDialog.querySelector("[data-sheet-history-close]").addEventListener("click", () => historyDialog.close());
-  historyDialog.addEventListener("click", (event) => { if (event.target === historyDialog) historyDialog.close(); });
+  historyDialog.querySelector("[data-sheet-history-close]").addEventListener("click", () => closeHistory());
+  historyDialog.querySelector("[data-history-return-sheet]").addEventListener("click", () => closeHistory(true));
+  historyDialog.addEventListener("cancel", (event) => { event.preventDefault(); closeHistory(); });
+  historyDialog.addEventListener("click", (event) => { if (event.target === historyDialog) { const rect = historyDialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeHistory(); } });
   historyDialog.addEventListener("close", () => { request?.abort(); opener.focus(); });
 }
 
@@ -518,4 +536,298 @@ document.addEventListener("click", (event) => {
   dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
   dialog.addEventListener("close", () => { dialog.remove(); trigger.focus(); });
   dialog.showModal();
+});
+
+
+const campOpener = document.querySelector("[data-sheet-camp-open]");
+if (campOpener) {
+  const panel = document.querySelector("[data-sheet-camp-panel]");
+  const content = panel.querySelector("[data-sheet-camp-content]");
+  const sheet = document.querySelector("[data-sheet-main-content]");
+  let busy = false;
+  let switchingPanel = false;
+  async function switchPanel(toCamp) {
+    if (switchingPanel || panel.hidden === !toCamp) return;
+    switchingPanel = true;
+    const outgoing = toCamp ? sheet : panel;
+    const incoming = toCamp ? panel : sheet;
+    await animateSheetPanel(outgoing, false);
+    outgoing.hidden = true;
+    incoming.hidden = false;
+    campOpener.toggleAttribute("aria-current", toCamp);
+    if (toCamp) { campOpener.setAttribute("aria-current", "page"); returnToSheet.removeAttribute("aria-current"); }
+    else { returnToSheet.setAttribute("aria-current", "page"); campOpener.removeAttribute("aria-current"); }
+    await animateSheetPanel(incoming);
+    switchingPanel = false;
+  }
+  function closeCamp() { switchPanel(false); }
+  returnToSheet?.addEventListener("click", closeCamp);
+  async function loadCamp(url, options = {}) {
+    if (busy) return;
+    busy = true; content.setAttribute("aria-busy", "true");
+    try {
+      const response = await fetch(url, { ...options, headers: { Accept: "text/html" } });
+      if (!response.ok) throw new Error("camp");
+      const page = new DOMParser().parseFromString(await response.text(), "text/html");
+      if (new URL(response.url).pathname === "/session/new") throw new Error("session");
+      content.innerHTML = page.body.innerHTML;
+    } catch (_) {
+      const error = document.createElement("p"); error.setAttribute("role", "alert"); error.textContent = "Não foi possível carregar o acampamento. Reabra a aba para tentar novamente."; content.prepend(error);
+    } finally { busy = false; content.removeAttribute("aria-busy"); }
+  }
+  campOpener.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault(); campSaveBlocked = false; switchPanel(true); if (!content.children.length) content.textContent = "Carregando acampamento…"; loadCamp(campOpener.href);
+  });
+  panel.querySelector("[data-sheet-camp-close]").addEventListener("click", closeCamp);
+  content.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const form = event.target;
+    const data = new FormData(form);
+    if (event.submitter?.name) data.append(event.submitter.name, event.submitter.value);
+    loadCamp(form.action, { method: form.method.toUpperCase(), body: data });
+  });
+  content.addEventListener("click", (event) => {
+    const link = event.target.closest("a");
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const url = new URL(link.href);
+    if (url.origin !== location.origin) return;
+    event.preventDefault();
+    if (url.pathname === new URL(campOpener.href).pathname.replace(/\/camp$/, "")) closeCamp();
+    else loadCamp(url.href);
+  });
+}
+
+let sheetActionBusy = false;
+document.addEventListener("submit", async (event) => {
+  const form = event.target.closest("form[data-sheet-action]");
+  if (!form) return;
+  event.preventDefault();
+  if (sheetActionBusy) return;
+  sheetActionBusy = true;
+  const feedback = document.querySelector("[data-sheet-action-status]");
+  const controls = [...document.querySelectorAll('form[data-sheet-action] button, form[data-sheet-action] input[type="submit"], [data-resource-position]')];
+  const previouslyDisabled = controls.map((button) => button.disabled);
+  const data = new FormData(form);
+  if (event.submitter?.name) data.append(event.submitter.name, event.submitter.value);
+  controls.forEach((button) => { button.disabled = true; });
+  feedback.textContent = "Salvando…";
+  feedback.classList.remove("sheet-action-error");
+  const dialogFeedback = form.closest("dialog")?.querySelector("[data-resource-dialog-feedback], [data-inventory-dialog-feedback]");
+  if (dialogFeedback) dialogFeedback.textContent = "Salvando…";
+  let saved = false;
+  try {
+    const response = await fetch(form.action, { method: form.method.toUpperCase(), body: data, headers: { Accept: "application/json", "X-CSRF-Token": document.querySelector('meta[name="csrf-token"]').content } });
+    if (!response.headers.get("content-type")?.includes("application/json")) throw new Error("Sua sessão pode ter expirado. Atualize a ficha antes de tentar novamente.");
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.message || "Não foi possível salvar a alteração.");
+    saved = true;
+    const pageResponse = await fetch(location.href, { headers: { Accept: "text/html" }, cache: "no-store" });
+    if (!pageResponse.ok) throw new Error("Alteração salva. Atualize a ficha para conferir os valores.");
+    const page = new DOMParser().parseFromString(await pageResponse.text(), "text/html");
+    const dashboard = page.querySelector(".character-dashboard");
+    if (!dashboard) throw new Error("Alteração salva. Atualize a ficha para conferir os valores.");
+    const openItems = [...document.querySelectorAll(".character-dashboard details[open]")].map((element) => element.closest("[data-inventory-item]")?.dataset.inventoryItem).filter(Boolean);
+    form.closest("dialog")?.close();
+    document.querySelector(".character-dashboard").innerHTML = dashboard.innerHTML;
+    document.querySelectorAll("[data-inventory-item]").forEach((item) => { if (openItems.includes(item.dataset.inventoryItem)) item.querySelector("details")?.setAttribute("open", ""); });
+    const atmosphere = page.querySelector(".sheet-injury-atmosphere");
+    if (atmosphere) document.querySelector(".sheet-injury-atmosphere").setAttribute("style", atmosphere.getAttribute("style"));
+    feedback.textContent = result.message;
+  } catch (error) {
+    const message = error instanceof TypeError ? (saved ? "A alteração foi salva, mas a ficha não atualizou. Recarregue antes de fazer outro ajuste." : "Sem conexão com o servidor. A alteração não foi confirmada; confira a ficha antes de tentar novamente.") : error.message;
+    feedback.textContent = message;
+    if (dialogFeedback) dialogFeedback.textContent = message;
+    feedback.classList.add("sheet-action-error");
+  } finally {
+    controls.forEach((button, index) => { button.disabled = previouslyDisabled[index]; });
+    sheetActionBusy = false;
+  }
+});
+
+
+document.addEventListener("click", (event) => {
+  const picker = event.target.closest("[data-resource-picker]");
+  if (picker) {
+    const dialog = document.querySelector("[data-resource-dialog]");
+    dialog.querySelector('[name="character_sheet[resource]"]').value = picker.dataset.resourcePicker;
+    dialog.querySelector("[data-resource-dialog-title]").textContent = picker.dataset.resourceLabel;
+    dialog.querySelector("[data-resource-dialog-current]").textContent = "Atual / máximo · " + (picker.dataset.resourceDisplay || picker.textContent.trim());
+    dialog.querySelector("[data-resource-spend]").textContent = picker.dataset.resourcePicker === "health_points" ? "Sofrer dano" : "Gastar pontos";
+    dialog.querySelector('[name="amount"]').value = 1;
+    dialog.querySelector('[name="character_sheet[expected_current]"]').value = "";
+    dialog.querySelector("[data-resource-dialog-feedback]").textContent = "";
+    dialog.showModal();
+    dialog.querySelector('[name="amount"]').focus();
+    return;
+  }
+  if (event.target.closest("[data-resource-dialog-close]")) event.target.closest("dialog").close();
+  if (event.target.matches("[data-resource-dialog]")) {
+    const rect = event.target.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) event.target.close();
+  }
+});
+
+
+document.addEventListener("click", (event) => {
+  const symbol = event.target.closest("[data-resource-position]");
+  if (!symbol || symbol.disabled || sheetActionBusy) return;
+  const form = document.querySelector("[data-resource-dialog] form[data-sheet-action]");
+  const current = Number(symbol.dataset.resourceCurrent);
+  const target = Number(symbol.dataset.resourceTarget);
+  const delta = target - current;
+  if (!delta) return;
+  form.querySelector('[name="character_sheet[resource]"]').value = symbol.dataset.resourcePosition;
+  form.querySelector('[name="character_sheet[expected_current]"]').value = current;
+  form.querySelector('[name="amount"]').value = Math.abs(delta);
+  form.requestSubmit(form.querySelector('[name="direction"][value="' + (delta > 0 ? "1" : "-1") + '"]'));
+});
+
+let campSaveQueue = Promise.resolve();
+let campSaveBlocked = false;
+let campNotesTimer;
+function queueCampSave(form) {
+  const workspace = form.closest(".camp-workspace");
+  const feedback = workspace.querySelector("[data-camp-autosave-status]");
+  campSaveQueue = campSaveQueue.then(async () => {
+    if (!form.isConnected || campSaveBlocked) return;
+    if (!form.reportValidity()) return;
+    feedback.textContent = "Registrando alterações…";
+    try {
+      const response = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json", "X-CSRF-Token": document.querySelector('meta[name="csrf-token"]').content } });
+      if (!response.headers.get("content-type")?.includes("application/json")) throw new Error("Atualize o acampamento antes de continuar.");
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.message);
+      workspace.querySelectorAll('input[name="revision"]').forEach((field) => { field.value = result.revision; });
+      workspace.querySelector(".camp-total strong").textContent = result.total;
+      workspace.querySelectorAll("[data-camp-resource]").forEach((tile) => { tile.classList.toggle("camp-reserve-empty", Number(tile.querySelector("input").value) === 0); });
+      feedback.textContent = "Alterações registradas.";
+      feedback.classList.remove("camp-save-error");
+    } catch (error) {
+      campSaveBlocked = true;
+      feedback.textContent = error instanceof TypeError ? "Sem conexão. Confira os valores e reabra o acampamento antes de continuar." : error.message;
+      feedback.classList.add("camp-save-error");
+    }
+  });
+}
+document.addEventListener("change", (event) => {
+  const form = event.target.form;
+  if (!form?.matches("[data-camp-autosave]")) return;
+  clearTimeout(campNotesTimer);
+  queueCampSave(form);
+});
+document.addEventListener("input", (event) => {
+  const form = event.target.form;
+  if (!form?.matches("[data-camp-autosave]") || event.target.tagName !== "TEXTAREA") return;
+  clearTimeout(campNotesTimer);
+  campNotesTimer = setTimeout(() => queueCampSave(form), 900);
+});
+
+
+document.addEventListener("click", (event) => {
+  if (event.target.closest("[data-inventory-add-open]")) document.querySelector("[data-inventory-add-dialog]").showModal();
+  if (event.target.closest("[data-inventory-add-close]")) event.target.closest("dialog").close();
+});
+function filterInventoryCatalog(dialog) {
+  const normalize = (text) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  const query = normalize(dialog.querySelector("[data-inventory-catalog-search]").value);
+  const kind = dialog.querySelector("[data-inventory-catalog-kind]").value;
+  let visible = 0;
+  dialog.querySelectorAll("[data-catalog-name]").forEach((option) => {
+    option.hidden = !normalize(option.dataset.catalogName).includes(query) || (kind && option.dataset.catalogKind !== kind);
+    if (!option.hidden) visible++;
+    const radio = option.querySelector("input");
+    if (option.hidden && radio.checked) radio.checked = false;
+  });
+  dialog.querySelector("[data-inventory-catalog-empty]").hidden = visible > 0;
+  dialog.querySelector('input[type="submit"]').disabled = !dialog.querySelector('input[name="inventory[catalog_key]"]:checked');
+}
+document.addEventListener("input", (event) => { if (event.target.matches("[data-inventory-catalog-search]")) filterInventoryCatalog(event.target.closest("dialog")); });
+document.addEventListener("change", (event) => { if (event.target.matches("[data-inventory-catalog-kind]")) filterInventoryCatalog(event.target.closest("dialog")); });
+
+document.addEventListener("change", (event) => {
+  if (event.target.matches('[data-inventory-add-dialog] input[type="radio"]')) {
+    event.target.closest("dialog").querySelector('input[type="submit"]').disabled = false;
+  }
+});
+
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-assimilation-count]");
+  if (!button) return;
+  const input = button.closest(".assimilation-symbol-counter").querySelector('input[type="number"]');
+  const current = Number.parseInt(input.value, 10) || 0;
+  input.value = Math.max(0, current + Number(button.dataset.assimilationCount));
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+  input.animate([{ opacity: .4, transform: "translateY(3px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 180 });
+});
+
+document.addEventListener("click", (event) => {
+  const slot = event.target.closest("[data-card-slot]");
+  if (!slot) return;
+  const group = slot.closest("[data-card-selection]");
+  const dialog = document.createElement("dialog");
+  dialog.className = "assimilation-rank-dialog";
+  dialog.dataset.cardCategory = group.closest("[data-card-category]").dataset.cardCategory;
+  dialog.style.setProperty("--draw-color", getComputedStyle(group.closest("[data-card-category]")).getPropertyValue("--draw-color"));
+  const title = document.createElement("h2");
+  title.textContent = "Qual carta você sorteou?";
+  const hint = document.createElement("p");
+  hint.textContent = "Escolha o valor da carta física.";
+  const grid = document.createElement("div");
+  grid.className = "assimilation-rank-grid";
+  group.dataset.allowedRanks.split(",").filter(Boolean).forEach((rank) => {
+    const choice = document.createElement("button");
+    choice.type = "button";
+    const value = document.createElement("strong");
+    value.textContent = rank;
+    const suit = document.createElement("span");
+    suit.textContent = group.dataset.suit;
+    suit.setAttribute("aria-hidden", "true");
+    choice.append(value, suit);
+    choice.setAttribute("aria-label", `Carta ${rank}`);
+    choice.setAttribute("aria-pressed", String(slot.dataset.rank === rank));
+    choice.addEventListener("click", () => {
+      slot.dataset.rank = rank;
+      slot.querySelector("strong").textContent = rank;
+      slot.querySelector("span").textContent = group.dataset.suit;
+      slot.setAttribute("aria-label", `Carta ${rank}; clique para trocar`);
+      const input = group.parentElement.querySelector("[data-card-selection-value]");
+      input.value = [...group.querySelectorAll("[data-card-slot]")].map((item) => item.dataset.rank).filter(Boolean).join(", ");
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+      dialog.close();
+    });
+    grid.append(choice);
+  });
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "assimilation-rank-close";
+  close.textContent = "Voltar";
+  close.addEventListener("click", () => dialog.close());
+  dialog.append(title, hint, grid, close);
+  dialog.addEventListener("close", () => { dialog.remove(); slot.focus(); });
+  dialog.addEventListener("click", (click) => {
+    if (click.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (click.clientX < rect.left || click.clientX > rect.right || click.clientY < rect.top || click.clientY > rect.bottom) dialog.close();
+  });
+  document.body.append(dialog);
+  dialog.showModal();
+});
+
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-preview-mutation-buy]");
+  if (!button || button.disabled) return;
+  const balances = Object.fromEntries([...document.querySelectorAll("[data-assimilation-balance]")].map((node) => [node.dataset.assimilationBalance, node]));
+  const cost = JSON.parse(button.dataset.cost);
+  if (Object.entries(cost).some(([key, amount]) => Number(balances[key].textContent) < amount)) return;
+  Object.entries(cost).forEach(([key, amount]) => { balances[key].textContent = Number(balances[key].textContent) - amount; });
+  button.dataset.purchased = "true";
+  button.textContent = "✓ Adquirida na demonstração";
+  document.querySelectorAll("[data-preview-mutation-buy]").forEach((option) => {
+    const price = JSON.parse(option.dataset.cost);
+    option.disabled = option.dataset.purchased === "true" || Number(option.dataset.level) > Number(option.dataset.eventLevel) || Object.entries(price).some(([key, amount]) => Number(balances[key].textContent) < amount);
+  });
+  const note = document.querySelector(".assimilation-shop-preview-note");
+  note.textContent = Object.values(balances).every((node) => Number(node.textContent) === 0) ? "Todos os símbolos foram gastos na demonstração. Sua ficha real permanece intacta." : "Mutação adquirida na demonstração. O saldo acima já foi atualizado; sua ficha real permanece intacta.";
+  note.setAttribute("role", "status");
 });

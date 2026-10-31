@@ -37,14 +37,15 @@ class ExperienceShopTest < ActiveSupport::TestCase
     assert_raises(ExperienceShop::Error) { buy_level("biology") }
   end
 
-  test "master approval does not spend XP and player must confirm trait purchase" do
+  test "master approval completes trait purchase and charges XP once" do
     request = request_trait("cavaleiro")
     assert_raises(ExperienceShop::Error) { buy_trait(request) }
     assert_equal 100, @sheet.reload.experience_points
     request.review_by(actor: @master.user, decision: "approve")
-    assert_equal 100, @sheet.reload.experience_points
-    purchase = buy_trait(request)
+    purchase = @sheet.shop_purchases.last!
     assert_equal "characteristic", purchase.kind
+    assert_equal @master.user.id, @sheet.history_entries.last!.actor_id
+    assert_raises(ExperienceShop::Error) { request.review_by(actor: @master.user, decision: "approve") }
     assert request.reload.purchased?
     assert_equal %w[piloto], @sheet.reload.characteristic_keys
     assert_equal %w[cavaleiro], @sheet.campaign_characteristic_keys
@@ -70,7 +71,7 @@ class ExperienceShopTest < ActiveSupport::TestCase
     skill = buy_level("geography")
     request = request_trait("batedor")
     request.review_by(actor: @master.user, decision: "approve")
-    trait = buy_trait(request)
+    trait = @sheet.shop_purchases.last!
     assert_raises(ActiveRecord::RecordInvalid) { ExperienceShop.refund(sheet: @sheet.reload, actor: @member.user, purchase_id: skill.id) }
     assert_equal 2, @sheet.reload.aptitude_value("geography")
     assert skill.reload.active?
@@ -88,7 +89,6 @@ class ExperienceShopTest < ActiveSupport::TestCase
     assert_raises(ExperienceShop::Error) { request_trait("piloto") }
     sense = request_trait("sentido_agucado", sense: "hearing")
     sense.review_by(actor: @master.user, decision: "approve")
-    buy_trait(sense)
     assert_equal "hearing", @sheet.reload.keen_sense
   end
 
@@ -154,7 +154,6 @@ class ExperienceShopTest < ActiveSupport::TestCase
 
   test "purchase and approval remain unchanged if history cannot be written" do
     request = request_trait("cavaleiro")
-    request.review_by(actor: @master.user, decision: "approve")
     callback = lambda do |entry|
       if entry.event_type == "shop_purchase"
         entry.errors.add(:base, "Falha simulada")
@@ -164,14 +163,30 @@ class ExperienceShopTest < ActiveSupport::TestCase
     CharacterSheetHistoryEntry.set_callback(:create, :before, callback)
     begin
       assert_no_difference("ShopPurchase.count") do
-        assert_raises(ActiveRecord::RecordInvalid) { buy_trait(request) }
+        assert_raises(ActiveRecord::RecordInvalid) { request.review_by(actor: @master.user, decision: "approve") }
       end
       assert_equal 100, @sheet.reload.experience_points
       assert_equal [], @sheet.campaign_characteristic_keys
-      assert request.reload.approved?
+      assert request.reload.pending?
     ensure
       CharacterSheetHistoryEntry.skip_callback(:create, :before, callback)
     end
+  end
+
+  test "approval keeps request pending when funds or requirements changed" do
+    request = request_trait("cavaleiro")
+    @sheet.update!(experience_points: 0)
+    assert_no_difference("ShopPurchase.count") do
+      assert_raises(ExperienceShop::Error) { request.review_by(actor: @master.user, decision: "approve") }
+    end
+    assert request.reload.pending?
+    assert_nil request.reviewed_by
+    assert_equal [], @sheet.reload.campaign_characteristic_keys
+    @sheet.update!(experience_points: 100)
+    request = request_trait("batedor")
+    assert_raises(ExperienceShop::Error) { request.review_by(actor: @master.user, decision: "approve") }
+    assert request.reload.pending?
+    assert_equal 100, @sheet.reload.experience_points
   end
 
   private

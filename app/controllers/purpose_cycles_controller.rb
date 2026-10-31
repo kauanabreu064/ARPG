@@ -8,6 +8,26 @@ class PurposeCyclesController < ApplicationController
   end
 
   def show
+    if Rails.env.development? && params[:id] == "preview"
+      @preview_cycle = true
+      @cycle = @campaign.purpose_cycles.build(number: (@campaign.purpose_cycles.maximum(:number) || 1) + 1,
+        status: params[:stage] == "choosing" ? :choosing : :proposing)
+      @cycle.id = 0
+      proposals = [
+        "Investigar os sinais de Assimilação e descobrir o que ameaça o refúgio.",
+        "Recuperar uma oficina e construir ferramentas para a comunidade.",
+        "Encontrar uma fonte de água limpa e proteger o caminho até ela.",
+        "Resgatar as famílias isoladas nas ruínas antes da próxima tempestade.",
+        "Criar uma rota segura de trocas com os outros refúgios."
+      ]
+      @participants = @campaign.campaign_memberships.includes(:user, :character_sheet).order(:id).map.with_index do |member, index|
+        @cycle.participants.build(id: index + 1, campaign_membership: member, role: member.role,
+          description: @cycle.choosing? ? proposals[index % proposals.size] : "",
+          submitted_at: @cycle.choosing? ? Time.current : nil)
+      end
+      @participant = @participants.find { |member| member.campaign_membership_id == @viewer.id }
+      return
+    end
     @cycle = @campaign.purpose_cycles.find(params[:id])
     @participants = @cycle.participants.includes(campaign_membership: :user).order(:id)
     @participant = @participants.find { |member| member.campaign_membership_id == @viewer.id }

@@ -30,7 +30,7 @@ class CharacterSheetReadingTest < ActionDispatch::IntegrationTest
       assert_select "h2", text: "Práticas"
       assert_select "#personal-purposes li", text: "Encontrar minha família"
       assert_select "#collective-purposes p", text: "A adesão coletiva ainda não foi confirmada."
-      assert_select "#resources form", count: 0
+      assert_select "#resources form", count: status == "in_progress" ? 1 : 0
       assert_select "form[action=?]", campaign_character_sheet_path(@campaign), count: 0
       assert_equal before, @sheet.reload.attributes
       get campaign_url(@campaign)
@@ -177,5 +177,42 @@ class CharacterSheetReadingTest < ActionDispatch::IntegrationTest
     assert_select "h1", text: "<script>alert(1)</script>"
     assert_select "h1 script", count: 0
     assert_select "dd script", count: 0
+  end
+  test "purpose cycle notice follows the player's pending step" do
+    @campaign.in_progress!
+    cycle = @campaign.purpose_cycles.create!(number: 2, started_by: @membership.user, request_token: SecureRandom.uuid)
+    participant = cycle.participants.create!(campaign_membership: @membership, role: :player)
+    get campaign_character_sheet_url(@campaign)
+    assert_select ".sheet-cycle-notice a", text: "Enviar proposta →"
+    assert_select ".sheet-toolbar a[href=?]", campaign_purpose_cycles_path(@campaign), count: 0
+
+    participant.update!(description: "Proteger o refúgio", submitted_at: Time.current)
+    get campaign_character_sheet_url(@campaign)
+    assert_select ".sheet-cycle-notice", count: 0
+
+    cycle.choosing!
+    get campaign_character_sheet_url(@campaign)
+    assert_select ".sheet-cycle-notice a", text: "Escolher propósito →"
+
+    participant.update!(confirmed_at: Time.current)
+    get campaign_character_sheet_url(@campaign)
+    assert_select ".sheet-cycle-notice", count: 0
+  end
+  test "assimilation action appears below tug only for active events" do
+    @campaign.in_progress!
+    get campaign_character_sheet_url(@campaign)
+    assert_select ".sheet-assimilation-pending", count: 0
+    assert_select ".sheet-toolbar a[href=?]", campaign_assimilation_events_path(@campaign), count: 0
+    event = @sheet.assimilation_events.create!(started_by: @membership.user, kind: :advancement, level: 2, request_token: SecureRandom.uuid, before_levels: {}, after_levels: {})
+    %w[awaiting_roll awaiting_cards shopping].each do |status|
+      event.update!(status: status)
+      get campaign_character_sheet_url(@campaign)
+      assert_select ".sheet-tug .sheet-assimilation-pending a[href=?]", campaign_assimilation_event_path(@campaign, event)
+    end
+    %w[completed cancelled reverted].each do |status|
+      event.update!(status: status)
+      get campaign_character_sheet_url(@campaign)
+      assert_select ".sheet-assimilation-pending", count: 0
+    end
   end
 end

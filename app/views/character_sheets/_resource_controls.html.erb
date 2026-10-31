@@ -1,0 +1,17 @@
+<dialog class="sheet-resource-dialog" data-resource-dialog aria-labelledby="resource-dialog-title">
+  <button type="button" class="resource-dialog-close" data-resource-dialog-close aria-label="Fechar ajuste">×</button>
+  <p class="resource-dialog-eyebrow">Recursos atuais</p>
+  <h2 id="resource-dialog-title" data-resource-dialog-title>Saúde</h2>
+  <p class="resource-dialog-current" data-resource-dialog-current></p>
+  <%= form_with url: campaign_character_sheet_resources_path(@campaign), method: :patch, scope: :character_sheet, data: { sheet_action: true, resource_adjustment: true }, class: "sheet-resource-control" do |form| %>
+    <%= form.hidden_field :resource, value: "health_points" %>
+    <%= form.hidden_field :expected_current, value: "" %>
+    <label for="resource-adjust-amount">Quantidade</label>
+    <%= number_field_tag :amount, 1, min: 1, max: 999999, required: true, id: "resource-adjust-amount" %>
+    <div class="resource-dialog-actions">
+      <button type="submit" name="direction" value="-1" class="resource-spend" data-resource-spend>Sofrer dano</button>
+      <button type="submit" name="direction" value="1">Recuperar</button>
+    </div>
+    <p class="resource-dialog-feedback" data-resource-dialog-feedback role="status"></p>
+  <% end %>
+</dialog>

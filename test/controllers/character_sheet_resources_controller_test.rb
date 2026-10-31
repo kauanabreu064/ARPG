@@ -16,7 +16,11 @@ class CharacterSheetResourcesControllerTest < ActionDispatch::IntegrationTest
 
   test "player updates resources and sees persisted values and notice" do
     get campaign_character_sheet_url(@campaign)
-    assert_select "a[href=?]", edit_campaign_character_sheet_resources_path(@campaign), count: 1
+    assert_select "a[href=?]", edit_campaign_character_sheet_resources_path(@campaign), count: 0
+    assert_select "form[data-resource-adjustment]", count: 1
+    assert_select "#resources button[data-resource-picker]", count: 3
+    assert_select ".sheet-tug .tug-current-button[data-resource-picker]", count: 2
+    assert_select ".sheet-tug .tug-symbol-button[data-resource-position]", count: 20
     get edit_campaign_character_sheet_resources_url(@campaign)
     assert_response :success
     assert_select "input[type=number]", count: 3
@@ -104,6 +108,64 @@ class CharacterSheetResourcesControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to new_session_url
     save_resources(health_points: 2)
     assert_redirected_to new_session_url
+  end
+
+  test "inline damage is atomic, records history and cannot overspend determination" do
+    assert_difference("CharacterSheetHistoryEntry.count", 1) do
+      patch campaign_character_sheet_resources_url(@campaign), params: { character_sheet: { resource: "health_points" }, amount: "5", direction: "-1" }, as: :json
+    end
+    assert_response :success
+    assert_equal 19, @sheet.reload.health_points
+    patch campaign_character_sheet_resources_url(@campaign), params: { character_sheet: { resource: "health_points", delta: "-99" } }, as: :json
+    assert_response :success
+    assert_equal 0, @sheet.reload.health_points
+
+    assert_no_difference("CharacterSheetHistoryEntry.count") do
+      patch campaign_character_sheet_resources_url(@campaign), params: { character_sheet: { resource: "determination_points", delta: "-99" } }, as: :json
+    end
+    assert_response :unprocessable_entity
+    assert_equal 9, @sheet.reload.determination_points
+    patch campaign_character_sheet_resources_url(@campaign), params: { character_sheet: { resource: "experience_points", delta: "10" } }, as: :json
+    assert_response :unprocessable_entity
+    assert_equal 7, @sheet.reload.experience_points
+  end
+
+  test "invalid inline quantities do not change any resources" do
+    %w[0 -1 1.5 text].each do |amount|
+      patch campaign_character_sheet_resources_url(@campaign), params: { character_sheet: { resource: "health_points" }, amount: amount, direction: "-1" }, as: :json
+      assert_response :unprocessable_entity
+      assert_equal 24, @sheet.reload.health_points
+    end
+  end
+
+  test "tug symbols reflect current points rather than maximum levels" do
+    @sheet.update!(determination_points: 3, assimilation_points: 0)
+    get campaign_character_sheet_url(@campaign)
+    assert_select ".sheet-tug .tug-red.active", count: 3
+    assert_select ".sheet-tug .tug-blue.active", count: 0
+    patch campaign_character_sheet_resources_url(@campaign), params: { character_sheet: { resource: "determination_points", delta: "-1" } }, as: :json
+    assert_response :success
+    get campaign_character_sheet_url(@campaign)
+    assert_select ".sheet-tug .tug-red.active", count: 2
+    assert_select ".sheet-tug .tug-current-red", text: "2"
+    assert_select ".sheet-tug-heading h2", text: /Determinação 9/
+  end
+
+  test "symbol positions recover through the clicked point and spend from it onward" do
+    @sheet.update!(determination_points: 3, assimilation_points: 1)
+    get campaign_character_sheet_url(@campaign)
+    assert_select '[data-resource-position="determination_points"][data-resource-target="1"]:not([disabled])'
+    assert_select '[data-resource-position="determination_points"][data-resource-target="6"]:not([disabled])'
+    assert_select '[data-resource-position="assimilation_points"]:not([disabled])', count: 1
+    patch campaign_character_sheet_resources_url(@campaign), params: { character_sheet: { resource: "determination_points", expected_current: "3" }, amount: "3", direction: "1" }, as: :json
+    assert_response :success
+    assert_equal 6, @sheet.reload.determination_points
+    patch campaign_character_sheet_resources_url(@campaign), params: { character_sheet: { resource: "determination_points", expected_current: "3" }, amount: "2", direction: "-1" }, as: :json
+    assert_response :unprocessable_entity
+    assert_equal 6, @sheet.reload.determination_points
+    patch campaign_character_sheet_resources_url(@campaign), params: { character_sheet: { resource: "determination_points", expected_current: "6" }, amount: "5", direction: "-1" }, as: :json
+    assert_response :success
+    assert_equal 1, @sheet.reload.determination_points
   end
 
   private

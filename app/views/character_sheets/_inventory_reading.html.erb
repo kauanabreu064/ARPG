@@ -1,16 +1,70 @@
 <section id="inventory-state">
-  <h2>Inventário</h2>
+  <header class="sheet-inventory-heading"><div><span class="inventory-eyebrow">O que você carrega</span><h2>Inventário</h2></div><% if !@historical && @campaign.in_progress? %><button type="button" class="inventory-add-trigger" data-inventory-add-open><span aria-hidden="true">＋</span> Adicionar item</button><% end %></header>
   <div class="sheet-inventory-list">
   <% @character_sheet.current_inventory.each do |item| %>
-    <article class="sheet-inventory-item">
-    <p><%= item.fetch("quantity") %> × <%= item.fetch("name") %> — Qualidade <%= item.fetch("quality") %> (<%= InventoryCatalog::QUALITY.fetch(item.fetch("quality")) %>)</p>
+    <article class="sheet-inventory-item" data-inventory-item="<%= item.fetch("id") %>">
+    <header class="inventory-item-heading"><span class="inventory-quantity"><%= item.fetch("quantity") %>×</span><h3><%= item.fetch("name") %></h3><span class="inventory-quality" data-quality="<%= item.fetch("quality") %>"><%= InventoryCatalog::QUALITY.fetch(item.fetch("quality")) %></span></header>
     <p><%= item.fetch("origin") %><% if item["scarcity"] %> · Escassez <%= item["scarcity"] %><% end %></p>
     <% if item["description"].present? %><p><%= item["description"] %></p><% end %>
     <% if item["effects"].present? %><p><%= item["effects"] %></p><% end %>
     <% if item["traits"].present? %><p><%= item["traits"].join("; ") %></p><% end %>
     <% if item["notes"].present? %><p><%= item["notes"] %></p><% end %>
+    <% if !@historical && @campaign.in_progress? %>
+      <details class="sheet-item-editor"><summary><span class="item-adjust-icon" aria-hidden="true">✎</span> Ajustar item <span class="item-adjust-chevron" aria-hidden="true">⌄</span></summary>
+        <div class="inventory-item-controls">
+          <%= form_with url: campaign_character_inventory_path(@campaign, membership_id: @membership.id), method: :patch, scope: :inventory, data: { sheet_action: true }, class: "inventory-consume-form" do |form| %>
+            <%= hidden_field_tag :operation, "consume" %><%= form.hidden_field :revision, value: @character_sheet.inventory_revision %><%= form.hidden_field :item_id, value: item.fetch("id") %>
+            <div><%= form.label :quantity, "Consumir unidades", for: "consume-#{item['id']}" %><%= form.number_field :quantity, value: 1, min: 1, max: item.fetch("quantity"), required: true, id: "consume-#{item['id']}" %></div>
+            <%= form.submit "Consumir" %>
+          <% end %>
+          <%= form_with url: campaign_character_inventory_path(@campaign, membership_id: @membership.id), method: :patch, scope: :inventory, data: { sheet_action: true }, class: "inventory-edit-form" do |form| %>
+            <%= hidden_field_tag :operation, "update" %><%= form.hidden_field :revision, value: @character_sheet.inventory_revision %><%= form.hidden_field :item_id, value: item.fetch("id") %>
+            <div class="inventory-edit-grid">
+              <div><%= form.label :quantity, "Quantidade", for: "edit-quantity-#{item['id']}" %><%= form.number_field :quantity, value: item.fetch("quantity"), min: 1, max: 1000000, required: true, id: "edit-quantity-#{item['id']}" %></div>
+              <div><%= form.label :quality, "Qualidade", for: "edit-quality-#{item['id']}" %><%= form.select :quality, InventoryCatalog::QUALITY.map { |level, label| ["#{level} · #{label}", level] }, { selected: item.fetch("quality") }, id: "edit-quality-#{item['id']}" %></div>
+            </div>
+            <%= form.label :notes, "Anotações", for: "edit-notes-#{item['id']}" %><%= form.text_area :notes, value: item["notes"], maxlength: 2000, rows: 2, placeholder: "Desgaste, modificações ou algo para lembrar…", id: "edit-notes-#{item['id']}" %>
+            <%= form.submit "Salvar alterações" %>
+          <% end %>
+          <%= button_to "Remover do inventário", campaign_character_inventory_path(@campaign, membership_id: @membership.id), method: :patch, params: { operation: "remove", inventory: { revision: @character_sheet.inventory_revision, item_id: item.fetch("id") } }, form: { data: { sheet_action: true }, class: "inventory-remove-form" } %>
+        </div>
+        <% if item["weapon_choice"] %>
+          <%= form_with url: campaign_character_inventory_path(@campaign, membership_id: @membership.id), method: :patch, scope: :inventory, data: { sheet_action: true } do |form| %>
+            <%= hidden_field_tag :operation, "choose_weapon" %><%= form.hidden_field :revision, value: @character_sheet.inventory_revision %><%= form.hidden_field :item_id, value: item.fetch("id") %>
+            <%= form.label :weapon_key, "Escolher arma", for: "weapon-#{item['id']}" %><%= form.select :weapon_key, InventoryCatalog::MELEE_KEYS.map { |key| [CommonEquipment::CATALOG.fetch(key).fetch("name"), key] }, {}, id: "weapon-#{item['id']}" %><%= form.submit "Confirmar arma" %>
+          <% end %>
+        <% end %>
+      </details>
+    <% end %>
     </article>
   <% end %>
   </div>
   <% if @character_sheet.current_inventory.empty? %><p>Inventário vazio.</p><% end %>
+  <% unless @historical %>
+    <div class="inventory-proposal-access"><%= link_to "Equipamentos personalizados e propostas →", campaign_equipment_proposals_path(@campaign) %><% if @campaign.in_progress? %><%= link_to "Criar equipamento", new_campaign_equipment_proposal_path(@campaign) %><% end %></div>
+  <% end %>
+  <% if !@historical && @campaign.in_progress? %>
+    <dialog class="inventory-catalog-dialog" data-inventory-add-dialog aria-labelledby="inventory-catalog-title">
+      <header><div><span class="inventory-eyebrow">Equipamentos da mesa</span><h2 id="inventory-catalog-title">Adicionar ao inventário</h2></div><button type="button" data-inventory-add-close aria-label="Fechar catálogo">×</button></header>
+      <div class="inventory-catalog-filters"><label for="sheet-catalog-search" class="visually-hidden">Buscar equipamento</label><input type="search" id="sheet-catalog-search" data-inventory-catalog-search placeholder="Buscar pelo nome…" autocomplete="off"><label for="sheet-catalog-kind" class="visually-hidden">Tipo</label><select id="sheet-catalog-kind" data-inventory-catalog-kind><option value="">Todos os tipos</option><option value="common">Comuns</option><option value="artifact">Artefatos</option><option value="custom">Personalizados</option></select></div>
+      <%= form_with url: campaign_character_inventory_path(@campaign, membership_id: @membership.id), method: :patch, scope: :inventory, data: { sheet_action: true }, class: "inventory-catalog-form" do |form| %>
+        <%= hidden_field_tag :operation, "add" %><%= form.hidden_field :revision, value: @character_sheet.inventory_revision %>
+        <div class="inventory-catalog-options">
+          <% @inventory_catalog.sort_by { |_key, entry| entry.fetch("name") }.each_with_index do |(key, entry), index| %>
+            <% kind = key.split(":").first %>
+            <label class="inventory-catalog-option" data-catalog-name="<%= entry.fetch("name") %>" data-catalog-kind="<%= kind %>">
+              <%= form.radio_button :catalog_key, key, required: true, id: "sheet-catalog-option-#{index}" %>
+              <span class="catalog-option-type"><%= { "common" => "Comum", "artifact" => "Artefato", "custom" => "Personalizado" }.fetch(kind) %></span>
+              <strong><%= entry.fetch("name") %></strong>
+              <% if entry["description"].present? %><small><%= entry["description"] %></small><% elsif entry["traits"].present? %><small><%= entry["traits"].join(" · ") %></small><% end %>
+              <% unless entry["scarcity"].nil? %><span class="catalog-option-scarcity">Escassez <%= entry["scarcity"] %></span><% end %>
+            </label>
+          <% end %>
+        </div>
+        <p class="inventory-catalog-empty" data-inventory-catalog-empty hidden>Nenhum equipamento encontrado. Tente outro nome ou tipo.</p>
+        <footer><div class="inventory-add-quantity"><%= form.label :quantity, "Quantidade", for: "sheet-add-quantity" %><%= form.number_field :quantity, value: 1, min: 1, max: 1000000, required: true, id: "sheet-add-quantity" %></div><%= form.submit "Adicionar item →", disabled: true %></footer>
+        <p class="inventory-dialog-feedback" data-inventory-dialog-feedback role="status"></p>
+      <% end %>
+    </dialog>
+  <% end %>
 </section>

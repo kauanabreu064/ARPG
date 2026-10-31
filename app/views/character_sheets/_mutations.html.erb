@@ -1,18 +1,54 @@
 <section id="mutations">
   <h2>Mutações adquiridas</h2>
   <% mutations = @historical ? @character_sheet.presentation.fetch("mutations", []) : @character_sheet.acquired_mutations.active.order(:id) %>
-  <% mutations.each do |mutation| %>
-    <h3><%= mutation["card_name"] %> — <%= mutation["name"] %></h3>
-    <p><%= mutation["description"] %></p>
-    <% if mutation["bonuses"].present? %><p>Aumentos aplicados: <%= mutation["bonuses"].map { |key, value| key == "health_per_level" ? "Saúde por nível +#{value}" : "#{Characteristic::ATTRIBUTE_LABELS.fetch(key)} +#{value}" }.join(", ") %>.</p><% end %>
+  <% preview_mutations = !@historical && Rails.env.development? && params[:preview_mutations] == "1" %>
+  <% if preview_mutations %>
+    <% mutations = %w[AF:1 AG:1 AH:1 AI:1].map { |key| reference = AssimilationCatalog::MUTATIONS.fetch(key); reference.merge("card_name" => reference.fetch("card_name")) } %>
+    <aside class="mutation-style-preview"><strong>Prévia dos quatro naipes</strong><p>Cartas de demonstração visual. As mutações e os atributos do personagem não foram alterados.</p><%= link_to "Voltar às mutações da ficha →", campaign_character_sheet_path(@campaign, anchor: "mutations") %></aside>
   <% end %>
+  <div class="sheet-mutation-cards <%= "mutation-preview-grid" if preview_mutations %>">
+  <% mutations.each do |mutation| %>
+    <%= render "character_sheets/mutation_card", mutation: mutation %>
+  <% end %>
+  </div>
   <% if mutations.empty? %><p>Nenhuma mutação registrada.</p><% end %>
   <% events = @historical ? @character_sheet.presentation.fetch("assimilation_events", []) : @character_sheet.assimilation_events.order(:id) %>
-  <% events.each do |event| %>
-    <p>Evento #<%= event["id"] %>: <%= AssimilationEvent::STATES.fetch(event["status"]) %>, nível <%= event["level"] %>. Símbolos: <%= event["symbols"].map { |key, value| "#{key}: #{value}" }.join(", ") %>; gastos: <%= event["spent"].map { |key, value| "#{key}: #{value}" }.join(", ") %>.</p>
-    <p>Resultado original: <%= event["raw_symbols"].to_h.map { |key, value| "#{key}: #{value}" }.join(", ") %>. Modificadores: <%= event["roll_modifiers"].to_h.map { |key, value| "#{key}: #{value}" }.join(", ") %>. <%= event["roll_justification"] %></p>
-    <% event["cards"].each do |category, cards| %><p><%= AssimilationCatalog::CATEGORIES.fetch(category) %>: <%= cards.join(", ") %>.</p><% end %>
+  <% if events.any? %>
+    <details class="mutation-event-records">
+      <summary><span class="assimilation-records-icon" aria-hidden="true">◷</span><span>Registros de Assimilação</span><span class="assimilation-records-count"><%= events.size %></span><span class="assimilation-records-chevron" aria-hidden="true">⌄</span></summary>
+      <div class="assimilation-event-timeline">
+        <% events.reverse_each do |event| %>
+          <article class="assimilation-record" data-event-status="<%= event["status"] %>">
+            <header><div><span class="assimilation-record-eyebrow">Evento #<%= event["id"] %></span><h3><%= event["kind"].to_s == "initial" ? "Assimilação inicial" : "Avanço de Assimilação" %></h3></div><span class="assimilation-record-status"><%= AssimilationEvent::STATES.fetch(event["status"]) %></span></header>
+            <p class="assimilation-record-level">Nível de Assimilação <strong><%= event["level"] %></strong></p>
+            <dl class="assimilation-record-symbols">
+              <% { "A" => "Sucessos", "B" => "Adaptações", "C" => "Pressões" }.each do |key, label| %>
+                <div data-assimilation-symbol="<%= key %>"><dt><span><%= key %></span> <%= label %></dt><dd><strong><%= event["symbols"].fetch(key, 0) %></strong><small><%= event["spent"].fetch(key, 0) %> gastos</small></dd></div>
+              <% end %>
+            </dl>
+            <% drawn_cards = event["cards"].values.flatten %>
+            <% if drawn_cards.any? %>
+              <h4>Cartas registradas</h4><div class="assimilation-record-cards">
+                <% drawn_cards.each do |key| %><% card = AssimilationCatalog::CARDS.fetch(key) %>
+                  <div data-card-category="<%= card.fetch("category") %>"><span class="assimilation-record-card-rank"><%= card.fetch("rank") %> <%= { "F" => "♥", "G" => "♦", "H" => "♠", "I" => "♣" }.fetch(card.fetch("category")) %></span><span><%= card.fetch("name") %></span></div>
+                <% end %>
+              </div>
+            <% end %>
+            <details class="assimilation-roll-breakdown"><summary>Resultado original e ajustes</summary>
+              <table><thead><tr><th>Símbolo</th><th>Original</th><th>Ajuste</th><th>Final</th></tr></thead><tbody>
+                <% %w[A B C].each do |key| %><tr><th><%= key %></th><td><%= event["raw_symbols"].to_h.fetch(key, "—") %></td><td><%= event["roll_modifiers"].to_h.fetch(key, 0) %></td><td><%= event["symbols"].fetch(key, 0) %></td></tr><% end %>
+              </tbody></table>
+              <% if event["roll_justification"].present? %><p><%= event["roll_justification"] %></p><% end %>
+            </details>
+          </article>
+        <% end %>
+      </div>
+    </details>
   <% end %>
-  <p>Pressão acumulada: <%= @character_sheet.assimilation_pressure %>.</p>
+  <% pressure = @character_sheet.assimilation_pressure %>
+  <div class="mutation-pressure" data-pressure-intensity="<%= pressure >= 10 ? "critical" : (pressure.positive? ? "rising" : "quiet") %>" aria-label="Pressão acumulada: <%= pressure %>">
+    <div><span class="mutation-pressure-caption">O peso da Assimilação</span><span class="mutation-pressure-label">Pressão acumulada</span></div>
+    <strong class="mutation-pressure-value"><%= pressure %></strong>
+  </div>
   <% if @character_sheet.assimilation_pressure >= 10 %><p role="alert">Perda de controle pela Assimilação: consequência a ser conduzida pelo mestre na mesa.</p><% end %>
 </section>

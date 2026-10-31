@@ -20,11 +20,16 @@ class ManageCharacterInventory
         quantity = integer(values["quantity"])
         origin = item["proposal_id"] ? "Personalizado — proposta ##{item.fetch('proposal_id')}" : "Adicionado durante a campanha"
         items << InventoryCatalog.build(id: SecureRandom.uuid, name: item.fetch("name"), origin: origin, item: item, quantity: quantity)
-      when "update", "remove", "choose_weapon"
+      when "update", "remove", "choose_weapon", "consume"
         item = items.find { |entry| entry["id"] == values["item_id"] }
         raise ActiveRecord::RecordNotFound unless item
         if action == "remove"
           items.delete(item)
+        elsif action == "consume"
+          amount = integer(values["quantity"])
+          raise Error, "Informe uma quantidade entre 1 e #{item['quantity']}." unless amount && amount.positive? && amount <= item["quantity"]
+          item["quantity"] -= amount
+          items.delete(item) if item["quantity"].zero?
         elsif action == "choose_weapon"
           key = values["weapon_key"]
           unless item["weapon_choice"] && InventoryCatalog::MELEE_KEYS.include?(key)

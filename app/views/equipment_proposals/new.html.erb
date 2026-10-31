@@ -1,16 +1,19 @@
-<h1>Propor equipamento</h1>
-<% if flash[:alert] %><p role="alert"><%= flash[:alert] %></p><% end %>
-<% if @revision %><p>Nova proposta baseada em <%= @revision.name %> (#<%= @revision.id %>). Exemplares e aprovações anteriores serão preservados.</p><% end %>
-<p>O mestre revisa a descrição e os efeitos. A aprovação adiciona uma unidade ao seu inventário e disponibiliza o modelo no catálogo desta campanha.</p>
-<%= form_with model: @proposal, url: campaign_equipment_proposals_path(@campaign) do |form| %>
-  <% if @revision %><%= hidden_field_tag :revision_of_id, @revision.id %><% end %>
-  <%= form.hidden_field :request_token %>
-  <p><%= form.label :name, "Nome" %><%= form.text_field :name, required: true, maxlength: 200 %></p>
-  <p><%= form.label :kind, "Tipo" %><%= form.select :kind, [["Equipamento comum", "common"], ["Artefato", "artifact"]] %></p>
-  <p><%= form.label :description, "Descrição" %><%= form.text_area :description, required: true, maxlength: 4000 %></p>
-  <p><%= form.label :effects, "Características e efeitos (obrigatório para artefatos)" %><%= form.text_area :effects, maxlength: 4000 %></p>
-  <p><%= form.label :scarcity, "Escassez" %><%= form.number_field :scarcity, required: true, min: 0, max: 6 %></p>
-  <p><%= form.label :quality, "Qualidade inicial" %><%= form.select :quality, InventoryCatalog::QUALITY.map { |level, label| ["#{level} — #{label}", level] } %></p>
-  <%= form.submit "Enviar proposta" %>
-<% end %>
-<%= link_to "Ver propostas", campaign_equipment_proposals_path(@campaign) %>
+<%= render "header" %>
+<main class="equipment-workshop">
+  <header class="workshop-intro"><span class="inventory-eyebrow"><%= @campaign.name %> · Equipamento personalizado</span><h1>Dê forma à sua ideia</h1><p>Descreva o que seu personagem criou ou encontrou. O mestre revisa a proposta antes de adicioná-la ao inventário e ao catálogo da mesa.</p></header>
+  <% if flash[:alert] %><p class="workshop-error" role="alert"><%= flash[:alert] %></p><% end %>
+  <% if @proposal.errors.any? %><ul class="workshop-error" role="alert"><% @proposal.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul><% end %>
+  <% if @revision %><p class="workshop-info">Nova proposta baseada em <%= @revision.name %> (#<%= @revision.id %>). Exemplares e aprovações anteriores serão preservados.</p><% end %>
+  <%= form_with model: @proposal, url: campaign_equipment_proposals_path(@campaign), class: "workshop-proposal-form" do |form| %>
+    <% if @revision %><%= hidden_field_tag :revision_of_id, @revision.id %><% end %><%= form.hidden_field :request_token %>
+    <div class="workshop-name"><%= form.label :name, "Nome do equipamento" %><%= form.text_field :name, required: true, maxlength: 200, placeholder: "Como ele é conhecido?" %></div>
+    <div class="workshop-properties">
+      <div><%= form.label :kind, "Tipo" %><%= form.select :kind, [["Equipamento comum", "common"], ["Artefato", "artifact"]] %></div>
+      <div><%= form.label :scarcity, "Escassez" %><%= form.number_field :scarcity, required: true, min: 0, max: 6 %></div>
+      <div><%= form.label :quality, "Qualidade inicial" %><%= form.select :quality, InventoryCatalog::QUALITY.map { |level, label| ["#{level} · #{label}", level] } %></div>
+    </div>
+    <div><%= form.label :description, "Como ele é?" %><%= form.text_area :description, required: true, maxlength: 4000, rows: 4, placeholder: "Aparência, materiais, origem e utilidade…" %></div>
+    <div><%= form.label :effects, "Características e efeitos" %><%= form.text_area :effects, maxlength: 4000, rows: 4, placeholder: "O que esse equipamento permite fazer?" %><small>Obrigatório para artefatos. Os efeitos são revisados pelo mestre e resolvidos na mesa.</small></div>
+    <footer><%= link_to "Ver propostas", campaign_equipment_proposals_path(@campaign) %><%= form.submit "Enviar ao mestre →" %></footer>
+  <% end %>
+</main>

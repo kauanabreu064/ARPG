@@ -1,0 +1,18 @@
+    <% reference = AssimilationCatalog::MUTATIONS.values.find { |entry| entry["name"] == mutation["name"] && entry["card_name"] == mutation["card_name"] } %>
+    <% card_key = reference&.fetch("card") %>
+    <% card = card_key && AssimilationCatalog::CARDS[card_key] %>
+    <% category = card&.fetch("category") %>
+    <% suit = { "F" => "♥", "G" => "♦", "H" => "♠", "I" => "♣" }[category] || "◈" %>
+    <article class="sheet-mutation-card" data-mutation-category="<%= category %>" data-mutation-key="<%= reference&.fetch("key") %>" style="--mutation-rgb: <%= AssimilationCatalog.visual_palette(reference) %>;">
+      <div class="mutation-wild-aura" aria-hidden="true"></div>
+      <div class="mutation-card-corner" aria-hidden="true"><span><%= card&.fetch("rank") || "" %></span><span><%= suit %></span></div>
+      <header><span class="mutation-card-type"><%= { "F" => "Evolutiva", "G" => "Adaptativa", "H" => "Inoportuna", "I" => "Singular" }[category] || "Mutação" %></span><p><%= mutation["card_name"] %></p></header>
+      <div class="mutation-card-emblem" aria-hidden="true"><span><%= suit %></span></div>
+      <h3><%= mutation["name"] %></h3>
+      <div class="mutation-card-effect"><span>Efeito</span><p><%= AssimilationCatalog.display_description(mutation) %></p></div>
+      <% if reference && reference["key"] == "AF:1" %>
+        <dl class="mutation-effect-facts"><div><dt>Ativação</dt><dd>1 Determinação</dd></div><div><dt>Alcance</dt><dd>Até 30 metros</dd></div><div><dt>Duração</dt><dd>Até o fim da cena</dd></div></dl>
+      <% end %>
+      <% if mutation["bonuses"].present? %><p class="mutation-card-bonuses">Aumentos aplicados: <%= mutation["bonuses"].map { |key, value| key == "health_per_level" ? "Saúde por nível +#{value}" : "#{Characteristic::ATTRIBUTE_LABELS.fetch(key)} +#{value}" }.join(", ") %>.</p><% end %>
+      <footer><span><%= reference && reference["key"] == "AF:1" ? "Livro · página 126" : "Assimilação RPG" %></span><span aria-hidden="true"><%= card&.fetch("rank") %> <%= suit %></span></footer>
+    </article>

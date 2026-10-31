@@ -1,39 +1,31 @@
-<h1>Ciclo de propósitos <%= @cycle.number %></h1>
+<%= render "header" %>
+<main class="purpose-cycle-workspace">
+<% if @preview_cycle %><p class="purpose-cycle-guidance">Prévia visual · nenhum ciclo foi iniciado na mesa.</p><fieldset class="purpose-cycle-preview" <%= "disabled" unless @cycle.choosing? %>><% end %>
+<header class="purpose-cycle-intro"><span class="collective-eyebrow"><%= @campaign.name %> · Ciclo <%= @cycle.number %></span><h1>Um novo motivo para seguir</h1><p>O mundo mudou. O que vocês querem construir juntos agora?</p><span class="purpose-cycle-phase"><%= PurposeCycle::STATES.fetch(@cycle.status) %></span></header>
 <% flash.each do |type, message| %><p role="status"><%= message %></p><% end %>
-<p><%= PurposeCycle::STATES.fetch(@cycle.status) %>. As novas escolhas passam a valer individualmente após a confirmação; os propósitos anteriores não cumpridos continuam na ficha.</p>
-<% @participants.each do |participant| %>
-  <article>
-    <h2><%= participant.campaign_membership.user.email_address %></h2>
-    <p>Proposta: <%= participant.submitted_at ? "Enviada" : "Aguardando envio" %>.</p>
-    <% if participant.submitted_at && (!@cycle.proposing? || participant == @participant) %>
-      <p><%= participant.description %> — <%= purpose_status(participant) %></p>
-    <% end %>
-    <% if participant.player? %><p>Adesão: <%= participant.confirmed_at ? "Confirmada" : "Aguardando confirmação" %>.</p><% end %>
-  </article>
-<% end %>
+<p class="purpose-cycle-rule">Os propósitos ainda não cumpridos continuam. Os novos passam a valer na sua ficha assim que você confirmar sua escolha.</p>
 <% if @participant && @campaign.in_progress? %>
   <% if @cycle.proposing? && @participant.submitted_at.nil? %>
-    <h2>Sua proposta</h2>
-    <%= form_with url: campaign_purpose_cycle_path(@campaign, @cycle), method: :patch, scope: :purpose_cycle do |form| %>
+    <h2 class="purpose-cycle-title">O que deve unir o grupo?</h2><p class="purpose-cycle-guidance">Proponha um objetivo para perseguirem juntos. Depois, você escolherá também a proposta de outra pessoa.</p>
+    <%= form_with url: campaign_purpose_cycle_path(@campaign, @cycle), method: (@preview_cycle ? :get : :patch), scope: :purpose_cycle, class: "purpose-cycle-form" do |form| %>
       <%= hidden_field_tag :operation, "propose" %>
-      <%= form.label :description, "Propósito coletivo" %><%= form.text_area :description, value: @participant.description, required: true, maxlength: 4000 %>
-      <%= form.submit "Enviar proposta" %>
+      <%= form.label :description, "Propósito coletivo" %><%= form.text_area :description, value: @participant.description, required: true, maxlength: 4000, rows: 4, placeholder: "Encontrar um lugar seguro para recomeçar…" %>
+      <%= form.button type: :submit, class: "purpose-cycle-send" do %><span>Enviar proposta</span><span class="purpose-send-arrow" aria-hidden="true">→</span><% end %>
     <% end %>
   <% elsif @cycle.choosing? && @participant.player? && @participant.confirmed_at.nil? %>
-    <h2>Escolher adesão</h2>
+    <h2 class="purpose-cycle-title">Qual propósito também move você?</h2><p class="purpose-cycle-guidance">Escolha uma proposta de outro participante. Não é uma votação: esta será sua adesão pessoal.</p>
     <% alternatives = @participants.reject { |candidate| candidate.id == @participant.id || candidate.fulfilled? } %>
-    <%= form_with url: campaign_purpose_cycle_path(@campaign, @cycle), method: :patch, scope: :purpose_cycle do |form| %>
+    <%= form_with url: campaign_purpose_cycle_path(@campaign, @cycle), method: (@preview_cycle ? :get : :patch), scope: :purpose_cycle, class: "purpose-cycle-form" do |form| %>
       <%= hidden_field_tag :operation, "choose" %>
-      <%= form.label :proposal_id, "Proposta de outro participante" %>
-      <%= form.select :proposal_id, alternatives.map { |candidate| [candidate.description, candidate.id] }, prompt: "Escolha uma proposta" %>
-      <%= form.submit "Confirmar adesão" %>
+      <div class="purpose-cycle-choices"><% alternatives.each_with_index do |candidate, index| %><label class="purpose-cycle-choice"><%= form.radio_button :proposal_id, candidate.id, required: true %><span class="purpose-choice-number"><%= format("%02d", index + 1) %></span><span><%= candidate.description %></span><span class="purpose-choice-check" aria-hidden="true">✓</span></label><% end %></div>
+      <%= form.button type: :submit, class: "purpose-cycle-send purpose-cycle-confirm", disabled: @preview_cycle.present? do %><span>Confirmar adesão</span><span class="purpose-send-arrow" aria-hidden="true">✓</span><% end %>
     <% end %>
   <% end %>
   <% if @participant.can_replace_own_purpose? %>
     <h2>Substituir seu propósito inerte</h2>
     <p>Após todas as adesões, você pode substituir seu propósito inerte por outra proposta diferente da sua adesão. A substituição pode ser feita uma vez, antes do próximo ciclo.</p>
     <% alternatives = @participants.reject { |candidate| [@participant.id, @participant.selected_participant_id].include?(candidate.id) || candidate.fulfilled? } %>
-    <%= form_with url: campaign_purpose_cycle_path(@campaign, @cycle), method: :patch, scope: :purpose_cycle do |form| %>
+    <%= form_with url: campaign_purpose_cycle_path(@campaign, @cycle), method: (@preview_cycle ? :get : :patch), scope: :purpose_cycle, class: "purpose-cycle-form" do |form| %>
       <%= hidden_field_tag :operation, "replace" %>
       <%= form.label :proposal_id, "Outra proposta" %><%= form.select :proposal_id, alternatives.map { |candidate| [candidate.description, candidate.id] }, prompt: "Escolha uma proposta" %>
       <%= form.submit "Substituir propósito inerte" %>
@@ -44,4 +36,18 @@
   <h2>Propósitos desta escolha</h2>
   <ul><% @participant.current_purposes.each do |purpose| %><li><%= purpose.description %> — <%= purpose_status(purpose) %></li><% end %></ul>
 <% end %>
-<%= link_to "Voltar aos propósitos da mesa", campaign_purpose_cycles_path(@campaign) %>
+<% if @participant&.submitted_at && @cycle.proposing? %><div class="purpose-cycle-waiting"><span>✓ Proposta enviada</span><p><%= @participant.description %></p><small>Aguarde os demais participantes enviarem para abrir as escolhas.</small></div><% elsif @participant&.confirmed_at && !@cycle.completed? %><p class="purpose-cycle-guidance">Sua escolha foi confirmada. Aguarde o restante do grupo.</p><% end %>
+<details class="purpose-cycle-participants"><summary>Acompanhar o grupo · <%= @participants.count(&:submitted_at) %>/<%= @participants.size %> propostas enviadas</summary><% @participants.each do |participant| %>
+  <article>
+    <h2><%= participant.campaign_membership.character_sheet&.name.presence || (participant.player? ? "Participante" : "Mestre") %></h2>
+    <p>Proposta: <%= participant.submitted_at ? "Enviada" : "Aguardando envio" %>.</p>
+    <% if participant.submitted_at && (!@cycle.proposing? || participant == @participant) %>
+      <p><%= participant.description %> — <%= purpose_status(participant) %></p>
+    <% end %>
+    <% if participant.player? %><p>Adesão: <%= participant.confirmed_at ? "Confirmada" : "Aguardando confirmação" %>.</p><% end %>
+  </article>
+<% end %>
+</details>
+<footer class="purpose-cycle-footer"><%= link_to "Propósitos da mesa", campaign_purpose_cycles_path(@campaign) %><%= link_to "Histórico dos propósitos", history_campaign_purpose_cycles_path(@campaign) %></footer>
+<% if @preview_cycle %></fieldset><% end %>
+</main>

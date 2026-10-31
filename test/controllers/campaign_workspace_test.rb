@@ -67,4 +67,19 @@ class CampaignWorkspaceTest < ActionDispatch::IntegrationTest
     assert_redirected_to campaign_path(@campaign)
     assert_not_nil @campaign.reload.collective_preparation_authorized_at
   end
+  test "running and finished player workspace contains only sheet access and participants" do
+    sheet = @member.create_character_sheet!(name: "Lia")
+    sheet.update_columns(creation_completed: true)
+    %w[in_progress finished].each do |status|
+      @campaign.update!(status: status)
+      get campaign_url(@campaign)
+      assert_response :success
+      assert_select "h1", text: @campaign.name
+      assert_select ".workspace-status", text: status == "in_progress" ? "Em andamento" : "Finalizada"
+      assert_select ".workspace-character a[href=?]", campaign_character_sheet_path(@campaign)
+      assert_select ".workspace-member", count: 1
+      assert_select ".workspace-shortcuts, .workspace-management", count: 0
+      assert_select "a[href=?]", campaign_equipment_proposals_path(@campaign), count: 0
+    end
+  end
 end

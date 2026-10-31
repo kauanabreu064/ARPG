@@ -17,20 +17,36 @@
     </aside>
   <% end %>
   <nav class="sheet-toolbar" aria-label="Acessos da ficha">
-    <%= link_to campaign_path(@campaign) do %><span aria-hidden="true">⌂</span> Mesa<% end %>
-    <%= link_to campaign_character_sheet_history_path(@campaign, membership_id: @character_sheet.campaign_membership_id), data: { sheet_history_open: true } do %><span aria-hidden="true">◷</span> Histórico da ficha<% end %>
+    <button type="button" data-sheet-return aria-current="page"><span aria-hidden="true">◈</span> Ficha</button>
     <% if @campaign.in_progress? %>
-      <%= link_to campaign_camp_path(@campaign) do %><span aria-hidden="true">⌁</span> Acampamento da campanha<% end %>
-      <%= link_to campaign_assimilation_events_path(@campaign) do %><span aria-hidden="true">◈</span> Eventos de Assimilação<% end %>
-      <%= link_to campaign_purpose_cycles_path(@campaign) do %><span aria-hidden="true">⚑</span> Propósitos e novos ciclos<% end %>
+      <%= link_to campaign_camp_path(@campaign), data: { sheet_camp_open: true } do %><span aria-hidden="true">⌁</span> Acampamento<% end %>
     <% end %>
+    <%= link_to campaign_character_sheet_history_path(@campaign, membership_id: @character_sheet.campaign_membership_id), data: { sheet_history_open: true } do %><span aria-hidden="true">◷</span> Histórico<% end %>
+    <%= link_to campaign_path(@campaign), class: "sheet-toolbar-table" do %><span aria-hidden="true">⌂</span> Mesa<% end %>
   </nav>
   <% if flash[:notice] %><p><%= flash[:notice] %></p><% end %>
+  <% if @purpose_cycle_notice %>
+    <aside class="sheet-cycle-notice" role="status">
+      <span class="sheet-cycle-icon" aria-hidden="true">◈</span>
+      <div><strong><%= @purpose_cycle_notice.submitted_at.nil? ? "Um novo ciclo de propósitos começou" : "Hora de escolher um propósito" %></strong>
+      <p><%= @purpose_cycle_notice.submitted_at.nil? ? "O mestre abriu uma nova rodada. Envie sua proposta para o grupo." : "As propostas estão prontas. Escolha a de outro participante para confirmar sua adesão." %></p></div>
+      <%= link_to (@purpose_cycle_notice.submitted_at.nil? ? "Enviar proposta →" : "Escolher propósito →"), campaign_purpose_cycle_path(@campaign, @preview_cycle_notice ? "preview" : @purpose_cycle_notice.purpose_cycle) %>
+    </aside>
+  <% end %>
+  <p class="sheet-action-status" data-sheet-action-status role="status" aria-live="polite"></p>
+  <div data-sheet-main-content>
   <div class="character-dashboard"><%= render "details" %></div>
   <% if @campaign.in_progress? %><%= render "experience_shop" %><% end %>
+  </div>
+  <% if @campaign.in_progress? %>
+    <section class="sheet-camp-panel" data-sheet-camp-panel hidden aria-label="Acampamento da campanha">
+      <button type="button" class="sheet-camp-back" data-sheet-camp-close>← Voltar ao personagem</button>
+      <div data-sheet-camp-content aria-live="polite"></div>
+    </section>
+  <% end %>
 </main>
 
 <dialog class="sheet-history-dialog" data-sheet-history-dialog aria-labelledby="sheet-history-title">
-  <header><h2 id="sheet-history-title">Histórico da ficha</h2><button type="button" data-sheet-history-close aria-label="Fechar histórico">×</button></header>
+  <header><button type="button" class="history-return-sheet" data-history-return-sheet>← Ficha</button><h2 id="sheet-history-title">Histórico da ficha</h2><button type="button" data-sheet-history-close aria-label="Fechar histórico">×</button></header>
   <div class="sheet-history-content" data-sheet-history-content aria-live="polite"></div>
 </dialog>

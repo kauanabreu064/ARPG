@@ -13,7 +13,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "Gasta um d para sentir a presença de criaturas assimiladas em até 30 metros pelo restante da cena.",
+        "description": "Ao gastar 1 ponto de Determinação, você sente a presença de criaturas assimiladas em um raio de até 30 metros. O efeito permanece até o fim da cena.",
         "bonuses": {}
       },
       {
@@ -2123,7 +2123,7 @@
           "C": 2
         },
         "minimum_level": 0,
-        "description": "A progressão da Assimilação gera rigidez nas articulações e encurtamento das fibras musculares, limitando a capacidade de movimentos contínuos. Sempre que o(a) Infectado(a) realizar um teste que inclua Potência ou Atletismo em ações como corrida, escalada ou natação, sofre uma penalidade de A no resultado. Anulando Pressões Quando o(a) Infectado(a) alcança um momento de Clareza de Propósito (pag. 62), ele pode optar por anular uma C associada a uma mutação da Assimilação Inoportuna. Uma vez removidas todas as C de uma mesma mutação, seus efeitos negativos cessam. Na maior parte das vezes, apesar dos efeitos negativos se encerrarem, as mutações físicas que o corpo sofreu ainda se mantêm, sendo uma prova da dificuldade que foi vencida. AVISO Assimilações Inoportunas representam algum grau de sofrimento ao(à) Infectado(a) por essência, são dificuldades a superar. Assimilação RPG é um jogo e não deve permitir que o sofrimento de Infectados passe a jogadores, portanto é importante que o ambiente seja confortável e acolhedor para que, em caso de gatilhos e “sangramentos”, o(a) jogador(a) tenha abertura para pedir uma narração mais cuidadosa, dando uma orientação ao(à) narrador(a). A Sessão Zero (ver pag. 231) pode ajudar a garantir que nenhum gatilho seja acionado e, caso alguma Assimilação caia em um ponto sensível, não tenha medo de substituí-la ou alterá-la.",
+        "description": "A progressão da Assimilação gera rigidez nas articulações e encurtamento das fibras musculares, limitando a capacidade de movimentos contínuos. Sempre que o(a) Infectado(a) realizar um teste que inclua Potência ou Atletismo em ações como corrida, escalada ou natação, sofre uma penalidade de A no resultado.",
         "bonuses": {}
       },
       {

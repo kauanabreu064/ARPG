@@ -19,6 +19,26 @@ class CharacterSheetsController < ApplicationController
 
         @collective_purposes = @membership.current_collective_purposes
         if @campaign.in_progress?
+            @inventory_catalog = InventoryCatalog.entries(campaign: @campaign)
+            @active_assimilation_event = @character_sheet.assimilation_events.where(status: [ :awaiting_roll, :awaiting_cards, :shopping ]).order(id: :desc).first
+            if Rails.env.development? && params[:preview_assimilation] == "1"
+                @active_assimilation_event = @character_sheet.assimilation_events.order(id: :desc).first&.dup
+                if @active_assimilation_event
+                    @active_assimilation_event.id = @character_sheet.assimilation_events.maximum(:id)
+                    @active_assimilation_event.status = :awaiting_roll
+                    @preview_assimilation_notice = true
+                end
+            end
+            @purpose_cycle_notice = PurposeCycleParticipant.joins(:purpose_cycle).includes(:purpose_cycle)
+                .where(campaign_membership: @membership, purpose_cycles: { campaign_id: @campaign.id, status: [ :proposing, :choosing ] })
+                .order("purpose_cycles.number DESC").detect do |participant|
+                    participant.submitted_at.nil? || (participant.purpose_cycle.choosing? && participant.confirmed_at.nil?)
+                end
+            if Rails.env.development? && params[:preview_cycle_notice] == "1"
+                preview_cycle = @campaign.purpose_cycles.build(number: 2, status: :proposing)
+                @purpose_cycle_notice = preview_cycle.participants.build(campaign_membership: @membership, role: :player)
+                @preview_cycle_notice = true
+            end
             @shop_requests = @character_sheet.shop_characteristic_requests.where(status: [ :pending, :approved ]).order(:id).to_a
             purchases = @character_sheet.shop_purchases.order(id: :desc)
             purchases = purchases.where("id < ?", params[:shop_before].to_i) if params[:shop_before].present?

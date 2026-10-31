@@ -9,7 +9,7 @@ class ExperienceShop
     end
   end
 
-  def self.buy(sheet:, actor:, attributes:)
+  def self.buy(sheet:, actor:, attributes:, recorded_by: actor)
     values = attributes.to_h.stringify_keys
     sheet.with_lock do
       authorize_player!(sheet, actor)
@@ -56,7 +56,7 @@ class ExperienceShop
       sheet.save!
       purchase.save!
       purchase.characteristic_request&.update!(status: :purchased)
-      record_history(sheet, actor, before, purchase, "shop_purchase")
+      record_history(sheet, recorded_by, before, purchase, "shop_purchase")
       purchase
     end
   end

@@ -1,13 +1,18 @@
-<header>
-  <h1>Versão histórica — antes da alteração</h1>
-  <p><%= @entry.change_lines.join("; ") %></p>
-  <p>Alteração registrada em <%= @entry.created_at.in_time_zone("America/Sao_Paulo").strftime("%d/%m/%Y %H:%M:%S %Z") %>.</p>
-  <p>Esta consulta mostra o estado anterior completo registrado e não altera a ficha atual.</p>
-</header>
-<%= render "character_sheets/details" %>
-<%= link_to "Voltar ao histórico", campaign_character_sheet_history_path(@campaign, membership_id: @membership.id) %>
-
-<% if @membership.user_id == Current.user.id && @campaign.in_progress? %>
-  <p>Você pode pedir ao mestre a restauração dos dados individuais anteriores a esta alteração. Dados coletivos atuais serão mantidos.</p>
-  <%= button_to "Solicitar restauração desta versão", campaign_character_sheet_restoration_requests_path(@campaign), params: { history_entry_id: @entry.id }, method: :post %>
-<% end %>
+<% content_for :body_class, "figma-page sheet-history-page" %>
+<div class="sheet-history-shell">
+  <%= link_to "← Voltar ao histórico", campaign_character_sheet_history_path(@campaign, membership_id: @membership.id), class: "history-back" %>
+  <header class="history-version-intro">
+    <span class="history-eyebrow">Versão anterior</span>
+    <h2>Antes desta mudança</h2>
+    <p class="history-version-change"><% @entry.change_lines.each_with_index do |line, index| %><%= "; " if index.positive? %><span class="<%= line.start_with?("−", "-") ? "history-decrease" : (line.start_with?("+") ? "history-increase" : "") %>"><%= line %></span><% end %></p>
+    <time datetime="<%= @entry.created_at.iso8601 %>"><%= @entry.created_at.in_time_zone("America/Sao_Paulo").strftime("%d/%m/%Y · %H:%M:%S") %></time>
+    <p class="history-readonly-note">Você está consultando um retrato da ficha. Os valores atuais permanecem iguais.</p>
+  </header>
+  <% if @membership.user_id == Current.user.id && @campaign.in_progress? %>
+    <aside class="history-restore-action">
+      <div><h3>Voltar a este momento</h3><p>A restauração depende da aprovação do mestre. Apenas os dados individuais serão restaurados; os dados coletivos atuais serão preservados.</p></div>
+      <%= button_to "Solicitar restauração desta versão", campaign_character_sheet_restoration_requests_path(@campaign), params: { history_entry_id: @entry.id }, method: :post %>
+    </aside>
+  <% end %>
+  <div class="sheet-history-snapshot"><%= render "character_sheets/details" %></div>
+</div>

@@ -34,6 +34,13 @@ class ShopCharacteristicRequest < ApplicationRecord
       raise ExperienceShop::Error, "Decisão inválida." unless %w[approve reject].include?(decision)
 
       update!(status: decision == "approve" ? :approved : :rejected, reviewed_by: actor, reviewed_at: Time.current)
+      if decision == "approve"
+        ExperienceShop.buy(sheet: character_sheet, actor: requested_by, recorded_by: actor, attributes: {
+          kind: "characteristic", item_key: item_key, characteristic_request_id: id,
+          expected_cost: Characteristic::CATALOG.fetch(item_key).fetch("cost"), request_token: SecureRandom.uuid
+        })
+        reload
+      end
     end
   end
 end

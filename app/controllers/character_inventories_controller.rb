@@ -10,9 +10,15 @@ class CharacterInventoriesController < ApplicationController
   def update
     attributes = params.expect(inventory: [ :revision, :item_id, :catalog_key, :quantity, :quality, :notes, :weapon_key ])
     ManageCharacterInventory.call(sheet: @sheet, actor: Current.user, action: params[:operation], attributes: attributes)
-    redirect_to campaign_character_inventory_path(@campaign, membership_id: @member.id), notice: "Inventário atualizado."
+    respond_to do |format|
+      format.json { render json: { message: "Inventário atualizado." } }
+      format.html { redirect_to campaign_character_inventory_path(@campaign, membership_id: @member.id), notice: "Inventário atualizado." }
+    end
   rescue ManageCharacterInventory::Error, ActiveRecord::RecordInvalid => error
-    redirect_to campaign_character_inventory_path(@campaign, membership_id: @member.id), alert: error.message
+    respond_to do |format|
+      format.json { render json: { message: error.message }, status: :unprocessable_entity }
+      format.html { redirect_to campaign_character_inventory_path(@campaign, membership_id: @member.id), alert: error.message }
+    end
   end
 
   private

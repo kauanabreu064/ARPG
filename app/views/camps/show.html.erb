@@ -1,14 +1,14 @@
-<h1>Acampamento da campanha — <%= @campaign.name %></h1>
-<% flash.each do |type, message| %><p role="status"><%= message %></p><% end %>
-<p>Esta ficha é compartilhada pela campanha. Jogadores ajustam recursos e anotações; mestre configura a base, os NPCs e suas requisições.</p>
-<p>População e Mobilidade são níveis do Refúgio; cada nível representa aproximadamente dez pessoas. A base não tem pontos de Saúde próprios.</p>
-<%= render "state", state: @camp.snapshot %>
+<% content_for :body_class, "figma-page camp-page" %>
+<div class="camp-workspace">
+<header class="camp-page-intro"><span class="camp-eyebrow"><%= @campaign.name %> · Ficha coletiva</span><h1>Acampamento</h1><p>Um lugar para construir, cuidar e sobreviver juntos.</p></header>
+<% flash.each do |type, message| %><p class="camp-feedback" role="status"><%= message %></p><% end %>
+<%= render "state", state: @camp.snapshot, players: @players, editable: @campaign.in_progress? %>
 <% if @camp.population && @camp.population_capacity && @camp.population > @camp.population_capacity %><p>População acima da capacidade. Resolva as consequências na mesa.</p><% end %>
 <% if @camp.reserves_capacity && @camp.reserves_total > @camp.reserves_capacity %><p>Reservas acima da capacidade. O sistema preserva o registro; resolva o excedente na mesa.</p><% end %>
 <% if @campaign.in_progress? %>
   <% revision = @camp.revision %>
   <% if @viewer.master? %>
-    <h2>Configurar atributos da base</h2>
+    <details class="camp-editor"><summary>Configurar atributos da base</summary>
     <%= form_with url: campaign_camp_path(@campaign), method: :patch, scope: :camp, namespace: :base do |form| %>
       <%= hidden_field_tag :operation, "base" %><%= hidden_field_tag :revision, revision %>
       <% Camp::FIELD_LABELS.each do |key, label| %>
@@ -21,24 +21,10 @@
       <% end %>
       <%= form.submit "Salvar atributos da base" %>
     <% end %>
-  <% end %>
-  <h2>Ajustar reservas de recursos</h2>
-  <p>Campos vazios significam recurso ainda não informado. Zero registra ausência daquele recurso.</p>
-  <%= form_with url: campaign_camp_path(@campaign), method: :patch, scope: :camp, namespace: :resources do |form| %>
-    <%= hidden_field_tag :operation, "resources" %><%= hidden_field_tag :revision, revision %>
-    <% Camp::RESOURCE_LABELS.each do |key, label| %>
-      <p><%= form.label key, label %><%= form.number_field key, value: @camp.resources[key], min: 0, max: 2147483647 %></p>
-    <% end %>
-    <%= form.submit "Salvar reservas" %>
-  <% end %>
-  <h2>Editar anotações compartilhadas</h2>
-  <%= form_with url: campaign_camp_path(@campaign), method: :patch, scope: :camp, namespace: :shared_notes do |form| %>
-    <%= hidden_field_tag :operation, "notes" %><%= hidden_field_tag :revision, revision %>
-    <%= form.label :notes, "Anotações" %><%= form.text_area :notes, value: @camp.notes, maxlength: 4000 %>
-    <%= form.submit "Salvar anotações" %>
+    </details>
   <% end %>
   <% if @viewer.master? %>
-    <h2 id="npcs">Gerenciar NPCs e requisições</h2>
+    <details class="camp-editor" id="npcs"><summary>Gerenciar NPCs e requisições</summary>
     <% @npcs.each do |npc| %>
       <h3><%= npc.name %></h3>
       <%= form_with url: campaign_camp_npc_path(@campaign, npc), method: :patch, scope: :camp_npc, namespace: "npc_#{npc.id}" do |form| %>
@@ -66,9 +52,13 @@
       <%= render "npc_fields", form: form, npc: CampNpc.new %>
       <%= form.submit "Cadastrar NPC" %>
     <% end %>
+    </details>
   <% end %>
 <% else %>
   <p>Alterações ficam disponíveis durante a campanha em andamento.</p>
 <% end %>
-<p><%= link_to "Histórico do acampamento", history_campaign_camp_path(@campaign) %></p>
+<nav class="camp-footer"><%= link_to "Histórico do acampamento", history_campaign_camp_path(@campaign) %>
 <%= link_to "Voltar à campanha", campaign_path(@campaign) %>
+
+</nav>
+</div>

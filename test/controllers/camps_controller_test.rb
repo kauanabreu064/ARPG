@@ -50,7 +50,7 @@ class CampsControllerTest < ActionDispatch::IntegrationTest
     get history_campaign_camp_url(@campaign)
     assert_response :success
     assert_select "article", count: 3
-    assert_select "summary", text: "Estado anterior", count: 3
+    assert_select "summary", text: "Consultar estado anterior", count: 3
   end
 
   test "campaign boundaries protect shared page NPCs requests and history" do
@@ -80,7 +80,7 @@ class CampsControllerTest < ActionDispatch::IntegrationTest
     camp_change("notes", actor: @player, notes: "Novo registro")
     patch campaign_camp_url(@campaign), params: { operation: "resources", revision: revision, camp: { water: "5" } }
     assert_response :redirect
-    assert_empty current_camp.resources
+    assert_equal Camp::RESOURCE_LABELS.keys.index_with { 0 }, current_camp.resources
     sign_in_as(@master)
     post campaign_camp_npcs_url(@campaign), params: { revision: current_camp.revision, camp_npc: { name: "Rita", health_current: 9, health_maximum: 8 } }
     assert_response :redirect
@@ -93,5 +93,39 @@ class CampsControllerTest < ActionDispatch::IntegrationTest
       patch campaign_camp_url(@campaign), params: { operation: "notes", revision: current_camp.revision, camp: { notes: "forged" } }
     end
     assert_equal "Novo registro", current_camp.notes
+  end
+  test "inline resources and notes save JSON with a fresh revision" do
+    get campaign_camp_url(@campaign)
+    assert_select ".camp-reserve input[type=number]", count: 12
+    assert_select ".camp-reserve input[value='0']", count: 12
+    assert_select "#camp-inline-notes", count: 1
+    assert_select "details summary", text: "Ajustar reservas de recursos", count: 0
+    revision = current_camp.revision
+    patch campaign_camp_url(@campaign), params: { operation: "resources", revision: revision, camp: { water: "2", food: "1" } }, as: :json
+    assert_response :success
+    payload = response.parsed_body
+    assert_equal 3, payload["total"]
+    assert_equal current_camp.revision, payload["revision"]
+    patch campaign_camp_url(@campaign), params: { operation: "notes", revision: payload["revision"], camp: { notes: "Planejar a coleta" } }, as: :json
+    assert_response :success
+    assert_equal "Planejar a coleta", current_camp.notes
+    patch campaign_camp_url(@campaign), params: { operation: "notes", revision: revision, camp: { notes: "Antigo" } }, as: :json
+    assert_response :unprocessable_entity
+    assert_equal "Planejar a coleta", current_camp.notes
+  end
+  test "camp lists players with their current health condition" do
+    sheet = @player.character_sheets.find_by!(campaign_membership: @campaign.campaign_memberships.find_by!(user: @player))
+    sheet.update_columns(name: "Lia", creation_completed: true, health_points: 0)
+    get campaign_camp_url(@campaign)
+    assert_response :success
+    assert_select ".camp-player-record h4", text: "Lia"
+    assert_select ".camp-player-record .camp-inhabitant-condition", text: /Morto/
+    sheet.update_columns(health_points: nil)
+    get campaign_camp_url(@campaign)
+    assert_select ".camp-player-record .camp-inhabitant-condition", text: /Saúde não informada/
+    assert_select ".camp-player-record .camp-inhabitant-condition", text: /Morto/, count: 0
+    sheet.update_columns(creation_completed: false)
+    get campaign_camp_url(@campaign)
+    assert_select ".camp-player-record .camp-inhabitant-condition", text: /Ficha em criação/
   end
 end

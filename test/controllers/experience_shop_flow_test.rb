@@ -20,21 +20,19 @@ class ExperienceShopFlowTest < ActionDispatch::IntegrationTest
     assert_equal 94, @sheet.experience_points
   end
 
-  test "approval request master decision and player confirmation are separate steps" do
+  test "request stays in sheet and master approval automatically buys characteristic" do
     post campaign_shop_characteristic_requests_url(@campaign), params: { characteristic_request: { item_key: "cavaleiro" } }
     request = ShopCharacteristicRequest.last!
     assert request.pending?
+    assert_redirected_to campaign_character_sheet_url(@campaign, shop: "open", anchor: "experience-shop")
+    get campaign_character_sheet_url(@campaign, shop: "open")
+    assert_select "a[href='#{campaign_shop_characteristic_requests_path(@campaign)}']", count: 0
+    assert_select "a[href='#{campaign_shop_characteristic_request_path(@campaign, request)}']", count: 0
     assert_equal 100, @sheet.reload.experience_points
     sign_in_as(@master.user)
     patch review_campaign_shop_characteristic_request_url(@campaign, request), params: { decision: "approve" }
-    assert request.reload.approved?
-    assert_equal [], @sheet.reload.campaign_characteristic_keys
+    assert request.reload.purchased?
     sign_in_as(@member.user)
-    post campaign_shop_purchases_url(@campaign), params: { shop_purchase: {
-      kind: "characteristic", item_key: "cavaleiro", characteristic_request_id: request.id,
-      request_token: SecureRandom.uuid, expected_cost: 1, cost: 0, status: "refunded"
-    } }
-    assert_response :redirect
     assert_equal 99, @sheet.reload.experience_points
     assert_equal %w[cavaleiro], @sheet.campaign_characteristic_keys
     purchase = ShopPurchase.last!
@@ -79,6 +77,24 @@ class ExperienceShopFlowTest < ActionDispatch::IntegrationTest
     assert_response :not_found
     assert purchase.reload.active?
     assert_equal 94, @sheet.reload.experience_points
+  end
+
+  test "shop hides buying actions without XP and only offers affordable advances" do
+    @sheet.update!(experience_points: 0)
+    get campaign_character_sheet_url(@campaign)
+    assert_select "#experience-shop .xp-shop-open", count: 0
+    assert_select "#experience-shop form[action=?]", campaign_shop_purchases_path(@campaign), count: 0
+    assert_select "#experience-shop .xp-investment-card", minimum: 12
+
+    @sheet.update!(experience_points: 2)
+    get campaign_character_sheet_url(@campaign)
+    assert_select "#experience-shop .xp-shop-open", count: 1
+    assert_select "#experience-shop form[action=?]", campaign_shop_purchases_path(@campaign), minimum: 1 do |forms|
+      forms.each do |form|
+        key = form.at_css('input[name="shop_purchase[item_key]"]')["value"]
+        assert_operator 2 * (@sheet.aptitude_value(key) + 1), :<=, 2
+      end
+    end
   end
 
   private

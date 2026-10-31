@@ -1,0 +1,5 @@
+<% content_for :body_class, "figma-page purpose-cycle-page" %>
+<header class="completed-sheet-header">
+  <%= link_to campaigns_path, class: "arpg-brand" do %>ASSIMILAÇÃO <small>FICHAS</small><% end %>
+  <%= link_to (@viewer.player? ? "← Voltar à ficha" : "← Voltar à mesa"), (@viewer.player? ? campaign_character_sheet_path(@campaign) : campaign_path(@campaign)) %>
+</header>

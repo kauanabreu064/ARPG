@@ -1,14 +1,13 @@
-<h1>Histórico do acampamento</h1>
-<p>Registros coletivos para consulta. Restaurar uma ficha individual mantém o acampamento atual.</p>
-<% @entries.each do |entry| %>
-  <article>
-    <h2><%= entry.event_label %></h2>
-    <p><%= entry.actor_name %> — <%= entry.created_at.in_time_zone("America/Sao_Paulo").strftime("%d/%m/%Y %H:%M:%S") %></p>
-    <details><summary>Estado anterior</summary><%= render "state", state: entry.before_state %></details>
-    <details><summary>Estado após a alteração</summary><%= render "state", state: entry.after_state %></details>
-  </article>
-<% end %>
-<% if @entries.empty? %><p>Nenhuma alteração registrada.</p><% end %>
-<% if @entries.size == 30 %><%= link_to "Registros anteriores", history_campaign_camp_path(@campaign, before: @entries.last.id) %><% end %>
-<%= link_to "Mais recentes", history_campaign_camp_path(@campaign) if params[:before].present? %>
-<p><%= link_to "Voltar ao acampamento", campaign_camp_path(@campaign) %></p>
+<% content_for :body_class, "figma-page camp-history-page" %>
+<header class="completed-sheet-header"><%= link_to campaigns_path, class: "arpg-brand" do %>ASSIMILAÇÃO <small>FICHAS</small><% end %><%= link_to "← Voltar ao acampamento", campaign_camp_path(@campaign) %></header>
+<main class="camp-history-workspace">
+  <header class="history-intro"><span class="history-eyebrow">Memórias do refúgio</span><h1>Histórico do acampamento</h1><p>Recursos, habitantes e decisões que moldaram a base. Consulte cada mudança e os estados completos antes e depois.</p></header>
+  <% if @entries.empty? %><div class="history-empty"><span aria-hidden="true">◷</span><p>O acampamento ainda não tem registros.</p><small>As próximas alterações aparecerão aqui.</small></div><% end %>
+  <% @entries.group_by { |entry| entry.created_at.in_time_zone("America/Sao_Paulo").to_date }.each do |day, entries| %>
+    <div class="camp-history-day"><h2><%= day.strftime("%d/%m/%Y") %></h2><% entries.each do |entry| %>
+      <article class="camp-history-entry"><div class="camp-history-time"><time datetime="<%= entry.created_at.iso8601 %>"><%= entry.created_at.in_time_zone("America/Sao_Paulo").strftime("%H:%M") %></time><span aria-hidden="true">◈</span></div><div class="camp-history-body"><span class="history-category"><%= entry.event_label %></span><ul class="camp-history-changes"><% entry.change_lines.each do |line| %><li class="history-<%= line[:direction] %>"><%= line[:text] %></li><% end %></ul><p class="camp-history-actor">Registrado por <%= entry.actor_name %> · <%= entry.created_at.in_time_zone("America/Sao_Paulo").strftime("%H:%M:%S") %></p><div class="camp-history-snapshots"><details><summary>Consultar estado anterior</summary><%= render "state", state: entry.before_state %></details><details><summary>Consultar estado após a mudança</summary><%= render "state", state: entry.after_state %></details></div></div></article>
+    <% end %></div>
+  <% end %>
+  <p class="camp-history-note">Este registro é coletivo. Restaurar uma ficha individual preserva o acampamento atual.</p>
+  <nav class="history-pagination"><% if @entries.size == 30 %><%= link_to "Registros anteriores", history_campaign_camp_path(@campaign, before: @entries.last.id) %><% end %><%= link_to "Mais recentes", history_campaign_camp_path(@campaign) if params[:before].present? %><%= link_to "Voltar ao acampamento", campaign_camp_path(@campaign) %></nav>
+</main>

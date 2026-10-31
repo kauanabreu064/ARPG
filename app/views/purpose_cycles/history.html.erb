@@ -1,3 +1,5 @@
+<%= render "header" %>
+<main class="purpose-cycle-workspace purpose-cycle-directory">
 <h1>Histórico dos propósitos coletivos</h1>
 <p>Este histórico preserva cumprimento, abertura de ciclos, propostas, adesões e substituições. Restaurar uma ficha individual mantém as escolhas coletivas atuais.</p>
 <% @entries.each do |entry| %>
@@ -14,3 +16,5 @@
 <% if @entries.size == 50 %><%= link_to "Registros anteriores", history_campaign_purpose_cycles_path(@campaign, before: @entries.last.id) %><% end %>
 <%= link_to "Mais recentes", history_campaign_purpose_cycles_path(@campaign) if params[:before].present? %>
 <p><%= link_to "Voltar aos propósitos", campaign_purpose_cycles_path(@campaign) %></p>
+
+</main>

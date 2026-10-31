@@ -1,3 +1,5 @@
+<%= render "header" %>
+<main class="purpose-cycle-workspace purpose-cycle-directory">
 <h1>Propósitos e ciclos da campanha</h1>
 <% flash.each do |type, message| %><p role="status"><%= message %></p><% end %>
 <p>Propósitos não cumpridos continuam. Novos propósitos são somados aos anteriores conforme cada jogador confirma sua adesão. O cumprimento não concede recursos automaticamente; resolva Clareza de Propósito na mesa.</p>
@@ -38,3 +40,5 @@
 <% end %>
 <p><%= link_to "Histórico dos propósitos", history_campaign_purpose_cycles_path(@campaign) %></p>
 <%= link_to "Voltar à campanha", campaign_path(@campaign) %>
+
+</main>

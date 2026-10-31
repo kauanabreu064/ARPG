@@ -23,6 +23,18 @@ class AssimilationEventsController < ApplicationController
     @event = visible_events.find(params[:id])
     @sheet = @event.character_sheet
     @owned_keys = @sheet.acquired_mutations.active.pluck(:mutation_key)
+    if Rails.env.development? && %w[1 2 3 4].include?(params[:preview_step])
+      @preview_step = params[:preview_step].to_i
+      @event = @event.dup.tap do |preview|
+        preview.id = params[:id]
+        preview.status = %w[awaiting_roll awaiting_cards shopping completed].fetch(@preview_step - 1)
+        preview.raw_symbols = { "A" => 2, "B" => 1, "C" => 1 }
+        preview.symbols = preview.raw_symbols
+        preview.spent = @preview_step == 4 ? preview.symbols : { "A" => 0, "B" => 0, "C" => 0 }
+        preview.cards = @preview_step >= 3 ? { "F" => [ "AF" ], "G" => [ "AG" ], "H" => [ "AH" ], "I" => [] } : {}
+      end
+      @owned_keys = []
+    end
   end
 
   def update

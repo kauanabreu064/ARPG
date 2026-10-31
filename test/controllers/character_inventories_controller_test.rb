@@ -69,4 +69,24 @@ class CharacterInventoriesControllerTest < ActionDispatch::IntegrationTest
     end
     assert_nil @sheet.reload.inventory_items
   end
+  test "inline item consumption decrements quantity and removes the final unit with history" do
+    path = campaign_character_inventory_url(@campaign, membership_id: @member.id)
+    patch path, params: { operation: "add", inventory: { revision: @sheet.inventory_revision, catalog_key: "common:faca", quantity: "2" } }, as: :json
+    assert_response :success
+    item = @sheet.reload.current_inventory.last
+    assert_difference("CharacterSheetHistoryEntry.count", 1) do
+      patch path, params: { operation: "consume", inventory: { revision: @sheet.inventory_revision, item_id: item["id"], quantity: "1" } }, as: :json
+    end
+    assert_response :success
+    assert_equal 1, @sheet.reload.current_inventory.find { |entry| entry["id"] == item["id"] }["quantity"]
+    revision = @sheet.inventory_revision
+    patch path, params: { operation: "consume", inventory: { revision: revision, item_id: item["id"], quantity: "2" } }, as: :json
+    assert_response :unprocessable_entity
+    assert_equal revision, @sheet.reload.inventory_revision
+    patch path, params: { operation: "consume", inventory: { revision: revision, item_id: item["id"], quantity: "1" } }, as: :json
+    assert_response :success
+    assert_nil @sheet.reload.current_inventory.find { |entry| entry["id"] == item["id"] }
+    patch path, params: { operation: "add", inventory: { revision: revision, catalog_key: "common:faca", quantity: "1" } }, as: :json
+    assert_response :unprocessable_entity
+  end
 end

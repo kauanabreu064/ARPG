@@ -104,7 +104,7 @@ Aceite: compra válida altera saldo e capacidade; compra inválida não altera n
 
 Aceite: o jogador consulta opções e investe sem editar XP diretamente; custo e saldo exibidos correspondem à regra do servidor.
 
-Característica: jogador solicita, mestre aprova, jogador confirma. Somente compras da loja durante a campanha admitem estorno, respeitando níveis posteriores e requisitos. Instintos continuam fora da loja de XP; sua evolução por XP requer um fluxo próprio.
+Característica: jogador compra e envia pela loja da ficha; a aprovação do mestre conclui a compra, desconta XP e adiciona a Característica automaticamente. Saldo e requisitos são revalidados na aprovação; falhas mantêm o pedido pendente, sem gasto parcial. Não há uma segunda confirmação do jogador nem página de pedidos no seu fluxo. Somente compras da loja durante a campanha admitem estorno, respeitando níveis posteriores e requisitos. Instintos continuam fora da loja de XP; sua evolução por XP requer um fluxo próprio.
 
 ## Bloco C — Catálogo, posse e equipamentos personalizados [F3]
 
@@ -270,3 +270,23 @@ Depois de consolidar os blocos e as prioridades:
 ## Próxima decisão recomendada
 
 Histórico, XP, inventário e propostas de equipamentos estão implementados localmente. Acampamento e NPCs também foram implementados conforme as decisões recebidas. O bloco E também está implementado conforme as decisões recebidas. Os ciclos de propósitos (F1/F2) também estão implementados. F3 está implementado localmente. A primeira consulta do escudo digital (G) está implementada localmente com testes, combate, dano e recuperação. A etapa atual é H1: estrutura visual e criação em etapas; direção escura pós-apocalíptica e salvamento automático foram escolhidos e implementados na primeira versão local. A ampliação dos itens prontos do catálogo continua pendente de seleção.
+
+
+## Revisão de entrega — 31/10/2026
+
+- Ficha interativa: Saúde, Determinação e Assimilação atuais, consumo de itens, inventário e loja integrados; histórico e acampamento acessíveis dentro da ficha.
+- Mesa do jogador reduzida às informações e ações essenciais. Novos ciclos e Assimilações apresentam avisos contextuais na ficha.
+- Visual atualizado para ficha, histórico individual/coletivo, equipamentos e propostas, eventos de Assimilação, ciclos de propósitos, convites e recuperação de senha. Registro de cartas físicas por seleção visual, sem sorteio pelo site.
+- Prévias disponíveis somente em desenvolvimento; não iniciam eventos nem alteram fichas. Compras de mutações na prévia são simulações locais.
+- Recuperação de senha validada em testes, com textos e e-mail em português. Envio real ainda exige SMTP, remetente e domínio configurados.
+- Validação desta entrega: 324 testes, 2.880 verificações, sem falhas; RuboCop sem infrações.
+
+Pendências para as próximas entregas:
+
+1. Personalizar lista/detalhe dos pedidos de restauração e a listagem dos eventos de Assimilação.
+2. Revisar o visual e os fluxos do mestre; revisar telas auxiliares antigas de inventário/recursos e seus acessos.
+3. Permitir navegação de revisão pelas etapas de eventos reais de Assimilação antes das compras; hoje a navegação por bolinhas foi demonstrada nas prévias. Validar a experiência completa dos eventos e ciclos reais com os novos componentes.
+4. Fotos de perfil/retratos e exibição no acampamento (H2); definir os detalhes antes de implementar.
+5. Ampliar o catálogo de itens conforme seleção do usuário. Transferências entre jogadores permanecem para uma entrega posterior.
+6. Configurar entrega real de e-mails e preparar publicação: domínio, remetente, servidor de envio, persistência dos trabalhos em segundo plano e demais ajustes do ambiente de produção.
+7. Revisão em celulares, teclado e movimento reduzido; organizar os estilos acumulados após fechar o visual.

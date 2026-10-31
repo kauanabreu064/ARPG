@@ -1,4 +1,9 @@
-You can reset your password on
+Recupere seu acesso ao Assimilação
+
+Recebemos uma solicitação para redefinir a senha da sua conta.
+Para definir uma nova senha, acesse:
 <%= edit_password_url(@user.password_reset_token) %>
 
-This link will expire in <%= distance_of_time_in_words(0, @user.password_reset_token_expires_in) %>.
+Este link expira em <%= (@user.password_reset_token_expires_in / 60).to_i %> minutos.
+
+Se você não fez essa solicitação, pode ignorar este e-mail. Sua senha continua a mesma.

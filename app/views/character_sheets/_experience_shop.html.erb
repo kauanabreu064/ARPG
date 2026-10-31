@@ -1,43 +1,74 @@
-<details id="experience-shop" <%= 'open' if params[:shop] == 'open' %>>
-  <summary>Experiência: <%= @character_sheet.experience_points %> XP — abrir loja</summary>
-  <h2>Investimentos de campanha</h2>
-  <p>Conhecimentos e Práticas custam duas vezes o novo nível. Cada compra aumenta um nível. Características exigem autorização do mestre e confirmação de compra.</p>
-  <h3>Conhecimentos e Práticas</h3>
-  <% InitialAptitudeAdvancement::APTITUDES.each do |key| %>
-    <% level = @character_sheet.aptitude_value(key) %>
-    <p><%= Characteristic::ATTRIBUTE_LABELS.fetch(key) %>: nível <%= level %></p>
-    <% if level < 5 %>
-      <%= form_with url: campaign_shop_purchases_path(@campaign), scope: :shop_purchase do |form| %>
-        <%= form.hidden_field :kind, value: "aptitude" %>
-        <%= form.hidden_field :item_key, value: key %>
-        <%= form.hidden_field :expected_level, value: level %>
-        <%= form.hidden_field :request_token, value: SecureRandom.uuid %>
-        <%= form.submit "Aumentar para #{level + 1} — #{2 * (level + 1)} XP", disabled: @character_sheet.experience_points < 2 * (level + 1) %>
-      <% end %>
-    <% else %><p>Nível máximo alcançado.</p><% end %>
-  <% end %>
-  <h3>Autorizações de Características</h3>
-  <%= link_to "Consultar meus pedidos", campaign_shop_characteristic_requests_path(@campaign) %>
-  <% @shop_requests.each do |request| %>
-    <p><%= request.item_name %>: <%= request.approved? ? 'Aprovado pelo mestre' : 'Aguardando o mestre' %>
-      <% if request.sense %> — <%= Characteristic::SENSES[request.sense] %><% end %>
-      <%= link_to "Consultar pedido", campaign_shop_characteristic_request_path(@campaign, request) %></p>
-    <% if request.approved? %><%= render "shop_purchases/characteristic_confirmation", request: request, sheet: @character_sheet %><% end %>
-  <% end %>
-  <h3>Solicitar uma Característica</h3>
-  <p>O pedido não gasta XP. A compra só acontece depois da autorização, com saldo e requisitos válidos. Estágio Avançado é exclusivo da criação.</p>
-  <% Characteristic::CATALOG.each do |key, entry| %>
-    <% next if key == 'estagio_avancado' || @character_sheet.all_characteristic_keys.include?(key) || @shop_requests.any? { |request| request.item_key == key } %>
-    <p><strong><%= entry['name'] %></strong> — <%= entry['cost'] %> XP. <%= Characteristic.requirement_text(entry) %>.</p>
-    <%= form_with url: campaign_shop_characteristic_requests_path(@campaign), scope: :characteristic_request do |form| %>
-      <%= form.hidden_field :item_key, value: key %>
-      <% if key == 'sentido_agucado' %>
-        <%= form.label :sense, "Sentido desejado" %>
-        <%= form.select :sense, Characteristic::SENSES.map { |value, label| [label, value] }, include_blank: "Escolha um sentido" %>
-      <% end %>
-      <%= form.submit "Solicitar autorização para #{entry['name']}" %>
+<details id="experience-shop" class="campaign-xp-shop" <%= 'open' if params[:shop] == 'open' %>>
+  <summary><span class="xp-wallet-symbol" aria-hidden="true">✦</span><strong><%= @character_sheet.experience_points %> XP</strong><% if @character_sheet.experience_points.positive? %><span class="xp-shop-open">Investir XP ↗</span><% else %><span class="xp-shop-empty">Ver investimentos <span aria-hidden="true">⌄</span></span><% end %></summary>
+  <div class="xp-shop-content">
+    <header class="xp-shop-intro"><h2>Invista na sua história</h2><p>Melhore seus Conhecimentos e Práticas ou adquira uma Característica. Seu saldo disponível é <strong><%= @character_sheet.experience_points %> XP</strong>.</p></header>
+    <% unless @character_sheet.experience_points.positive? %><p class="xp-no-balance">Você ainda não tem XP disponível. Quando o mestre conceder experiência, as compras serão liberadas conforme o saldo.</p><% end %>
+    <% { "Conhecimentos" => InitialAptitudeAdvancement::APTITUDES.first(6), "Práticas" => InitialAptitudeAdvancement::APTITUDES.last(6) }.each do |title, keys| %>
+      <section class="xp-shop-group" data-xp-group="<%= title == "Conhecimentos" ? "knowledge" : "practice" %>">
+        <h3><%= title %></h3><p>Cada avanço custa duas vezes o novo nível.</p>
+        <div class="xp-investment-grid">
+          <% keys.each do |key| %>
+            <% name, page, description = AptitudeReference::ENTRIES.fetch(key.to_s) %>
+            <% level = @character_sheet.aptitude_value(key) %>
+            <% price = 2 * (level + 1) %>
+            <article class="xp-investment-card">
+              <header><h4><%= name %></h4><span>Nível <%= level %></span></header>
+              <div class="xp-level-marks" aria-hidden="true"><% 5.times do |index| %><span class="<%= 'filled' if index < level %>"></span><% end %></div>
+              <p><%= description %></p>
+              <footer>
+                <% if level >= 5 %><span>Nível máximo alcançado</span>
+                <% else %><span>Nível <%= level + 1 %> · <%= price %> XP</span>
+                  <% if @character_sheet.experience_points >= price %>
+                    <%= form_with url: campaign_shop_purchases_path(@campaign), scope: :shop_purchase do |form| %>
+                      <%= form.hidden_field :kind, value: "aptitude" %><%= form.hidden_field :item_key, value: key %><%= form.hidden_field :expected_level, value: level %><%= form.hidden_field :request_token, value: SecureRandom.uuid %>
+                      <%= form.submit "Comprar avanço" %>
+                    <% end %>
+                  <% else %><small>Saldo insuficiente</small><% end %>
+                <% end %>
+              </footer>
+            </article>
+          <% end %>
+        </div>
+      </section>
     <% end %>
-  <% end %>
+    <section class="xp-shop-group xp-characteristics">
+      <h3>Características</h3><p>Escolha uma Característica e envie a compra ao mestre. Quando ele aprovar, o XP será descontado e ela entrará automaticamente na ficha.</p>
+      <% if @shop_requests.any? %>
+        <div class="xp-investment-grid xp-pending-requests">
+          <% @shop_requests.each do |request| %>
+            <article class="xp-investment-card">
+              <header><h4><%= request.item_name %></h4><span><%= request.approved? ? 'Autorizada' : 'Em análise' %></span></header>
+              <% if request.sense %><p><%= Characteristic::SENSES[request.sense] %></p><% end %>
+              <p><%= Characteristic::DESCRIPTIONS.fetch(request.item_key)["description"] %></p>
+              <footer><small>Aguardando o mestre. A aprovação conclui a compra automaticamente, se houver XP e os requisitos forem atendidos.</small></footer>
+            </article>
+          <% end %>
+        </div>
+      <% end %>
+      <% Characteristic::CATALOG.group_by { |_key, entry| entry["cost"] }.sort.each do |cost, entries| %>
+        <% available = entries.reject { |key, _entry| key == "estagio_avancado" || @character_sheet.all_characteristic_keys.include?(key) || @shop_requests.any? { |request| request.item_key == key } } %>
+        <% next if available.empty? %>
+        <h4 class="xp-cost-heading"><%= cost %> XP</h4>
+        <div class="xp-investment-grid">
+          <% available.each do |key, entry| %>
+            <% eligible = Characteristic.eligible?(key, @character_sheet) %>
+            <article class="xp-investment-card <%= 'xp-requirements-missing' unless eligible %>">
+              <header><h4><%= entry["name"] %></h4><span><%= cost %> XP</span></header>
+              <p><%= Characteristic::DESCRIPTIONS.fetch(key)["description"] %></p>
+              <p class="xp-requirement"><%= eligible ? '✓' : '✕' %> <%= Characteristic.requirement_text(entry) %></p>
+              <% if eligible && @character_sheet.experience_points >= cost %>
+                <%= form_with url: campaign_shop_characteristic_requests_path(@campaign), scope: :characteristic_request do |form| %>
+                  <%= form.hidden_field :item_key, value: key %>
+                  <% if key == "sentido_agucado" %><%= form.label :sense, "Sentido desejado", for: "shop_requested_sense" %><%= form.select :sense, Characteristic::SENSES.map { |value, label| [label, value] }, { include_blank: "Escolha um sentido" }, id: "shop_requested_sense" %><% end %>
+                  <%= form.submit "Comprar e enviar ao mestre" %>
+                <% end %>
+              <% end %>
+            </article>
+          <% end %>
+        </div>
+      <% end %>
+    </section>
+    <section class="xp-shop-history">
   <h3>Compras da campanha</h3>
   <p>Você só pode desfazer compras desta loja. Desfaça os níveis posteriores primeiro; requisitos das Características devem continuar atendidos.</p>
   <% if @shop_purchases.empty? %><p>Nenhuma compra nesta página.</p><% end %>
@@ -49,4 +80,6 @@
   <% end %></ul>
   <% if @shop_purchases.size == 50 %><%= link_to "Compras anteriores", campaign_character_sheet_path(@campaign, shop: 'open', shop_before: @shop_purchases.last.id, anchor: 'experience-shop') %><% end %>
   <% if params[:shop_before].present? %><%= link_to "Compras mais recentes", campaign_character_sheet_path(@campaign, shop: 'open', anchor: 'experience-shop') %><% end %>
+    </section>
+  </div>
 </details>

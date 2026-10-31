@@ -1,12 +1,17 @@
-<h1>Equipamentos personalizados</h1>
-<p>Propostas pendentes não concedem equipamentos. Aprovações adicionam uma unidade ao solicitante e um modelo ao catálogo da campanha.</p>
-<% if @viewer.player? && @viewer.character_sheet&.creation_completed? && @campaign.in_progress? %>
-  <p><%= link_to "Propor equipamento", new_campaign_equipment_proposal_path(@campaign) %></p>
-<% end %>
-<% @proposals.each do |proposal| %>
-  <p><%= link_to proposal.name, campaign_equipment_proposal_path(@campaign, proposal) %> — <%= { "pending" => "Pendente", "approved" => "Aprovado", "rejected" => "Rejeitado" }.fetch(proposal.status) %> — <%= proposal.requested_by.email_address %></p>
-<% end %>
-<% if @proposals.empty? %><p>Nenhuma proposta disponível.</p><% end %>
-<% if @proposals.size == 50 %><%= link_to "Propostas anteriores", campaign_equipment_proposals_path(@campaign, before: @proposals.last.id) %><% end %>
-<%= link_to "Mais recentes", campaign_equipment_proposals_path(@campaign) if params[:before].present? %>
-<p><%= link_to "Voltar à campanha", campaign_path(@campaign) %></p>
+<%= render "header" %>
+<main class="equipment-workshop">
+  <header class="workshop-intro"><span class="inventory-eyebrow"><%= @campaign.name %> · Oficina da mesa</span><h1>Equipamentos personalizados</h1><p>Ideias e equipamentos criados durante a campanha. A aprovação do mestre adiciona uma unidade ao solicitante e o modelo ao catálogo.</p></header>
+  <% if @viewer.player? && @viewer.character_sheet&.creation_completed? && @campaign.in_progress? %><div class="workshop-create"><%= link_to "＋ Propor equipamento", new_campaign_equipment_proposal_path(@campaign) %></div><% end %>
+  <div class="workshop-proposals">
+    <% @proposals.each do |proposal| %>
+      <article class="workshop-proposal-card">
+        <span class="workshop-status" data-status="<%= proposal.status %>"><%= { "pending" => "Em análise", "approved" => "Aprovado", "rejected" => "Rejeitado" }.fetch(proposal.status) %></span>
+        <h2><%= link_to proposal.name, campaign_equipment_proposal_path(@campaign, proposal) %></h2>
+        <p><%= truncate(proposal.description, length: 180) %></p>
+        <footer><span><%= proposal.artifact? ? "Artefato" : "Comum" %> · Escassez <%= proposal.scarcity %></span><%= link_to "Consultar →", campaign_equipment_proposal_path(@campaign, proposal) %></footer>
+      </article>
+    <% end %>
+  </div>
+  <% if @proposals.empty? %><p class="workshop-empty">Nenhuma proposta disponível.</p><% end %>
+  <nav class="workshop-pagination"><% if @proposals.size == 50 %><%= link_to "Propostas anteriores", campaign_equipment_proposals_path(@campaign, before: @proposals.last.id) %><% end %><%= link_to "Mais recentes", campaign_equipment_proposals_path(@campaign) if params[:before].present? %></nav>
+</main>

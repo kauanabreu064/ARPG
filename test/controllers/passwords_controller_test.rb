@@ -14,7 +14,7 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to new_session_path
 
     follow_redirect!
-    assert_notice "reset instructions sent"
+    assert_notice "enviaremos um link"
   end
 
   test "create for an unknown user redirects but sends no mail" do
@@ -23,7 +23,7 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to new_session_path
 
     follow_redirect!
-    assert_notice "reset instructions sent"
+    assert_notice "enviaremos um link"
   end
 
   test "edit" do
@@ -36,7 +36,7 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to new_password_path
 
     follow_redirect!
-    assert_notice "reset link is invalid"
+    assert_notice "link de recuperação é inválido"
   end
 
   test "update" do
@@ -46,7 +46,7 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
     end
 
     follow_redirect!
-    assert_notice "Password has been reset"
+    assert_notice "Sua senha foi atualizada"
   end
 
   test "update with non matching passwords" do
@@ -57,11 +57,20 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
     end
 
     follow_redirect!
-    assert_notice "Passwords did not match"
+    assert_notice "Confira se as duas senhas são iguais"
+  end
+
+  test "recovery email provides Portuguese instructions and a reset link" do
+    mail = PasswordsMailer.reset(@user)
+    assert_equal "Recupere seu acesso — Assimilação", mail.subject
+    assert_includes mail.text_part.body.decoded, "Este link expira em 15 minutos."
+    assert_includes mail.html_part.body.decoded, "Definir nova senha"
+    token = mail.text_part.body.decoded.match(%r{/passwords/([^/]+)/edit})[1]
+    assert_equal @user, User.find_by_password_reset_token!(token)
   end
 
   private
     def assert_notice(text)
-      assert_select "div", /#{text}/
+      assert_select "[role=status], [role=alert]", /#{text}/
     end
 end
