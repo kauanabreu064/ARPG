@@ -2,6 +2,7 @@ class CharacterSheetResourcesController < ApplicationController
   before_action :set_character_sheet
 
   def edit
+    redirect_to campaign_character_sheet_path(@campaign, anchor: "resources")
   end
 
   def update

@@ -283,8 +283,8 @@ Histórico, XP, inventário e propostas de equipamentos estão implementados loc
 
 Pendências para as próximas entregas:
 
-1. Personalizar lista/detalhe dos pedidos de restauração e a listagem dos eventos de Assimilação.
-2. Revisar o visual e os fluxos do mestre; revisar telas auxiliares antigas de inventário/recursos e seus acessos.
+1. Concluído: lista/detalhe dos pedidos de restauração e listagem dos eventos de Assimilação personalizados; ficha histórica usa a apresentação atual com valores antigos e sem edição.
+2. Próxima etapa: revisar o visual e os fluxos do mestre. Concluído para o jogador: acessos antigos de inventário e recursos redirecionam à ficha; controles de inventário do mestre preservados.
 3. Permitir navegação de revisão pelas etapas de eventos reais de Assimilação antes das compras; hoje a navegação por bolinhas foi demonstrada nas prévias. Validar a experiência completa dos eventos e ciclos reais com os novos componentes.
 4. Fotos de perfil/retratos e exibição no acampamento (H2); definir os detalhes antes de implementar.
 5. Ampliar o catálogo de itens conforme seleção do usuário. Transferências entre jogadores permanecem para uma entrega posterior.

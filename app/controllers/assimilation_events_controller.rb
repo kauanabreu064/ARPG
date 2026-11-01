@@ -2,7 +2,7 @@ class AssimilationEventsController < ApplicationController
   before_action :set_campaign
 
   def index
-    @events = visible_events.order(id: :desc)
+    @events = visible_events.includes(:character_sheet).order(id: :desc)
     @events = @events.where("assimilation_events.id < ?", params[:before].to_i) if params[:before].present?
     @events = @events.limit(30)
     @players = @campaign.campaign_memberships.where(role: :player).includes(:character_sheet) if @viewer.master?

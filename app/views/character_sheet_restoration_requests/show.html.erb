@@ -1,19 +1,27 @@
+<%= render "header" %>
+<main class="restoration-workspace restoration-detail">
+<% if @preview_restoration %><p class="restoration-collective-note">Prévia visual · nenhum pedido foi enviado ao mestre.</p><% end %>
 <% if flash[:notice] %><p><%= flash[:notice] %></p><% end %>
-<h1>Pedido de restauração #<%= @request.id %></h1>
-<p>Ficha: <%= @request.character_sheet.name %>. Situação: <%= restoration_status(@request) %>.</p>
-<p>Solicitado por <%= @request.requested_by.email_address %> em <%= @request.created_at.in_time_zone("America/Sao_Paulo").strftime("%d/%m/%Y %H:%M:%S %Z") %>.</p>
-<%= link_to "Consultar a ficha completa no estado solicitado", campaign_character_sheet_history_entry_path(@campaign, membership_id: @request.character_sheet.campaign_membership_id, id: @request.history_entry_id) %>
-<p>A aprovação restaura os dados individuais dessa versão, incluindo XP e equipamentos. Os dados coletivos atuais, propostas e adesões da mesa são preservados.</p>
-<p>Compras da campanha também serão conciliadas com a versão solicitada. Compras posteriores ficam revertidas, sem devolver XP além do saldo restaurado.</p>
-<section id="later-changes">
+<header class="restoration-intro restoration-detail-intro">
+  <span class="restoration-eyebrow"><%= @request.character_sheet.name %> · <%= @preview_restoration ? "Prévia do pedido" : "Pedido ##{@request.id}" %></span>
+  <h1>Voltar a este momento</h1>
+  <span class="restoration-detail-status" data-status="<%= @request.status %>"><%= restoration_status(@request) %></span>
+  <p>Antes de <%= @request.history_entry.change_lines.join("; ") %></p>
+  <small>Solicitado em <%= @request.created_at.in_time_zone("America/Sao_Paulo").strftime("%d/%m/%Y às %H:%M") %></small>
+</header>
+<%= link_to campaign_character_sheet_history_entry_path(@campaign, membership_id: @request.character_sheet.campaign_membership_id, id: @request.history_entry_id), class: "restoration-version-link" do %><span aria-hidden="true">◷</span><span>Consultar a ficha completa no estado solicitado<small>Veja todos os valores da versão que será recuperada.</small></span><span aria-hidden="true">→</span><% end %>
+<div class="restoration-policy"><p>A aprovação recupera os dados individuais, incluindo XP e equipamentos. O acampamento e os propósitos coletivos atuais são preservados.</p><details><summary>Como ficam as compras da campanha?</summary><p>As compras são conciliadas com a versão solicitada. Compras posteriores ficam revertidas, sem devolver XP além do saldo restaurado.</p></details></div>
+<section id="later-changes" class="restoration-comparison">
   <h2>Mudanças desde o pedido</h2>
   <%= render "changes", changes: @later_changes, before_label: "Quando solicitou", after_label: "Agora" %>
   <% if @collective_changed %><p>Os dados coletivos também mudaram desde o pedido e serão mantidos como estão agora.</p><% end %>
 </section>
-<section id="restore-changes">
-  <h2><%= @request.pending? ? "Alterações individuais se aprovar agora" : "Comparação registrada na decisão" %></h2>
-  <%= render "changes", changes: @restore_changes, before_label: "Agora", after_label: "Estado solicitado" %>
+<section id="restore-changes" class="restoration-comparison">
+  <h2><%= @request.pending? ? "O que vai mudar na ficha" : "O que mudou nesta decisão" %></h2>
+  <p class="restoration-comparison-caption"><%= @request.pending? ? "Se o mestre aprovar, estes valores atuais serão substituídos pelos da versão escolhida." : "Esta comparação mostra os valores considerados quando o mestre analisou o pedido." %></p>
+  <%= render "changes", changes: @restore_changes, before_label: "Antes da restauração", after_label: "Após restaurar" %>
 </section>
+<div class="restoration-decision" data-status="<%= @request.status %>">
 <% if @request.pending? && @viewer.master? && @campaign.in_progress? %>
   <p>Mesmo havendo alterações posteriores ao pedido, você pode confirmar a restauração após conferir as diferenças acima.</p>
   <%= form_with url: review_campaign_character_sheet_restoration_request_path(@campaign, @request), method: :patch do |form| %>
@@ -26,4 +34,6 @@
 <% else %>
   <p>Decisão de <%= @request.reviewed_by.email_address %> em <%= @request.reviewed_at.in_time_zone("America/Sao_Paulo").strftime("%d/%m/%Y %H:%M:%S %Z") %>.</p>
 <% end %>
-<%= link_to "Ver pedidos", campaign_character_sheet_restoration_requests_path(@campaign) %>
+</div>
+<nav class="restoration-pagination"><%= link_to "← Ver pedidos", campaign_character_sheet_restoration_requests_path(@campaign) %></nav>
+</main>

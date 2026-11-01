@@ -22,8 +22,9 @@ class CharacterSheetResourcesControllerTest < ActionDispatch::IntegrationTest
     assert_select ".sheet-tug .tug-current-button[data-resource-picker]", count: 2
     assert_select ".sheet-tug .tug-symbol-button[data-resource-position]", count: 20
     get edit_campaign_character_sheet_resources_url(@campaign)
-    assert_response :success
-    assert_select "input[type=number]", count: 3
+    assert_redirected_to campaign_character_sheet_url(@campaign, anchor: "resources")
+    follow_redirect!
+    assert_select "form[data-resource-adjustment]", count: 1
     save_resources(health_points: 5, determination_points: 3, assimilation_points: 0)
     assert_redirected_to campaign_character_sheet_url(@campaign)
     assert_equal [ 5, 3, 0 ], @sheet.reload.attributes.values_at("health_points", "determination_points", "assimilation_points")

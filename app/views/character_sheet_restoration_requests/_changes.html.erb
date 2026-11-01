@@ -1,12 +1,14 @@
 <% if changes.empty? %>
-  <p>Nenhuma diferença individual.</p>
+  <p class="restoration-no-changes"><span aria-hidden="true">✓</span> Nenhuma diferença individual.</p>
 <% else %>
-  <table>
-    <thead><tr><th>Informação</th><th><%= before_label %></th><th><%= after_label %></th></tr></thead>
-    <tbody>
-      <% changes.each do |attribute, (before, after)| %>
-        <tr><th><%= restoration_label(attribute) %></th><td><%= restoration_value(attribute, before) %></td><td><%= restoration_value(attribute, after) %></td></tr>
-      <% end %>
-    </tbody>
-  </table>
+  <div class="restoration-change-list" aria-label="Comparação de valores">
+    <% changes.each do |attribute, (before, after)| %>
+      <% numeric = before.is_a?(Numeric) && after.is_a?(Numeric) %>
+      <% delta = numeric ? after - before : nil %>
+      <div class="restoration-change-item" data-numeric="<%= numeric %>" data-direction="<%= numeric ? (delta.positive? ? 'increase' : 'decrease') : 'neutral' %>">
+        <header><h3><%= restoration_label(attribute) %></h3><% if numeric %><span class="restoration-change-delta"><%= delta.positive? ? '+' : '−' %><%= delta.abs %></span><% else %><span class="restoration-change-label">Atualização</span><% end %></header>
+        <div class="restoration-change-values"><div><span class="restoration-value-label"><%= before_label %></span><p><%= restoration_value(attribute, before) %></p></div><span class="restoration-change-arrow" aria-hidden="true">→</span><div class="restoration-change-result"><span class="restoration-value-label"><%= after_label %></span><p><%= restoration_value(attribute, after) %></p></div></div>
+      </div>
+    <% end %>
+  </div>
 <% end %>

@@ -15,6 +15,11 @@ class AssimilationEventsControllerTest < ActionDispatch::IntegrationTest
     event = AssimilationEvent.last!
     assert_response :redirect
     sign_in_as(@member.user)
+    get campaign_assimilation_events_url(@campaign)
+    assert_response :success
+    assert_select "a.assimilation-event-row[data-status=awaiting_roll]", count: 1
+    assert_select "a.assimilation-event-row", text: /Continuar evento/
+    assert_select "form", count: 0
     get campaign_assimilation_event_url(@campaign, event)
     assert_response :success
     assert_select "strong", text: "1d10 + 1d12"
@@ -46,6 +51,9 @@ class AssimilationEventsControllerTest < ActionDispatch::IntegrationTest
     outsider = User.create!(email_address: "assimilation-other@example.com", password: "password")
     @campaign.campaign_memberships.create!(user: outsider, role: :player)
     sign_in_as(outsider)
+    get campaign_assimilation_events_url(@campaign)
+    assert_response :success
+    assert_select "a.assimilation-event-row", count: 0
     get campaign_assimilation_event_url(@campaign, event)
     assert_response :not_found
     post buy_campaign_assimilation_event_url(@campaign, event), params: { mutation_key: "2F:1", request_token: SecureRandom.uuid }

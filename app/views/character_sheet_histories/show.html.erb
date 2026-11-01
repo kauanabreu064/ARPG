@@ -1,5 +1,5 @@
-<% content_for :body_class, "figma-page sheet-history-page" %>
-<div class="sheet-history-shell">
+<% content_for :body_class, "figma-page completed-sheet-page historical-sheet-page" %>
+<div class="sheet-history-shell completed-sheet-page history-version-shell">
   <%= link_to "← Voltar ao histórico", campaign_character_sheet_history_path(@campaign, membership_id: @membership.id), class: "history-back" %>
   <header class="history-version-intro">
     <span class="history-eyebrow">Versão anterior</span>
@@ -14,5 +14,5 @@
       <%= button_to "Solicitar restauração desta versão", campaign_character_sheet_restoration_requests_path(@campaign), params: { history_entry_id: @entry.id }, method: :post %>
     </aside>
   <% end %>
-  <div class="sheet-history-snapshot"><%= render "character_sheets/details" %></div>
+  <div class="character-dashboard history-version-sheet"><%= render "character_sheets/details" %></div>
 </div>

@@ -8,7 +8,8 @@ class CharacterInventoriesControllerTest < ActionDispatch::IntegrationTest
     sign_in_as(@member.user)
   end
 
-  test "catalog search ignores accents and filters common equipment and artifacts" do
+  test "master catalog search ignores accents and filters common equipment and artifacts" do
+    sign_in_as(@master.user)
     get campaign_character_inventory_url(@campaign, membership_id: @member.id), params: { q: "FACAO", kind: "common" }
     assert_response :success
     assert_select "select[name='inventory[catalog_key]'] option", count: 1
@@ -23,8 +24,9 @@ class CharacterInventoriesControllerTest < ActionDispatch::IntegrationTest
 
   test "player sees initial items and edits own inventory with history" do
     get campaign_character_inventory_url(@campaign, membership_id: @member.id)
-    assert_response :success
-    assert_select "h2", text: "Flecha", count: 10
+    assert_redirected_to campaign_character_sheet_url(@campaign, anchor: "inventory-state")
+    follow_redirect!
+    assert_select "#inventory-state h3", text: "Flecha", count: 10
     patch campaign_character_inventory_url(@campaign, membership_id: @member.id), params: { operation: "add",
       inventory: { revision: @sheet.inventory_revision, catalog_key: "common:faca", quantity: "2", quality: "6", name: "forged" } }
     assert_response :redirect
@@ -57,10 +59,14 @@ class CharacterInventoriesControllerTest < ActionDispatch::IntegrationTest
   test "finished campaign reads inventory but cannot edit and combatant has weapon options" do
     @sheet.update_columns(initial_equipment_package: "combatente")
     get campaign_character_inventory_url(@campaign, membership_id: @member.id)
+    assert_redirected_to campaign_character_sheet_url(@campaign, anchor: "inventory-state")
+    follow_redirect!
     assert_select "select[name='inventory[weapon_key]']", count: 2
     assert_select "option[value=lanca]", count: 2
     @campaign.finished!
     get campaign_character_inventory_url(@campaign, membership_id: @member.id)
+    assert_redirected_to campaign_character_sheet_url(@campaign, anchor: "inventory-state")
+    follow_redirect!
     assert_response :success
     assert_select "form", count: 0
     assert_no_difference("CharacterSheetHistoryEntry.count") do

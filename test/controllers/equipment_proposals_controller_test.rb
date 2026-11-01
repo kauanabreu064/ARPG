@@ -25,7 +25,9 @@ class EquipmentProposalsControllerTest < ActionDispatch::IntegrationTest
     assert_equal proposal.id, @sheet.reload.current_inventory.last["proposal_id"]
     sign_in_as(@member.user)
     get campaign_character_inventory_url(@campaign, membership_id: @member.id), params: { q: "LANCA", kind: "artifact" }
-    assert_select "select[name='inventory[catalog_key]'] option[value='custom:#{proposal.id}']"
+    assert_redirected_to campaign_character_sheet_url(@campaign, anchor: "inventory-state")
+    follow_redirect!
+    assert_select "input[type=radio][name='inventory[catalog_key]'][value='custom:#{proposal.id}']"
     get new_campaign_equipment_proposal_url(@campaign), params: { revision_of_id: proposal.id }
     assert_response :success
     assert_select "input[name='equipment_proposal[name]'][value='Lança de sucata']"

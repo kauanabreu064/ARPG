@@ -1,19 +1,6 @@
-<% if @historical %>
-<h1><%= @character_sheet.name %></h1>
-<p>Campanha: <%= @historical ? @character_sheet.campaign_name : @campaign.name %></p>
-<section aria-labelledby="identity-heading">
-  <h2 id="identity-heading">Identidade</h2>
-  <dl>
-    <dt>Idade</dt><dd><%= @character_sheet.age %></dd>
-    <dt>Geração</dt><dd><%= { "pre_collapse" => "Pré-Colapso", "collapse" => "Colapso", "post_collapse" => "Pós-Colapso" }[@character_sheet.generation] %></dd>
-    <dt>Ocupação</dt><dd><%= @character_sheet.occupation %></dd>
-    <dt>Evento significativo</dt><dd><%= simple_format(@character_sheet.significant_event) %></dd>
-  </dl>
-</section>
-<% else %>
 <section class="sheet-profile" aria-labelledby="identity-heading">
   <div class="sheet-profile-main">
-    <p class="sheet-profile-campaign"><%= @campaign.name %> <span>· Ficha de personagem</span></p>
+    <p class="sheet-profile-campaign"><%= @historical ? @character_sheet.campaign_name : @campaign.name %> <span>· Ficha de personagem</span></p>
     <h1><%= @character_sheet.name %></h1>
     <h2 id="identity-heading" class="visually-hidden">Identidade</h2>
     <dl class="sheet-profile-facts">
@@ -27,7 +14,6 @@
     <dd><%= simple_format(@character_sheet.significant_event) %></dd>
   </dl>
 </section>
-<% end %>
 <div class="sheet-aptitude-group">
 <% {
   "Instintos" => { influence: "Influência", perception: "Percepção", potency: "Potência", reaction: "Reação", resolution: "Resolução", sagacity: "Sagacidade" },
@@ -179,6 +165,7 @@
 <% end %>
 
 <% if @historical %>
+<details class="history-creation-records"><summary>Consultar escolhas da criação nesta versão</summary>
 <section id="initial-equipment">
   <h2>Equipamentos iniciais</h2>
   <% if @character_sheet.equipment_package %>
@@ -206,4 +193,5 @@
     <% if @character_sheet.relic? %><p>Relíquia: vínculo emocional com o personagem; isenta do teto inicial de Escassez.</p><% end %>
   <% else %><p>Nenhum artefato inicial registrado.</p><% end %>
 </section>
+</details>
 <% end %>

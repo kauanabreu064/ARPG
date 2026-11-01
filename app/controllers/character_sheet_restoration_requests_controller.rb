@@ -2,7 +2,7 @@ class CharacterSheetRestorationRequestsController < ApplicationController
   before_action :set_campaign
 
   def index
-    @requests = visible_requests.order(id: :desc)
+    @requests = visible_requests.includes(:character_sheet, :history_entry).order(id: :desc)
     @requests = @requests.where("character_sheet_restoration_requests.id < ?", params[:before].to_i) if params[:before].present?
     @requests = @requests.limit(50)
   end
@@ -22,7 +22,17 @@ class CharacterSheetRestorationRequestsController < ApplicationController
   end
 
   def show
-    @request = visible_requests.find(params[:id])
+    if Rails.env.development? && params[:id] == "preview"
+      membership = @campaign.campaign_memberships.where(role: :player).find_by!(user: Current.user)
+      sheet = membership.character_sheet
+      raise ActiveRecord::RecordNotFound unless sheet
+      entry = sheet.history_entries.find(params[:history_entry_id])
+      @preview_restoration = true
+      @request = CharacterSheetRestorationRequest.new(character_sheet: sheet, history_entry: entry, requested_by: Current.user,
+        requested_snapshot: CharacterSheetSnapshot.capture(sheet), created_at: Time.current)
+    else
+      @request = visible_requests.find(params[:id])
+    end
     sheet = @request.character_sheet
     @current_snapshot = @request.pending? ? sheet.with_lock { CharacterSheetSnapshot.capture(sheet) } : @request.reviewed_snapshot
     @later_changes = CharacterSheetSnapshot.individual_changes(@request.requested_snapshot, @current_snapshot)
@@ -30,7 +40,7 @@ class CharacterSheetRestorationRequestsController < ApplicationController
     @collective_changed = %w[collective_proposals collective_selection collective_purposes purpose_cycle_participations].any? do |key|
       @request.requested_snapshot.fetch(key, []) != @current_snapshot.fetch(key, [])
     end
-    @review_token = @request.review_token(@current_snapshot)
+    @review_token = @request.review_token(@current_snapshot) unless @preview_restoration
   end
 
   def review

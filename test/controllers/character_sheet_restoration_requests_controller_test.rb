@@ -34,6 +34,11 @@ class CharacterSheetRestorationRequestsControllerTest < ActionDispatch::Integrat
     assert_equal 19, request.requested_snapshot.dig("attributes", "health_points")
     assert_equal @entry.id, request.history_entry_id
     assert_no_difference("CharacterSheetRestorationRequest.count") { post requests_url, params: { history_entry_id: @entry.id } }
+    get requests_url
+    assert_response :success
+    assert_select "a.restoration-request[data-status=pending][href='#{campaign_character_sheet_restoration_request_path(@campaign, request)}']", count: 1
+    assert_select ".restoration-request h2", text: "Antes de #{@entry.change_lines.join('; ')}"
+
     get request_url(request)
     assert_response :success
     assert_select "form", count: 0
