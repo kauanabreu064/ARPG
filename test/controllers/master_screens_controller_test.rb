@@ -12,7 +12,7 @@ class MasterScreensControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     %w[tests combat damage recovery adaptation tug-resources].each do |topic|
       assert_select "nav a[href=?]", "##{topic}"
-      assert_select "section[id=?]", topic
+      assert_select ".master-screen-rules section[id=?]", topic
     end
     assert_select "table", count: 2
   end
