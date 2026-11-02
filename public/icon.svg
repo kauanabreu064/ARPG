@@ -1,3 +1,16 @@
-<svg width="512" height="512" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="256" cy="256" r="256" fill="red"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="ink" x1="110" y1="80" x2="420" y2="450" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#192735"/>
+      <stop offset="1" stop-color="#090e16"/>
+    </linearGradient>
+    <linearGradient id="assimilation" x1="210" y1="312" x2="302" y2="312" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#70c8dd"/>
+      <stop offset=".5" stop-color="#a18dbb"/>
+      <stop offset="1" stop-color="#d26b76"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="88" fill="url(#ink)"/>
+  <path fill="#ebe9e2" fill-rule="evenodd" d="M104 422 221 90h70l117 332h-80l-29-82h-86l-29 82h-80Zm132-148h40l-20-66-20 66Z" clip-rule="evenodd"/>
+  <path fill="url(#assimilation)" d="M224 298h64l8 24h-80l8-24Z"/>
 </svg>
