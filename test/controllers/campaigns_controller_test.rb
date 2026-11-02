@@ -1,6 +1,14 @@
 require "test_helper"
 
 class CampaignsControllerTest < ActionDispatch::IntegrationTest
+  test "new campaign presents named creation form" do
+    sign_in_as(users(:one))
+    get new_campaign_url
+    assert_response :success
+    assert_select "input[name='campaign[name]'][required]", count: 1
+    assert_select "button[type=submit]", text: /Criar mesa/
+  end
+
   test "should create campaign" do
     user = User.take
     sign_in_as(user)

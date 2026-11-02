@@ -4,7 +4,8 @@ class UpdateCharacterSheetResources
   def self.call(sheet:, actor:, attributes:, resource: nil, delta: nil, expected_current: nil)
     sheet.with_lock do
       membership = sheet.campaign_membership
-      unless membership.player? && membership.user_id == actor.id && sheet.creation_completed? && membership.campaign.in_progress?
+      authorized = membership.user_id == actor.id || membership.campaign.campaign_memberships.find_by(user: actor)&.master?
+      unless membership.player? && authorized && sheet.creation_completed? && membership.campaign.in_progress?
         sheet.errors.add(:base, "A atualização de recursos não está disponível.")
         next false
       end

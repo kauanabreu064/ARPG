@@ -1,0 +1,6 @@
+<article class="purpose-objective" data-purpose-state="<%= status %>">
+  <header><span class="purpose-objective-state"><span aria-hidden="true"><%= { "Ativo" => "◈", "Inerte" => "◇", "Cumprido" => "✓" }.fetch(status) %></span> <%= status %></span><span class="purpose-objective-owner"><%= purpose.campaign_membership.character_sheet&.name.presence || (purpose.campaign_membership.master? ? "Mestre" : "Jogador") %></span></header>
+  <h3><%= purpose.description %></h3>
+  <% if purpose.fulfilled? %><footer><span>Concluído em <%= purpose.fulfilled_at.in_time_zone("America/Sao_Paulo").strftime("%d/%m/%Y") %></span><% if purpose.renewed_in_cycle %><%= link_to "Renovado no ciclo #{purpose.renewed_in_cycle.number} →", campaign_purpose_cycle_path(@campaign, purpose.renewed_in_cycle) %><% end %></footer>
+  <% elsif @viewer.master? && @campaign.in_progress? %><footer><%= button_to fulfill_campaign_purpose_cycles_path(@campaign), method: :patch, params: { reference: purpose.reference }, class: "purpose-fulfill-button" do %><span aria-hidden="true">✓</span> Registrar cumprimento<% end %></footer><% end %>
+</article>

@@ -9,6 +9,13 @@
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
+    <% if Current.user && @campaign&.persisted? %>
+      <%= tag.meta name: "campaign-sync-url", content: campaign_updates_path(@campaign) %>
+      <%= tag.meta name: "campaign-sync-version", content: @campaign.sync_version %>
+    <% elsif Current.user && controller_name == "campaigns" && action_name == "index" %>
+      <%= tag.meta name: "campaign-sync-url", content: directory_campaign_updates_path %>
+      <%= tag.meta name: "campaign-sync-version", content: CampaignUpdatesController.directory_version(Current.user) %>
+    <% end %>
     <%= yield :head %>
 
     <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>

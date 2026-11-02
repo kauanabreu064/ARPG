@@ -15,8 +15,22 @@ class CampaignsController < ApplicationController
   def show
     @campaign = Current.user.campaigns.find(params[:id])
     @membership = @campaign.campaign_memberships.find_by(user: Current.user)
+    @preview_collective_ready = Rails.env.development? && @membership.master? && @campaign.character_creation? && params[:preview_collective_ready] == "1"
+    @preview_collective_started = Rails.env.development? && @membership.master? && @campaign.character_creation? && params[:preview_collective_started] == "1"
     if @membership.player?
       @character_sheet = @membership.character_sheet
+    end
+    if @membership.master?
+      sheets = @campaign.character_sheets.select(:id)
+      @pending_approvals = @campaign.finished? ? {} : {
+        restoration: CharacterSheetRestorationRequest.pending.where(character_sheet_id: sheets).count,
+        characteristic: ShopCharacteristicRequest.pending.where(character_sheet_id: sheets).count,
+        equipment: EquipmentProposal.pending.where(character_sheet_id: sheets).count
+      }
+    end
+    if @membership.master? && !@campaign.finished?
+      invitation = @campaign.campaign_invitations.where(used_at: nil).order(id: :desc).first
+      @invitation_url = campaign_invitation_url(invitation.signed_id(purpose: :campaign_invitation)) if invitation
     end
   end
 

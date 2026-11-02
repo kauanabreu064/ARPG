@@ -2,6 +2,7 @@
 <main class="assimilation-workshop assimilation-event-directory">
   <header class="assimilation-intro"><span class="assimilation-eyebrow"><%= @campaign.name %> · Transformações</span><h1>Eventos de Assimilação</h1><p><%= @viewer.player? ? "Acompanhe as transformações do seu personagem. Continue um evento pendente ou consulte o que já aconteceu." : "Acompanhe os eventos dos personagens e inicie novas Assimilações quando a história exigir." %></p></header>
   <% flash.each do |type, message| %><p class="assimilation-feedback" role="status"><%= message %></p><% end %>
+  <% if @viewer.master? && @campaign.in_progress? %><%= render "start_form" %><% end %>
   <ul class="assimilation-event-list" aria-label="Eventos registrados">
     <% @events.each do |event| %>
       <% ongoing = @campaign.in_progress? && (event.awaiting_roll? || event.awaiting_cards? || event.shopping?) %>
@@ -14,27 +15,6 @@
     <% end %>
   </ul>
   <% if @events.empty? %><div class="assimilation-events-empty"><span aria-hidden="true">◈</span><h2>Nenhuma transformação registrada</h2><p><%= @viewer.player? ? "Quando o mestre iniciar uma Assimilação, você receberá um aviso na ficha, abaixo do Cabo de Guerra." : "Os eventos iniciados para os personagens aparecerão aqui." %></p></div><% end %>
-<% if @viewer.master? && @campaign.in_progress? %>
-  <details class="assimilation-start-panel"><summary>Iniciar uma nova Assimilação <span aria-hidden="true">＋</span></summary><p>Escolha o personagem e o motivo do evento. As rolagens e os sorteios continuam sendo feitos na mesa.</p>
-  <% @players.each do |player| %>
-    <% if player.character_sheet&.creation_completed? %>
-      <%= form_with url: campaign_assimilation_events_path(@campaign), namespace: "player_#{player.id}" do |form| %>
-        <h3><%= player.character_sheet.name %></h3>
-        <%= hidden_field_tag :membership_id, player.id %>
-        <%= hidden_field_tag :request_token, SecureRandom.uuid %>
-        <%= form.label :kind, "Motivo" %>
-        <%= form.select :kind, [["Avanço durante o jogo — exige Determinação atual zero", "advancement"], ["Assimilações iniciais — não avança níveis", "initial"]] %>
-        <details class="assimilation-start-singular"><summary>Disponibilizar cartas Singulares (opcional)</summary>
-          <% AssimilationCatalog::CARDS.select { |key, card| card.fetch("category") == "I" }.each do |key, card| %>
-            <label><%= check_box_tag "singular_cards[]", key, false, id: "singular_#{player.id}_#{key}" %><%= card.fetch("rank") %> de Paus — <%= card.fetch("name") %></label>
-          <% end %>
-        </details>
-        <%= form.submit "Iniciar Assimilação" %>
-      <% end %>
-    <% end %>
-  <% end %>
-</details>
-<% end %>
 
   <nav class="assimilation-footer"><% if @events.size == 30 %><%= link_to "Eventos anteriores", campaign_assimilation_events_path(@campaign, before: @events.last.id) %><% end %><% if params[:before].present? %><%= link_to "Mais recentes", campaign_assimilation_events_path(@campaign) %><% end %><%= link_to (@viewer.player? ? "Voltar às mutações na ficha" : "Voltar à mesa"), (@viewer.player? ? campaign_character_sheet_path(@campaign, anchor: "mutations") : campaign_path(@campaign)) %></nav>
 </main>

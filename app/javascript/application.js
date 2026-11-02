@@ -1,3 +1,5 @@
+import "./campaign_sync";
+
 function initializeCreation() {
   document.querySelectorAll("[data-creation-wizard]").forEach((form) => {
     if (form.dataset.initialized) return;
@@ -119,6 +121,7 @@ function initializeCreation() {
         const balance = form.querySelector("[data-xp-balance]");
         if (balance) balance.textContent = "Saldo salvo: " + result.balance + " XP.";
         status.textContent = dirty ? "Alterações pendentes…" : "Salvo.";
+        if (!dirty) document.dispatchEvent(new CustomEvent("campaign:form-saved", { detail: { form } }));
       } catch (error) {
         dirty = true;
         status.dataset.error = "true";
@@ -469,6 +472,7 @@ if (historyDialog) {
       const page = new DOMParser().parseFromString(await response.text(), "text/html");
       content.innerHTML = page.body.innerHTML;
       content.scrollTop = 0;
+      historyDialog.dataset.syncUrl = url;
       animateSheetPanel(content);
     } catch (error) {
       if (error.name !== "AbortError") content.textContent = "Não foi possível carregar o histórico. Feche e tente novamente.";
@@ -571,6 +575,7 @@ if (campOpener) {
       const page = new DOMParser().parseFromString(await response.text(), "text/html");
       if (new URL(response.url).pathname === "/session/new") throw new Error("session");
       content.innerHTML = page.body.innerHTML;
+      document.dispatchEvent(new Event("campaign:camp-loaded"));
     } catch (_) {
       const error = document.createElement("p"); error.setAttribute("role", "alert"); error.textContent = "Não foi possível carregar o acampamento. Reabra a aba para tentar novamente."; content.prepend(error);
     } finally { busy = false; content.removeAttribute("aria-busy"); }
@@ -585,7 +590,7 @@ if (campOpener) {
     const form = event.target;
     const data = new FormData(form);
     if (event.submitter?.name) data.append(event.submitter.name, event.submitter.value);
-    loadCamp(form.action, { method: form.method.toUpperCase(), body: data });
+    loadCamp(form.action, { method: form.method.toUpperCase(), body: data }).finally(() => document.dispatchEvent(new CustomEvent("campaign:write-finished", { detail: { form } })));
   });
   content.addEventListener("click", (event) => {
     const link = event.target.closest("a");
@@ -642,6 +647,7 @@ document.addEventListener("submit", async (event) => {
   } finally {
     controls.forEach((button, index) => { button.disabled = previouslyDisabled[index]; });
     sheetActionBusy = false;
+    document.dispatchEvent(new CustomEvent("campaign:write-finished", { detail: { form } }));
   }
 });
 
@@ -694,7 +700,8 @@ function queueCampSave(form) {
     if (!form.reportValidity()) return;
     feedback.textContent = "Registrando alterações…";
     try {
-      const response = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json", "X-CSRF-Token": document.querySelector('meta[name="csrf-token"]').content } });
+      const sentData = new FormData(form);
+      const response = await fetch(form.action, { method: "POST", body: sentData, headers: { Accept: "application/json", "X-CSRF-Token": document.querySelector('meta[name="csrf-token"]').content } });
       if (!response.headers.get("content-type")?.includes("application/json")) throw new Error("Atualize o acampamento antes de continuar.");
       const result = await response.json();
       if (!response.ok) throw new Error(result.message);
@@ -703,6 +710,7 @@ function queueCampSave(form) {
       workspace.querySelectorAll("[data-camp-resource]").forEach((tile) => { tile.classList.toggle("camp-reserve-empty", Number(tile.querySelector("input").value) === 0); });
       feedback.textContent = "Alterações registradas.";
       feedback.classList.remove("camp-save-error");
+      document.dispatchEvent(new CustomEvent("campaign:form-saved", { detail: { form, data: sentData } }));
     } catch (error) {
       campSaveBlocked = true;
       feedback.textContent = error instanceof TypeError ? "Sem conexão. Confira os valores e reabra o acampamento antes de continuar." : error.message;
@@ -831,3 +839,166 @@ document.addEventListener("click", (event) => {
   note.textContent = Object.values(balances).every((node) => Number(node.textContent) === 0) ? "Todos os símbolos foram gastos na demonstração. Sua ficha real permanece intacta." : "Mutação adquirida na demonstração. O saldo acima já foi atualizado; sua ficha real permanece intacta.";
   note.setAttribute("role", "status");
 });
+
+document.addEventListener("click", async (event) => {
+  const button = event.target.closest("[data-copy-invitation]");
+  if (!button) return;
+  const container = button.closest(".master-invitation-ready");
+  const input = container.querySelector("[data-invitation-url]");
+  const status = container.querySelector("[data-copy-invitation-status]");
+  try {
+    await navigator.clipboard.writeText(input.value);
+    status.textContent = "Link copiado. Agora é só enviar ao jogador.";
+  } catch {
+    input.focus();
+    input.select();
+    status.textContent = "Selecionei o link. Use Ctrl+C ou a opção Copiar do seu dispositivo.";
+  }
+});
+
+function filterMasterRules(screen) {
+  const normalize = (value) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const words = normalize(screen.querySelector("[data-master-rule-search]").value.trim()).split(/\s+/).filter(Boolean);
+  let visible = 0;
+  screen.querySelectorAll("[data-master-rule]").forEach((section) => {
+    const text = normalize(section.textContent);
+    const matches = words.every((word) => text.includes(word));
+    section.hidden = !matches;
+    if (matches) visible += 1;
+  });
+  screen.querySelector("[data-master-rule-search-status]").textContent = words.length ? (visible ? `${visible} tópico(s) encontrado(s).` : "Nenhuma regra encontrada. Tente outro termo, como Saúde, dados ou repouso.") : "";
+}
+document.addEventListener("input", (event) => {
+  if (event.target.matches("[data-master-rule-search]")) filterMasterRules(event.target.closest("[data-master-screen]"));
+});
+document.addEventListener("click", (event) => {
+  const link = event.target.closest('[data-master-screen] nav a[href^="#"]');
+  if (!link) return;
+  const screen = link.closest("[data-master-screen]");
+  screen.querySelector("[data-master-rule-search]").value = "";
+  filterMasterRules(screen);
+});
+
+function updateXpDistribution(form) {
+  const amount = Number(form.querySelector("[data-xp-amount]").value);
+  const direction = form.querySelector("[data-xp-direction]:checked")?.value || "grant";
+  const validAmount = Number.isInteger(amount) && amount >= 1 && amount <= 2147483647;
+  let selected = 0;
+  let invalidBalance = false;
+  form.querySelectorAll("[data-xp-player]").forEach((row) => {
+    const checked = row.querySelector("[data-xp-target]").checked;
+    const balance = Number(row.dataset.xpBalance);
+    const after = balance + (direction === "grant" ? amount : -amount);
+    const output = row.querySelector("[data-xp-after]");
+    output.textContent = checked && validAmount ? `→ ${after} XP` : "";
+    output.dataset.insufficient = String(checked && validAmount && (after < 0 || after > 2147483647));
+    if (checked) { selected += 1; invalidBalance ||= validAmount && (after < 0 || after > 2147483647); }
+  });
+  form.querySelector("[data-xp-summary]").textContent = !selected ? "Selecione os jogadores para conferir a distribuição." : !validAmount ? "Informe uma quantidade inteira de XP maior que zero." : invalidBalance ? "Um dos saldos não permite essa alteração. Ajuste o valor ou os jogadores selecionados." : `${direction === "grant" ? "Conceder" : "Retirar"} ${amount} XP ${direction === "grant" ? "para" : "de"} cada um dos ${selected} personagem(ns) selecionado(s). Total: ${amount * selected} XP.`;
+  form.querySelector("[data-xp-submit-label]").textContent = direction === "grant" ? "Conceder XP" : "Confirmar retirada";
+  form.querySelector("[data-xp-submit]").disabled = !selected || !validAmount || invalidBalance;
+}
+document.addEventListener("input", (event) => { const form = event.target.closest("[data-xp-distribution]"); if (form) updateXpDistribution(form); });
+document.addEventListener("change", (event) => { const form = event.target.closest("[data-xp-distribution]"); if (form) updateXpDistribution(form); });
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-xp-select], [data-xp-step]");
+  if (!button) return;
+  const form = button.closest("[data-xp-distribution]");
+  if (button.dataset.xpSelect) form.querySelectorAll("[data-xp-target]").forEach((input) => { input.checked = button.dataset.xpSelect === "all"; });
+  else {
+    const input = form.querySelector("[data-xp-amount]");
+    input.value = Math.max(1, Math.min(2147483647, (Number(input.value) || 1) + Number(button.dataset.xpStep)));
+  }
+  updateXpDistribution(form);
+});
+function initializeXpDistribution() { document.querySelectorAll("[data-xp-distribution]").forEach(updateXpDistribution); }
+document.addEventListener("turbo:load", initializeXpDistribution);
+initializeXpDistribution();
+
+document.addEventListener("click", (event) => {
+  const trigger = event.target.closest("[data-master-resource]");
+  const dialog = document.querySelector("[data-master-resource-dialog]");
+  if (trigger && dialog) {
+    dialog.dataset.memberId = trigger.dataset.memberId;
+    dialog.dataset.resource = trigger.dataset.masterResource;
+    dialog.dataset.expectedCurrent = trigger.dataset.current || "unknown";
+    dialog.querySelector("[data-master-resource-form]").action = trigger.dataset.updateUrl;
+    dialog.querySelector("[data-master-resource-player]").textContent = trigger.dataset.playerName;
+    dialog.querySelector("[data-master-resource-title]").textContent = trigger.dataset.resourceLabel;
+    dialog.querySelector("[data-master-resource-current]").textContent = `Atual: ${trigger.dataset.current || "Não informado"} · Máximo: ${trigger.dataset.maximum}`;
+    const input = dialog.querySelector('[name="value"]');
+    input.value = trigger.dataset.current;
+    input.max = trigger.dataset.maximum;
+    dialog.querySelector("[data-master-resource-feedback]").textContent = "";
+    dialog.showModal();
+    input.focus();
+    input.select();
+    return;
+  }
+  if (event.target.closest("[data-master-resource-close]")) dialog?.close();
+  if (event.target === dialog) {
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  }
+});
+document.addEventListener("submit", async (event) => {
+  const form = event.target.closest("[data-master-resource-form]");
+  if (!form) return;
+  event.preventDefault();
+  if (form.dataset.saving === "true") return;
+  const dialog = form.closest("dialog");
+  const feedback = dialog.querySelector("[data-master-resource-feedback]");
+  form.dataset.saving = "true";
+  const button = form.querySelector('[type="submit"]');
+  button.disabled = true;
+  feedback.textContent = "Salvando…";
+  const resource = dialog.dataset.resource;
+  const memberId = dialog.dataset.memberId;
+  try {
+    const response = await fetch(form.action, { method: "PATCH", headers: { "Content-Type": "application/json", Accept: "application/json", "X-CSRF-Token": document.querySelector('meta[name="csrf-token"]').content }, body: JSON.stringify({ character_sheet: { resource, value: form.querySelector('[name="value"]').value, expected_current: dialog.dataset.expectedCurrent } }) });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.message || "Não foi possível salvar o recurso.");
+    const card = [...document.querySelectorAll("[data-master-player]")].find((item) => item.dataset.masterPlayer === memberId);
+    const limits = { health_points: "maximum_health", determination_points: "determination_level", assimilation_points: "assimilation_level" };
+    card.querySelectorAll("[data-master-resource]").forEach((control) => {
+      const field = control.dataset.masterResource;
+      control.dataset.current = result.resources[field] ?? "";
+      control.dataset.maximum = result.resources[limits[field]];
+      control.querySelector("[data-master-resource-value]").textContent = `${result.resources[field] ?? "—"}/${result.resources[limits[field]]}`;
+    });
+    card.querySelector("[data-master-player-condition]").textContent = result.resources.health_status;
+    document.dispatchEvent(new CustomEvent("campaign:form-saved", { detail: { form } }));
+    dialog.close();
+  } catch (error) { feedback.textContent = error instanceof TypeError ? "Falha na conexão. Atualize a mesa para conferir o valor antes de tentar novamente." : error.message; }
+  finally { button.disabled = false; form.dataset.saving = "false"; document.dispatchEvent(new CustomEvent("campaign:write-finished", { detail: { form } })); }
+});
+
+function updateAssimilationStart(form) {
+  const player = form.querySelector("[data-assimilation-player]:checked");
+  const kind = form.querySelector("[data-assimilation-kind]:checked")?.value;
+  const ready = player && (kind === "advancement" ? player.dataset.advancementReady === "true" : player.dataset.initialReady === "true");
+  form.querySelector("[data-assimilation-start-submit]").disabled = !ready;
+  form.querySelector("[data-assimilation-start-message]").textContent = !player ? "Selecione um personagem para continuar." : ready ? `O evento será iniciado para ${player.dataset.playerName}.` : kind === "advancement" ? "O avanço exige Determinação atual zerada e pelo menos um nível de Determinação disponível." : "As Assimilações iniciais deste personagem já foram registradas.";
+}
+document.addEventListener("change", (event) => { const form = event.target.closest("[data-assimilation-start]"); if (form) updateAssimilationStart(form); });
+function initializeAssimilationStart() { document.querySelectorAll("[data-assimilation-start]").forEach(updateAssimilationStart); }
+document.addEventListener("turbo:load", initializeAssimilationStart);
+initializeAssimilationStart();
+
+document.addEventListener("campaign:panel-refreshed", (event) => {
+  if (event.detail.kind === "camp") campSaveBlocked = false;
+});
+
+function updateInitialEquipmentSettings(form) {
+  const allowed = form.querySelector("[data-initial-extras-allowed]").checked;
+  const settings = form.querySelector("[data-initial-extras-settings]");
+  settings.disabled = !allowed;
+  const selected = form.querySelector("[data-initial-scarcity]:checked");
+  form.querySelectorAll("[data-initial-scarcity]").forEach((input) => { input.required = allowed; });
+  form.querySelector("[data-initial-equipment-summary]").textContent = !allowed ? "Os jogadores não poderão escolher equipamentos extras." : selected ? `Extras autorizados: até 3 equipamentos comuns ou 1 artefato, com Escassez até ${selected.value} — ${selected.dataset.scarcityLabel}.` : "Escolha o limite de Escassez para autorizar os equipamentos extras.";
+  form.querySelector('[type="submit"]').disabled = allowed && !selected;
+}
+document.addEventListener("change", (event) => { const form = event.target.closest("[data-initial-equipment-settings]"); if (form) updateInitialEquipmentSettings(form); });
+function initializeInitialEquipmentSettings() { document.querySelectorAll("[data-initial-equipment-settings]").forEach(updateInitialEquipmentSettings); }
+document.addEventListener("turbo:load", initializeInitialEquipmentSettings);
+initializeInitialEquipmentSettings();

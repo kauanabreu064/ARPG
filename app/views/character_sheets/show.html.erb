@@ -24,6 +24,7 @@
     <%= link_to campaign_character_sheet_history_path(@campaign, membership_id: @character_sheet.campaign_membership_id), data: { sheet_history_open: true } do %><span aria-hidden="true">◷</span> Histórico<% end %>
     <%= link_to campaign_path(@campaign), class: "sheet-toolbar-table" do %><span aria-hidden="true">⌂</span> Mesa<% end %>
   </nav>
+  <% if flash[:alert] %><p role="alert"><%= flash[:alert] %></p><% end %>
   <% if flash[:notice] %><p><%= flash[:notice] %></p><% end %>
   <% if @purpose_cycle_notice %>
     <aside class="sheet-cycle-notice" role="status">

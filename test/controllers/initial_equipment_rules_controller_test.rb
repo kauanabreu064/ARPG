@@ -15,6 +15,7 @@ class InitialEquipmentRulesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "master enables and disables extras during preparation" do
+    @campaign.campaign_memberships.create!(user: users(:two), role: :player)
     get edit_campaign_initial_equipment_rules_url(@campaign)
     assert_response :success
     save_rules(true, 3)

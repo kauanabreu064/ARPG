@@ -2,7 +2,7 @@ class LateArrivalSetupsController < ApplicationController
   before_action :set_context
 
   def edit
-    @setup = @member.late_arrival_setup || @member.build_late_arrival_setup(updated_by: Current.user)
+    @setup = @preview_late_arrival ? @member.build_late_arrival_setup(updated_by: Current.user) : (@member.late_arrival_setup || @member.build_late_arrival_setup(updated_by: Current.user))
     @catalog = InventoryCatalog.entries(campaign: @campaign)
   end
 
@@ -20,6 +20,9 @@ class LateArrivalSetupsController < ApplicationController
   def set_context
     @campaign = Current.user.campaigns.find(params[:campaign_id])
     raise ActiveRecord::RecordNotFound unless @campaign.campaign_memberships.find_by!(user: Current.user).master?
-    @member = @campaign.campaign_memberships.where(role: :player, joined_after_start: true).find(params[:membership_id])
+    @preview_late_arrival = Rails.env.development? && action_name == "edit" && params[:preview] == "1"
+    members = @campaign.campaign_memberships.where(role: :player)
+    members = members.where(joined_after_start: true) unless @preview_late_arrival
+    @member = members.find(params[:membership_id])
   end
 end

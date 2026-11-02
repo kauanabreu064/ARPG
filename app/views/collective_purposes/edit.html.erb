@@ -4,8 +4,9 @@
   <%= link_to "← Voltar à mesa", campaign_path(@campaign) %>
 </header>
 <main class="collective-creation-main">
+  <% if @preview_proposal %><p class="collective-feedback" role="status">Prévia da proposta do mestre · nada será enviado à mesa.</p><% end %>
   <header class="collective-intro">
-    <p class="collective-eyebrow"><%= @campaign.name %> · Preparação coletiva</p>
+    <p class="collective-eyebrow"><%= @campaign.name %> · <%= @membership.master? ? "Proposta do mestre" : "Preparação coletiva" %></p>
     <h1>O que une o grupo?</h1>
     <p>Proponha um objetivo que vocês possam perseguir juntos. Algo que dê ao grupo uma razão para continuar, além da própria sobrevivência.</p>
   </header>
@@ -21,7 +22,7 @@
     </section>
     <p class="collective-next">Aguarde a etapa de adesão do grupo. Depois que todos enviarem, cada jogador escolherá a proposta de outro participante.</p>
   <% else %>
-    <%= form_with model: @membership, url: campaign_collective_purposes_path(@campaign), method: :patch, class: "collective-writing" do |form| %>
+    <%= form_with model: @membership, url: (@preview_proposal ? edit_campaign_collective_purposes_path(@campaign, preview: 1) : campaign_collective_purposes_path(@campaign)), method: (@preview_proposal ? :get : :patch), class: "collective-writing" do |form| %>
       <%= form.fields_for :collective_purpose_proposals do |proposal_form| %>
         <div class="collective-writing-field">
           <%= proposal_form.label :description, "Sua proposta para o grupo" %>
@@ -33,8 +34,8 @@
       <% end %>
       <p id="collective-writing-help">Pense em uma conquista compartilhada: encontrar um lugar seguro, proteger uma comunidade ou descobrir o que aconteceu com alguém.</p>
       <div class="collective-actions">
-        <%= form.submit "Salvar rascunho", class: "collective-save" %>
-        <%= form.button "Confirmar envio", name: "submit_proposal", value: "true", class: "collective-confirm" %>
+        <%= form.submit "Salvar rascunho", class: "collective-save", disabled: @preview_proposal %>
+        <%= form.button "Confirmar envio", name: "submit_proposal", value: "true", class: "collective-confirm", disabled: @preview_proposal %>
       </div>
       <p class="collective-confirm-note">O rascunho pode ser editado. Após confirmar o envio, sua proposta fica registrada para a escolha do grupo.</p>
     <% end %>

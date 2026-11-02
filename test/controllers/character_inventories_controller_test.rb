@@ -12,13 +12,13 @@ class CharacterInventoriesControllerTest < ActionDispatch::IntegrationTest
     sign_in_as(@master.user)
     get campaign_character_inventory_url(@campaign, membership_id: @member.id), params: { q: "FACAO", kind: "common" }
     assert_response :success
-    assert_select "select[name='inventory[catalog_key]'] option", count: 1
-    assert_select "select[name='inventory[catalog_key]'] option[value='common:facao']"
+    assert_select "input[name='inventory[catalog_key]']", count: 1
+    assert_select "input[name='inventory[catalog_key]'][value='common:facao']"
     get campaign_character_inventory_url(@campaign, membership_id: @member.id), params: { q: "faca", kind: "artifact" }
-    assert_select "select[name='inventory[catalog_key]'] option[value='artifact:faca_combate']"
-    assert_select "select[name='inventory[catalog_key]'] option[value='common:faca']", count: 0
+    assert_select "input[name='inventory[catalog_key]'][value='artifact:faca_combate']"
+    assert_select "input[name='inventory[catalog_key]'][value='common:faca']", count: 0
     get campaign_character_inventory_url(@campaign, membership_id: @member.id), params: { q: "nonexistent-item" }
-    assert_select "select[name='inventory[catalog_key]']", count: 0
+    assert_select "input[name='inventory[catalog_key]']", count: 0
     assert_select "p", text: "Nenhum equipamento encontrado. Ajuste os filtros."
   end
 

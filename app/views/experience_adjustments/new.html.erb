@@ -1,22 +1,14 @@
-<h1>Conceder ou corrigir XP</h1>
-<p>Selecione jogadores e informe uma quantidade aplicada a cada um. A retirada exige saldo suficiente; é preciso desfazer investimentos antes de retirar XP já gasto.</p>
-<p>Esta operação não desfaz compras automaticamente. Se algum jogador não puder receber a alteração, a operação inteira será cancelada.</p>
-<% @adjustment.errors.full_messages.each do |message| %><p><%= message %></p><% end %>
-<% if @players.empty? %><p>Nenhum jogador com ficha concluída disponível.</p><% end %>
-<%= form_with model: @adjustment, url: campaign_experience_adjustments_path(@campaign) do |form| %>
-  <%= form.hidden_field :request_token %>
-  <%= hidden_field_tag "experience_adjustment[target_membership_ids][]", "" %>
-  <% @players.each do |player| %>
-    <p>
-      <%= check_box_tag "experience_adjustment[target_membership_ids][]", player.id, Array(@adjustment.target_membership_ids).map(&:to_i).include?(player.id), id: "xp_player_#{player.id}" %>
-      <%= label_tag "xp_player_#{player.id}", "#{player.character_sheet.name} — #{player.user.email_address} — saldo #{player.character_sheet.experience_points} XP" %>
-    </p>
+<%= render "header" %>
+<main class="master-xp-workspace">
+  <header class="master-xp-intro"><span><%= @campaign.name %> · Evolução do grupo</span><h1>Reconheça a jornada.</h1><p>Selecione os personagens e defina quanto XP cada um recebe.</p></header>
+  <% @adjustment.errors.full_messages.each do |message| %><p class="master-xp-error" role="alert"><%= message %></p><% end %>
+  <% if @players.empty? %><p class="master-xp-empty">Nenhum jogador com ficha concluída disponível.</p><% end %>
+  <%= form_with model: @adjustment, url: campaign_experience_adjustments_path(@campaign), class: "master-xp-form", data: { xp_distribution: true } do |form| %>
+    <%= form.hidden_field :request_token %><%= hidden_field_tag "experience_adjustment[target_membership_ids][]", "" %>
+    <div class="master-xp-selection-heading"><h2>Quem participou?</h2><div><button type="button" data-xp-select="all">Selecionar todos</button><button type="button" data-xp-select="none">Limpar</button></div></div>
+    <div class="master-xp-players"><% @players.each do |player| %><label class="master-xp-player" data-xp-player data-xp-balance="<%= player.character_sheet.experience_points %>"><%= check_box_tag "experience_adjustment[target_membership_ids][]", player.id, Array(@adjustment.target_membership_ids).map(&:to_i).include?(player.id), id: "xp_player_#{player.id}", data: { xp_target: true } %><span class="master-xp-check" aria-hidden="true">✓</span><div><strong><%= player.character_sheet.name %></strong><small>Saldo atual: <%= player.character_sheet.experience_points %> XP</small></div><span class="master-xp-player-after" data-xp-after></span></label><% end %></div>
+    <div class="master-xp-budget"><div class="master-xp-amount"><%= form.label :amount, "XP por jogador" %><div class="master-xp-number"><button type="button" data-xp-step="-1" aria-label="Diminuir XP">−</button><%= form.number_field :amount, value: @adjustment.amount || 1, min: 1, max: 2147483647, step: 1, required: true, data: { xp_amount: true } %><button type="button" data-xp-step="1" aria-label="Aumentar XP">+</button></div></div><div class="master-xp-operation"><fieldset class="master-xp-operation-options"><legend>Tipo de operação</legend><% [["grant", "+", "Conceder XP"], ["withdraw", "−", "Retirar XP"]].each do |value, icon, label| %><label class="master-xp-operation-option" data-operation="<%= value %>"><%= form.radio_button :direction, value, data: { xp_direction: true } %><span class="master-xp-operation-icon" data-sign="<%= value == "grant" ? "plus" : "minus" %>" aria-hidden="true"></span><span><%= label %></span></label><% end %></fieldset><p>Na retirada, cada personagem precisa ter saldo. Investimentos já feitos devem ser desfeitos antes.</p></div></div>
+    <div class="master-xp-confirmation"><p data-xp-summary role="status" aria-live="polite">Selecione os jogadores para conferir a distribuição.</p><%= form.button type: :submit, class: "master-xp-submit", data: { xp_submit: true } do %><span data-xp-submit-label>Conceder XP</span><span aria-hidden="true">→</span><% end %><small>Se algum saldo não permitir a operação, nenhuma ficha será alterada.</small></div>
   <% end %>
-  <p><%= form.label :direction, "Operação" %>
-    <%= form.select :direction, [["Conceder XP", "grant"], ["Retirar XP para corrigir atribuição", "withdraw"]] %></p>
-  <p><%= form.label :amount, "Quantidade de XP por jogador" %>
-    <%= form.number_field :amount, min: 1, step: 1, required: true %></p>
-  <%= form.submit "Aplicar aos jogadores selecionados" %>
-<% end %>
-<%= link_to "Ver operações anteriores", campaign_experience_adjustments_path(@campaign) %>
-<%= link_to "Voltar à campanha", campaign_path(@campaign) %>
+  <footer class="master-xp-footer"><%= link_to "Ver operações anteriores →", campaign_experience_adjustments_path(@campaign) %></footer>
+</main>

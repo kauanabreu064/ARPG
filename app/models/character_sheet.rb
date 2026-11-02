@@ -1,4 +1,5 @@
 class CharacterSheet < ApplicationRecord
+  has_one_attached :portrait
   after_save :grant_late_arrival_assets, if: -> { saved_change_to_creation_completed? && creation_completed? && campaign_membership.joined_after_start? }
   validate do
     if completing_creation? && campaign_membership.joined_after_start? && !LateArrivalSetup.find_by(campaign_membership_id: campaign_membership_id)&.confirmed?

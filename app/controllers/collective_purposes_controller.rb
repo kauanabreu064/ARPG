@@ -2,7 +2,7 @@ class CollectivePurposesController < ApplicationController
   before_action :set_membership
 
   def edit
-    build_missing_proposals if @membership.can_edit_collective_purposes?
+    build_missing_proposals if @preview_proposal || @membership.can_edit_collective_purposes?
   end
 
   def update
@@ -24,6 +24,12 @@ class CollectivePurposesController < ApplicationController
   def set_membership
     @campaign = Current.user.campaigns.find(params[:campaign_id])
     @membership = @campaign.campaign_memberships.find_by!(user: Current.user)
+    if Rails.env.development? && action_name == "edit" && @membership.master? && params[:preview] == "1"
+      @preview_proposal = true
+      @membership = @membership.dup
+      @membership.collective_proposals_submitted_at = nil
+      return
+    end
     unless @membership.collective_purposes_available?
       redirect_to campaign_path(@campaign), alert: "Conclua sua ficha para propor propósitos coletivos durante a preparação da campanha."
     end

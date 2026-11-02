@@ -1,8 +1,16 @@
 Rails.application.routes.draw do
+  get "campaign_updates", to: "campaign_updates#index", as: :directory_campaign_updates
+
   resources :campaigns, only: [ :index, :show, :new, :create ] do
+    get "character_sheets/:membership_id/portrait", to: "character_portraits#show", as: :character_portrait
+    patch "character_sheets/:membership_id/portrait", to: "character_portraits#update"
+    delete "character_sheets/:membership_id/portrait", to: "character_portraits#destroy"
+    get "updates", to: "campaign_updates#show", as: :updates
     get "master_screen", to: "master_screens#show", as: :master_screen
     patch :start, on: :member
     patch :authorize_collective_preparation, on: :member
+    patch "character_sheets/:membership_id/resources", to: "campaign_character_sheet_resources#update", as: :player_character_sheet_resources
+    get "character_sheets/:membership_id", to: "campaign_character_sheets#show", as: :player_character_sheet
     get "character_sheets/:membership_id/inventory", to: "character_inventories#show", as: :character_inventory
     patch "character_sheets/:membership_id/inventory", to: "character_inventories#update"
     get "late_arrivals/:membership_id/setup", to: "late_arrival_setups#edit", as: :edit_late_arrival_setup

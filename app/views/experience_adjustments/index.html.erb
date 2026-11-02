@@ -1,8 +1,13 @@
-<h1>Operações de XP</h1>
-<% if @campaign.in_progress? %><%= link_to "Nova operação de XP", new_campaign_experience_adjustment_path(@campaign) %><% end %>
-<% if @adjustments.empty? %><p>Nenhuma operação nesta página.</p><% end %>
-<ul><% @adjustments.each do |adjustment| %>
-  <li><%= link_to "Operação ##{adjustment.id}: #{adjustment.signed_amount.positive? ? '+' : ''}#{adjustment.signed_amount} XP por jogador", campaign_experience_adjustment_path(@campaign, adjustment) %></li>
-<% end %></ul>
-<% if @adjustments.size == 50 %><%= link_to "Operações anteriores", campaign_experience_adjustments_path(@campaign, before: @adjustments.last.id) %><% end %>
-<%= link_to "Voltar à campanha", campaign_path(@campaign) %>
+<%= render "header" %>
+<main class="master-xp-workspace master-xp-records">
+<header class="xp-records-heading"><div><span class="inventory-eyebrow"><%= @campaign.name %> · Experiência</span><h1>Histórico de XP</h1><p>Cada concessão e correção, registrada para a mesa.</p></div><% if @campaign.in_progress? %><%= link_to "＋ Nova operação", new_campaign_experience_adjustment_path(@campaign), class: "xp-records-primary" %><% end %></header>
+<% if @adjustments.empty? %><div class="xp-records-empty"><span aria-hidden="true">◇</span><h2>A jornada ainda não rendeu XP.</h2><p>As operações do mestre aparecerão aqui.</p></div><% end %>
+<div class="xp-records-list"><% @adjustments.each do |adjustment| %>
+  <%= link_to campaign_experience_adjustment_path(@campaign, adjustment), class: "xp-record-row", data: { direction: adjustment.direction } do %>
+    <span class="xp-record-amount"><%= adjustment.signed_amount.positive? ? "+" : "−" %><%= adjustment.amount %><small>XP</small></span>
+    <span class="xp-record-description"><strong><%= adjustment.direction == "grant" ? "Experiência concedida" : "Retirada para correção" %></strong><small><%= adjustment.target_membership_ids.size %> <%= adjustment.target_membership_ids.size == 1 ? "personagem" : "personagens" %> · por jogador</small></span>
+    <time datetime="<%= adjustment.created_at.iso8601 %>"><%= adjustment.created_at.in_time_zone("America/Sao_Paulo").strftime("%d/%m/%Y · %H:%M") %></time><span aria-hidden="true">↗</span>
+  <% end %>
+<% end %></div>
+<% if @adjustments.size == 50 %><%= link_to "Operações anteriores →", campaign_experience_adjustments_path(@campaign, before: @adjustments.last.id), class: "xp-records-previous" %><% end %>
+</main>

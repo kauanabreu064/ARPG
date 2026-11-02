@@ -290,3 +290,25 @@ Pendências para as próximas entregas:
 5. Ampliar o catálogo de itens conforme seleção do usuário. Transferências entre jogadores permanecem para uma entrega posterior.
 6. Configurar entrega real de e-mails e preparar publicação: domínio, remetente, servidor de envio, persistência dos trabalhos em segundo plano e demais ajustes do ambiente de produção.
 7. Revisão em celulares, teclado e movimento reduzido; organizar os estilos acumulados após fechar o visual.
+
+
+## Sincronização das telas — 02/11/2026
+
+Implementada revisão persistente por campanha, incrementada após a confirmação de alterações nos dados ligados à mesa. Fichas, acampamento, NPCs/requisições, propósitos, eventos, XP, inventário e pedidos atualizam as telas abertas sem exigir F5. A listagem de mesas acompanha as campanhas do usuário.
+
+As páginas verificam a revisão a cada 3 segundos enquanto estão visíveis e novamente ao retornar à aba. O servidor informa apenas a revisão; cada conteúdo continua passando pela autorização da sua própria rota. Não depende de Redis ou processos adicionais.
+
+Campos em edição, alterações não salvas e operações em andamento adiam a atualização, com aviso discreto. Ao concluir o ajuste, a atualização pendente é aplicada. Rolagem e seções abertas são preservadas. Acampamento e histórico abertos dentro da ficha são atualizados no próprio painel, sem sair da aba.
+
+Validação: testes de isolamento por campanha, revisões de fichas/propósitos/acampamento/NPCs, cancelamento transacional e endpoints; verificação no navegador de atualização automática e preservação de formulário preenchido. Suíte completa: 340 testes, 2.993 verificações, sem falhas.
+
+### Fechamento visual e funcional — 02/11/2026
+
+- Painel do mestre desde criação da mesa e convites até início da campanha, recursos dos personagens e aprovações com contadores.
+- Inventário do mestre em lista expansível, catálogo em janela com busca instantânea e filtros, ajustes de quantidade, qualidade e anotações.
+- Histórico de XP com operações, participantes e cores para concessões/retiradas; ajustes iniciais e entrada tardia no mesmo padrão visual.
+- Retrato por personagem (sem foto de conta), editável pelo dono, exibido na ficha e nos habitantes do acampamento. Imagens autenticadas, normalizadas para WebP, até 5 MB e 24 megapixels na origem. Retratos são cosméticos e não integram restauração de estados mecânicos da ficha.
+- Escudo ampliado com Adaptações, apoio, gastos de Determinação, Agir por Instinto e recuperação de pontos, conforme páginas 38–41 e 59–60.
+- SMTP preparado por variáveis de ambiente; instruções em `docs/email-setup.md`. Entrega real depende de domínio/remetente, provedor e credenciais do responsável. Ainda não foi testada em caixa de e-mail real.
+- Revisão responsiva encontrou e corrigiu o rodapé do catálogo cortado em celular e o título de Acampamento nos atalhos do mestre.
+- Suíte completa: 344 testes, 3026 asserções, sem falhas. Verificações de estilo e segurança sem alertas. CI remoto será verificado após publicação.

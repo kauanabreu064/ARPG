@@ -1,4 +1,8 @@
 <section class="sheet-profile" aria-labelledby="identity-heading">
+  <% unless @historical %>
+    <div class="character-portrait"><% if @character_sheet.portrait.attached? %><%= image_tag campaign_character_portrait_path(@campaign, membership_id: @character_sheet.campaign_membership_id), alt: "Retrato de #{@character_sheet.name}" %><% else %><span class="character-portrait-placeholder" aria-hidden="true">◇</span><% end %>
+    <% unless @read_only || @campaign.finished? %><details class="portrait-editor"><summary><%= @character_sheet.portrait.attached? ? "Trocar retrato" : "Adicionar retrato" %></summary><%= form_with url: campaign_character_portrait_path(@campaign, membership_id: @character_sheet.campaign_membership_id), method: :patch, multipart: true do |form| %><%= form.label :portrait, "Imagem do personagem" %><%= form.file_field :portrait, accept: "image/jpeg,image/png,image/webp", required: true %><small>JPG, PNG ou WebP · até 5 MB.</small><%= form.submit "Salvar retrato" %><% end %><% if @character_sheet.portrait.attached? %><%= button_to "Remover retrato", campaign_character_portrait_path(@campaign, membership_id: @character_sheet.campaign_membership_id), method: :delete %><% end %></details><% end %></div>
+  <% end %>
   <div class="sheet-profile-main">
     <p class="sheet-profile-campaign"><%= @historical ? @character_sheet.campaign_name : @campaign.name %> <span>· Ficha de personagem</span></p>
     <h1><%= @character_sheet.name %></h1>
@@ -51,14 +55,14 @@
     <% end %>
   </div>
   <dl>
-    <dt>Saúde <small>atual / máxima</small></dt><dd><% if !@historical && @campaign.in_progress? %><button type="button" class="sheet-resource-value" data-resource-picker="health_points" data-resource-label="Saúde" aria-label="Ajustar Saúde atual"><%= @character_sheet.health_points || "Não informada" %> / <%= @character_sheet.maximum_health %></button><% else %><%= @character_sheet.health_points || "Não informada" %> / <%= @character_sheet.maximum_health %><% end %></dd>
+    <dt>Saúde <small>atual / máxima</small></dt><dd><% if !@historical && !@read_only && @campaign.in_progress? %><button type="button" class="sheet-resource-value" data-resource-picker="health_points" data-resource-label="Saúde" aria-label="Ajustar Saúde atual"><%= @character_sheet.health_points || "Não informada" %> / <%= @character_sheet.maximum_health %></button><% else %><%= @character_sheet.health_points || "Não informada" %> / <%= @character_sheet.maximum_health %><% end %></dd>
     <dt>Saúde por nível</dt><dd><%= @character_sheet.health_per_level %></dd>
     <dt><%= @historical ? "Condição nesta versão" : "Condição atual" %></dt><dd><%= @character_sheet.health_points.nil? ? "Não informado" : @character_sheet.health_status %></dd>
-    <dt>Determinação <small>atual / limite</small></dt><dd><% if !@historical && @campaign.in_progress? %><button type="button" class="sheet-resource-value" data-resource-picker="determination_points" data-resource-label="Determinação" aria-label="Ajustar Determinação atual"><%= @character_sheet.determination_points || "Não informada" %> / <%= @character_sheet.determination_level %></button><% else %><%= @character_sheet.determination_points || "Não informada" %> / <%= @character_sheet.determination_level %><% end %></dd>
-    <dt>Assimilação <small>atual / limite</small></dt><dd><% if !@historical && @campaign.in_progress? %><button type="button" class="sheet-resource-value" data-resource-picker="assimilation_points" data-resource-label="Assimilação" aria-label="Ajustar Assimilação atual"><%= @character_sheet.assimilation_points || "Não informada" %> / <%= @character_sheet.assimilation_level %></button><% else %><%= @character_sheet.assimilation_points || "Não informada" %> / <%= @character_sheet.assimilation_level %><% end %></dd>
+    <dt>Determinação <small>atual / limite</small></dt><dd><% if !@historical && !@read_only && @campaign.in_progress? %><button type="button" class="sheet-resource-value" data-resource-picker="determination_points" data-resource-label="Determinação" aria-label="Ajustar Determinação atual"><%= @character_sheet.determination_points || "Não informada" %> / <%= @character_sheet.determination_level %></button><% else %><%= @character_sheet.determination_points || "Não informada" %> / <%= @character_sheet.determination_level %><% end %></dd>
+    <dt>Assimilação <small>atual / limite</small></dt><dd><% if !@historical && !@read_only && @campaign.in_progress? %><button type="button" class="sheet-resource-value" data-resource-picker="assimilation_points" data-resource-label="Assimilação" aria-label="Ajustar Assimilação atual"><%= @character_sheet.assimilation_points || "Não informada" %> / <%= @character_sheet.assimilation_level %></button><% else %><%= @character_sheet.assimilation_points || "Não informada" %> / <%= @character_sheet.assimilation_level %><% end %></dd>
     <dt>XP</dt><dd><%= @character_sheet.experience_points %></dd>
   </dl>
-  <% if !@historical && @campaign.in_progress? %><%= render "character_sheets/resource_controls" %><% end %>
+  <% if !@historical && !@read_only && @campaign.in_progress? %><%= render "character_sheets/resource_controls" %><% end %>
 </section>
 <section id="tug-of-war" class="sheet-tug" style="--sheet-tug-balance: <%= @character_sheet.determination_level * 10 %>%;">
   <h2 class="sheet-tug-title">Cabo de guerra</h2>
@@ -67,14 +71,14 @@
     <h2>Assimilação <strong aria-label="Máximo de Assimilação"><%= @character_sheet.assimilation_level %></strong></h2>
   </div>
   <div class="sheet-tug-current-row">
-    <% if !@historical && @campaign.in_progress? %>
+    <% if !@historical && !@read_only && @campaign.in_progress? %>
       <button type="button" class="tug-current-red tug-current-button" data-resource-picker="determination_points" data-resource-label="Determinação" data-resource-display="<%= @character_sheet.determination_points || "—" %> / <%= @character_sheet.determination_level %>" aria-label="Ajustar Determinação atual"><%= @character_sheet.determination_points || "—" %></button>
     <% else %>
       <strong class="tug-current-red" aria-label="Determinação atual"><%= @character_sheet.determination_points || "—" %></strong>
     <% end %>
   <div class="sheet-tug-track">
     <% 10.times do |point| %>
-      <% if !@historical && @campaign.in_progress? %>
+      <% if !@historical && !@read_only && @campaign.in_progress? %>
         <span class="tug-symbol-pair">
           <% [["determination_points", "Determinação", point + 1, @character_sheet.determination_level, "red"], ["assimilation_points", "Assimilação", 10 - point, @character_sheet.assimilation_level, "blue"]].each do |field, label, position, maximum, color| %>
             <% current = @character_sheet.public_send(field) %>
@@ -88,7 +92,7 @@
       <% end %>
     <% end %>
   </div>
-    <% if !@historical && @campaign.in_progress? %>
+    <% if !@historical && !@read_only && @campaign.in_progress? %>
       <button type="button" class="tug-current-blue tug-current-button" data-resource-picker="assimilation_points" data-resource-label="Assimilação" data-resource-display="<%= @character_sheet.assimilation_points || "—" %> / <%= @character_sheet.assimilation_level %>" aria-label="Ajustar Assimilação atual"><%= @character_sheet.assimilation_points || "—" %></button>
     <% else %>
       <strong class="tug-current-blue" aria-label="Assimilação atual"><%= @character_sheet.assimilation_points || "—" %></strong>

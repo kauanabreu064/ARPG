@@ -25,10 +25,39 @@ class CampaignWorkspaceTest < ActionDispatch::IntegrationTest
   test "master keeps access without needing a player sheet" do
     @member.update!(role: :master)
     get campaign_url(@campaign)
-    assert_select ".workspace-shortcuts"
+    assert_select ".workspace-shortcuts", count: 0
+    assert_select ".workspace-management, .master-preparation-tools", count: 0
+    assert_select ".workspace-members .workspace-member", count: 0
+    assert_select "button", text: /Gerar convite/
+    @campaign.campaign_memberships.create!(user: users(:two), role: :player)
+    get campaign_url(@campaign)
+    assert_select ".workspace-members .workspace-member", count: 1
+    assert_select ".workspace-member small", text: /Ainda não criou a ficha/
+    assert_select ".master-view-sheet", count: 0
     assert_select ".workspace-management"
-    assert_select "button", text: "Gerar convite"
+    assert_select ".master-tool-grid a", count: 3
+    assert_select ".master-preparation-tools:not([open])", count: 1
+    assert_select ".master-settings #initial-equipment-rules", count: 1
+    assert_select ".master-settings #late-arrivals", count: 1
+    assert_select "a[href=?]", campaign_master_screen_path(@campaign), count: 1
   end
+  test "master sees only unused invitation link and player never sees it" do
+    @member.update!(role: :master)
+    invitation = @campaign.campaign_invitations.create!
+    get campaign_url(@campaign)
+    assert_select "input[data-invitation-url][readonly]", count: 1
+    assert_select "button[data-copy-invitation]", count: 1
+    get campaign_url(@campaign)
+    assert_select "input[data-invitation-url]", count: 1
+    invitation.update!(used_at: Time.current)
+    get campaign_url(@campaign)
+    assert_select "input[data-invitation-url]", count: 0
+    @campaign.campaign_invitations.create!
+    @member.update!(role: :player)
+    get campaign_url(@campaign)
+    assert_select "input[data-invitation-url], button[data-copy-invitation]", count: 0
+  end
+
   test "completed player waits for other sheets without seeing campaign tools" do
     sheet = @member.create_character_sheet!(name: "Lia")
     sheet.update_columns(creation_completed: true)
@@ -52,6 +81,22 @@ class CampaignWorkspaceTest < ActionDispatch::IntegrationTest
     assert_select ".workspace-character a", text: "Propósito coletivo"
     assert_select "a", text: "Consultar ficha", count: 0
     assert_select ".workspace-shortcuts, .workspace-management", count: 0
+  end
+
+  test "master starts collective event only after every individual sheet is complete" do
+    @member.update!(role: :master)
+    player = @campaign.campaign_memberships.create!(user: users(:two), role: :player)
+    get campaign_url(@campaign)
+    assert_select "button[data-start-collective-event]", count: 0
+    player.create_character_sheet!(name: "Lia").update_columns(creation_completed: true)
+    get campaign_url(@campaign)
+    assert_select "button[data-start-collective-event]", text: "Iniciar propósitos coletivos", count: 1
+    assert_nil @campaign.reload.collective_preparation_authorized_at
+    patch authorize_collective_preparation_campaign_url(@campaign)
+    assert @campaign.reload.collective_preparation_authorized_at
+    follow_redirect!
+    assert_select "button[data-start-collective-event]", count: 0
+    assert_select "a[href=?]", edit_campaign_collective_purposes_path(@campaign), text: "Enviar sua proposta →"
   end
 
   test "only master can authorize and only after every sheet is completed" do

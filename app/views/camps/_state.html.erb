@@ -36,7 +36,7 @@
         <% sheet = player.character_sheet %>
         <% condition = sheet&.creation_completed? ? (sheet.health_points.nil? ? "Saúde não informada" : sheet.health_status) : "Ficha em criação" %>
         <div class="camp-player-record" data-inhabitant-player="<%= player.id %>" data-health-level="<%= sheet&.creation_completed? && !sheet.health_points.nil? ? sheet.health_level : "unknown" %>">
-          <div class="camp-inhabitant-avatar" aria-hidden="true"><%= (sheet&.name.presence || "Jogador").first(2).upcase %></div>
+          <div class="camp-inhabitant-avatar" aria-hidden="true"><% if sheet&.portrait&.attached? %><%= image_tag campaign_character_portrait_path(@campaign, membership_id: player.id), alt: "" %><% else %><%= (sheet&.name.presence || "Jogador").first(2).upcase %><% end %></div>
           <div class="camp-inhabitant-identity"><h4><%= sheet&.name.presence || "Jogador sem personagem" %></h4><span>Jogador</span></div>
           <span class="camp-inhabitant-condition"><span aria-hidden="true">●</span> <%= condition %></span>
         </div>

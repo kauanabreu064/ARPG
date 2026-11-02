@@ -6,11 +6,11 @@ class MasterScreensControllerTest < ActionDispatch::IntegrationTest
     @campaign.campaign_memberships.create!(user: users(:one), role: :master)
   end
 
-  test "master can consult rules and navigate the four topics" do
+  test "master can consult rules and navigate the quick reference topics" do
     sign_in_as(users(:one))
     get campaign_master_screen_url(@campaign)
     assert_response :success
-    %w[tests combat damage recovery].each do |topic|
+    %w[tests combat damage recovery adaptation tug-resources].each do |topic|
       assert_select "nav a[href=?]", "##{topic}"
       assert_select "section[id=?]", topic
     end
