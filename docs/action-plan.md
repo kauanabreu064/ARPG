@@ -312,3 +312,4 @@ Validação: testes de isolamento por campanha, revisões de fichas/propósitos/
 - SMTP preparado por variáveis de ambiente; instruções em `docs/email-setup.md`. Entrega real depende de domínio/remetente, provedor e credenciais do responsável. Ainda não foi testada em caixa de e-mail real.
 - Revisão responsiva encontrou e corrigiu o rodapé do catálogo cortado em celular e o título de Acampamento nos atalhos do mestre.
 - Suíte completa: 344 testes, 3026 asserções, sem falhas. Verificações de estilo e segurança sem alertas. CI remoto será verificado após publicação.
+- A primeira execução remota identificou alertas novos de Addressable 2.9.0. Atualizado para 2.9.2 e alterado `bin/bundler-audit` para atualizar a base de alertas por padrão antes da análise local.
