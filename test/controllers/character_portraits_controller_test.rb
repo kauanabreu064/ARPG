@@ -42,6 +42,19 @@ class CharacterPortraitsControllerTest < ActionDispatch::IntegrationTest
     assert_response :not_found
   end
 
+  test "personal deployment rejects uploads when storage is disabled" do
+    previous = ENV["PORTRAIT_UPLOADS_ENABLED"]
+    ENV["PORTRAIT_UPLOADS_ENABLED"] = "false"
+    sign_in_as(@member.user)
+    get campaign_character_sheet_path(@campaign)
+    assert_select ".portrait-editor", count: 0
+    patch @path, params: { portrait: Rack::Test::UploadedFile.new(@image.path, "image/png") }
+    assert_response :not_found
+    assert_not @sheet.reload.portrait.attached?
+  ensure
+    previous.nil? ? ENV.delete("PORTRAIT_UPLOADS_ENABLED") : ENV["PORTRAIT_UPLOADS_ENABLED"] = previous
+  end
+
   test "invalid upload is rejected without attachment" do
     sign_in_as(@member.user)
     @image.rewind

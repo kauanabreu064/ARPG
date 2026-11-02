@@ -38,3 +38,9 @@
 !/app/assets/builds/.keep
 
 /node_modules
+.neon
+
+# Local Neon agent integration (not application runtime).
+/.codex/config.toml
+/.agents/skills/neon-postgres/
+/skills-lock.json

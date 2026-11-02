@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Migrations need a direct connection; requests use the pooled connection.
+DATABASE_URL="${DATABASE_URL_UNPOOLED:-${DATABASE_URL}}" bin/rails db:prepare
+bin/rails runner script/bootstrap_personal_account.rb
+exec bundle exec puma -C config/puma.rb -b "tcp://0.0.0.0:${PORT:-10000}"

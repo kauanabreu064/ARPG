@@ -49,3 +49,10 @@
 # Ignore Docker-related files
 /.dockerignore
 /Dockerfile*
+
+# Local toolchains, private setup and agent configuration
+/.local-tools
+/.neon
+/.agents
+/.codex
+/skills-lock.json

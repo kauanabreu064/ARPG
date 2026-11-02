@@ -1,5 +1,6 @@
 class PasswordsController < ApplicationController
   allow_unauthenticated_access
+  before_action :require_recovery_enabled, only: %i[ new create ]
   before_action :set_user_by_token, only: %i[ edit update ]
   rate_limit to: 10, within: 3.minutes, only: :create, with: -> { redirect_to new_password_path, alert: "Muitas tentativas. Aguarde alguns minutos e tente novamente." }
 
@@ -27,6 +28,12 @@ class PasswordsController < ApplicationController
   end
 
   private
+    def require_recovery_enabled
+      if ENV["PASSWORD_RECOVERY_ENABLED"] == "false"
+        redirect_to new_session_path, alert: "A recuperação por e-mail está desativada neste ambiente de teste."
+      end
+    end
+
     def set_user_by_token
       @user = User.find_by_password_reset_token!(params[:token])
     rescue ActiveSupport::MessageVerifier::InvalidSignature

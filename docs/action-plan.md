@@ -313,3 +313,12 @@ Validação: testes de isolamento por campanha, revisões de fichas/propósitos/
 - Revisão responsiva encontrou e corrigiu o rodapé do catálogo cortado em celular e o título de Acampamento nos atalhos do mestre.
 - Suíte completa: 344 testes, 3026 asserções, sem falhas. Verificações de estilo e segurança sem alertas. CI remoto será verificado após publicação.
 - A primeira execução remota identificou alertas novos de Addressable 2.9.0. Atualizado para 2.9.2 e alterado `bin/bundler-audit` para atualizar a base de alertas por padrão antes da análise local.
+
+### Preparação da hospedagem pessoal gratuita — 02/11/2026
+
+- Banco ARPG provisionado na organização Kauan do Neon, região São Paulo e plano Free. Conexões locais em `.env.local`, fora do Git.
+- Inicialização Render com migrations por conexão direta, atendimento por conexão pooled e configuração de banco único.
+- Bootstrap opcional da primeira conta sem sobrescrever senhas existentes. HTTPS em produção e exclusão de ferramentas/segredos locais do contexto Docker.
+- Flags para suspender recuperação por e-mail e envio de retratos enquanto os serviços persistentes não estiverem configurados. Desenvolvimento local preservado.
+- Incluídos os refinamentos de escudo, nomes completos dos símbolos, retrato e histórico detalhado de XP revisados pelo usuário.
+- Atualizadas Nokogiri, Loofah e rails-html-sanitizer após novos alertas de segurança. Testes do ambiente gratuito adicionados; publicação efetiva depende das variáveis secretas e da conta inicial no Render.

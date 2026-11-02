@@ -3,6 +3,19 @@ require "test_helper"
 class PasswordsControllerTest < ActionDispatch::IntegrationTest
   setup { @user = User.take }
 
+  test "personal deployment does not enqueue recovery mail when disabled" do
+    previous = ENV["PASSWORD_RECOVERY_ENABLED"]
+    ENV["PASSWORD_RECOVERY_ENABLED"] = "false"
+    get new_password_path
+    assert_redirected_to new_session_path
+    assert_enqueued_emails 0 do
+      post passwords_path, params: { email_address: @user.email_address }
+    end
+    assert_redirected_to new_session_path
+  ensure
+    previous.nil? ? ENV.delete("PASSWORD_RECOVERY_ENABLED") : ENV["PASSWORD_RECOVERY_ENABLED"] = previous
+  end
+
   test "new" do
     get new_password_path
     assert_response :success

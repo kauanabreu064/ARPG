@@ -1,10 +1,16 @@
 <%= render "header" %>
-<main class="master-xp-workspace master-xp-records">
+<main class="master-xp-workspace master-xp-records xp-operation-detail">
 <% if flash[:notice] %><p class="xp-record-notice" role="status"><%= flash[:notice] %></p><% end %>
 <%= link_to "← Histórico de XP", campaign_experience_adjustments_path(@campaign), class: "xp-records-back" %>
 <header class="xp-records-heading"><div><span class="inventory-eyebrow">Operação #<%= @adjustment.id %> · <%= @campaign.name %></span><h1><%= @adjustment.direction == "grant" ? "Experiência concedida" : "Correção de experiência" %></h1><p><%= @adjustment.created_at.in_time_zone("America/Sao_Paulo").strftime("%d/%m/%Y às %H:%M") %> · <%= @adjustment.actor.email_address %></p></div><div class="xp-record-amount xp-record-total" data-direction="<%= @adjustment.direction %>"><%= @adjustment.signed_amount.positive? ? "+" : "−" %><%= @adjustment.amount %><small>XP por jogador</small></div></header>
-<div class="xp-records-list"><% @adjustment.history_entries.includes(:character_sheet).order(:id).each do |entry| %>
-  <article class="xp-record-player"><span class="xp-record-player-icon" aria-hidden="true">◇</span><div><h2><%= entry.before_snapshot.dig("attributes", "name") %></h2><% entry.change_lines.each do |line| %><p data-direction="<%= @adjustment.direction %>"><%= line %></p><% end %></div><%= link_to "Histórico da ficha ↗", campaign_character_sheet_history_path(@campaign, membership_id: entry.character_sheet.campaign_membership_id) %></article>
+<div class="xp-operation-recipients-heading"><span>Personagens da operação</span><small><%= @adjustment.target_membership_ids.size %> <%= @adjustment.target_membership_ids.size == 1 ? "participante" : "participantes" %></small></div><div class="xp-records-list"><% @adjustment.history_entries.includes(:character_sheet).order(:id).each do |entry| %>
+  <% before_xp, after_xp = entry.field_changes.fetch("experience_points") %>
+  <article class="xp-record-player xp-operation-player" data-direction="<%= @adjustment.direction %>">
+    <span class="xp-operation-initial" aria-hidden="true"><%= entry.before_snapshot.dig("attributes", "name").to_s.first.upcase %></span>
+    <div class="xp-operation-identity"><span class="inventory-eyebrow">Personagem</span><h2><%= entry.before_snapshot.dig("attributes", "name") %></h2><%= link_to "Histórico da ficha ↗", campaign_character_sheet_history_path(@campaign, membership_id: entry.character_sheet.campaign_membership_id) %></div>
+    <div class="xp-operation-balance" aria-label="Saldo de XP: de <%= before_xp %> para <%= after_xp %>"><div><span>Antes</span><strong><%= before_xp %><small>XP</small></strong></div><span class="xp-operation-arrow" aria-hidden="true">→</span><div><span>Depois</span><strong><%= after_xp %><small>XP</small></strong></div></div>
+    <span class="xp-operation-delta"><%= @adjustment.signed_amount.positive? ? "+" : "−" %><%= @adjustment.amount %> XP</span>
+  </article>
 <% end %></div>
-<% if @campaign.in_progress? %><%= link_to "Nova operação de XP →", new_campaign_experience_adjustment_path(@campaign), class: "xp-records-previous" %><% end %>
+<% if @campaign.in_progress? %><div class="xp-operation-next"><%= link_to new_campaign_experience_adjustment_path(@campaign), class: "xp-new-operation-button" do %><span class="xp-new-operation-icon" aria-hidden="true">＋</span><span>Nova operação de XP</span><span class="xp-new-operation-arrow" aria-hidden="true">→</span><% end %></div><% end %>
 </main>

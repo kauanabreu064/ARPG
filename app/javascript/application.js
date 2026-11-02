@@ -1002,3 +1002,9 @@ document.addEventListener("change", (event) => { const form = event.target.close
 function initializeInitialEquipmentSettings() { document.querySelectorAll("[data-initial-equipment-settings]").forEach(updateInitialEquipmentSettings); }
 document.addEventListener("turbo:load", initializeInitialEquipmentSettings);
 initializeInitialEquipmentSettings();
+
+document.addEventListener("change", (event) => {
+  if (!event.target.matches("[data-portrait-file]")) return;
+  const form = event.target.form;
+  form.querySelector("[data-portrait-file-name]").textContent = event.target.files[0]?.name || "Nenhuma imagem selecionada";
+});

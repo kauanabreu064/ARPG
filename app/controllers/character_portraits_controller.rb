@@ -48,7 +48,7 @@ class CharacterPortraitsController < ApplicationController
   end
 
   def require_owner
-    raise ActiveRecord::RecordNotFound unless @member.user_id == Current.user.id && !@campaign.finished?
+    raise ActiveRecord::RecordNotFound unless @member.user_id == Current.user.id && !@campaign.finished? && ENV["PORTRAIT_UPLOADS_ENABLED"] != "false"
   end
 
   def destination
