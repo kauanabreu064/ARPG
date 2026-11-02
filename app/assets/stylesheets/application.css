@@ -3575,3 +3575,6 @@ body.master-inventory-page { background: #101920; background-image: radial-gradi
 .campaign-delete-panel input[type=text] { width: 100%; box-sizing: border-box; max-width: none; background: #141b22; border: 1px solid #99776e44; color: #ddd0ca; border-radius: 4px; padding: 13px; }
 .campaign-delete-panel input[type=submit] { margin-top: 18px; padding: 12px 18px; color: #d6ada4; border: 1px solid #b17a7155; border-radius: 4px; background: #754c4226; font: 500 .8rem Inter,sans-serif; cursor: pointer; }
 .campaign-delete-panel input[type=submit]:hover { background: #754c424d; }
+
+form[aria-busy="true"] { cursor: progress; }
+form.submission-busy button[type=submit], form.submission-busy input[type=submit], form[aria-busy="true"] button[type=submit]:disabled, form[aria-busy="true"] input[type=submit]:disabled { opacity: .65; cursor: progress; transform: none; pointer-events: none; }

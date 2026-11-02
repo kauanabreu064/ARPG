@@ -329,3 +329,9 @@ Validação: testes de isolamento por campanha, revisões de fichas/propósitos/
 - Exclusão permanente disponível somente ao mestre no rodapé da mesa, exigindo o nome exato. Remove registros da campanha em transação, incluindo vínculos circulares de propósitos e restauração, preservando contas e outras campanhas.
 - Participantes com a mesa aberta são redirecionados para Minhas mesas quando a sincronização identifica que ela foi removida.
 - Validação: suíte completa com 357 testes passou antes da última checagem de limite de e-mail; testes específicos cobrem cadastro, convite, permissões, confirmação e relações cruzadas na exclusão. A versão será aplicada ao serviço Render pelo deploy automático.
+
+### Proteção contra cliques repetidos — 02/11/2026
+
+- Formulários bloqueiam novos envios enquanto a navegação está em andamento e exibem “Enviando…”, preservando a ação escolhida. Voltar pelo navegador restaura os controles.
+- Mesas e convites usam identificadores de criação: repetir o mesmo pedido retorna o registro existente. A criação da mesa e do vínculo do mestre ocorre na mesma transação.
+- Envios internos do acampamento também bloqueiam duplicações durante a requisição. Testes JavaScript passam a integrar o CI, além dos testes de repetição no servidor.

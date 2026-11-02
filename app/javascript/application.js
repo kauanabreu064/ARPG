@@ -1,4 +1,5 @@
 import "./campaign_sync";
+import "./submission_guard";
 
 function initializeCreation() {
   document.querySelectorAll("[data-creation-wizard]").forEach((form) => {
@@ -588,9 +589,19 @@ if (campOpener) {
   content.addEventListener("submit", (event) => {
     event.preventDefault();
     const form = event.target;
+    if (form.dataset.campSubmitting === "true") return;
+    form.dataset.campSubmitting = "true";
     const data = new FormData(form);
     if (event.submitter?.name) data.append(event.submitter.name, event.submitter.value);
-    loadCamp(form.action, { method: form.method.toUpperCase(), body: data }).finally(() => document.dispatchEvent(new CustomEvent("campaign:write-finished", { detail: { form } })));
+    const controls = [...form.querySelectorAll('button[type="submit"], input[type="submit"]')].map((button) => [button, button.disabled]);
+    controls.forEach(([button]) => { button.disabled = true; });
+    form.setAttribute("aria-busy", "true");
+    loadCamp(form.action, { method: form.method.toUpperCase(), body: data }).finally(() => {
+      delete form.dataset.campSubmitting;
+      controls.forEach(([button, disabled]) => { button.disabled = disabled; });
+      form.removeAttribute("aria-busy");
+      document.dispatchEvent(new CustomEvent("campaign:write-finished", { detail: { form } }));
+    });
   });
   content.addEventListener("click", (event) => {
     const link = event.target.closest("a");

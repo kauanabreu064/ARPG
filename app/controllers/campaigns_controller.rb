@@ -57,24 +57,24 @@ class CampaignsController < ApplicationController
   end
 
   def new
-    @campaign = Campaign.new
+    @campaign = Campaign.new(creation_token: SecureRandom.uuid)
   end
 
   def create
-    @campaign = Campaign.new(campaign_params)
-
+    attributes = campaign_params
+    token = attributes[:creation_token].presence || SecureRandom.uuid
+    @campaign = Campaign.new(attributes.merge(creation_token: token))
     begin
-      Campaign.transaction do
-        @campaign.save!
-
-        @campaign.campaign_memberships.create!(
-          user: Current.user,
-          role: :master
-        )
+      Current.user.with_lock do
+        existing = Current.user.campaigns.find_by(creation_token: token)
+        if existing
+          @campaign = existing
+        else
+          @campaign.save!
+          @campaign.campaign_memberships.create!(user: Current.user, role: :master)
+        end
       end
-
       redirect_to campaign_path(@campaign)
-
     rescue ActiveRecord::RecordInvalid
       render :new, status: :unprocessable_entity
     end
@@ -112,6 +112,6 @@ class CampaignsController < ApplicationController
   private
 
   def campaign_params
-    params.expect(campaign: [ :name ])
+    params.expect(campaign: [ :name, :creation_token ])
   end
 end

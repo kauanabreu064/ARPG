@@ -81,6 +81,9 @@ jobs:
         with:
           bundler-cache: true
 
+      - name: Check repeated-submit protection
+        run: node --test test/javascript/*.test.mjs
+
       - name: Run tests
         env:
           RAILS_ENV: test

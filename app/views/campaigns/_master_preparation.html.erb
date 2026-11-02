@@ -1,7 +1,7 @@
 <div class="master-campaign-control">
   <p class="master-campaign-summary"><%= @campaign.finished? ? "Esta campanha foi encerrada. Consulte os registros e as histórias da mesa." : @campaign.in_progress? ? "A campanha está em andamento. Acompanhe os personagens e conduza os próximos acontecimentos." : @campaign.all_players_ready? ? "As fichas e as escolhas coletivas estão prontas. Você já pode iniciar a campanha." : "Acompanhe a criação dos personagens e libere cada etapa quando o grupo estiver pronto." %></p>
   <div class="master-campaign-actions">
-    <% unless @campaign.finished? %><%= button_to campaign_campaign_invitations_path(@campaign), method: :post, class: "master-primary-action" do %><span aria-hidden="true">＋</span> <%= @invitation_url ? "Gerar novo convite" : "Gerar convite" %><% end %><% end %>
+    <% unless @campaign.finished? %><%= button_to campaign_campaign_invitations_path(@campaign), method: :post, params: { request_token: SecureRandom.uuid }, class: "master-primary-action" do %><span aria-hidden="true">＋</span> <%= @invitation_url ? "Gerar novo convite" : "Gerar convite" %><% end %><% end %>
     <%= link_to campaign_master_screen_path(@campaign), class: "master-secondary-action" do %><span aria-hidden="true">▤</span> Escudo do mestre<% end %>
   </div>
   <% if @invitation_url %>

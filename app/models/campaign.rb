@@ -52,5 +52,6 @@ class Campaign < ApplicationRecord
     validates :initial_equipment_scarcity_limit,
       numericality: { only_integer: true, greater_than_or_equal_to: 0, less_than_or_equal_to: 6 }, allow_nil: true
     validates :initial_equipment_scarcity_limit, presence: true, if: :initial_equipment_extras_allowed?
+    validates :creation_token, format: { with: /\A[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\z/i }, allow_nil: true
     validates :name, presence: true
 end

@@ -36,7 +36,11 @@ class CampaignInvitationsController < ApplicationController
         redirect_to campaign_path(@campaign), alert: "A campanha foi encerrada e não aceita novos participantes."
         return
       end
-      @campaign.campaign_invitations.create!
+      token = params[:request_token].presence
+      if token && !token.match?(/\A[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\z/i)
+        raise ActionController::BadRequest
+      end
+      token ? @campaign.campaign_invitations.find_or_create_by!(creation_token: token) : @campaign.campaign_invitations.create!
     end
 
     token = @invitation.signed_id(

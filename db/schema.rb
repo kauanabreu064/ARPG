@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_02_055051) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_02_180000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -123,8 +123,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_02_055051) do
   create_table "campaign_invitations", force: :cascade do |t|
     t.bigint "campaign_id", null: false
     t.datetime "created_at", null: false
+    t.string "creation_token"
     t.datetime "updated_at", null: false
     t.datetime "used_at"
+    t.index ["campaign_id", "creation_token"], name: "index_campaign_invitations_on_campaign_id_and_creation_token", unique: true
     t.index ["campaign_id"], name: "index_campaign_invitations_on_campaign_id"
   end
 
@@ -144,12 +146,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_02_055051) do
   create_table "campaigns", force: :cascade do |t|
     t.datetime "collective_preparation_authorized_at"
     t.datetime "created_at", null: false
+    t.string "creation_token"
     t.boolean "initial_equipment_extras_allowed", default: false, null: false
     t.integer "initial_equipment_scarcity_limit"
     t.string "name", null: false
     t.integer "status", default: 0, null: false
     t.bigint "sync_version", default: 0, null: false
     t.datetime "updated_at", null: false
+    t.index ["creation_token"], name: "index_campaigns_on_creation_token", unique: true
   end
 
   create_table "camps", force: :cascade do |t|

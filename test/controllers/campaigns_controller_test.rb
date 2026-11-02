@@ -9,6 +9,36 @@ class CampaignsControllerTest < ActionDispatch::IntegrationTest
     assert_select "button[type=submit]", text: /Criar mesa/
   end
 
+  test "replayed creation uses one campaign and preserves the original result" do
+    sign_in_as(users(:one))
+    get new_campaign_path
+    token = response.parsed_body.at_css("input[name='campaign[creation_token]']")["value"]
+    assert_match(/\A[0-9a-f-]{36}\z/, token)
+    assert_difference [ "Campaign.count", "CampaignMembership.count" ], 1 do
+      2.times { post campaigns_path, params: { campaign: { name: "Uma mesa", creation_token: token } } }
+    end
+    campaign = Campaign.find_by!(creation_token: token)
+    assert_redirected_to campaign_path(campaign)
+    post campaigns_path, params: { campaign: { name: "Outro nome", creation_token: token } }
+    assert_redirected_to campaign_path(campaign)
+    assert_equal "Uma mesa", campaign.reload.name
+    assert_equal 1, campaign.campaign_memberships.count
+    assert_difference "Campaign.count", 1 do
+      post campaigns_path, params: { campaign: { name: "Uma mesa", creation_token: SecureRandom.uuid } }
+    end
+  end
+
+  test "invalid creation can be corrected with the same token" do
+    sign_in_as(users(:one))
+    token = SecureRandom.uuid
+    post campaigns_path, params: { campaign: { name: "", creation_token: token } }
+    assert_response :unprocessable_entity
+    assert_select "input[name='campaign[creation_token]'][value=?]", token
+    assert_difference "Campaign.count", 1 do
+      post campaigns_path, params: { campaign: { name: "Corrigida", creation_token: token } }
+    end
+  end
+
   test "should create campaign" do
     user = User.take
     sign_in_as(user)

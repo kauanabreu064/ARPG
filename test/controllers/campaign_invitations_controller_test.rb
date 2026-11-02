@@ -22,6 +22,19 @@ class CampaignInvitationsControllerTest < ActionDispatch::IntegrationTest
     assert_equal "Apenas o mestre pode gerar convites.", flash[:alert]
   end
 
+  test "replayed invitation request creates one link but a new action can create another" do
+    member = campaign_memberships(:one)
+    member.update!(role: :master)
+    sign_in_as(member.user)
+    token = SecureRandom.uuid
+    assert_difference "CampaignInvitation.count", 1 do
+      2.times { post campaign_campaign_invitations_path(member.campaign), params: { request_token: token } }
+    end
+    assert_difference "CampaignInvitation.count", 1 do
+      post campaign_campaign_invitations_path(member.campaign), params: { request_token: SecureRandom.uuid }
+    end
+  end
+
   test "master should create invitation" do
     membership = campaign_memberships(:one)
     membership.update!(role: :master)
