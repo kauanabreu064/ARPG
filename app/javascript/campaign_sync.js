@@ -78,6 +78,7 @@ if (endpoint) {
     checking = true;
     try {
       const response = await fetch(endpoint, { headers: { Accept: "application/json" }, cache: "no-store", credentials: "same-origin" });
+      if (response.status === 404) { location.assign("/campaigns"); return; }
       if (!response.ok || response.redirected || !response.headers.get("content-type")?.includes("application/json")) throw new Error("sync");
       const current = String((await response.json()).version);
       if (current === version) { message(""); return; }

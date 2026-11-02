@@ -1,4 +1,12 @@
 class CampaignsController < ApplicationController
+  def destroy
+    campaign = Current.user.campaigns.find(params[:id])
+    DestroyCampaign.call(campaign: campaign, actor: Current.user, confirmation: params[:confirmation_name])
+    redirect_to campaigns_path, notice: "Mesa apagada. As contas dos participantes foram preservadas.", status: :see_other
+  rescue DestroyCampaign::Error => error
+    redirect_to campaign_path(campaign), alert: error.message, status: :see_other
+  end
+
   def index
     memberships = Current.user.campaign_memberships
     @role_counts = { "all" => memberships.count, "master" => memberships.where(role: :master).count, "player" => memberships.where(role: :player).count }

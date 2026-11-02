@@ -322,3 +322,10 @@ Validação: testes de isolamento por campanha, revisões de fichas/propósitos/
 - Flags para suspender recuperação por e-mail e envio de retratos enquanto os serviços persistentes não estiverem configurados. Desenvolvimento local preservado.
 - Incluídos os refinamentos de escudo, nomes completos dos símbolos, retrato e histórico detalhado de XP revisados pelo usuário.
 - Atualizadas Nokogiri, Loofah e rails-html-sanitizer após novos alertas de segurança. Testes do ambiente gratuito adicionados; publicação efetiva depende das variáveis secretas e da conta inicial no Render.
+
+### Cadastro de jogadores e exclusão de mesas — 02/11/2026
+
+- Cadastro público com e-mail normalizado, validação de duplicidade, tamanho e senha com confirmação. O login oferece “Criar minha conta”; após cadastro com convite, o jogador retorna ao convite para confirmar a entrada.
+- Exclusão permanente disponível somente ao mestre no rodapé da mesa, exigindo o nome exato. Remove registros da campanha em transação, incluindo vínculos circulares de propósitos e restauração, preservando contas e outras campanhas.
+- Participantes com a mesa aberta são redirecionados para Minhas mesas quando a sincronização identifica que ela foi removida.
+- Validação: suíte completa com 357 testes passou antes da última checagem de limite de e-mail; testes específicos cobrem cadastro, convite, permissões, confirmação e relações cruzadas na exclusão. A versão será aplicada ao serviço Render pelo deploy automático.

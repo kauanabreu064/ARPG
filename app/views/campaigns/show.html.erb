@@ -28,6 +28,7 @@
     <% if @membership.master? && @campaign.in_progress? %><details class="workspace-panel workspace-character master-session-tools"><summary>Convites e apoio à sessão <span aria-hidden="true">⌄</span></summary><% else %><section class="workspace-panel workspace-character"><% end %>
       <% if @membership.master? %><p class="eyebrow">CONDUZA A HISTÓRIA</p><% end %>
       <h2><%= @membership.master? ? (@campaign.character_creation? ? "Preparação da mesa" : "Controle da campanha") : (@character_sheet&.name.presence || "Dê vida ao seu personagem") %></h2>
+<% if flash[:alert] %><p role="alert"><%= flash[:alert] %></p><% end %>
 <% if flash[:notice] %><p><%= flash[:notice] %></p><% end %>
 <% if @membership.master? %>
   <%= render "master_preparation" %>
@@ -90,6 +91,7 @@
   </section>
   <% if @campaign.character_creation? %></details><% end %>
   <% end %>
+  <% if @membership.master? %><details class="campaign-delete-panel"><summary><span aria-hidden="true">⌫</span> Apagar mesa</summary><div><h2>Encerrar este registro</h2><p>Esta ação apaga permanentemente a mesa, as fichas, os equipamentos e os históricos vinculados. As contas dos participantes continuam existindo.</p><%= form_with url: campaign_path(@campaign), method: :delete do |form| %><%= form.label :confirmation_name, "Digite o nome da mesa para confirmar: #{@campaign.name}" %><%= form.text_field :confirmation_name, required: true, autocomplete: "off", placeholder: @campaign.name %><%= form.submit "Apagar mesa permanentemente" %><% end %></div></details><% end %>
 </main>
 
 <% if @membership.master? && @campaign.in_progress? %><%= render "master_resource_dialog" %><% end %>

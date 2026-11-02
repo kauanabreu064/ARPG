@@ -1,7 +1,7 @@
 Rails.application.routes.draw do
   get "campaign_updates", to: "campaign_updates#index", as: :directory_campaign_updates
 
-  resources :campaigns, only: [ :index, :show, :new, :create ] do
+  resources :campaigns, only: [ :index, :show, :new, :create, :destroy ] do
     get "character_sheets/:membership_id/portrait", to: "character_portraits#show", as: :character_portrait
     patch "character_sheets/:membership_id/portrait", to: "character_portraits#update"
     delete "character_sheets/:membership_id/portrait", to: "character_portraits#destroy"
@@ -66,6 +66,7 @@ Rails.application.routes.draw do
 
   root "home#index"
   get "home/index"
+  resource :registration, only: [ :new, :create ]
   resource :session
   resources :passwords, param: :token
 

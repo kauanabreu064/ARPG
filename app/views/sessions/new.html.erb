@@ -13,6 +13,7 @@
     <div class="login-form">
       <h2>Acesse sua conta.</h2>
       <p>Entre para acessar suas mesas, seus personagens e as histórias em andamento.</p>
+      <% if flash[:alert] %><p role="alert"><%= flash[:alert] %></p><% end %>
       <% if flash[:notice] %><p role="status"><%= flash[:notice] %></p><% end %>
       <%= form_with url: session_path do |form| %>
         <%= form.label :email_address, "E-mail" %>
@@ -22,6 +23,7 @@
         <div class="password-recovery"><%= link_to "Esqueci minha senha", new_password_path %></div>
         <%= form.submit "Entrar →", class: "login-submit" %>
       <% end %>
+      <div class="account-create-access"><span>Primeira vez por aqui?</span><%= link_to "Criar minha conta →", new_registration_path %></div>
     </div>
     <small class="eyebrow">◎ PT-BR</small>
   </main>
