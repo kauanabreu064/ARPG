@@ -7,6 +7,14 @@ class CharacterSheetAutosaveTest < ActionDispatch::IntegrationTest
     sign_in_as(users(:one))
   end
 
+  test "invalid generation returns validation feedback instead of a server error" do
+    assert_no_difference "CharacterSheet.count" do
+      post campaign_character_sheet_url(@campaign), params: { character_sheet: { name: "Lia", generation: "invalid" } }, as: :json
+    end
+    assert_response :unprocessable_entity
+    assert response.parsed_body.fetch("errors").any?
+  end
+
   test "creation begins with identity purposes and instincts in book order" do
     get new_campaign_character_sheet_url(@campaign)
     assert_response :success

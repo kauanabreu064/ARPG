@@ -54,7 +54,7 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
 
   test "update" do
     assert_changes -> { @user.reload.password_digest } do
-      put password_path(@user.password_reset_token), params: { password: "new", password_confirmation: "new" }
+      put password_path(@user.password_reset_token), params: { password: "new-password", password_confirmation: "new-password" }
       assert_redirected_to new_session_path
     end
 
@@ -71,6 +71,34 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
 
     follow_redirect!
     assert_notice "Confira se as duas senhas são iguais"
+  end
+
+  test "reset rejects blank short and unconfirmed passwords without ending sessions" do
+    active_session = @user.sessions.create!
+    token = @user.password_reset_token
+    [ { password: "", password_confirmation: "" },
+      { password: "short", password_confirmation: "short" },
+      { password: "new-password" } ].each do |values|
+      assert_no_changes -> { @user.reload.password_digest } do
+        put password_path(token), params: values
+        assert_redirected_to edit_password_path(token)
+      end
+      assert Session.exists?(active_session.id)
+    end
+  end
+
+  test "disabled recovery also blocks issued reset links" do
+    previous = ENV["PASSWORD_RECOVERY_ENABLED"]
+    ENV["PASSWORD_RECOVERY_ENABLED"] = "false"
+    token = @user.password_reset_token
+    get edit_password_path(token)
+    assert_redirected_to new_session_path
+    assert_no_changes -> { @user.reload.password_digest } do
+      put password_path(token), params: { password: "new-password", password_confirmation: "new-password" }
+      assert_redirected_to new_session_path
+    end
+  ensure
+    previous.nil? ? ENV.delete("PASSWORD_RECOVERY_ENABLED") : ENV["PASSWORD_RECOVERY_ENABLED"] = previous
   end
 
   test "recovery email provides Portuguese instructions and a reset link" do

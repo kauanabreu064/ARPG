@@ -5,7 +5,7 @@
     <h2>Defina sua nova senha.</h2><p>Escolha uma senha para voltar à sua conta. Ao salvar, os acessos anteriores serão encerrados.</p>
     <% if flash[:alert] %><div class="password-feedback" role="alert"><%= flash[:alert] %></div><% end %>
     <%= form_with url: password_path(params[:token]), method: :put do |form| %>
-      <%= form.label :password, "Nova senha" %><%= form.password_field :password, required: true, autofocus: true, autocomplete: "new-password", placeholder: "Digite sua nova senha", maxlength: 72 %>
+      <%= form.label :password, "Nova senha" %><%= form.password_field :password, required: true, autofocus: true, autocomplete: "new-password", placeholder: "Pelo menos 8 caracteres", minlength: 8, maxlength: 72 %>
       <%= form.label :password_confirmation, "Confirme a nova senha" %><%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", placeholder: "Repita a nova senha", maxlength: 72 %>
       <%= form.button type: :submit, class: "login-submit password-submit" do %><span>Salvar nova senha</span><span aria-hidden="true">→</span><% end %>
     <% end %>

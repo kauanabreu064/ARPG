@@ -53,7 +53,7 @@ class CharacterSheet < ApplicationRecord
     pre_collapse: 0,
     collapse: 1,
     post_collapse: 2
-  }
+  }, validate: { allow_nil: true }
 
   before_validation :initialize_resources_on_completion, if: :completing_creation?
   # Validações gerais dos Instintos

@@ -39,6 +39,24 @@ class CampaignsControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "another account cannot reuse a creation token or cause a server error" do
+    token = SecureRandom.uuid
+    original = Campaign.create!(name: "Mesa privada", creation_token: token)
+    original.campaign_memberships.create!(user: users(:two), role: :master)
+    sign_in_as(users(:one))
+    assert_no_difference [ "Campaign.count", "CampaignMembership.count" ] do
+      post campaigns_path, params: { campaign: { name: "Outra mesa", creation_token: token } }
+    end
+    assert_response :unprocessable_entity
+    assert_select "[role=alert]", text: /formulário já foi utilizado/
+    fresh_token = response.parsed_body.at_css("input[name='campaign[creation_token]']")["value"]
+    assert_not_equal token, fresh_token
+    assert_difference "Campaign.count", 1 do
+      post campaigns_path, params: { campaign: { name: "Outra mesa", creation_token: fresh_token } }
+    end
+    assert_equal "Mesa privada", original.reload.name
+  end
+
   test "should create campaign" do
     user = User.take
     sign_in_as(user)

@@ -77,6 +77,10 @@ class CampaignsController < ApplicationController
       redirect_to campaign_path(@campaign)
     rescue ActiveRecord::RecordInvalid
       render :new, status: :unprocessable_entity
+    rescue ActiveRecord::RecordNotUnique
+      @campaign.creation_token = SecureRandom.uuid
+      @campaign.errors.add(:base, "Este formulário já foi utilizado. Confira o nome e tente novamente.")
+      render :new, status: :unprocessable_entity
     end
   end
 
@@ -92,21 +96,16 @@ class CampaignsController < ApplicationController
       return
     end
 
-    if !@campaign.character_creation?
-      redirect_to campaign_path(@campaign),
-                  alert: "A campanha já foi iniciada."
-      return
-    end
-
-    if !@campaign.all_players_ready?
+    @campaign.with_lock do
+      if !@campaign.character_creation?
+        redirect_to campaign_path(@campaign), alert: "A campanha já foi iniciada."
+      elsif !@campaign.all_players_ready?
         redirect_to campaign_path(@campaign), alert: "Nem todos os jogadores estão prontos"
-      return
+      else
+        @campaign.in_progress!
+        redirect_to campaign_path(@campaign), notice: "Campanha iniciada."
+      end
     end
-
-    @campaign.in_progress!
-
-    redirect_to campaign_path(@campaign),
-                notice: "Campanha iniciada."
   end
 
   private

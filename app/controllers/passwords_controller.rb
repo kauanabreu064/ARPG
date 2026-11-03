@@ -1,6 +1,6 @@
 class PasswordsController < ApplicationController
   allow_unauthenticated_access
-  before_action :require_recovery_enabled, only: %i[ new create ]
+  before_action :require_recovery_enabled
   before_action :set_user_by_token, only: %i[ edit update ]
   rate_limit to: 10, within: 3.minutes, only: :create, with: -> { redirect_to new_password_path, alert: "Muitas tentativas. Aguarde alguns minutos e tente novamente." }
 
@@ -19,11 +19,12 @@ class PasswordsController < ApplicationController
   end
 
   def update
+    @user.resetting_password = true
     if @user.update(params.permit(:password, :password_confirmation))
       @user.sessions.destroy_all
       redirect_to new_session_path, notice: "Sua senha foi atualizada. Entre com a nova senha."
     else
-      redirect_to edit_password_path(params[:token]), alert: "Não foi possível salvar. Confira se as duas senhas são iguais e têm até 72 caracteres."
+      redirect_to edit_password_path(params[:token]), alert: "Não foi possível salvar. Confira se as duas senhas são iguais e use pelo menos 8 caracteres."
     end
   end
 

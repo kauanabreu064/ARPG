@@ -342,3 +342,10 @@ Validação: testes de isolamento por campanha, revisões de fichas/propósitos/
 - Respostas de validação retornam a revisão persistida, permitindo corrigir e salvar novamente sem conflito artificial.
 - Compras, pedidos e estornos da loja atualizam a própria ficha sem recarregar a página, preservando posição e altura dos cards. Pedidos pendentes continuam no mesmo lugar no catálogo.
 - Saldo permanece visível durante a rolagem; botões se ajustam aos cards. Cartas de mutação recuperam elevação, ampliação e brilho também por foco/toque, preservando a preferência por movimentos reduzidos.
+
+
+### Revisão geral — 02/11/2026
+
+- Relatório consolidado em `docs/review-2026-11-02.md`, com escopo, evidências, correções e prioridades.
+- Corrigidas validação de redefinição de senha, abrangência da flag de recuperação, início atômico da campanha, colisão de identificadores de criação e geração inválida no rascunho.
+- Próximas prioridades técnicas: cenários reais de navegador (o job de sistema atual executa zero testes), procedimento de backup/restauração e redução das sobreposições de CSS/JavaScript.
