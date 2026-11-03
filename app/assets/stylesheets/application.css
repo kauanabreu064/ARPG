@@ -3639,5 +3639,6 @@ form.submission-busy button[type=submit], form.submission-busy input[type=submit
 /* Pointer-driven card motion is explicitly requested; keep its transition even when ambient animations are reduced. */
 @media(prefers-reduced-motion:reduce) {
   [data-mutation-gallery] .sheet-mutation-card { transition: transform .36s cubic-bezier(.18,.85,.25,1.1),box-shadow .3s ease,border-color .25s ease,filter .3s ease; }
-  [data-mutation-gallery] .sheet-mutation-card[data-card-raised="true"] { transform: perspective(900px) translateY(-28px) scale(1.1) rotateX(var(--card-tilt-x,7deg)) rotateY(var(--card-tilt-y,0deg)); }
+  [data-mutation-gallery] .sheet-mutation-card[data-card-raised="true"],
+  [data-mutation-gallery] > .assimilation-mutation-option:nth-child(even) .sheet-mutation-card[data-card-raised="true"] { transform: perspective(900px) translateY(-28px) scale(1.1) rotateX(var(--card-tilt-x,7deg)) rotateY(var(--card-tilt-y,0deg)); }
 }
