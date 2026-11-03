@@ -2173,25 +2173,25 @@ body.equipment-workshop-page { min-height: 100vh; min-height: 100svh; background
 @media(max-width:600px) { .sheet-mutation-cards,.sheet-mutation-cards.mutation-preview-grid { grid-template-columns: minmax(0,365px); justify-content: center; } }
 @media(prefers-reduced-motion:reduce) { .sheet-mutation-card { transition: none; } .sheet-mutation-card:hover { transform: none; } }
 
-/* Lift and breathing remain available with a mouse, keyboard or a tap on the card. */
+/* A pointer click must not pin a raised card after hover ends; keyboard focus still lifts it. */
 .sheet-mutation-cards { perspective: 1200px; overflow: visible; padding-block: 1.8rem; }
 .sheet-mutation-card { transform-origin: 50% 85%; transition: transform .36s cubic-bezier(.18,.85,.25,1.1),box-shadow .3s ease,border-color .25s ease,filter .3s ease; }
 .sheet-mutation-card .mutation-wild-aura { z-index: 0; }
 .sheet-mutation-card > h3,.mutation-card-emblem,.sheet-mutation-card::before { transition: filter .25s ease,border-color .25s ease,box-shadow .25s ease,background-color .25s ease; }
-.sheet-mutation-card:focus-within { z-index: 2; transform: translateY(-18px) scale(1.06) rotateX(5deg); border-color: rgb(var(--mutation-rgb)); box-shadow: 0 35px 55px #0009,0 0 35px rgb(var(--mutation-rgb) / .24); outline: 1px solid rgb(var(--mutation-rgb) / .6); outline-offset: 4px; }
-.sheet-mutation-card:focus-within > h3 { filter: brightness(1.28) drop-shadow(0 0 7px rgb(var(--mutation-rgb) / .35)); }
-.sheet-mutation-card:focus-within .mutation-card-emblem { box-shadow: 0 0 26px rgb(var(--mutation-rgb) / .18); border-color: rgb(var(--mutation-rgb) / .7); }
-.sheet-mutation-card:focus-within .mutation-wild-aura { animation-duration: 3s; }
-@media(any-hover:hover) {
+.sheet-mutation-card:focus-visible { z-index: 2; transform: translateY(-18px) scale(1.06) rotateX(5deg); border-color: rgb(var(--mutation-rgb)); box-shadow: 0 35px 55px #0009,0 0 35px rgb(var(--mutation-rgb) / .24); outline: 1px solid rgb(var(--mutation-rgb) / .6); outline-offset: 4px; }
+.sheet-mutation-card:focus-visible > h3 { filter: brightness(1.28) drop-shadow(0 0 7px rgb(var(--mutation-rgb) / .35)); }
+.sheet-mutation-card:focus-visible .mutation-card-emblem { box-shadow: 0 0 26px rgb(var(--mutation-rgb) / .18); border-color: rgb(var(--mutation-rgb) / .7); }
+.sheet-mutation-card:focus-visible .mutation-wild-aura { animation-duration: 3s; }
+@media(prefers-reduced-motion:no-preference) {
   .sheet-mutation-card:hover { z-index: 2; transform: translateY(-18px) scale(1.06) rotateX(5deg) rotateZ(-.7deg); border-color: rgb(var(--mutation-rgb)); box-shadow: 0 35px 55px #0009,0 10px 20px #0005,0 0 35px rgb(var(--mutation-rgb) / .24),inset 0 0 0 5px #1c263066; }
   .sheet-mutation-card:nth-child(even):hover { transform: translateY(-18px) scale(1.06) rotateX(5deg) rotateZ(.7deg); }
   .sheet-mutation-card:hover::before { border-color: rgb(var(--mutation-rgb) / .55); }
   .sheet-mutation-card:hover > h3 { filter: brightness(1.28) drop-shadow(0 0 7px rgb(var(--mutation-rgb) / .35)); }
   .sheet-mutation-card:hover .mutation-card-emblem { box-shadow: 0 0 26px rgb(var(--mutation-rgb) / .18); border-color: rgb(var(--mutation-rgb) / .7); background-color: rgb(var(--mutation-rgb) / .1); }
   .sheet-mutation-card:hover .mutation-wild-aura { animation-duration: 3s; }
-  .sheet-mutation-cards:has(.sheet-mutation-card:hover) > .sheet-mutation-card:not(:hover):not(:focus-within) { filter: brightness(.83); }
+  .sheet-mutation-cards:has(.sheet-mutation-card:hover) > .sheet-mutation-card:not(:hover):not(:focus-visible) { filter: brightness(.83); }
 }
-@media(prefers-reduced-motion:reduce) { .sheet-mutation-card,.sheet-mutation-card > h3,.mutation-card-emblem,.sheet-mutation-card::before { transition: none; } .sheet-mutation-card:hover,.sheet-mutation-card:nth-child(even):hover,.sheet-mutation-card:focus-within { transform: none; } }
+@media(prefers-reduced-motion:reduce) { .sheet-mutation-card,.sheet-mutation-card > h3,.mutation-card-emblem,.sheet-mutation-card::before { transition: none; } .sheet-mutation-card:hover,.sheet-mutation-card:nth-child(even):hover,.sheet-mutation-card:focus-visible { transform: none; } }
 
 
 .character-dashboard .mutation-event-records { padding: 0; border: 1px solid #84719744; border-radius: 4px; background: #7f6b9606; margin-top: 1.7rem; }
@@ -3599,9 +3599,9 @@ form.submission-busy button[type=submit], form.submission-busy input[type=submit
   .completed-sheet-page #experience-shop { scroll-margin-top: 8rem; }
   .completed-sheet-page .campaign-xp-shop[open] > summary { top: 7rem; gap: .6rem; padding: .8rem 1rem; }
   .campaign-xp-shop .xp-investment-card { padding: 1.1rem; }
-  .sheet-mutation-card:focus-within { transform: translateY(-10px) scale(1.02); }
+  .sheet-mutation-card:focus-visible { transform: translateY(-10px) scale(1.02); }
 }
-@media(prefers-reduced-motion:reduce) { .sheet-mutation-card:focus-within { transform: none; } }
+@media(prefers-reduced-motion:reduce) { .sheet-mutation-card:focus-visible { transform: none; } }
 .campaign-xp-shop .xp-shop-feedback { min-height: 1.8em; margin: 0 0 1rem; color: #c7bb96; font: .75rem/1.8 Inter,sans-serif; }
 .campaign-xp-shop .xp-request-state { margin-top: auto; padding-top: 1.2rem; color: #c7bb96; }
 .campaign-xp-shop [data-shop-card]:focus { outline: none; }
@@ -3613,7 +3613,7 @@ form.submission-busy button[type=submit], form.submission-busy input[type=submit
 [data-mutation-gallery] > .assimilation-mutation-option:focus-within { z-index: 2; }
 .assimilation-acquired-mutations > h2 { text-align: center; color: #c5b7d8; font: 400 2.2rem "Cormorant Garamond",serif; }
 .assimilation-acquired-mutations > .sheet-mutation-cards { justify-content: center; }
-@media(any-hover:hover) {
+@media(prefers-reduced-motion:no-preference) {
   [data-mutation-gallery] > .assimilation-mutation-option:hover { z-index: 2; }
   [data-mutation-gallery] > .assimilation-mutation-option:nth-child(even) .sheet-mutation-card:hover { transform: translateY(-18px) scale(1.06) rotateX(5deg) rotateZ(.7deg); }
   [data-mutation-gallery]:has(.sheet-mutation-card:hover) > .assimilation-mutation-option:not(:hover):not(:focus-within) .sheet-mutation-card { filter: brightness(.83); }
