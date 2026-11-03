@@ -3635,3 +3635,9 @@ form.submission-busy button[type=submit], form.submission-busy input[type=submit
 [data-mutation-gallery] > .assimilation-mutation-option:has([data-card-raised="true"]) { z-index: 3; }
 @media(prefers-reduced-motion:reduce) { .sheet-mutation-card[data-card-raised="true"] { transform: translateY(-10px); transition: none; } }
 @media(max-width:600px) and (prefers-reduced-motion:no-preference) { .sheet-mutation-card[data-card-raised="true"] { transform: perspective(900px) translateY(-18px) scale(1.04) rotateX(var(--card-tilt-x,5deg)) rotateY(var(--card-tilt-y,0deg)); } }
+
+/* Pointer-driven card motion is explicitly requested; keep its transition even when ambient animations are reduced. */
+@media(prefers-reduced-motion:reduce) {
+  [data-mutation-gallery] .sheet-mutation-card { transition: transform .36s cubic-bezier(.18,.85,.25,1.1),box-shadow .3s ease,border-color .25s ease,filter .3s ease; }
+  [data-mutation-gallery] .sheet-mutation-card[data-card-raised="true"] { transform: perspective(900px) translateY(-28px) scale(1.1) rotateX(var(--card-tilt-x,7deg)) rotateY(var(--card-tilt-y,0deg)); }
+}
