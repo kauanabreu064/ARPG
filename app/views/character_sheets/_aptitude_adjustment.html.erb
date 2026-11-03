@@ -1,0 +1,16 @@
+<dialog class="sheet-resource-dialog aptitude-adjust-dialog" data-aptitude-dialog aria-labelledby="aptitude-adjust-title">
+  <button type="button" class="resource-dialog-close" data-aptitude-close aria-label="Fechar ajuste de aptidão">×</button>
+  <p class="resource-dialog-eyebrow">Efeito resolvido na mesa</p>
+  <h2 id="aptitude-adjust-title" data-aptitude-title>Ajustar aptidão</h2>
+  <p class="resource-dialog-current">Não gasta XP. O ajuste fica registrado até ser alterado novamente. Use o valor final desejado, incluindo os bônus já aplicados.</p>
+  <%= form_with url: campaign_character_aptitudes_path(@campaign, membership_id: @character_sheet.campaign_membership_id), method: :patch, scope: :aptitude, data: { sheet_action: true, aptitude_adjustment: true } do |form| %>
+    <%= form.hidden_field :attribute %><%= form.hidden_field :expected_current %>
+    <%= form.label :value, "Novo valor", for: "aptitude-adjust-value" %>
+    <%= form.number_field :value, required: true, step: 1, id: "aptitude-adjust-value" %>
+    <%= form.label :reason, "Carta ou motivo", for: "aptitude-adjust-reason" %>
+    <%= form.text_area :reason, required: true, maxlength: 1000, rows: 2, placeholder: "Ex.: Anomorfia — reduzir o Instinto escolhido em 1", id: "aptitude-adjust-reason" %>
+    <p class="aptitude-health-note">Potência e Resolução alteram o máximo de Saúde. Se o máximo diminuir, a Saúde atual será limitada a ele.</p>
+    <div class="resource-dialog-actions"><button type="submit">Aplicar ajuste</button></div>
+    <p class="resource-dialog-feedback" data-aptitude-feedback role="status"></p>
+  <% end %>
+</dialog>

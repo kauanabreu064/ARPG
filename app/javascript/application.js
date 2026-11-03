@@ -633,7 +633,7 @@ document.addEventListener("submit", async (event) => {
   controls.forEach((button) => { button.disabled = true; });
   feedback.textContent = "Salvando…";
   feedback.classList.remove("sheet-action-error");
-  const dialogFeedback = form.closest("dialog")?.querySelector("[data-resource-dialog-feedback], [data-inventory-dialog-feedback]");
+  const dialogFeedback = form.closest("dialog")?.querySelector("[data-resource-dialog-feedback], [data-inventory-dialog-feedback], [data-aptitude-feedback]");
   if (dialogFeedback) dialogFeedback.textContent = "Salvando…";
   let saved = false;
   try {
@@ -653,6 +653,12 @@ document.addEventListener("submit", async (event) => {
     document.querySelectorAll("[data-inventory-item]").forEach((item) => { if (openItems.includes(item.dataset.inventoryItem)) item.querySelector("details")?.setAttribute("open", ""); });
     const atmosphere = page.querySelector(".sheet-injury-atmosphere");
     if (atmosphere) document.querySelector(".sheet-injury-atmosphere").setAttribute("style", atmosphere.getAttribute("style"));
+    if (form.dataset.aptitudeAdjustment) {
+      const shop = document.querySelector("#experience-shop");
+      const updatedShop = page.querySelector("#experience-shop");
+      if (shop && updatedShop) { updatedShop.open = shop.open; shop.replaceWith(updatedShop); }
+      document.dispatchEvent(new CustomEvent("campaign:page-refreshed", { detail: { version: page.querySelector('meta[name="campaign-sync-version"]')?.content } }));
+    }
     feedback.textContent = result.message;
   } catch (error) {
     const message = error instanceof TypeError ? (saved ? "A alteração foi salva, mas a ficha não atualizou. Recarregue antes de fazer outro ajuste." : "Sem conexão com o servidor. A alteração não foi confirmada; confira a ficha antes de tentar novamente.") : error.message;
@@ -1022,4 +1028,25 @@ document.addEventListener("change", (event) => {
   if (!event.target.matches("[data-portrait-file]")) return;
   const form = event.target.form;
   form.querySelector("[data-portrait-file-name]").textContent = event.target.files[0]?.name || "Nenhuma imagem selecionada";
+});
+
+// Attribute effects use the same authorized, conflict-checked write flow as sheet resources.
+document.addEventListener("click", (event) => {
+  const trigger = event.target.closest("[data-aptitude-picker]");
+  if (trigger) {
+    const dialog = document.querySelector("[data-aptitude-dialog]");
+    dialog.querySelector("[data-aptitude-title]").textContent = trigger.dataset.aptitudeLabel;
+    dialog.querySelector('[name="aptitude[attribute]"]').value = trigger.dataset.aptitudePicker;
+    dialog.querySelector('[name="aptitude[expected_current]"]').value = trigger.dataset.aptitudeCurrent;
+    const value = dialog.querySelector('[name="aptitude[value]"]');
+    value.value = trigger.dataset.aptitudeCurrent;
+    value.min = trigger.dataset.aptitudeMin;
+    value.max = trigger.dataset.aptitudeMax;
+    dialog.querySelector('[name="aptitude[reason]"]').value = "";
+    dialog.querySelector("[data-aptitude-feedback]").textContent = "";
+    dialog.showModal();
+    value.focus();
+    value.select();
+  }
+  if (event.target.closest("[data-aptitude-close]")) event.target.closest("dialog").close();
 });

@@ -349,3 +349,9 @@ Validação: testes de isolamento por campanha, revisões de fichas/propósitos/
 - Relatório consolidado em `docs/review-2026-11-02.md`, com escopo, evidências, correções e prioridades.
 - Corrigidas validação de redefinição de senha, abrangência da flag de recuperação, início atômico da campanha, colisão de identificadores de criação e geração inválida no rascunho.
 - Próximas prioridades técnicas: cenários reais de navegador (o job de sistema atual executa zero testes), procedimento de backup/restauração e redução das sobreposições de CSS/JavaScript.
+
+### Cartas compartilhadas e ajustes de aptidões — 02/11/2026
+
+- Galeria animada compartilhada entre jogador, mestre, evento e histórico. Evento concluído exibe as mutações adquiridas como cartas.
+- Números de Instintos, Conhecimentos e Práticas abrem ajuste direto por efeito, para dono e mestre. Exige motivo e valor atual esperado, preserva XP e bônus/compras e registra a ficha anterior.
+- Restauração de versões antigas sem o novo campo remove os ajustes posteriores corretamente. Histórico distingue aumentos/reduções e registra autoria e motivo.

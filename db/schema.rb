@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_02_180000) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_02_230000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -245,6 +245,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_02_180000) do
     t.jsonb "inventory_items"
     t.string "keen_sense"
     t.boolean "late_arrival_bonus_applied", default: false, null: false
+    t.jsonb "manual_aptitude_adjustments", default: {}, null: false
     t.integer "manufacturing", default: 0, null: false
     t.integer "medicine", default: 0, null: false
     t.jsonb "mutation_bonuses", default: {}, null: false

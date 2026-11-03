@@ -11,7 +11,8 @@ class CampaignCharacterSheetsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select ".sheet-profile h1", text: "Lia"
     assert_select ".character-dashboard #resources", count: 1
-    assert_select "form, [data-resource-picker], [data-resource-position], [data-inventory-add-open]", count: 0
+    assert_select "form:not([data-aptitude-adjustment]), [data-resource-picker], [data-resource-position], [data-inventory-add-open]", count: 0
+    assert_select "[data-aptitude-picker]", count: 18
     get campaign_url(@campaign)
     assert_select ".workspace-member a[href=?]", campaign_player_character_sheet_path(@campaign, membership_id: @member.id), count: 1
     assert_select ".master-character-list", count: 0

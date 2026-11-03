@@ -1,5 +1,6 @@
 module CharacterSheetRestorationRequestsHelper
   LABELS = {
+    "manual_aptitude_adjustments" => "Ajustes de aptidões por efeitos",
     "late_arrival_bonus_applied" => "Adicionais de entrada entregues",
     "health_per_level" => "Saúde por nível", "mutation_bonuses" => "Aumentos de mutações", "assimilation_pressure" => "Pressão acumulada",
     "initial_assimilation_level" => "Nível inicial de Assimilação",
@@ -40,6 +41,8 @@ module CharacterSheetRestorationRequestsHelper
     when "generation" then { "pre_collapse" => "Pré-Colapso", "collapse" => "Colapso", "post_collapse" => "Pós-Colapso" }[value] || value
     when "initial_aptitude_upgrades", "campaign_aptitude_upgrades", "mutation_bonuses"
       value.map { |key, count| "#{restoration_label(key)}: +#{count}" }.join(", ")
+    when "manual_aptitude_adjustments"
+      value.map { |key, count| "#{restoration_label(key)}: #{count.positive? ? '+' : ''}#{count}" }.join(", ")
     when "inventory_items"
       value.map { |item| "#{item.fetch('quantity')} × #{item.fetch('name')} (#{InventoryCatalog::QUALITY.fetch(item.fetch('quality'))}) — #{item.fetch('notes')}" }.join("; ")
     when "personal_purposes" then value.join("; ")

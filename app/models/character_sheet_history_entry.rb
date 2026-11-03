@@ -7,13 +7,20 @@ class CharacterSheetHistoryEntry < ApplicationRecord
   belongs_to :shop_purchase, optional: true
   validates :before_snapshot, presence: true
   validates :resource_changes, presence: true, if: -> { event_type == "resource_update" }
-  validates :event_type, inclusion: { in: %w[resource_update restoration experience_adjustment shop_purchase shop_refund inventory_update assimilation late_arrival] }
+  validates :event_type, inclusion: { in: %w[resource_update restoration experience_adjustment shop_purchase shop_refund inventory_update assimilation late_arrival aptitude_adjustment] }
 
   def actor_label
     actor_name.presence || before_snapshot.dig("presentation", "actor_name") || actor.email_address
   end
 
   def change_lines
+    if event_type == "aptitude_adjustment"
+      before, after = field_changes.fetch("effective_value")
+      key = field_changes.fetch("adjusted_aptitude").first
+      delta = after - before
+      amount = delta.negative? ? "−#{delta.abs}" : "+#{delta}"
+      return [ "#{amount} de #{Characteristic::ATTRIBUTE_LABELS.fetch(key)} (#{before} → #{after})", field_changes.fetch("adjustment_reason").last ]
+    end
     if event_type == "late_arrival"
       before, after = field_changes.fetch("experience_points")
       items_before, items_after = field_changes.fetch("inventory_items")

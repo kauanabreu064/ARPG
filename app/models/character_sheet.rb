@@ -18,6 +18,7 @@ class CharacterSheet < ApplicationRecord
   end
 
   include AssimilatedCharacter
+  include ManualAptitudes
   include InitialAptitudeAdvancement
   include CharacterInventory
   include CampaignProgression

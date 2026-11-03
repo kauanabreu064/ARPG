@@ -5,6 +5,7 @@ Rails.application.routes.draw do
     get "character_sheets/:membership_id/portrait", to: "character_portraits#show", as: :character_portrait
     patch "character_sheets/:membership_id/portrait", to: "character_portraits#update"
     delete "character_sheets/:membership_id/portrait", to: "character_portraits#destroy"
+    patch "character_sheets/:membership_id/aptitudes", to: "character_aptitudes#update", as: :character_aptitudes
     get "updates", to: "campaign_updates#show", as: :updates
     get "master_screen", to: "master_screens#show", as: :master_screen
     patch :start, on: :member

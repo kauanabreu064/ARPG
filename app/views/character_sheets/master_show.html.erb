@@ -2,5 +2,6 @@
 <header class="completed-sheet-header"><%= link_to campaigns_path, class: "arpg-brand" do %>ASSIMILAÇÃO <small>FICHAS</small><% end %><%= link_to "← Voltar à mesa", campaign_path(@campaign) %></header>
 <main class="completed-sheet-main">
   <nav class="sheet-toolbar" aria-label="Consulta do personagem"><span class="master-sheet-consultation">Ficha de <%= @character_sheet.name %> · Consulta do mestre</span><%= link_to "Histórico", campaign_character_sheet_history_path(@campaign, membership_id: @membership.id) %><%= link_to "Inventário", campaign_character_inventory_path(@campaign, membership_id: @membership.id) %></nav>
+  <p class="sheet-action-status" data-sheet-action-status role="status" aria-live="polite"></p>
   <div class="character-dashboard"><%= render "character_sheets/details" %></div>
 </main>

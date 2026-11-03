@@ -3619,3 +3619,11 @@ form.submission-busy button[type=submit], form.submission-busy input[type=submit
   [data-mutation-gallery]:has(.sheet-mutation-card:hover) > .assimilation-mutation-option:not(:hover):not(:focus-within) .sheet-mutation-card { filter: brightness(.83); }
 }
 @media(prefers-reduced-motion:reduce) { [data-mutation-gallery] > .assimilation-mutation-option:nth-child(even) .sheet-mutation-card:hover { transform: none; } }
+.character-dashboard .aptitude-adjust-button { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 2.4rem; padding: .3rem .45rem; margin: 0; border: 1px solid transparent; border-radius: 3px; background: transparent; color: inherit; cursor: pointer; }
+.character-dashboard .aptitude-adjust-button > .aptitude-edit-icon { position: absolute; right: -.45rem; top: .1rem; font: .65rem Inter,sans-serif; opacity: .45; }
+.character-dashboard .aptitude-adjust-button:hover, .character-dashboard .aptitude-adjust-button:focus-visible { border-color: currentColor; background: #ffffff08; outline-offset: 3px; }
+.aptitude-adjust-dialog label { display: block; margin: 1rem 0 .5rem; color: #aabcc5; font: .75rem Inter,sans-serif; }
+.aptitude-adjust-dialog textarea { box-sizing: border-box; width: 100%; padding: .8rem; border: 1px solid #78919a55; border-radius: 4px; background: #18252c; color: #d2dce0; font: .8rem/1.6 Inter,sans-serif; resize: vertical; }
+.aptitude-health-note { color: #839ba6; font: .7rem/1.7 Inter,sans-serif; }
+
+.aptitude-edit-icon::after { content: "✎"; }

@@ -165,3 +165,11 @@ Decisões recebidas e implementadas localmente em 29/10/2026:
 
 - Mesmo padrão visual dos Instintos, com marcadores, degradê por distância, saldo animado e cards de referência do livro.
 - As duas etapas compartilham o orçamento básico de 7 pontos; cada aptidão permite 0 a 2 na distribuição inicial. Clicar novamente no nível selecionado retorna a zero. Melhorias com XP seguem na etapa de investimentos.
+
+## Ajustes diretos por efeitos de cartas — 02/11/2026
+
+- Jogador ajusta Instintos, Conhecimentos e Práticas da própria ficha; mestre ajusta as fichas da campanha.
+- Disponível em fichas concluídas durante campanha em andamento. O usuário informa o valor final e um motivo; a alteração não gasta XP e permanece até ajuste manual posterior.
+- Ajustes ficam separados da distribuição inicial, compras de XP e bônus automáticos, evitando reaplicar o bônus da carta. Integram o histórico, a consulta de versões e a restauração aprovada.
+- Mantêm os limites de aptidões existentes (Instintos a partir de 1, demais a partir de 0; máximo 5 mais aumentos automáticos de mutações). Potência e Resolução recalculam Saúde máxima e limitam a Saúde atual ao novo máximo quando necessário, sem cura automática ao aumentar.
+- Todas as exibições de cartas usam a mesma animação, inclusive consulta do mestre e mutações adquiridas em evento concluído.

@@ -6,7 +6,7 @@
     <p>Cada mudança guarda a ficha inteira como ela estava antes. Abra um registro para consultar essa versão ou solicitar uma restauração.</p>
   </header>
   <% if @entries.empty? %><div class="history-empty"><span aria-hidden="true">◷</span><p>Nenhuma alteração de recursos registrada nesta página.</p><small>As próximas mudanças aparecerão aqui.</small></div><% end %>
-  <% categories = { "resource_update" => "Recursos", "restoration" => "Restauração", "experience_adjustment" => "XP", "shop_purchase" => "Investimento", "shop_refund" => "Estorno", "inventory_update" => "Inventário", "assimilation" => "Assimilação", "late_arrival" => "Entrada na campanha" } %>
+  <% categories = { "aptitude_adjustment" => "Efeito na aptidão", "resource_update" => "Recursos", "restoration" => "Restauração", "experience_adjustment" => "XP", "shop_purchase" => "Investimento", "shop_refund" => "Estorno", "inventory_update" => "Inventário", "assimilation" => "Assimilação", "late_arrival" => "Entrada na campanha" } %>
   <% @entries.group_by { |entry| entry.created_at.in_time_zone("America/Sao_Paulo").to_date }.each do |day, entries| %>
     <section class="history-day">
       <h2><%= day.strftime("%d/%m/%Y") %></h2>

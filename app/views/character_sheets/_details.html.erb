@@ -1,3 +1,4 @@
+<% can_adjust_aptitudes = !@historical && @campaign.in_progress? && @character_sheet.creation_completed? %>
 <section class="sheet-profile" aria-labelledby="identity-heading">
   <% unless @historical %>
     <div class="character-portrait"><% if @character_sheet.portrait.attached? %><%= image_tag campaign_character_portrait_path(@campaign, membership_id: @character_sheet.campaign_membership_id), alt: "Retrato de #{@character_sheet.name}" %><% else %><span class="character-portrait-placeholder" aria-hidden="true"><svg viewBox="0 0 80 100" fill="none"><circle cx="40" cy="30" r="15"/><path d="M13 86V77c0-15 12-27 27-27s27 12 27 27v9"/></svg><small>Retrato do personagem</small></span><% end %>
@@ -30,7 +31,7 @@
       <% attributes.each do |attribute, label| %>
         <% reference = section == "Instintos" ? InstinctReference::ENTRIES.fetch(attribute.to_s) : nil %>
         <% name, page, description, levels = reference ? [reference[:name], reference[:page], reference[:description], reference[:levels]] : AptitudeReference::ENTRIES.fetch(attribute.to_s) %>
-        <dt><button type="button" class="sheet-aptitude-name" data-sheet-aptitude-reference="<%= { name: name, page: page, description: description, levels: levels, instinct: section == "Instintos", current: @character_sheet.aptitude_value(attribute), explanations: InstinctReference::LEVEL_DESCRIPTIONS[attribute.to_s] }.to_json %>"><%= label %></button></dt><dd><span class="aptitude-number"><%= @character_sheet.aptitude_value(attribute) %></span><span class="sheet-aptitude-marks" aria-hidden="true"><% 5.times do |point| %><span class="<%= "filled" if point < @character_sheet.aptitude_value(attribute) %>" data-distance="<%= [point + 1 - @character_sheet.aptitude_value(attribute), 0].max %>"></span><% end %></span></dd>
+        <dt><button type="button" class="sheet-aptitude-name" data-sheet-aptitude-reference="<%= { name: name, page: page, description: description, levels: levels, instinct: section == "Instintos", current: @character_sheet.aptitude_value(attribute), explanations: InstinctReference::LEVEL_DESCRIPTIONS[attribute.to_s] }.to_json %>"><%= label %></button></dt><dd><% if can_adjust_aptitudes %><button type="button" class="aptitude-adjust-button" data-aptitude-picker="<%= attribute %>" data-aptitude-label="<%= label %>" data-aptitude-current="<%= @character_sheet.aptitude_value(attribute) %>" data-aptitude-min="<%= @character_sheet.aptitude_minimum(attribute) %>" data-aptitude-max="<%= @character_sheet.aptitude_maximum(attribute) %>" aria-label="Ajustar <%= label %> por efeito de carta"><span class="aptitude-number"><%= @character_sheet.aptitude_value(attribute) %></span><span class="aptitude-edit-icon" aria-hidden="true"></span></button><% else %><span class="aptitude-number"><%= @character_sheet.aptitude_value(attribute) %></span><% end %><span class="sheet-aptitude-marks" aria-hidden="true"><% 5.times do |point| %><span class="<%= "filled" if point < @character_sheet.aptitude_value(attribute) %>" data-distance="<%= [point + 1 - @character_sheet.aptitude_value(attribute), 0].max %>"></span><% end %></span></dd>
       <% end %>
     </dl>
   </section>
@@ -199,3 +200,5 @@
 </section>
 </details>
 <% end %>
+
+<% if can_adjust_aptitudes %><%= render "character_sheets/aptitude_adjustment" %><% end %>

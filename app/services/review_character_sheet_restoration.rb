@@ -26,6 +26,7 @@ class ReviewCharacterSheetRestoration
           attributes["assimilation_pressure"] = target.fetch("attributes").fetch("assimilation_pressure", 0)
           attributes["initial_assimilation_level"] = target.fetch("attributes").fetch("initial_assimilation_level", nil)
           attributes["late_arrival_bonus_applied"] = target.fetch("attributes").fetch("late_arrival_bonus_applied", false)
+          attributes["manual_aptitude_adjustments"] = target.fetch("attributes").fetch("manual_aptitude_adjustments", {})
           sheet.assign_attributes(attributes)
           sheet.save!(context: :restoration)
           sheet.personal_purposes.destroy_all
