@@ -1,5 +1,6 @@
 import "./campaign_sync";
 import "./submission_guard";
+import "./mutation_card_motion";
 import "./experience_shop";
 import { matchDraftPurposes } from "./draft_purposes";
 

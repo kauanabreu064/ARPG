@@ -3627,3 +3627,11 @@ form.submission-busy button[type=submit], form.submission-busy input[type=submit
 .aptitude-health-note { color: #839ba6; font: .7rem/1.7 Inter,sans-serif; }
 
 .aptitude-edit-icon::after { content: "✎"; }
+
+/* Explicit pointer state keeps the same physical lift in browsers with different hover capabilities. */
+.sheet-mutation-card[data-card-raised="true"] { z-index: 3; transform: perspective(900px) translateY(-28px) scale(1.1) rotateX(var(--card-tilt-x,7deg)) rotateY(var(--card-tilt-y,0deg)); border-color: rgb(var(--mutation-rgb)); box-shadow: 0 42px 65px #000a,0 12px 24px #0005,0 0 32px rgb(var(--mutation-rgb) / .25); }
+.sheet-mutation-card[data-card-raised="true"] > h3 { filter: brightness(1.3) drop-shadow(0 0 8px rgb(var(--mutation-rgb) / .4)); }
+.sheet-mutation-card[data-card-raised="true"] .mutation-card-emblem { box-shadow: 0 0 28px rgb(var(--mutation-rgb) / .22); border-color: rgb(var(--mutation-rgb) / .8); }
+[data-mutation-gallery] > .assimilation-mutation-option:has([data-card-raised="true"]) { z-index: 3; }
+@media(prefers-reduced-motion:reduce) { .sheet-mutation-card[data-card-raised="true"] { transform: translateY(-10px); transition: none; } }
+@media(max-width:600px) and (prefers-reduced-motion:no-preference) { .sheet-mutation-card[data-card-raised="true"] { transform: perspective(900px) translateY(-18px) scale(1.04) rotateX(var(--card-tilt-x,5deg)) rotateY(var(--card-tilt-y,0deg)); } }
