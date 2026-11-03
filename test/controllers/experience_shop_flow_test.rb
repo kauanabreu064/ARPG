@@ -28,6 +28,10 @@ class ExperienceShopFlowTest < ActionDispatch::IntegrationTest
     get campaign_character_sheet_url(@campaign, shop: "open")
     assert_select "a[href='#{campaign_shop_characteristic_requests_path(@campaign)}']", count: 0
     assert_select "a[href='#{campaign_shop_characteristic_request_path(@campaign, request)}']", count: 0
+    assert_select '[data-shop-card="characteristic-cavaleiro"]', count: 1 do
+      assert_select ".xp-request-state", text: /Em análise pelo mestre/
+      assert_select "form", count: 0
+    end
     assert_equal 100, @sheet.reload.experience_points
     sign_in_as(@master.user)
     patch review_campaign_shop_characteristic_request_url(@campaign, request), params: { decision: "approve" }

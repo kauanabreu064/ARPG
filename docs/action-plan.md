@@ -335,3 +335,10 @@ Validação: testes de isolamento por campanha, revisões de fichas/propósitos/
 - Formulários bloqueiam novos envios enquanto a navegação está em andamento e exibem “Enviando…”, preservando a ação escolhida. Voltar pelo navegador restaura os controles.
 - Mesas e convites usam identificadores de criação: repetir o mesmo pedido retorna o registro existente. A criação da mesa e do vínculo do mestre ocorre na mesma transação.
 - Envios internos do acampamento também bloqueiam duplicações durante a requisição. Testes JavaScript passam a integrar o CI, além dos testes de repetição no servidor.
+
+### Salvamento dos propósitos e estabilidade da loja — 02/11/2026
+
+- Corrigida a associação dos IDs dos propósitos quando envios multipart convertem quebras de linha LF em CRLF. O servidor também recupera o vínculo de propósitos iguais enviados sem ID, sem duplicar os registros.
+- Respostas de validação retornam a revisão persistida, permitindo corrigir e salvar novamente sem conflito artificial.
+- Compras, pedidos e estornos da loja atualizam a própria ficha sem recarregar a página, preservando posição e altura dos cards. Pedidos pendentes continuam no mesmo lugar no catálogo.
+- Saldo permanece visível durante a rolagem; botões se ajustam aos cards. Cartas de mutação recuperam elevação, ampliação e brilho também por foco/toque, preservando a preferência por movimentos reduzidos.

@@ -71,4 +71,65 @@ class CharacterSheetAutosaveTest < ActionDispatch::IntegrationTest
     assert_includes sheet.errors.full_messages.join(" "), "A ficha deve possuir exatamente 2 propósitos pessoais"
     assert_not_includes sheet.errors.full_messages.join(" "), "Personal purposes description can't be blank"
   end
+  test "missing purpose identity is recovered without duplicating multiline purposes" do
+    sheet = @member.create_character_sheet!(name: "Lia", personal_purposes_attributes: [
+      { description: "Proteger o grupo" }, { description: "Encontrar minha mãe\r\n" }
+    ])
+    first, second = sheet.personal_purposes.to_a
+    assert_no_difference("PersonalPurpose.count") do
+      patch campaign_character_sheet_url(@campaign), params: {
+        draft_revision: sheet.draft_revision,
+        character_sheet: { personal_purposes_attributes: [
+          { id: first.id, description: first.description }, { description: "Encontrar minha mãe\n" }
+        ] }
+      }, as: :json
+    end
+    assert_response :success
+    assert_equal [ first.id, second.id ], response.parsed_body.fetch("purposes").map { |purpose| purpose.fetch("id") }
+  end
+
+  test "failed save returns persisted revision and allows correction without reload" do
+    sheet = @member.create_character_sheet!(name: "Lia", personal_purposes_attributes: [ { description: "Abrigo" } ])
+    revision = sheet.draft_revision
+    patch campaign_character_sheet_url(@campaign), params: {
+      draft_revision: revision, character_sheet: { name: "Outro nome", potency: "" }
+    }, as: :json
+    assert_response :unprocessable_entity
+    assert_equal revision, response.parsed_body.fetch("revision")
+    assert response.parsed_body.fetch("errors").any?
+    patch campaign_character_sheet_url(@campaign), params: {
+      draft_revision: response.parsed_body.fetch("revision"), character_sheet: { name: "Outro nome", potency: 2 }
+    }, as: :json
+    assert_response :success
+    assert_equal "Outro nome", sheet.reload.name
+  end
+
+  test "a new purpose with the same text as an identified purpose remains distinct" do
+    sheet = @member.create_character_sheet!(name: "Lia", personal_purposes_attributes: [ { description: "Abrigo" } ])
+    first = sheet.personal_purposes.sole
+    assert_difference("PersonalPurpose.count", 1) do
+      patch campaign_character_sheet_url(@campaign), params: {
+        draft_revision: sheet.draft_revision,
+        character_sheet: { personal_purposes_attributes: [ { id: first.id, description: "Abrigo" }, { description: "Abrigo" } ] }
+      }, as: :json
+    end
+    assert_response :success
+  end
+  test "draft revision stays valid after updating one of two purposes" do
+    sheet = @member.create_character_sheet!(name: "Lia", personal_purposes_attributes: [
+      { description: "Abrigo" }, { description: "Família" }
+    ])
+    first = sheet.personal_purposes.first
+    patch campaign_character_sheet_url(@campaign), params: {
+      draft_revision: sheet.draft_revision,
+      character_sheet: { personal_purposes_attributes: [ { id: first.id, description: "Abrigo seguro" } ] }
+    }, as: :json
+    assert_response :success
+    saved_revision = response.parsed_body.fetch("revision")
+    assert_equal sheet.reload.draft_revision, saved_revision
+    patch campaign_character_sheet_url(@campaign), params: {
+      draft_revision: saved_revision, character_sheet: { occupation: "Mecânica" }
+    }, as: :json
+    assert_response :success
+  end
 end

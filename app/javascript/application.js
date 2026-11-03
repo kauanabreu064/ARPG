@@ -1,5 +1,7 @@
 import "./campaign_sync";
 import "./submission_guard";
+import "./experience_shop";
+import { matchDraftPurposes } from "./draft_purposes";
 
 function initializeCreation() {
   document.querySelectorAll("[data-creation-wizard]").forEach((form) => {
@@ -102,23 +104,25 @@ function initializeCreation() {
           throw new Error("A sessão expirou ou a página ficou desatualizada. Recarregue para continuar.");
         }
         const result = await response.json();
-        if (!response.ok) {
-          conflict = response.status === 409;
-          throw new Error((result.errors || ["Não foi possível salvar."]).join(" "));
-        }
-        persisted = true;
-        revision = result.revision;
-        // IDs associate subsequent edits with the purposes created by the first save.
-        const availablePurposes = [...result.purposes];
-        form.querySelectorAll('textarea[name*="[personal_purposes_attributes]"]').forEach((field) => {
-          const purposeIndex = availablePurposes.findIndex((item) => item.description === data.get(field.name));
-          const purpose = purposeIndex < 0 ? null : availablePurposes.splice(purposeIndex, 1)[0];
+        // Reconcile IDs even after validation errors, using the submitted snapshot.
+        const purposeFields = [...form.querySelectorAll('textarea[name*="[personal_purposes_attributes]"]')];
+        const matches = matchDraftPurposes(purposeFields.map((field) => ({
+          id: data.get(field.name.replace("[description]", "[id]")), description: data.get(field.name)
+        })), result.purposes || []);
+        purposeFields.forEach((field, index) => {
+          const purpose = matches[index];
           if (!purpose?.id) return;
           const name = field.name.replace("[description]", "[id]");
           let input = [...form.querySelectorAll('input[type="hidden"]')].find((item) => item.name === name);
           if (!input) { input = document.createElement("input"); input.type = "hidden"; input.name = name; field.after(input); }
           input.value = purpose.id;
         });
+        if (response.status !== 409 && result.revision) revision = result.revision;
+        if (!response.ok) {
+          conflict = response.status === 409;
+          throw new Error((result.errors || ["Não foi possível salvar."]).join(" "));
+        }
+        persisted = true;
         const balance = form.querySelector("[data-xp-balance]");
         if (balance) balance.textContent = "Saldo salvo: " + result.balance + " XP.";
         status.textContent = dirty ? "Alterações pendentes…" : "Salvo.";

@@ -93,7 +93,7 @@ class CharacterSheetsController < ApplicationController
             @draft_conflict = true
             false
           else
-            @character_sheet.creation_completed? || @character_sheet.update(attributes)
+            @character_sheet.creation_completed? || @character_sheet.update(reconcile_personal_purposes(attributes))
           end
         }
             return render_draft_result if request.format.json?
@@ -112,10 +112,30 @@ class CharacterSheetsController < ApplicationController
     end
     private
 
+    def reconcile_personal_purposes(attributes)
+      submitted = attributes[:personal_purposes_attributes]
+      return attributes unless submitted
+
+      entries = submitted.is_a?(Array) ? submitted : submitted.values
+      claimed_ids = entries.filter_map { |entry| entry[:id].presence }.map(&:to_s)
+      available = @character_sheet.personal_purposes.reject { |purpose| claimed_ids.include?(purpose.id.to_s) }
+      entries.each do |entry|
+        next if entry[:id].present? || entry[:description].blank?
+        matching = available.find { |purpose| purpose.description.to_s.gsub(/\r\n?/, "\n") == entry[:description].to_s.gsub(/\r\n?/, "\n") }
+        next unless matching
+        entry[:id] = matching.id
+        available.delete(matching)
+      end
+      attributes
+    end
+
     def render_draft_result(status: :ok)
+      errors = @draft_conflict ? [ "A ficha mudou em outra aba. Recarregue antes de continuar." ] : @character_sheet.errors.full_messages
+      # Failed nested updates remain in memory; the next revision must describe the database.
+      @character_sheet.reload if status != :ok && @character_sheet.persisted?
       render json: {
         revision: @character_sheet.draft_revision,
-        errors: @draft_conflict ? [ "A ficha mudou em outra aba. Recarregue antes de continuar." ] : @character_sheet.errors.full_messages,
+        errors: errors,
         purposes: @character_sheet.personal_purposes.map { |purpose| { id: purpose.id, description: purpose.description } },
         completed: @character_sheet.creation_completed?,
         balance: 7 - @character_sheet.characteristics_cost - @character_sheet.aptitude_upgrades_cost

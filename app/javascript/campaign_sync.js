@@ -53,6 +53,12 @@ if (endpoint) {
     submitting.delete(form);
   });
 
+  document.addEventListener("campaign:page-refreshed", (event) => {
+    if (event.detail.version) version = String(event.detail.version);
+    pending = false;
+    message("");
+  });
+
   const detailsKey = (element) => element.id || element.querySelector("summary")?.textContent.trim();
   function saveView() {
     sessionStorage.setItem(stateKey, JSON.stringify({ y: scrollY, camp: Boolean(document.querySelector("[data-sheet-camp-panel]:not([hidden])")), details: [...document.querySelectorAll("details")].map((element) => [detailsKey(element), element.open]) }));

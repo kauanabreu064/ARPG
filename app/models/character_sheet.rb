@@ -13,7 +13,7 @@ class CharacterSheet < ApplicationRecord
 
   def draft_revision
     Digest::SHA256.hexdigest(JSON.generate(CharacterSheetSnapshot.canonical(
-      attributes.merge("purpose_versions" => personal_purposes.select(&:persisted?).map { |purpose| purpose.attributes })
+      attributes.merge("purpose_versions" => personal_purposes.select(&:persisted?).sort_by(&:id).map { |purpose| purpose.attributes })
     )))
   end
 
