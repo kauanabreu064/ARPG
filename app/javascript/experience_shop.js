@@ -7,8 +7,9 @@ document.addEventListener("submit", async (event) => {
   busy = true;
   const shop = form.closest("#experience-shop");
   const feedback = shop.querySelector("[data-shop-feedback]");
-  const card = form.closest("[data-shop-card]");
-  const anchorKey = card?.dataset.shopCard;
+  const keyFor = (item) => item.dataset.shopCard || "purchase-" + item.dataset.shopPurchase;
+  const card = form.closest("[data-shop-card],[data-shop-purchase]");
+  const anchorKey = card && keyFor(card);
   const heights = new Map([...shop.querySelectorAll("[data-shop-card]")].map((item) => [item.dataset.shopCard, item.getBoundingClientRect().height]));
   const data = new FormData(form);
   if (event.submitter?.name) data.append(event.submitter.name, event.submitter.value);
@@ -31,7 +32,7 @@ document.addEventListener("submit", async (event) => {
     shop.replaceWith(updated);
     const dashboard = page.querySelector(".character-dashboard");
     if (dashboard) document.querySelector(".character-dashboard").innerHTML = dashboard.innerHTML;
-    const anchor = [...updated.querySelectorAll("[data-shop-card]")].find((item) => item.dataset.shopCard === anchorKey);
+    const anchor = [...updated.querySelectorAll("[data-shop-card],[data-shop-purchase]")].find((item) => keyFor(item) === anchorKey);
     if (anchor) anchor.focus({ preventScroll: true });
     window.scrollTo({ top: anchor ? scroll + anchor.getBoundingClientRect().top - anchorTop : scroll, behavior: "instant" });
     document.dispatchEvent(new CustomEvent("campaign:page-refreshed", { detail: { version: page.querySelector('meta[name="campaign-sync-version"]')?.content } }));

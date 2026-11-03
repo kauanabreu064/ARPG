@@ -65,7 +65,7 @@
   <p>Você só pode desfazer compras desta loja. Desfaça os níveis posteriores primeiro; requisitos das Características devem continuar atendidos.</p>
   <% if @shop_purchases.empty? %><p>Nenhuma compra nesta página.</p><% end %>
   <ul><% @shop_purchases.each do |purchase| %>
-    <li><%= purchase.item_name %> — <%= purchase.cost %> XP — <%= { 'active' => 'Ativa', 'refunded' => 'Estornada', 'reverted' => 'Revertida por restauração' }[purchase.status] %>
+    <li data-shop-purchase="<%= purchase.id %>" tabindex="-1"><%= purchase.item_name %> — <%= purchase.cost %> XP — <%= { 'active' => 'Ativa', 'refunded' => 'Estornada', 'reverted' => 'Revertida por restauração' }[purchase.status] %>
       <% if purchase.kind == 'aptitude' %> (nível <%= purchase.from_level %> → <%= purchase.to_level %>)<% end %>
       <% if purchase.active? %><%= button_to "Desfazer compra ##{purchase.id}", refund_campaign_shop_purchase_path(@campaign, purchase), method: :patch %><% end %>
     </li>
