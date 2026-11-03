@@ -6,7 +6,7 @@
     <% mutations = %w[AF:1 AG:1 AH:1 AI:1].map { |key| reference = AssimilationCatalog::MUTATIONS.fetch(key); reference.merge("card_name" => reference.fetch("card_name")) } %>
     <aside class="mutation-style-preview"><strong>Prévia dos quatro naipes</strong><p>Cartas de demonstração visual. As mutações e os atributos do personagem não foram alterados.</p><%= link_to "Voltar às mutações da ficha →", campaign_character_sheet_path(@campaign, anchor: "mutations") %></aside>
   <% end %>
-  <div class="sheet-mutation-cards <%= "mutation-preview-grid" if preview_mutations %>">
+  <div data-mutation-gallery class="sheet-mutation-cards <%= "mutation-preview-grid" if preview_mutations %>">
   <% mutations.each do |mutation| %>
     <%= render "character_sheets/mutation_card", mutation: mutation %>
   <% end %>

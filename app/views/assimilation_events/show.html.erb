@@ -53,7 +53,7 @@
   <% if @event.shopping? %>
     <section class="assimilation-mutation-shop"><header><span class="assimilation-eyebrow">A natureza cobra seu preço</span><h2>Escolha suas mutações</h2><p>Escolha uma mutação e clique em “Adquirir mutação” abaixo da carta. O custo é descontado dos símbolos disponíveis acima, não do XP. Gaste todo o saldo para concluir; cada mutação só pode ser adquirida uma vez.</p></header>
       <% if @preview_step %><p class="assimilation-shop-preview-note">Compras de demonstração: teste o gasto dos símbolos sem alterar sua ficha. Ao recarregar, a simulação recomeça.</p><% end %>
-      <div class="assimilation-mutation-options"><% @event.available_mutations.each do |mutation| %><% catalog = AssimilationCatalog::MUTATIONS.fetch(mutation.fetch("key")) %><div class="assimilation-mutation-option" style="--mutation-rgb: <%= AssimilationCatalog.visual_palette(catalog) %>;">
+      <div class="assimilation-mutation-options" data-mutation-gallery><% @event.available_mutations.each do |mutation| %><% catalog = AssimilationCatalog::MUTATIONS.fetch(mutation.fetch("key")) %><div class="assimilation-mutation-option" style="--mutation-rgb: <%= AssimilationCatalog.visual_palette(catalog) %>;">
         <%= render "character_sheets/mutation_card", mutation: catalog %>
         <div class="assimilation-mutation-purchase"><p><strong><%= mutation.fetch("cost").select { |key, value| value.positive? }.map { |key, value| "#{value} #{symbol_names.fetch(key)}" }.join(" + ") %></strong><small>Nível mínimo <%= mutation.fetch("minimum_level") %></small></p>
           <% if @preview_step %><button type="button" data-preview-mutation-buy data-cost='<%= mutation.fetch("cost").to_json %>' data-level="<%= mutation.fetch("minimum_level") %>" data-event-level="<%= @event.level %>" <%= "disabled" if @event.level < mutation.fetch("minimum_level") || mutation.fetch("cost").any? { |key, cost| @event.remaining.fetch(key) < cost } %>>Adquirir mutação</button><% elsif @owned_keys.include?(mutation.fetch("key")) %><span class="assimilation-owned">✓ Já adquirida</span><% elsif active && owner %><% eligible = @event.level >= mutation.fetch("minimum_level") && mutation.fetch("cost").all? { |key, cost| @event.remaining.fetch(key) >= cost } %><%= button_to "Adquirir mutação", buy_campaign_assimilation_event_path(@campaign, @event), params: { mutation_key: mutation.fetch("key"), request_token: SecureRandom.uuid }, disabled: @preview_step.present? || !eligible %><% unless eligible %><small>Confira o saldo e o nível exigido.</small><% end %><% end %>
@@ -63,6 +63,18 @@
     </section>
   <% end %>
   <% if @event.completed? %><section class="assimilation-completed"><span aria-hidden="true">◈</span><h2>A transformação foi registrada</h2><p>As mutações adquiridas já estão na ficha de <%= @sheet.name %>.</p><% if owner %><%= link_to "Ver mutações na ficha →", campaign_character_sheet_path(@campaign, anchor: "mutations") %><% end %></section><% end %>
+
+  <% if @event.completed? && !@preview_step %>
+    <% acquired = @event.acquired_mutations.active.order(:id) %>
+    <% if acquired.any? %>
+      <section class="assimilation-acquired-mutations" aria-label="Mutações adquiridas neste evento">
+        <h2>Mutações desta transformação</h2>
+        <div class="sheet-mutation-cards" data-mutation-gallery>
+          <% acquired.each do |mutation| %><%= render "character_sheets/mutation_card", mutation: mutation %><% end %>
+        </div>
+      </section>
+    <% end %>
+  <% end %>
 
   <% if active && !@preview_step && @viewer.master? && !@event.acquired_mutations.active.exists? %><details class="assimilation-cancel"><summary>Cancelar este evento</summary><p>O avanço só é desfeito se os níveis ainda corresponderem ao evento. Ajustes posteriores dos recursos são preservados dentro dos máximos restaurados.</p><%= button_to "Cancelar evento", campaign_assimilation_event_path(@campaign, @event), method: :patch, params: { operation: "cancel", revision: @event.revision, assimilation: { A: 0 } } %></details><% end %>
   <nav class="assimilation-footer"><%= link_to "Histórico da ficha", campaign_character_sheet_history_path(@campaign, membership_id: @sheet.campaign_membership_id) %><%= link_to "Ver eventos", campaign_assimilation_events_path(@campaign) %></nav>

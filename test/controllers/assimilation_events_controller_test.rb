@@ -35,6 +35,15 @@ class AssimilationEventsControllerTest < ActionDispatch::IntegrationTest
     assert_select "section#mutations h3", text: /Ligeiro/
     patch campaign_assimilation_event_url(@campaign, event), params: { operation: "complete", revision: event.revision, assimilation: { A: 0 } }
     assert event.reload.completed?
+    sign_in_as(@master.user)
+    get campaign_assimilation_event_url(@campaign, event)
+    assert_select '.assimilation-acquired-mutations [data-mutation-gallery] .sheet-mutation-card[tabindex="0"]', count: 1
+    assert_select ".mutation-wild-aura", count: 1
+    assert_select "form", count: 0
+    get campaign_player_character_sheet_url(@campaign, membership_id: @member.id)
+    assert_select '[data-mutation-gallery] .sheet-mutation-card[tabindex="0"]', count: 1
+    assert_select ".mutation-wild-aura", count: 1
+    sign_in_as(@member.user)
     get campaign_character_sheet_history_entry_url(@campaign, membership_id: @member.id, id: @sheet.history_entries.last.id)
     assert_response :success
     assert_select "section#mutations", count: 1

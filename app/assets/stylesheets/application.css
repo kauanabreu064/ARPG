@@ -3606,3 +3606,16 @@ form.submission-busy button[type=submit], form.submission-busy input[type=submit
 .campaign-xp-shop .xp-request-state { margin-top: auto; padding-top: 1.2rem; color: #c7bb96; }
 .campaign-xp-shop [data-shop-card]:focus { outline: none; }
 .campaign-xp-shop { overflow-anchor: none; }
+
+/* Shared card stage: player, master, event and historical sheet use the same lift. */
+[data-mutation-gallery] { perspective: 1200px; overflow: visible; padding-block: 1.8rem; }
+[data-mutation-gallery] > .assimilation-mutation-option { position: relative; perspective: 1200px; }
+[data-mutation-gallery] > .assimilation-mutation-option:focus-within { z-index: 2; }
+.assimilation-acquired-mutations > h2 { text-align: center; color: #c5b7d8; font: 400 2.2rem "Cormorant Garamond",serif; }
+.assimilation-acquired-mutations > .sheet-mutation-cards { justify-content: center; }
+@media(any-hover:hover) {
+  [data-mutation-gallery] > .assimilation-mutation-option:hover { z-index: 2; }
+  [data-mutation-gallery] > .assimilation-mutation-option:nth-child(even) .sheet-mutation-card:hover { transform: translateY(-18px) scale(1.06) rotateX(5deg) rotateZ(.7deg); }
+  [data-mutation-gallery]:has(.sheet-mutation-card:hover) > .assimilation-mutation-option:not(:hover):not(:focus-within) .sheet-mutation-card { filter: brightness(.83); }
+}
+@media(prefers-reduced-motion:reduce) { [data-mutation-gallery] > .assimilation-mutation-option:nth-child(even) .sheet-mutation-card:hover { transform: none; } }
