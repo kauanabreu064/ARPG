@@ -1,0 +1,16 @@
+.git
+.github
+.local-tools
+.agents
+.codex
+.neon
+.bundle
+.env*
+config/*.key
+config/credentials/*.key
+node_modules
+vendor/bundle
+tmp
+log
+storage
+test

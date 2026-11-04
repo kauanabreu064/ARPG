@@ -30,6 +30,8 @@ gem "solid_cable"
 
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
+# Discloud supplies deployment secrets in a .env file.
+gem "dotenv", "~> 3.2", require: false
 
 # Deploy this application anywhere as a Docker container [https://kamal-deploy.org]
 gem "kamal", require: false

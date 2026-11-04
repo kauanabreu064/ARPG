@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+# Build locally: the Ruby runtime on Discloud does not need Node or Yarn.
+RAILS_ENV=production SECRET_KEY_BASE_DUMMY=1 SINGLE_DATABASE=true bin/rails assets:clobber assets:precompile
+python3 script/package_discloud.py
