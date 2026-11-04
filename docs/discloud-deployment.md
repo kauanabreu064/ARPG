@@ -24,3 +24,9 @@ O inicializador carrega o `.env` gerado pelo painel, configura produção, proxy
 Confirmar `/up`, login existente, campanhas, ficha, estilos/JavaScript e atualização entre sessões. Não modificar fichas reais apenas para testar. Ao atualizar código, gerar um novo pacote e usar a atualização da aplicação existente. O fluxo ZIP mantém as versões de `Gemfile.lock` e dispensa Node na hospedagem. Integração automática do GitHub exige um processo adicional de compilação de assets antes da publicação.
 
 Após validar, divulgar o novo endereço. Ao voltar ao Render, usar o mesmo banco; não restaurar um backup antigo sobre alterações feitas durante o teste. Não apagar o banco nem o serviço antigo como parte da validação.
+
+## Instalação pessoal
+
+Endereço atribuído pela Discloud: `https://arpg.discloud.dev` (ID `arpg`, 2048 MB). O painel pode exibir links `.app`; confirmar o domínio efetivo antes de configurar `APP_HOST`. As credenciais ficam somente nas variáveis privadas da aplicação. Após salvar mudanças de ambiente, conferir se o processo recebeu a configuração; recriar o ambiente quando necessário.
+
+Validação em 04/11/2026: `/up` retornou HTTP 200; login com conta existente, campanha, ficha, acampamento e histórico foram abertos com sucesso, sem alterar os registros da campanha. O Render foi mantido como alternativa de retorno. O runtime `latest` desta instalação informou Ruby 4.0.9; os testes locais e o CI foram executados com Ruby 3.4.10, portanto a validação remota cobre os fluxos consultados, não toda a suíte nessa versão do runtime.
