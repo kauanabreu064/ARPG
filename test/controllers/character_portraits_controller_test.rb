@@ -33,6 +33,23 @@ class CharacterPortraitsControllerTest < ActionDispatch::IntegrationTest
     assert_select ".portrait-editor", count: 0
   end
 
+  test "database storage keeps an uploaded portrait readable after reloading the sheet" do
+    previous_service = ActiveStorage::Blob.service
+    ActiveStorage::Blob.service = ActiveStorage::Service.configure(:database, database: { service: "Database" })
+    sign_in_as(@member.user)
+    patch @path, params: { portrait: Rack::Test::UploadedFile.new(@image.path, "image/png") }
+
+    assert_redirected_to campaign_character_sheet_path(@campaign)
+    assert @sheet.reload.portrait.attached?
+    assert_equal "database", @sheet.portrait.blob.service_name
+    get @path
+    assert_response :success
+    assert_equal "image/webp", response.media_type
+    assert_operator response.body.bytesize, :>, 0
+  ensure
+    ActiveStorage::Blob.service = previous_service
+  end
+
   test "master cannot replace the player portrait and outsiders cannot read it" do
     sign_in_as(@master.user)
     patch @path, params: { portrait: Rack::Test::UploadedFile.new(@image.path, "image/png") }
