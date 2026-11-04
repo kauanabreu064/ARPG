@@ -14,6 +14,28 @@ class CharacterAptitudesControllerTest < ActionDispatch::IntegrationTest
     }, as: :json
   end
 
+  test "potency growth adds current health while preserving damage and cannot heal twice on resubmit" do
+    @sheet.update!(health_points: @sheet.maximum_health - 5)
+    old_health = @sheet.health_points
+    old_maximum = @sheet.maximum_health
+    adjust("potency", 3, 2)
+    assert_response :success
+    assert_equal old_maximum + 6, @sheet.reload.maximum_health
+    assert_equal old_health + 6, @sheet.health_points
+    assert_equal 5, @sheet.maximum_health - @sheet.health_points
+    assert_equal [ old_health, old_health + 6 ], @sheet.history_entries.last.resource_changes["health_points"]
+    adjust("potency", 3, 2)
+    assert_response :unprocessable_entity
+    assert_equal old_health + 6, @sheet.reload.health_points
+  end
+
+  test "resolution adjustment does not add current health" do
+    old_health = @sheet.health_points
+    adjust("resolution", 2, 1)
+    assert_response :success
+    assert_equal old_health, @sheet.reload.health_points
+  end
+
   test "player applies and reverses a persistent effect without spending XP or duplicating bonuses" do
     original_health = @sheet.health_points
     assert_difference "CharacterSheetHistoryEntry.count", 1 do

@@ -41,7 +41,28 @@ class InventoryCatalog
     if (item = sheet.initial_artifact)
       items << build(id: "initial-artifact", name: item.fetch("name"), origin: "Artefato inicial", item: item)
     end
-    items
+    stack_package_ammunition(items)
+  end
+
+  # Preserve separately edited arrows and weapons that still require a choice.
+  # Keep the first ID so existing inventory links remain usable.
+  def self.stack_package_ammunition(items)
+    stacks = {}
+    items.each_with_object([]) do |item, result|
+      unless item["name"] == "Flecha" && item["id"].start_with?("package:") && item["quantity"].is_a?(Integer)
+        result << item
+        next
+      end
+      signature = item.except("id", "quantity")
+      if (stack = stacks[signature]) && stack["quantity"] + item["quantity"] <= 1_000_000
+        stack["quantity"] += item["quantity"]
+      elsif stack
+        result << item
+      else
+        stacks[signature] = item.deep_dup
+        result << stacks[signature]
+      end
+    end
   end
 
   def self.build(id:, name:, origin:, item: {}, weapon_choice: false, quantity: 1)

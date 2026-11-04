@@ -5,10 +5,25 @@ class CharacterInventoryTest < ActiveSupport::TestCase
   include ShopTestHelper
   setup { prepare_shop }
 
+  test "legacy package arrows are stacked without merging distinct notes or losing quantities" do
+    first = InventoryCatalog.build(id: "package:2:1", name: "Flecha", origin: "Pacote Nômade", quantity: 3)
+    second = first.merge("id" => "package:2:2", "quantity" => 4)
+    special = first.merge("id" => "package:2:3", "notes" => "Ponta especial")
+    @sheet.update!(inventory_items: [ first, second, special ])
+    assert_equal [ 7, 3 ], @sheet.current_inventory.map { |item| item["quantity"] }
+    assert_equal "package:2:1", @sheet.current_inventory.first["id"]
+    assert_equal 3, @sheet.reload.inventory_items.size
+    mutate("consume", item_id: first["id"], quantity: "2")
+    assert_equal [ 5, 3 ], @sheet.reload.current_inventory.map { |item| item["quantity"] }
+    assert_equal 2, @sheet.inventory_items.size
+    assert_equal "Ponta especial", @sheet.current_inventory.last["notes"]
+  end
+
   test "initial inventory is split without changing the original sheet or duplicating on writes" do
     items = @sheet.current_inventory
     assert_nil @sheet.inventory_items
-    assert_equal 10, items.count { |item| item["name"] == "Flecha" }
+    assert_equal 1, items.count { |item| item["name"] == "Flecha" }
+    assert_equal 10, items.find { |item| item["name"] == "Flecha" }["quantity"]
     assert_equal 1, items.count { |item| item["name"] == "Aljava" }
     assert items.all? { |item| item["quality"] == 3 }
     mutate("add", catalog_key: "common:faca", quantity: "2")

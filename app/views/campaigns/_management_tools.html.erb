@@ -1,18 +1,3 @@
-<% if @membership.master? && !@campaign.finished? %>
-  <h2>Aprovações de Características</h2>
-  <% @campaign.campaign_memberships.where(role: :player).each do |player| %>
-    <% sheet = player.character_sheet %>
-    <% if (@campaign.character_creation? || player.joined_after_start?) && sheet && !sheet.creation_completed? && sheet.characteristic_keys.include?("estagio_avancado") %>
-      <p><%= player.user.email_address %> solicitou Estágio Avançado.</p>
-      <% if sheet.advanced_stage_approved? %>
-        <p>Aprovado. Conduza a rolagem e a escolha das Assimilações adicionais com o jogador.</p>
-      <% else %>
-        <%= button_to "Aprovar Estágio Avançado", campaign_approve_advanced_stage_path(@campaign, membership_id: player.id), method: :patch %>
-      <% end %>
-    <% end %>
-  <% end %>
-<% end %>
-
 <section id="initial-equipment-rules">
   <h2>Equipamentos extras</h2>
   <% if @campaign.initial_equipment_extras_allowed? %>

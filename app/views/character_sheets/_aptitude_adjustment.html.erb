@@ -9,8 +9,8 @@
     <%= form.number_field :value, required: true, step: 1, id: "aptitude-adjust-value" %>
     <%= form.label :reason, "Carta ou motivo", for: "aptitude-adjust-reason" %>
     <%= form.text_area :reason, required: true, maxlength: 1000, rows: 2, placeholder: "Ex.: Anomorfia — reduzir o Instinto escolhido em 1", id: "aptitude-adjust-reason" %>
-    <p class="aptitude-health-note">Potência e Resolução alteram o máximo de Saúde. Se o máximo diminuir, a Saúde atual será limitada a ele.</p>
-    <div class="resource-dialog-actions"><button type="submit">Aplicar ajuste</button></div>
+    <p class="aptitude-health-note">Cada ponto ganho em Potência acrescenta 6 à Saúde máxima e à atual, mantendo o dano já sofrido. Se o máximo diminuir, a Saúde atual será limitada a ele.</p>
+    <div class="resource-dialog-actions aptitude-save-actions"><button type="submit" class="aptitude-save-button"><span class="aptitude-save-icon" aria-hidden="true">✓</span><span>Salvar ajuste</span><span class="aptitude-save-arrow" aria-hidden="true">→</span></button></div>
     <p class="resource-dialog-feedback" data-aptitude-feedback role="status"></p>
   <% end %>
 </dialog>

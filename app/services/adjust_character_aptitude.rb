@@ -22,10 +22,11 @@ class AdjustCharacterAptitude
       next sheet if target == current
 
       before = CharacterSheetSnapshot.capture(sheet)
+      previous_potency = sheet.aptitude_value("potency")
       adjustments = sheet.manual_aptitude_adjustments.merge(key => target - sheet.unadjusted_aptitude_value(key))
       adjustments.delete(key) if adjustments[key].zero?
       sheet.manual_aptitude_adjustments = adjustments
-      sheet.health_points = [ sheet.health_points, sheet.maximum_health ].min if sheet.health_points
+      sheet.adjust_health_for_potency(previous_potency)
       sheet.save!
       after = CharacterSheetSnapshot.capture(sheet.reload)
       sheet.history_entries.create!(actor: actor, actor_name: actor.email_address, event_type: "aptitude_adjustment",

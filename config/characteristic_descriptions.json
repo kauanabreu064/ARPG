@@ -8,7 +8,7 @@
     "page": 84
   },
   "estagio_avancado": {
-    "description": "Esta Característica só pode ser selecionada na criação da Ficha inicial do(a) Infectado(a). Aumenta em 1 o Nível de Assimilação inicial, reduzindo consequentemente em 1 o Nível de Determinação. O(a) Assimilador(a) deve aprovar o uso desta Característica e, se o fizer, conduzir a rolagem de dados e a escolha de Assimilações adicionais (ver “Evoluindo e Assimilando” – pag. 124).",
+    "description": "Esta Característica só pode ser selecionada na criação da Ficha inicial do(a) Infectado(a). Aumenta em 1 o Nível de Assimilação inicial, reduzindo consequentemente em 1 o Nível de Determinação. Nesta mesa, o uso já está autorizado durante a criação. O(a) Assimilador(a) conduz a rolagem de dados e a escolha de Assimilações adicionais (ver “Evoluindo e Assimilando” – pag. 124).",
     "page": 84
   },
   "investigador_assimilacao": {

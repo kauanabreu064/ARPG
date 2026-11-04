@@ -14,7 +14,7 @@ class CharacteristicApprovalsControllerTest < ActionDispatch::IntegrationTest
     sign_in_as(@player.user)
     approve
     assert_redirected_to campaign_url(@campaign)
-    assert_not @sheet.reload.advanced_stage_approved?
+    assert @sheet.reload.advanced_stage_approved?
     sign_in_as(@master.user)
     approve
     assert_redirected_to campaign_url(@campaign)
@@ -28,7 +28,7 @@ class CharacteristicApprovalsControllerTest < ActionDispatch::IntegrationTest
     assert_response :not_found
     @campaign.in_progress!
     approve
-    assert_not @sheet.reload.advanced_stage_approved?
+    assert @sheet.reload.advanced_stage_approved?
   end
 
   test "player saves characteristics and cannot forge approval or experience" do

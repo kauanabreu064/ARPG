@@ -19,13 +19,14 @@ class AssimilationCatalog
   end
 
   def self.display_description(mutation)
-    if mutation["name"] == "Sensibilidade" && mutation["card_name"] == "Assimilação Sensitiva"
+    description = if mutation["name"] == "Sensibilidade" && mutation["card_name"] == "Assimilação Sensitiva"
       MUTATIONS.fetch("AF:1").fetch("description")
     elsif mutation["name"] == "Rigidez Articular" && mutation["card_name"] == "Assimilação Atrofiante"
       MUTATIONS.fetch("AH:2").fetch("description")
     else
       mutation["description"]
     end
+    RuleSymbols.text(description)
   end
 
   # Symbols on conventional dice, as listed in the rulebook (p. 43).

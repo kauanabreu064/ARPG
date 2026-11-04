@@ -39,12 +39,9 @@ class CharacteristicsTest < ActiveSupport::TestCase
     assert_not @sheet.valid?
   end
 
-  test "advanced stage requires approval and changes levels only once" do
+  test "advanced stage is automatically approved and changes levels only once" do
     prepare_completion
     @sheet.characteristic_keys = %w[estagio_avancado]
-    assert_not @sheet.save
-    assert_equal 9, @sheet.determination_level
-    @sheet.advanced_stage_approved = true
     assert @sheet.save
     assert_equal 8, @sheet.reload.determination_level
     assert_equal 2, @sheet.assimilation_level

@@ -37,8 +37,13 @@ class AssimilationTest < ActiveSupport::TestCase
     assert_equal 2, @sheet.reload.aptitude_value("reaction")
     assert_equal 1, @sheet.reaction
     assert_equal purchase, assimilation_buy(event, "2F:1", token: purchase.request_token)
-    assimilation_buy(event, "6F:1")
+    @sheet.update!(health_points: @sheet.maximum_health - 4)
+    old_health = @sheet.health_points
+    potency_purchase = assimilation_buy(event, "6F:1")
     assert_equal old_maximum + 6, @sheet.reload.maximum_health
+    assert_equal old_health + 6, @sheet.health_points
+    assert_equal potency_purchase, assimilation_buy(event, "6F:1", token: potency_purchase.request_token)
+    assert_equal old_health + 6, @sheet.reload.health_points
     assert_equal 100, @sheet.experience_points
     assimilation_change(event, "complete")
     assert event.reload.completed?

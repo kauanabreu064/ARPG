@@ -173,9 +173,7 @@
   <p data-xp-balance class="investment-save-balance"></p>
   <h2>Características</h2>
   <p>Consulte os efeitos completos no livro, páginas 84–89. Esta etapa registra as escolhas, custos e requisitos.</p>
-  <p>Estágio Avançado exige aprovação do mestre. Após selecionar, salve o rascunho para solicitar aprovação.
-    Aprovação atual: <%= @character_sheet.advanced_stage_approved? ? "Aprovado" : "Pendente" %>.
-    O mestre conduz a rolagem e a escolha das Assimilações adicionais.</p>
+  <p>Estágio Avançado já está autorizado na criação. Ao concluir a ficha, Assimilação aumenta em 1 e Determinação diminui em 1. O mestre conduz as Assimilações adicionais na mesa.</p>
   <p>Características e melhorias compartilham os mesmos 7 XP. O saldo no início da etapa acompanha suas escolhas.</p>
   <%= hidden_field_tag "character_sheet[characteristic_keys][]", "" %>
   <%= form.hidden_field :keen_sense, data: { chosen_sense: true } %>

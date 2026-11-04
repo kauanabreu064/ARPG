@@ -137,7 +137,9 @@ class ManageAssimilation
         name: mutation.fetch("name"), card_name: mutation.fetch("card_name"), description: mutation.fetch("description"),
         cost: mutation.fetch("cost"), bonuses: mutation.fetch("bonuses"))
       event.update!(spent: %w[A B C].to_h { |key| [ key, event.spent.fetch(key) + mutation.fetch("cost").fetch(key) ] })
+      previous_potency = sheet.aptitude_value("potency")
       mutation.fetch("bonuses").each { |key, value| sheet.mutation_bonuses = sheet.mutation_bonuses.merge(key => sheet.mutation_bonus(key) + value) }
+      sheet.adjust_health_for_potency(previous_potency)
       sheet.save!
       history(sheet, actor, before, "Mutação adquirida: #{purchase.name}")
       purchase

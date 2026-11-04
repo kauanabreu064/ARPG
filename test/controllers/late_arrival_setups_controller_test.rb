@@ -152,11 +152,10 @@ class LateArrivalSetupsControllerTest < ActionDispatch::IntegrationTest
     CharacterSheetHistoryEntry.skip_callback(:create, :before, callback)
   end
 
-  test "advanced stage can be approved during late creation and advances levels only once" do
+  test "advanced stage is automatically approved during late creation and advances levels only once" do
     @sheet.update!(characteristic_keys: [ "estagio_avancado" ])
     sign_in_as(@master)
     configure("confirm", additional_xp: 0)
-    patch campaign_approve_advanced_stage_url(@campaign, membership_id: @member.id)
     assert @sheet.reload.advanced_stage_approved?
     sign_in_as(@player)
     complete

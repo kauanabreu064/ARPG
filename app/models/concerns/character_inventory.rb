@@ -6,7 +6,7 @@ module CharacterInventory
   end
 
   def current_inventory
-    inventory_items.nil? ? InventoryCatalog.initial_items(self) : inventory_items.deep_dup
+    inventory_items.nil? ? InventoryCatalog.initial_items(self) : InventoryCatalog.stack_package_ammunition(inventory_items.deep_dup)
   end
 
   def inventory_revision

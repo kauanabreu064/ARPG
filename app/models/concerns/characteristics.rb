@@ -2,6 +2,7 @@ module Characteristics
   extend ActiveSupport::Concern
 
   included do
+    before_validation :approve_creation_advanced_stage, if: :creation_in_progress_or_finishing?
     before_validation :apply_advanced_stage, if: :completing_creation?
     before_validation :calculate_creation_experience, if: :creation_in_progress_or_finishing?
     validate :validate_characteristics
@@ -12,6 +13,10 @@ module Characteristics
   end
 
   private
+
+  def approve_creation_advanced_stage
+    self.advanced_stage_approved = Array(characteristic_keys).include?("estagio_avancado")
+  end
 
   def apply_advanced_stage
     return unless Array(characteristic_keys).include?("estagio_avancado") && advanced_stage_approved? && !advanced_stage_applied?
@@ -33,9 +38,6 @@ module Characteristics
     end
     if all_characteristic_keys.uniq.size != all_characteristic_keys.size
       errors.add(:characteristic_keys, "não pode conter características repetidas.")
-    end
-    if completing_creation? && characteristic_keys.include?("estagio_avancado") && !advanced_stage_approved?
-      errors.add(:base, "Estágio Avançado exige aprovação do mestre antes de concluir a ficha.")
     end
     all_characteristic_keys.each do |key|
       unless Characteristic.eligible?(key, self)

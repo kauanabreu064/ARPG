@@ -171,5 +171,12 @@ Decisões recebidas e implementadas localmente em 29/10/2026:
 - Jogador ajusta Instintos, Conhecimentos e Práticas da própria ficha; mestre ajusta as fichas da campanha.
 - Disponível em fichas concluídas durante campanha em andamento. O usuário informa o valor final e um motivo; a alteração não gasta XP e permanece até ajuste manual posterior.
 - Ajustes ficam separados da distribuição inicial, compras de XP e bônus automáticos, evitando reaplicar o bônus da carta. Integram o histórico, a consulta de versões e a restauração aprovada.
-- Mantêm os limites de aptidões existentes (Instintos a partir de 1, demais a partir de 0; máximo 5 mais aumentos automáticos de mutações). Potência e Resolução recalculam Saúde máxima e limitam a Saúde atual ao novo máximo quando necessário, sem cura automática ao aumentar.
+- Mantêm os limites de aptidões existentes (Instintos a partir de 1, demais a partir de 0; máximo 5 mais aumentos automáticos de mutações). Potência e Resolução recalculam Saúde máxima e limitam a Saúde atual ao novo máximo quando necessário, com ganho de Saúde atual proporcional ao aumento de Potência.
 - Todas as exibições de cartas usam a mesma animação, inclusive consulta do mestre e mutações adquiridas em evento concluído.
+
+## Ajustes de inventário e criação — 04/11/2026
+
+- Flechas idênticas de pacotes iniciais ficam em uma única pilha com a quantidade total. Inventários legados são conciliados sem juntar exemplares com Qualidade ou anotações diferentes. Livros e armas a escolher continuam individuais.
+- Estágio Avançado está sempre autorizado na criação, inclusive para entradas tardias. O avanço de níveis ocorre uma única vez ao concluir a ficha. A condução das Assimilações adicionais permanece na mesa; a Característica continua exclusiva da criação.
+- Os símbolos de resultado são apresentados como Sucesso, Adaptação e Pressão nas descrições e registros. Os códigos internos dos dados e os valores das cartas do baralho permanecem os mesmos.
+- Ganhos de Potência por ajuste manual ou bônus de mutação adicionam 6 de Saúde atual e máxima por ponto, preservando o dano já sofrido. Reenvios não concedem Saúde novamente. Reduções continuam limitando a Saúde atual ao máximo.

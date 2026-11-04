@@ -23,7 +23,7 @@
             <p class="assimilation-record-level">Nível de Assimilação <strong><%= event["level"] %></strong></p>
             <dl class="assimilation-record-symbols">
               <% { "A" => "Sucessos", "B" => "Adaptações", "C" => "Pressões" }.each do |key, label| %>
-                <div data-assimilation-symbol="<%= key %>"><dt><span><%= key %></span> <%= label %></dt><dd><strong><%= event["symbols"].fetch(key, 0) %></strong><small><%= event["spent"].fetch(key, 0) %> gastos</small></dd></div>
+                <div data-assimilation-symbol="<%= key %>"><dt><%= label %></dt><dd><strong><%= event["symbols"].fetch(key, 0) %></strong><small><%= event["spent"].fetch(key, 0) %> gastos</small></dd></div>
               <% end %>
             </dl>
             <% drawn_cards = event["cards"].values.flatten %>
@@ -36,7 +36,7 @@
             <% end %>
             <details class="assimilation-roll-breakdown"><summary>Resultado original e ajustes</summary>
               <table><thead><tr><th>Símbolo</th><th>Original</th><th>Ajuste</th><th>Final</th></tr></thead><tbody>
-                <% %w[A B C].each do |key| %><tr><th><%= key %></th><td><%= event["raw_symbols"].to_h.fetch(key, "—") %></td><td><%= event["roll_modifiers"].to_h.fetch(key, 0) %></td><td><%= event["symbols"].fetch(key, 0) %></td></tr><% end %>
+                <% %w[A B C].each do |key| %><tr><th><%= RuleSymbols::PLURALS.fetch(key) %></th><td><%= event["raw_symbols"].to_h.fetch(key, "—") %></td><td><%= event["roll_modifiers"].to_h.fetch(key, 0) %></td><td><%= event["symbols"].fetch(key, 0) %></td></tr><% end %>
               </tbody></table>
               <% if event["roll_justification"].present? %><p><%= event["roll_justification"] %></p><% end %>
             </details>

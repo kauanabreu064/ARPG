@@ -138,6 +138,13 @@ class CharacterSheet < ApplicationRecord
     health_per_level * 6
   end
 
+  def adjust_health_for_potency(previous_value)
+    return if health_points.nil?
+
+    gain = [ aptitude_value("potency") - previous_value, 0 ].max * 6
+    self.health_points = [ health_points + gain, maximum_health ].min
+  end
+
   def health_level
     return 0 if health_points.nil? || health_points <= 0
 
