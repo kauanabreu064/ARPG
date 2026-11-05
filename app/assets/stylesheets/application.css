@@ -2272,7 +2272,7 @@ body.completed-sheet-page { overflow-x: clip; }
 
 /* Full-width atmospheres with centered sheet content. */
 .completed-sheet-page .character-dashboard > .sheet-tug { position: relative; isolation: isolate; background: transparent; }
-.completed-sheet-page .character-dashboard > .sheet-tug::before { content: ""; position: absolute; pointer-events: none; z-index: -1; left: 50%; width: 100vw; transform: translateX(-50%); top: -1.5rem; bottom: -1.5rem; background: radial-gradient(ellipse at 15% 50%,#a3486326,transparent 65%),radial-gradient(ellipse at 85% 50%,#468ba82b,transparent 65%),radial-gradient(ellipse at var(--sheet-tug-balance) 65%,#9065a424,transparent 65%); mask-image: linear-gradient(180deg,transparent,#000 23%,#000 77%,transparent); }
+.completed-sheet-page .character-dashboard > .sheet-tug::before { content: ""; position: absolute; pointer-events: none; z-index: -1; left: 50%; width: 100vw; transform: translateX(-50%); top: -3rem; bottom: -3rem; background: radial-gradient(ellipse 58% 95% at 8% 56%,#ae5b753b,transparent 78%),radial-gradient(ellipse 62% 95% at 92% 56%,#9659bc48,transparent 78%),radial-gradient(ellipse 40% 80% at var(--sheet-tug-balance) 68%,#a178bf35,transparent 78%); mask-image: linear-gradient(180deg,transparent,#000 28%,#000 72%,transparent); }
 .completed-sheet-page .character-dashboard > .sheet-aptitude-group { position: relative; isolation: isolate; background: transparent; }
 .completed-sheet-page .character-dashboard > .sheet-aptitude-group::before { content: ""; position: absolute; pointer-events: none; z-index: -1; left: 50%; width: 100vw; transform: translateX(-50%); top: -1.5rem; bottom: -1.5rem; background: linear-gradient(90deg,#789b7412,#6b9fbd14 50%,#b88a6d12); mask-image: linear-gradient(180deg,transparent,#000 25%,#000 75%,transparent); }
 .completed-sheet-page .sheet-purpose-group { position: relative; isolation: isolate; background: transparent; }
@@ -3902,7 +3902,7 @@ body.figma-page[data-mutation-atmosphere=true]::after { opacity: 1; }
 .completed-sheet-page .character-dashboard .sheet-tug-heading h2:last-child,.completed-sheet-page .tug-current-blue { color: #c3a0eb; }
 .completed-sheet-page .character-dashboard .sheet-tug-track .tug-blue.active { fill: #a67acf; stroke: #d3aeef; filter: drop-shadow(0 0 5px #a279d6aa); }
 .completed-sheet-page .character-dashboard .sheet-tug-track .tug-blue:not(.active) { stroke: #765c91; fill: #231d2d; }
-.completed-sheet-page .character-dashboard > .sheet-tug { --sheet-section-glow: 166 119 205; background: radial-gradient(ellipse at 0% 65%,#a348632a,transparent 62%),radial-gradient(ellipse at 100% 65%,#844db73d,transparent 62%),radial-gradient(ellipse at var(--sheet-tug-balance) 80%,#9c67b52b,transparent 60%); }
+.completed-sheet-page .character-dashboard > .sheet-tug { --sheet-section-glow: 166 119 205; background: transparent; }
 
 /* A carta mantém sua cor de naipe, com Assimilação violeta aparecendo junto. */
 .sheet-mutation-card::before { border-right-color: #b688dd65; box-shadow: inset -12px 0 22px #8045ae18; }
