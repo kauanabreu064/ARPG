@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_04_010000) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_04_020000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -157,6 +157,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_04_010000) do
     t.integer "status", default: 0, null: false
     t.bigint "sync_version", default: 0, null: false
     t.datetime "updated_at", null: false
+    t.datetime "initial_equipment_rules_confirmed_at"
     t.index ["creation_token"], name: "index_campaigns_on_creation_token", unique: true
   end
 

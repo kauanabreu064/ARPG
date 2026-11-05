@@ -36,7 +36,7 @@ class CampaignsController < ApplicationController
         equipment: EquipmentProposal.pending.where(character_sheet_id: sheets).count
       }
     end
-    if @membership.master? && !@campaign.finished?
+    if @membership.master? && !@campaign.finished? && @campaign.initial_equipment_rules_configured?
       invitation = @campaign.campaign_invitations.where(used_at: nil).order(id: :desc).first
       @invitation_url = campaign_invitation_url(invitation.signed_id(purpose: :campaign_invitation)) if invitation
     end
@@ -74,7 +74,7 @@ class CampaignsController < ApplicationController
           @campaign.campaign_memberships.create!(user: Current.user, role: :master)
         end
       end
-      redirect_to campaign_path(@campaign)
+      redirect_to(@campaign.initial_equipment_rules_configured? ? campaign_path(@campaign) : edit_campaign_initial_equipment_rules_path(@campaign))
     rescue ActiveRecord::RecordInvalid
       render :new, status: :unprocessable_entity
     rescue ActiveRecord::RecordNotUnique

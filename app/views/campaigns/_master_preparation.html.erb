@@ -1,3 +1,9 @@
+<% if @campaign.character_creation? && !@campaign.initial_equipment_rules_configured? %>
+  <div class="master-campaign-control" data-equipment-setup-required>
+    <p class="master-campaign-summary">A mesa já tem nome. Antes de convidar o grupo, escolha se os jogadores poderão receber equipamentos extras na criação da ficha.</p>
+    <div class="master-campaign-actions"><%= link_to "Definir equipamentos extras →", edit_campaign_initial_equipment_rules_path(@campaign), class: "master-primary-action" %></div>
+  </div>
+<% else %>
 <div class="master-campaign-control">
   <p class="master-campaign-summary"><%= @campaign.finished? ? "Esta campanha foi encerrada. Consulte os registros e as histórias da mesa." : @campaign.in_progress? ? "A campanha está em andamento. Acompanhe os personagens e conduza os próximos acontecimentos." : @campaign.all_players_ready? ? "As fichas e as escolhas coletivas estão prontas. Você já pode iniciar a campanha." : "Acompanhe a criação dos personagens e libere cada etapa quando o grupo estiver pronto." %></p>
   <div class="master-campaign-actions">
@@ -21,3 +27,4 @@
     </div>
   <% end %>
 </div>
+<% end %>

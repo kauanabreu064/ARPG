@@ -3,6 +3,7 @@ require "test_helper"
 class CampaignWorkspaceTest < ActionDispatch::IntegrationTest
   setup do
     @campaign = Campaign.create!(name: "Mesa em preparação")
+    @campaign.update!(initial_equipment_rules_confirmed_at: Time.current)
     @member = @campaign.campaign_memberships.create!(user: users(:one), role: :player)
     sign_in_as(users(:one))
   end

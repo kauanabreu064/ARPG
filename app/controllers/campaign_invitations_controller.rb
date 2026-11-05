@@ -36,6 +36,10 @@ class CampaignInvitationsController < ApplicationController
         redirect_to campaign_path(@campaign), alert: "A campanha foi encerrada e não aceita novos participantes."
         return
       end
+      if @campaign.character_creation? && !@campaign.initial_equipment_rules_configured?
+        redirect_to edit_campaign_initial_equipment_rules_path(@campaign), alert: "Defina os equipamentos extras antes de convidar jogadores."
+        return
+      end
       token = params[:request_token].presence
       if token && !token.match?(/\A[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\z/i)
         raise ActionController::BadRequest

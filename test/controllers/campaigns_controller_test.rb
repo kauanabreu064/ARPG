@@ -6,7 +6,35 @@ class CampaignsControllerTest < ActionDispatch::IntegrationTest
     get new_campaign_url
     assert_response :success
     assert_select "input[name='campaign[name]'][required]", count: 1
-    assert_select "button[type=submit]", text: /Criar mesa/
+    assert_select "button[type=submit]", text: /Continuar para equipamentos/
+  end
+
+  test "master chooses extras before the first invitation" do
+    sign_in_as(users(:one))
+    post campaigns_path, params: { campaign: { name: "Nova mesa", creation_token: SecureRandom.uuid } }
+    campaign = Campaign.find_by!(name: "Nova mesa")
+    assert_redirected_to edit_campaign_initial_equipment_rules_path(campaign)
+    assert_not campaign.initial_equipment_rules_configured?
+
+    get campaign_path(campaign)
+    assert_select "[data-equipment-setup-required] a[href=?]", edit_campaign_initial_equipment_rules_path(campaign), count: 1
+    assert_select "form[action=?]", campaign_campaign_invitations_path(campaign), count: 0
+    assert_no_difference "CampaignInvitation.count" do
+      post campaign_campaign_invitations_path(campaign)
+    end
+    assert_redirected_to edit_campaign_initial_equipment_rules_path(campaign)
+
+    patch campaign_initial_equipment_rules_path(campaign), params: { campaign: {
+      initial_equipment_extras_allowed: false, initial_equipment_scarcity_limit: ""
+    } }
+    assert_redirected_to campaign_path(campaign)
+    assert campaign.reload.initial_equipment_rules_configured?
+    assert_not campaign.initial_equipment_extras_allowed?
+    get campaign_path(campaign)
+    assert_select "form[action=?]", campaign_campaign_invitations_path(campaign), count: 1
+    assert_difference "CampaignInvitation.count", 1 do
+      post campaign_campaign_invitations_path(campaign)
+    end
   end
 
   test "replayed creation uses one campaign and preserves the original result" do
@@ -18,9 +46,9 @@ class CampaignsControllerTest < ActionDispatch::IntegrationTest
       2.times { post campaigns_path, params: { campaign: { name: "Uma mesa", creation_token: token } } }
     end
     campaign = Campaign.find_by!(creation_token: token)
-    assert_redirected_to campaign_path(campaign)
+    assert_redirected_to edit_campaign_initial_equipment_rules_path(campaign)
     post campaigns_path, params: { campaign: { name: "Outro nome", creation_token: token } }
-    assert_redirected_to campaign_path(campaign)
+    assert_redirected_to edit_campaign_initial_equipment_rules_path(campaign)
     assert_equal "Uma mesa", campaign.reload.name
     assert_equal 1, campaign.campaign_memberships.count
     assert_difference "Campaign.count", 1 do

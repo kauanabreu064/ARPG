@@ -1,7 +1,7 @@
 <% content_for :body_class, "figma-page initial-equipment-settings-page" %>
 <header class="completed-sheet-header"><%= link_to campaigns_path, class: "arpg-brand" do %>ASSIMILAÇÃO <small>FICHAS</small><% end %><%= link_to "← Voltar à mesa", campaign_path(@campaign) %></header>
 <main class="initial-equipment-settings">
-  <header class="initial-equipment-intro"><span><%= @campaign.name %> · Preparação da mesa</span><h1>Antes de partir.</h1><p>Defina quais equipamentos extras os jogadores poderão escolher ao criar seus personagens.</p></header>
+  <header class="initial-equipment-intro"><span><%= @campaign.name %> · <%= @campaign.initial_equipment_rules_configured? ? "Preparação da mesa" : "Etapa 2 de 3" %></span><h1>Antes de partir.</h1><p>Defina se os jogadores poderão escolher equipamentos extras ao criar seus personagens. Depois disso, você poderá enviar os convites.</p></header>
   <% if @campaign.errors.any? %><p class="initial-equipment-error" role="alert">Confira as opções. Para autorizar extras, escolha um teto de Escassez entre 0 e 6.</p><% end %>
   <%= form_with model: @campaign, url: campaign_initial_equipment_rules_path(@campaign), method: :patch, data: { initial_equipment_settings: true }, class: "initial-equipment-settings-form" do |form| %>
     <label class="initial-equipment-toggle"><%= form.check_box :initial_equipment_extras_allowed, data: { initial_extras_allowed: true } %><span class="initial-equipment-toggle-track" aria-hidden="true"></span><span><strong>Permitir equipamentos extras</strong><small>Você decide se essa escolha estará disponível para os jogadores.</small></span></label>
@@ -9,7 +9,7 @@
     <%= form.hidden_field :initial_equipment_scarcity_limit, value: "" %>
     <fieldset class="initial-equipment-scarcity" data-initial-extras-settings><legend>Até onde eles podem escolher?</legend><p>O limite vale para os equipamentos extras. Itens com Escassez igual ou inferior ficam disponíveis.</p><div class="initial-scarcity-options"><% [[0, "Abundante"], [1, "Corriqueiro"], [2, "Comum"], [3, "Incomum"], [4, "Atípico"], [5, "Raro"], [6, "Quase Extinto"]].each do |level, label| %><label class="initial-scarcity-option"><%= form.radio_button :initial_equipment_scarcity_limit, level, data: { initial_scarcity: true, scarcity_label: label } %><strong><%= level %></strong><span><%= label %></span></label><% end %></div></fieldset>
     <div class="initial-equipment-rule-summary" data-initial-equipment-summary role="status" aria-live="polite"></div>
-    <%= form.button type: :submit, class: "initial-equipment-save" do %><span>Salvar configuração</span><span aria-hidden="true">→</span><% end %>
+    <%= form.button type: :submit, class: "initial-equipment-save" do %><span><%= @campaign.initial_equipment_rules_configured? ? "Salvar configuração" : "Confirmar e continuar" %></span><span aria-hidden="true">→</span><% end %>
     <p class="initial-equipment-settings-note">Essa configuração pode ser alterada pelo mestre durante a preparação da campanha.</p>
   <% end %>
 </main>

@@ -6,8 +6,9 @@ class InitialEquipmentRulesController < ApplicationController
 
   def update
     attributes = params.expect(campaign: [ :initial_equipment_extras_allowed, :initial_equipment_scarcity_limit ])
-    if @campaign.update(attributes)
-      redirect_to campaign_path(@campaign), notice: "Regras de equipamentos iniciais salvas."
+    first_confirmation = !@campaign.initial_equipment_rules_configured?
+    if @campaign.update(attributes.merge(initial_equipment_rules_confirmed_at: @campaign.initial_equipment_rules_confirmed_at || Time.current))
+      redirect_to campaign_path(@campaign), notice: first_confirmation ? "Equipamentos extras definidos. Agora você pode convidar os jogadores." : "Regras de equipamentos iniciais salvas."
     else
       render :edit, status: :unprocessable_entity
     end
