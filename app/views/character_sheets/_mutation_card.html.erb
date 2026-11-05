@@ -3,7 +3,7 @@
     <% card = card_key && AssimilationCatalog::CARDS[card_key] %>
     <% category = card&.fetch("category") %>
     <% suit = { "F" => "♥", "G" => "♦", "H" => "♠", "I" => "♣" }[category] || "◈" %>
-    <article class="sheet-mutation-card" tabindex="0" aria-label="<%= mutation["name"] %>" data-mutation-category="<%= category %>" data-mutation-key="<%= reference&.fetch("key") %>" style="--mutation-rgb: <%= AssimilationCatalog.visual_palette(reference) %>;">
+    <article class="sheet-mutation-card" tabindex="0" aria-label="<%= mutation["name"] %>" data-mutation-category="<%= category %>" data-mutation-palette="<%= AssimilationCatalog.visual_palette(reference) %>" data-mutation-key="<%= reference&.fetch("key") %>" style="--mutation-rgb: <%= AssimilationCatalog.visual_palette(reference) %>;">
       <div class="mutation-wild-aura" aria-hidden="true"></div>
       <div class="mutation-card-corner" aria-hidden="true"><span><%= card&.fetch("rank") || "" %></span><span><%= suit %></span></div>
       <header><span class="mutation-card-type"><%= { "F" => "Evolutiva", "G" => "Adaptativa", "H" => "Inoportuna", "I" => "Singular" }[category] || "Mutação" %></span><p><%= mutation["card_name"] %></p></header>

@@ -6,5 +6,15 @@
     <% end %>
     <%= link_to (@campaign.in_progress? ? new_campaign_experience_adjustment_path(@campaign) : campaign_experience_adjustments_path(@campaign)) do %><span class="master-decision-icon" aria-hidden="true">✧</span><strong><%= @campaign.in_progress? ? "Dar XP" : "Operações de XP" %></strong><% end %>
   </nav></div>
-  <div class="master-settings"><h3>Configurações e entradas</h3><section id="initial-equipment-rules"><h3>Equipamentos extras</h3><% if @campaign.initial_equipment_extras_allowed? %><p>O mestre permite até três equipamentos comuns ou um artefato adicional. Teto de Escassez: <%= @campaign.initial_equipment_scarcity_limit %>.</p><% else %><p>Equipamentos extras não autorizados.</p><% end %><% if @campaign.character_creation? %><%= link_to "Configurar equipamentos extras", edit_campaign_initial_equipment_rules_path(@campaign) %><% end %></section><section id="late-arrivals"><h3>Entradas durante a campanha</h3><% late_players = players.select(&:joined_after_start?) %><% late_players.each do |player| %><div class="master-character-row"><div><strong><%= player.character_sheet&.name.presence || player.user.email_address %></strong><small><%= player.character_sheet&.creation_completed? ? "Ficha concluída" : "Ficha em criação" %></small></div><%= link_to "Ajustes de entrada", campaign_edit_late_arrival_setup_path(@campaign, membership_id: player.id) %></div><% end %><% if late_players.empty? %><p>Nenhum jogador entrou após o início da campanha.</p><% end %></section></div>
+  <div class="master-settings"><h3>Configurações e entradas</h3><section id="initial-equipment-rules" class="master-equipment-rule" aria-labelledby="master-equipment-rule-title">
+    <span class="master-equipment-rule-mark" aria-hidden="true">◇</span>
+    <div class="master-equipment-rule-copy">
+      <span class="master-equipment-rule-eyebrow">CRIAÇÃO DE FICHA</span>
+      <h4 id="master-equipment-rule-title">Equipamentos extras</h4>
+      <p><%= @campaign.initial_equipment_extras_allowed? ? "Até três itens comuns ou um artefato adicional, com Escassez até #{@campaign.initial_equipment_scarcity_limit}." : "Escolhas extras desativadas para esta mesa." %></p>
+    </div>
+    <span class="master-equipment-rule-state" data-enabled="<%= @campaign.initial_equipment_extras_allowed? %>"><%= @campaign.initial_equipment_extras_allowed? ? "Permitidos" : "Desativados" %></span>
+    <% if @campaign.character_creation? %><%= link_to "Configurar →", edit_campaign_initial_equipment_rules_path(@campaign), class: "master-equipment-rule-action" %><% end %>
+  </section>
+  <section id="late-arrivals"><h3>Entradas durante a campanha</h3><% late_players = players.select(&:joined_after_start?) %><% late_players.each do |player| %><div class="master-character-row"><div><strong><%= player.character_sheet&.name.presence || player.user.email_address %></strong><small><%= player.character_sheet&.creation_completed? ? "Ficha concluída" : "Ficha em criação" %></small></div><%= link_to "Ajustes de entrada", campaign_edit_late_arrival_setup_path(@campaign, membership_id: player.id) %></div><% end %><% if late_players.empty? %><p>Nenhum jogador entrou após o início da campanha.</p><% end %></section></div>
 </div>

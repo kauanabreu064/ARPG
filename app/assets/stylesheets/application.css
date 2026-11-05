@@ -3692,3 +3692,49 @@ form.submission-busy button[type=submit], form.submission-busy input[type=submit
 .aptitude-adjust-dialog .aptitude-save-button:disabled { opacity: .65; cursor: progress; }
 .assimilation-symbol-badge { width: fit-content; min-width: 5.8rem; height: auto; padding: .45rem .7rem; border-radius: 4px; font: 600 .7rem/1.3 Inter,sans-serif; letter-spacing: .025em; }
 @media (max-width: 560px) { .assimilation-symbol-counter { grid-template-columns: 1fr 140px; } .assimilation-symbol-badge { grid-column: 1; grid-row: auto; } .assimilation-symbol-counter label { display: none; } .assimilation-workshop .assimilation-symbol-counter > p { grid-column: 1; } .assimilation-counter-controls { grid-column: 2; grid-row: 1 / 3; } }
+
+/* Atmosfera leve em todas as telas; a cor da carta assume o fundo enquanto ela está em foco. */
+body.figma-page { isolation: isolate; }
+body.figma-page::before, body.figma-page::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+body.figma-page::before { background: radial-gradient(ellipse at 12% 18%, #6b8aa13d, transparent 55%), radial-gradient(ellipse at 87% 82%, #944d6330, transparent 52%); opacity: .5; animation: site-atmosphere-breathe 12s ease-in-out infinite alternate; }
+body.figma-page::after { background: radial-gradient(ellipse at 50% 38%, rgb(var(--active-mutation-rgb, 149 132 190) / .33), transparent 68%), radial-gradient(ellipse at 84% 86%, rgb(var(--active-mutation-rgb, 149 132 190) / .14), transparent 55%); opacity: 0; transition: opacity .75s ease; }
+body.figma-page[data-mutation-atmosphere=true]::after { opacity: 1; }
+@keyframes site-atmosphere-breathe { from { opacity: .36; transform: scale(1); } to { opacity: .67; transform: scale(1.035); } }
+
+/* O resumo da regra parece parte do painel, sem o bloco retangular antigo. */
+.master-workspace .master-settings #initial-equipment-rules.master-equipment-rule { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; padding: 1.2rem 0; border-top: 1px solid #9b84644a; border-bottom: 1px solid #9b846433; background: linear-gradient(90deg, #b5946220, transparent 72%); transition: border-color .3s, background-color .3s; }
+.master-equipment-rule:hover { border-color: #c0a27488 !important; background-color: #af8b5a0d !important; }
+.master-equipment-rule-mark { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 1px solid #b89b705c; border-radius: 50%; background: #ad8d6021; color: #d2b78d; font: 1.5rem 'Cormorant Garamond', serif; box-shadow: 0 0 20px #b89b7015; }
+.master-equipment-rule-copy { flex: 1 1 225px; min-width: 0; }
+.master-equipment-rule-eyebrow { color: #aa9677; font: 600 .59rem Inter, sans-serif; letter-spacing: .15em; }
+.master-workspace .master-equipment-rule h4 { margin: .25rem 0 .25rem; color: #e1d1bb; font: 500 1.75rem/1.1 'Cormorant Garamond', serif; }
+.master-workspace .master-equipment-rule p { margin: 0; color: #aab7bd; font: 400 .72rem/1.6 Inter, sans-serif; }
+.master-equipment-rule-state { padding: .4rem .6rem; border: 1px solid #8296a14a; border-radius: 3px; color: #acb9c1; font: 500 .64rem Inter, sans-serif; white-space: nowrap; }
+.master-equipment-rule-state[data-enabled=true] { border-color: #b69c6e66; color: #dcc496; background: #ad8b4d17; }
+.master-settings .master-equipment-rule-action { color: #e2cba8; font: 600 .72rem Inter, sans-serif; text-decoration: none; white-space: nowrap; transition: color .2s, transform .2s; }
+.master-equipment-rule-action:hover { color: #fff1d4; transform: translateX(3px); }
+.master-equipment-rule-action:focus-visible { outline: 2px solid #d8bd90; outline-offset: 4px; }
+
+/* A etapa de configuração segue a mesma linguagem, sem caixas pesadas. */
+.initial-equipment-settings-page .initial-equipment-toggle { padding: 1.5rem 1.2rem; border: 1px solid #a894684f; border-left: 2px solid #c1a378; border-radius: 5px; background: linear-gradient(105deg, #a17f4a1c, transparent 75%); transition: border-color .25s, background-color .25s, box-shadow .25s; }
+.initial-equipment-settings-page .initial-equipment-toggle:hover, .initial-equipment-settings-page .initial-equipment-toggle:has(input:focus-visible) { border-color: #c1a37899; background-color: #a17f4a0b; box-shadow: 0 8px 28px #0002; }
+.initial-equipment-settings-page .initial-scarcity-option { transition: border-color .22s, background-color .22s, transform .22s, box-shadow .22s; }
+.initial-equipment-settings-page .initial-scarcity-option:hover { transform: translateY(-3px); border-color: #c9ac7b88; background-color: #b3945b19; box-shadow: 0 7px 18px #0002; }
+.initial-equipment-settings-page .initial-equipment-save { cursor: pointer; transition: transform .22s, border-color .22s, box-shadow .22s; }
+.initial-equipment-settings-page .initial-equipment-save:not(:disabled):hover { transform: translateY(-3px); border-color: #d6bb8c; box-shadow: 0 10px 25px #0004, 0 0 18px #c8a77818; }
+
+/* Pequenas respostas visuais para que as áreas principais não pareçam imóveis. */
+.figma-page .arpg-brand { transition: color .25s, text-shadow .25s; }
+.figma-page .arpg-brand:hover { text-shadow: 0 0 18px #9bb9d678; }
+.master-workspace .workspace-member, .master-workspace .master-decision-buttons a { transition: border-color .25s, background-color .25s, box-shadow .25s; }
+.master-workspace .workspace-member:hover { border-color: #91acc355; background-color: #8ea9be0c; }
+.master-workspace .master-decision-buttons a:hover { box-shadow: 0 6px 18px #0002, 0 0 16px #86a2bd16; }
+.directory-page .campaign-card { transition: border-color .3s, box-shadow .3s, transform .3s; }
+.directory-page .campaign-card:hover { box-shadow: 0 14px 30px #0005, 0 0 25px #83acc022; }
+
+@media (max-width: 600px) { .master-equipment-rule-state { order: 3; } .master-equipment-rule-action { margin-left: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  body.figma-page::before { animation: none; transform: none; }
+  body.figma-page::after, .initial-equipment-settings-page .initial-equipment-toggle, .initial-equipment-settings-page .initial-scarcity-option, .initial-equipment-settings-page .initial-equipment-save, .master-equipment-rule, .master-equipment-rule-action { transition: none; }
+  .initial-equipment-settings-page .initial-scarcity-option:hover, .initial-equipment-settings-page .initial-equipment-save:not(:disabled):hover, .master-equipment-rule-action:hover { transform: none; }
+}
