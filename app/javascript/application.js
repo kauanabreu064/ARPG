@@ -605,7 +605,9 @@ if (campOpener) {
   }
   campOpener.addEventListener("click", (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault(); campSaveBlocked = false; switchPanel(true); if (!content.children.length) content.textContent = "Carregando acampamento…"; loadCamp(campOpener.href);
+    event.preventDefault(); campSaveBlocked = false;
+    if (!content.children.length) content.innerHTML = '<div class="sheet-camp-loading" role="status"><span class="sheet-camp-loading-emblem" aria-hidden="true">⌂</span><span class="sheet-camp-loading-eyebrow">Refúgio coletivo</span><strong>Preparando o acampamento</strong><p>Reunindo os recursos e habitantes da mesa…</p><span class="sheet-camp-loading-progress" aria-hidden="true"></span></div>';
+    switchPanel(true); loadCamp(campOpener.href);
   });
   panel.querySelector("[data-sheet-camp-close]").addEventListener("click", closeCamp);
   content.addEventListener("submit", (event) => {

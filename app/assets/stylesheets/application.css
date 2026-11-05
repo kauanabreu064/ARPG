@@ -1676,6 +1676,16 @@ body.collective-creation-page { background: radial-gradient(ellipse at 50% 35%,#
 .campaign-workspace .workspace-start-campaign { padding: 1rem 2rem; border: 1px solid #b4a87d; border-radius: 4px; background: linear-gradient(135deg,#77704f,#525c47); color: #ede8d4; font: 500 .85rem "Inter",sans-serif; cursor: pointer; }
 
 .sheet-camp-panel { padding: 1.5rem 0; color: #c8d9d5; }
+.sheet-camp-loading { min-height: min(62vh, 34rem); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .8rem; padding: 3rem 1.5rem; box-sizing: border-box; text-align: center; background: radial-gradient(ellipse at 50% 48%, #648c7130 0%, #44675413 33%, transparent 68%); }
+.sheet-camp-loading-emblem { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; border: 1px solid #9abca366; border-radius: 50%; color: #c0d7b8; font: 2.25rem "Cormorant Garamond", Georgia, serif; box-shadow: 0 0 0 8px #83ae8b0b, 0 0 34px #8fc79b22; animation: camp-loading-breathe 2.4s ease-in-out infinite; }
+.sheet-camp-loading-eyebrow { margin-top: .7rem; color: #8fae9c; font: 600 .64rem "Inter", sans-serif; letter-spacing: .24em; text-transform: uppercase; }
+.sheet-camp-loading strong { color: #dce7d7; font: 400 clamp(2rem, 4vw, 3rem) "Cormorant Garamond", Georgia, serif; }
+.sheet-camp-loading p { margin: 0; color: #a8bcb0; }
+.sheet-camp-loading-progress { position: relative; overflow: hidden; width: min(11rem, 55vw); height: 1px; margin-top: 1rem; background: #a0c3a348; }
+.sheet-camp-loading-progress::after { content: ""; position: absolute; inset: 0; width: 42%; background: #d0e9ca; box-shadow: 0 0 12px #bce3b4; animation: camp-loading-travel 1.8s ease-in-out infinite alternate; }
+@keyframes camp-loading-breathe { 50% { box-shadow: 0 0 0 12px #83ae8b12, 0 0 48px #8fc79b40; transform: scale(1.045); } }
+@keyframes camp-loading-travel { to { transform: translateX(330%); } }
+@media (prefers-reduced-motion: reduce) { .sheet-camp-loading-emblem, .sheet-camp-loading-progress::after { animation: none; } }
 .sheet-camp-panel[hidden],[data-sheet-main-content][hidden] { display: none; }
 .sheet-camp-back { background: transparent; border: 0; padding: .5rem 0; color: #9fb8bf; font: .75rem "Inter",sans-serif; cursor: pointer; }
 .sheet-camp-panel h1 { font: 400 2.8rem "Cormorant Garamond",Georgia,serif; }
