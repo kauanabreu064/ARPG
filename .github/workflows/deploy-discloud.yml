@@ -64,6 +64,21 @@ jobs:
         run: bin/package-discloud
 
       - name: Update existing Discloud application
+        timeout-minutes: 18
         env:
           NODE_PATH: ${{ runner.temp }}/discloud-sdk/node_modules
-        run: node script/deploy_discloud.cjs
+        run: |
+          for attempt in 1 2 3; do
+            if node script/deploy_discloud.cjs > "$RUNNER_TEMP/discloud-deploy.log" 2>&1; then
+              echo 'Discloud aceitou a atualização do aplicativo arpg.'
+              exit 0
+            fi
+
+            if ! grep -q '524: A timeout occurred' "$RUNNER_TEMP/discloud-deploy.log" || [ "$attempt" -eq 3 ]; then
+              tail -n 30 "$RUNNER_TEMP/discloud-deploy.log"
+              exit 1
+            fi
+
+            echo "A API da Discloud expirou (524). Nova tentativa em 20 segundos ($attempt/3)."
+            sleep 20
+          done
