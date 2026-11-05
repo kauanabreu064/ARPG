@@ -17,7 +17,7 @@ class CampaignCharacterSheetsControllerTest < ActionDispatch::IntegrationTest
     assert_select ".workspace-member a[href=?]", campaign_player_character_sheet_path(@campaign, membership_id: @member.id), count: 1
     assert_select ".master-character-list", count: 0
     assert_select ".workspace-member .master-player-resources", count: 1
-    assert_select ".master-session-tools:not([open])", count: 1
+    assert_select "section.master-session-tools", count: 1
     assert_select ".master-player-actions a", count: 3
   end
 

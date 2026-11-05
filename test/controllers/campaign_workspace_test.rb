@@ -27,7 +27,7 @@ class CampaignWorkspaceTest < ActionDispatch::IntegrationTest
     @member.update!(role: :master)
     get campaign_url(@campaign)
     assert_select ".workspace-shortcuts", count: 0
-    assert_select ".workspace-management, .master-preparation-tools", count: 0
+    assert_select ".workspace-management", count: 0
     assert_select ".workspace-members .workspace-member", count: 0
     assert_select "button", text: /Gerar convite/
     @campaign.campaign_memberships.create!(user: users(:two), role: :player)
@@ -37,7 +37,7 @@ class CampaignWorkspaceTest < ActionDispatch::IntegrationTest
     assert_select ".master-view-sheet", count: 0
     assert_select ".workspace-management"
     assert_select ".master-tool-grid a", count: 3
-    assert_select ".master-preparation-tools:not([open])", count: 1
+    assert_select ".master-preparation-tools", count: 0
     assert_select ".master-settings #initial-equipment-rules", count: 1
     assert_select ".master-settings #late-arrivals", count: 1
     assert_select "a[href=?]", campaign_master_screen_path(@campaign), count: 1

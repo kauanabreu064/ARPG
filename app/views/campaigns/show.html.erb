@@ -25,7 +25,7 @@
   </nav>
   <% end %>
   <div class="workspace-columns">
-    <% if @membership.master? && @campaign.in_progress? %><details class="workspace-panel workspace-character master-session-tools"><summary>Convites e apoio à sessão <span aria-hidden="true">⌄</span></summary><% else %><section class="workspace-panel workspace-character"><% end %>
+    <section class="workspace-panel workspace-character<%= " master-session-tools" if @membership.master? && @campaign.in_progress? %>">
       <% if @membership.master? %><p class="eyebrow">CONDUZA A HISTÓRIA</p><% end %>
       <h2><%= @membership.master? ? (@campaign.character_creation? ? "Preparação da mesa" : "Controle da campanha") : (@character_sheet&.name.presence || "Dê vida ao seu personagem") %></h2>
 <% if flash[:alert] %><p role="alert"><%= flash[:alert] %></p><% end %>
@@ -65,7 +65,7 @@
   <% end %>
 
 <% end %>
-    <% if @membership.master? && @campaign.in_progress? %></details><% else %></section><% end %>
+    </section>
     <section class="workspace-panel workspace-players">
       <p class="eyebrow">QUEM ESTÁ À MESA</p><h2><%= @membership.master? && @campaign.in_progress? ? "Personagens da sessão" : "Participantes" %></h2>
       <% if @membership.master? && players.empty? %><p class="master-empty-participants">Sua mesa está criada. Os jogadores aparecerão aqui assim que aceitarem seus convites.</p><% end %>
@@ -84,14 +84,26 @@
     </section>
   </div>
   <% if workspace_available && players.any? %>
-  <% if @campaign.character_creation? %><details class="master-preparation-tools"><summary>Configurações e ferramentas do mestre <span aria-hidden="true">⌄</span></summary><% end %>
   <section class="workspace-panel workspace-management">
     <p class="eyebrow">RECURSOS DA CAMPANHA</p><h2><%= @membership.master? ? "Área do mestre" : "Informações da mesa" %></h2>
     <%= render "master_management" %>
   </section>
-  <% if @campaign.character_creation? %></details><% end %>
   <% end %>
-  <% if @membership.master? %><details class="campaign-delete-panel"><summary><span aria-hidden="true">⌫</span> Apagar mesa</summary><div><h2>Encerrar este registro</h2><p>Esta ação apaga permanentemente a mesa, as fichas, os equipamentos e os históricos vinculados. As contas dos participantes continuam existindo.</p><%= form_with url: campaign_path(@campaign), method: :delete do |form| %><%= form.label :confirmation_name, "Digite o nome da mesa para confirmar: #{@campaign.name}" %><%= form.text_field :confirmation_name, required: true, autocomplete: "off", placeholder: @campaign.name %><%= form.submit "Apagar mesa permanentemente" %><% end %></div></details><% end %>
+  <% if @membership.master? %>
+    <details class="campaign-delete-panel">
+      <summary><span class="campaign-delete-icon" aria-hidden="true">⌫</span><span>Apagar mesa</span><span class="campaign-delete-chevron" aria-hidden="true">⌄</span></summary>
+      <div class="campaign-delete-content">
+        <p class="campaign-delete-eyebrow">ÁREA DE EXCLUSÃO</p>
+        <h2>Apagar <%= @campaign.name %>?</h2>
+        <p>Esta ação é permanente. A mesa, as fichas, os equipamentos e os históricos serão apagados. As contas dos participantes continuarão existindo.</p>
+        <%= form_with url: campaign_path(@campaign), method: :delete do |form| %>
+          <%= form.label :confirmation_name do %>Para confirmar, digite <strong><%= @campaign.name %></strong><% end %>
+          <%= form.text_field :confirmation_name, required: true, autocomplete: "off", spellcheck: false, placeholder: "Nome exato da mesa" %>
+          <%= form.submit "Apagar mesa permanentemente" %>
+        <% end %>
+      </div>
+    </details>
+  <% end %>
 </main>
 
 <% if @membership.master? && @campaign.in_progress? %><%= render "master_resource_dialog" %><% end %>

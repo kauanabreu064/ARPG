@@ -3588,15 +3588,33 @@ body.master-inventory-page { background: #101920; background-image: radial-gradi
 .account-create-access a:hover { color: #efdbbc; }
 .registration-errors { padding: 14px 18px 14px 32px; border-left: 2px solid #bd857c; color: #cfaaa4; background: #a6756b0a; font-size: .8rem; line-height: 1.7; }
 .registration-page .login-submit { margin-top: 25px; }
-.campaign-delete-panel { margin: 50px auto 0; max-width: 720px; border: 0; border-top: 1px solid #a4766d2b; background: transparent; padding: 20px 0; }
-.campaign-delete-panel > summary { color: #a77f77; cursor: pointer; list-style: none; font-size: .75rem; display: flex; align-items: center; justify-content: center; gap: 10px; }
-.campaign-delete-panel > div { padding: 25px; margin-top: 15px; border: 1px solid #a4766d3b; background: #241c1d33; border-radius: 5px; }
-.campaign-delete-panel h2 { font: 500 1.9rem "Cormorant Garamond",serif; color: #cfaaa1; }
-.campaign-delete-panel p { color: #a29494; font-size: .8rem; line-height: 1.8; }
-.campaign-delete-panel label { display: block; font-size: .78rem; color: #b7a5a0; margin: 20px 0 10px; }
-.campaign-delete-panel input[type=text] { width: 100%; box-sizing: border-box; max-width: none; background: #141b22; border: 1px solid #99776e44; color: #ddd0ca; border-radius: 4px; padding: 13px; }
-.campaign-delete-panel input[type=submit] { margin-top: 18px; padding: 12px 18px; color: #d6ada4; border: 1px solid #b17a7155; border-radius: 4px; background: #754c4226; font: 500 .8rem Inter,sans-serif; cursor: pointer; }
-.campaign-delete-panel input[type=submit]:hover { background: #754c424d; }
+/* A exclusão fica isolada das ações da campanha e exige confirmação explícita. */
+.campaign-delete-panel { max-width: 760px; margin: 4rem auto 1rem; border-top: 1px solid #986a6c38; padding-top: 1.4rem; }
+.campaign-delete-panel > summary { display: flex; align-items: center; gap: .75rem; width: fit-content; margin: auto; padding: .65rem 1rem; color: #bd9999; font: 500 .78rem Inter, sans-serif; cursor: pointer; list-style: none; border: 1px solid transparent; border-radius: 4px; transition: color .2s, background .2s, border-color .2s; }
+.campaign-delete-panel > summary::-webkit-details-marker { display: none; }
+.campaign-delete-panel > summary:hover, .campaign-delete-panel > summary:focus-visible { color: #ead0cf; background: #874e541a; border-color: #a875794d; }
+.campaign-delete-panel > summary:focus-visible { outline: 2px solid #c9969b; outline-offset: 3px; }
+.campaign-delete-icon { display: grid; place-items: center; width: 28px; height: 28px; color: #d0a5a7; border: 1px solid #a8757944; border-radius: 3px; background: #864b511b; font-size: 1rem; }
+.campaign-delete-chevron { margin-left: .5rem; font-size: 1rem; transition: transform .2s; }
+.campaign-delete-panel[open] .campaign-delete-chevron { transform: rotate(180deg); }
+.campaign-delete-content { margin-top: 1.25rem; padding: clamp(1.3rem, 4vw, 2.2rem); border: 1px solid #a8757952; border-top: 2px solid #b77d82; border-radius: 5px; background: linear-gradient(145deg, #39282b77, #1b222b77 72%); box-shadow: 0 18px 40px #0002; }
+.campaign-delete-eyebrow { margin: 0 0 .5rem; color: #b58085; font: 600 .62rem Inter, sans-serif; letter-spacing: .16em; }
+.campaign-delete-content h2 { margin: 0 0 .7rem; color: #e2c0bf; font: 500 clamp(2rem, 4vw, 2.6rem)/1.1 'Cormorant Garamond', serif; overflow-wrap: anywhere; }
+.campaign-delete-content > p:not(.campaign-delete-eyebrow) { max-width: 60ch; margin: 0; color: #bda9a9; font: 400 .8rem/1.8 Inter, sans-serif; }
+.campaign-delete-content form { margin-top: 1.6rem; }
+.campaign-delete-content label { display: block; margin-bottom: .6rem; color: #d1b7b5; font: 500 .78rem Inter, sans-serif; }
+.campaign-delete-content label strong { color: #f1d7d2; font-weight: 600; }
+.campaign-delete-content input[type=text] { box-sizing: border-box; width: 100%; max-width: none; padding: .85rem 1rem; border: 1px solid #a8757966; border-radius: 4px; background: #121c25; color: #f1e2df; font: 400 .85rem Inter, sans-serif; }
+.campaign-delete-content input[type=text]::placeholder { color: #806f73; }
+.campaign-delete-content input[type=text]:focus { outline: 2px solid #c38c91; outline-offset: 2px; }
+.campaign-delete-content input[type=submit] { display: inline-flex; margin-top: 1rem; padding: .85rem 1.2rem; border: 1px solid #ce9095; border-radius: 4px; background: linear-gradient(120deg, #74464b, #54373f); color: #f6e2e1; font: 600 .78rem Inter, sans-serif; cursor: pointer; box-shadow: 0 6px 18px #0003; transition: transform .2s, background .2s, box-shadow .2s; }
+.campaign-delete-content input[type=submit]:hover { transform: translateY(-2px); background: linear-gradient(120deg, #895158, #654047); box-shadow: 0 9px 22px #0004; }
+.campaign-delete-content input[type=submit]:focus-visible { outline: 2px solid #edbdc1; outline-offset: 3px; }
+.master-workspace .master-settings { padding: 1.5rem 0 0; }
+.master-workspace .master-settings > h3 { margin-bottom: .4rem; }
+.master-workspace .master-settings section { padding: 1rem 0; }
+@media (prefers-reduced-motion: reduce) { .campaign-delete-panel > summary, .campaign-delete-chevron, .campaign-delete-content input[type=submit] { transition: none; } .campaign-delete-content input[type=submit]:hover { transform: none; } }
+
 
 form[aria-busy="true"] { cursor: progress; }
 form.submission-busy button[type=submit], form.submission-busy input[type=submit], form[aria-busy="true"] button[type=submit]:disabled, form[aria-busy="true"] input[type=submit]:disabled { opacity: .65; cursor: progress; transform: none; pointer-events: none; }
