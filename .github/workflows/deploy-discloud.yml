@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: production
-      url: https://arpg.discloud.dev
+      url: https://arpg.discloud.app
     env:
       DISCLOUD_TOKEN: ${{ secrets.DISCLOUD_TOKEN }}
     steps:

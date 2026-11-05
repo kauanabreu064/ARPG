@@ -35,6 +35,6 @@ Após validar, divulgar o novo endereço. Ao voltar ao Render, usar o mesmo banc
 
 ## Instalação pessoal
 
-Endereço atribuído pela Discloud: `https://arpg.discloud.dev` (ID `arpg`, 2048 MB). O painel pode exibir links `.app`; confirmar o domínio efetivo antes de configurar `APP_HOST`. As credenciais ficam somente nas variáveis privadas da aplicação. Após salvar mudanças de ambiente, conferir se o processo recebeu a configuração; recriar o ambiente quando necessário.
+Endereço da aplicação na Discloud: `https://arpg.discloud.app` (ID `arpg`, 2048 MB). Configure `APP_HOST=arpg.discloud.app` nas variáveis privadas da aplicação. Após salvar mudanças de ambiente, faça um rebuild ou deploy para ativá-las e confirme a resolução DNS e o acesso HTTPS ao subdomínio.
 
 Validação em 04/11/2026: `/up` retornou HTTP 200; login com conta existente, campanha, ficha, acampamento e histórico foram abertos com sucesso, sem alterar os registros da campanha. O Render foi mantido como alternativa de retorno. O runtime `latest` desta instalação informou Ruby 4.0.9; os testes locais e o CI foram executados com Ruby 3.4.10, portanto a validação remota cobre os fluxos consultados, não toda a suíte nessa versão do runtime.
