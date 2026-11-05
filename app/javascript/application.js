@@ -1,4 +1,5 @@
 import "./campaign_sync";
+import "./portrait_crop";
 import "./submission_guard";
 import "./mutation_card_motion";
 import "./experience_shop";
@@ -1024,12 +1025,6 @@ document.addEventListener("change", (event) => { const form = event.target.close
 function initializeInitialEquipmentSettings() { document.querySelectorAll("[data-initial-equipment-settings]").forEach(updateInitialEquipmentSettings); }
 document.addEventListener("turbo:load", initializeInitialEquipmentSettings);
 initializeInitialEquipmentSettings();
-
-document.addEventListener("change", (event) => {
-  if (!event.target.matches("[data-portrait-file]")) return;
-  const form = event.target.form;
-  form.querySelector("[data-portrait-file-name]").textContent = event.target.files[0]?.name || "Nenhuma imagem selecionada";
-});
 
 // Attribute effects use the same authorized, conflict-checked write flow as sheet resources.
 document.addEventListener("click", (event) => {

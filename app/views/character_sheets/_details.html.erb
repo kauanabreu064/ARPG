@@ -2,7 +2,24 @@
 <section class="sheet-profile" aria-labelledby="identity-heading">
   <% unless @historical %>
     <div class="character-portrait"><% if @character_sheet.portrait.attached? %><%= image_tag campaign_character_portrait_path(@campaign, membership_id: @character_sheet.campaign_membership_id), alt: "Retrato de #{@character_sheet.name}" %><% else %><span class="character-portrait-placeholder" aria-hidden="true"><svg viewBox="0 0 80 100" fill="none"><circle cx="40" cy="30" r="15"/><path d="M13 86V77c0-15 12-27 27-27s27 12 27 27v9"/></svg><small>Retrato do personagem</small></span><% end %>
-    <% unless @read_only || @campaign.finished? || ENV["PORTRAIT_UPLOADS_ENABLED"] == "false" %><details class="portrait-editor"><summary><span class="portrait-camera-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 6l1.5-2h5L16 6h3a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h3Z"/><circle cx="12" cy="13" r="4"/></svg></span><%= @character_sheet.portrait.attached? ? "Trocar retrato" : "Adicionar retrato" %><span class="portrait-editor-chevron" aria-hidden="true">⌄</span></summary><%= form_with url: campaign_character_portrait_path(@campaign, membership_id: @character_sheet.campaign_membership_id), method: :patch, multipart: true do |form| %><label class="portrait-file-picker"><span class="portrait-upload-icon" aria-hidden="true">↑</span><span>Escolher imagem</span><%= form.file_field :portrait, accept: "image/jpeg,image/png,image/webp", required: true, aria: { label: "Escolher imagem do personagem" }, data: { portrait_file: true } %></label><span class="portrait-file-name" data-portrait-file-name>Nenhuma imagem selecionada</span><small>JPG, PNG ou WebP · até 5 MB.</small><%= form.submit "Salvar retrato →", class: "portrait-save-button" %><% end %><% if @character_sheet.portrait.attached? %><%= button_to "Remover retrato", campaign_character_portrait_path(@campaign, membership_id: @character_sheet.campaign_membership_id), method: :delete %><% end %></details><% end %></div>
+    <% unless @read_only || @campaign.finished? || ENV["PORTRAIT_UPLOADS_ENABLED"] == "false" %>
+      <details class="portrait-editor">
+        <summary><span class="portrait-camera-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 6l1.5-2h5L16 6h3a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 012-2h3Z"/><circle cx="12" cy="13" r="4"/></svg></span><%= @character_sheet.portrait.attached? ? "Trocar retrato" : "Adicionar retrato" %><span class="portrait-editor-chevron" aria-hidden="true">⌄</span></summary>
+        <%= form_with url: campaign_character_portrait_path(@campaign, membership_id: @character_sheet.campaign_membership_id), method: :patch, multipart: true, data: { portrait_form: true } do |form| %>
+          <label class="portrait-file-picker"><span class="portrait-upload-icon" aria-hidden="true">↑</span><span>Escolher imagem</span><%= form.file_field :portrait, accept: "image/jpeg,image/png,image/webp", required: true, aria: { label: "Escolher imagem do personagem" }, data: { portrait_file: true } %></label>
+          <span class="portrait-file-name" data-portrait-file-name>Nenhuma imagem selecionada</span>
+          <div class="portrait-crop" data-portrait-crop hidden>
+            <p>Prévia do retrato <small>Arraste a imagem para posicionar.</small></p>
+            <canvas width="880" height="1120" tabindex="0" role="img" aria-label="Prévia do recorte. Arraste ou use as setas para posicionar a imagem." data-portrait-canvas></canvas>
+            <div class="portrait-zoom-row"><label for="portrait-zoom">Zoom</label><input id="portrait-zoom" type="range" min="1" max="3" step="0.05" value="1" data-portrait-zoom><button type="button" data-portrait-reset>Centralizar</button></div>
+          </div>
+          <small>JPG, PNG ou WebP · até 5 MB. O recorte da prévia será salvo.</small>
+          <p class="portrait-crop-status" data-portrait-status role="status"></p>
+          <%= form.submit "Salvar retrato →", class: "portrait-save-button" %>
+        <% end %>
+        <% if @character_sheet.portrait.attached? %><%= button_to "Remover retrato", campaign_character_portrait_path(@campaign, membership_id: @character_sheet.campaign_membership_id), method: :delete %><% end %>
+      </details>
+    <% end %></div>
   <% end %>
   <div class="sheet-profile-main">
     <p class="sheet-profile-campaign"><%= @historical ? @character_sheet.campaign_name : @campaign.name %> <span>· Ficha de personagem</span></p>

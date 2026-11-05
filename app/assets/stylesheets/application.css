@@ -3562,6 +3562,27 @@ body.master-inventory-page { background: #101920; background-image: radial-gradi
 @media(max-width:600px) { .character-portrait .portrait-editor summary { gap: 6px; padding: 8px 5px; font-size: .57rem; } .portrait-camera-icon { flex-basis: 20px; height: 23px; } .portrait-editor-chevron { display: none; } }
 @media(prefers-reduced-motion:reduce) { .character-portrait .portrait-editor summary { transition: none; } .character-portrait .portrait-editor summary:hover { transform: none; } }
 
+/* The crop preview has the exact 7:9 ratio used by the character portrait. */
+.character-portrait > img, .character-portrait-placeholder { aspect-ratio: 7 / 9; height: auto; }
+.character-portrait .portrait-editor[open] { z-index: 20; }
+.character-portrait .portrait-editor form[data-portrait-form] { position: absolute; top: 100%; left: 0; z-index: 21; box-sizing: border-box; width: min(350px, calc(100vw - 32px)); padding: 18px; background: #101d27; border: 1px solid #8ca6b350; border-radius: 8px; box-shadow: 0 22px 60px #0009; }
+.portrait-crop[hidden] { display: none; }
+.portrait-crop { padding: 12px 0 14px; }
+.portrait-crop > p { margin: 0 0 10px; color: #e4d7bc; font: 600 .8rem Inter, sans-serif; }
+.character-portrait .portrait-crop > p small { display: block; margin: 4px 0 0; color: #8ea5b0; font: 400 .67rem Inter, sans-serif; }
+.portrait-crop canvas { display: block; box-sizing: border-box; width: min(100%, 240px); height: auto; aspect-ratio: 7 / 9; margin: 0 auto 13px; border: 2px solid #c4ac83; border-radius: 6px; background: #182831; box-shadow: 0 10px 24px #0007; cursor: grab; touch-action: none; }
+.portrait-crop canvas:active { cursor: grabbing; }
+.portrait-crop canvas:focus-visible { outline: 3px solid #e5cda0; outline-offset: 3px; }
+.portrait-zoom-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+.character-portrait .portrait-zoom-row label { margin: 0; color: #b9cad1; font: 500 .7rem Inter, sans-serif; }
+.portrait-zoom-row input[type=range] { width: 100%; min-width: 0; accent-color: #c6a779; }
+.character-portrait .portrait-zoom-row button { border: 0; background: transparent; color: #c9b18a; cursor: pointer; font: 500 .67rem Inter, sans-serif; padding: 5px 0; }
+.portrait-zoom-row button:hover { color: #f2d9ae; }
+.portrait-crop-status:empty { display: none; }
+.portrait-crop-status { color: #dca49b; font: 500 .68rem Inter, sans-serif; line-height: 1.5; margin: 9px 0; }
+.character-portrait .portrait-editor input.portrait-save-button:disabled { cursor: wait; opacity: .55; transform: none; }
+@media(max-width:600px) { .character-portrait .portrait-editor form[data-portrait-form] { width: min(350px, calc(100vw - 24px)); } }
+
 .account-create-access { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 26px; padding-top: 22px; border-top: 1px solid #8095a32b; font-size: .78rem; color: #8297a5; }
 .account-create-access a { color: #c8b393; text-decoration: none; transition: color .2s; }
 .account-create-access a:hover { color: #efdbbc; }

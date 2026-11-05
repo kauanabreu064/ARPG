@@ -50,6 +50,19 @@ class CharacterPortraitsControllerTest < ActionDispatch::IntegrationTest
     ActiveStorage::Blob.service = previous_service
   end
 
+  test "cropped portrait keeps the preview aspect ratio after server normalization" do
+    @image.rewind
+    @image.truncate(0)
+    @image.write(Vips::Image.black(840, 1080).jpegsave_buffer)
+    @image.flush
+    sign_in_as(@member.user)
+    patch @path, params: { portrait: Rack::Test::UploadedFile.new(@image.path, "image/jpeg") }
+
+    assert_redirected_to campaign_character_sheet_path(@campaign)
+    saved = Vips::Image.new_from_buffer(@sheet.reload.portrait.download, "")
+    assert_equal [ 840, 1080 ], [ saved.width, saved.height ]
+  end
+
   test "master cannot replace the player portrait and outsiders cannot read it" do
     sign_in_as(@master.user)
     patch @path, params: { portrait: Rack::Test::UploadedFile.new(@image.path, "image/png") }
