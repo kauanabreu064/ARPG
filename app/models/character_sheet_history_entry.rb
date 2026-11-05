@@ -7,13 +7,23 @@ class CharacterSheetHistoryEntry < ApplicationRecord
   belongs_to :shop_purchase, optional: true
   validates :before_snapshot, presence: true
   validates :resource_changes, presence: true, if: -> { event_type == "resource_update" }
-  validates :event_type, inclusion: { in: %w[resource_update restoration experience_adjustment shop_purchase shop_refund inventory_update assimilation late_arrival aptitude_adjustment] }
+  validates :event_type, inclusion: { in: %w[resource_update restoration experience_adjustment shop_purchase shop_refund inventory_update assimilation late_arrival aptitude_adjustment tug_adjustment] }
 
   def actor_label
     actor_name.presence || before_snapshot.dig("presentation", "actor_name") || actor.email_address
   end
 
   def change_lines
+    if event_type == "tug_adjustment"
+      labels = { "determination_level" => "Limite de Determinação", "assimilation_level" => "Limite de Assimilação",
+        "determination_points" => "Determinação atual", "assimilation_points" => "Assimilação atual" }
+      return labels.filter_map do |field, label|
+        next unless field_changes.key?(field)
+
+        before, after = field_changes.fetch(field)
+        "#{label}: #{before || 'não informado'} → #{after || 'não informado'}"
+      end
+    end
     if event_type == "aptitude_adjustment"
       before, after = field_changes.fetch("effective_value")
       key = field_changes.fetch("adjusted_aptitude").first

@@ -85,8 +85,8 @@
 <section id="tug-of-war" class="sheet-tug" style="--sheet-tug-balance: <%= @character_sheet.determination_level * 10 %>%;">
   <h2 class="sheet-tug-title">Cabo de guerra</h2>
   <div class="sheet-tug-heading">
-    <h2>Determinação <strong aria-label="Máximo de Determinação"><%= @character_sheet.determination_level %></strong></h2>
-    <h2>Assimilação <strong aria-label="Máximo de Assimilação"><%= @character_sheet.assimilation_level %></strong></h2>
+    <h2>Determinação <% if !@historical && !@read_only && @campaign.in_progress? %><button type="button" class="tug-maximum-button" data-tug-max-picker="determination_level" data-tug-max-label="Determinação" data-tug-max-current="<%= @character_sheet.determination_level %>" aria-label="Ajustar limite máximo de Determinação"><%= @character_sheet.determination_level %><span aria-hidden="true">✎</span></button><% else %><strong aria-label="Máximo de Determinação"><%= @character_sheet.determination_level %></strong><% end %></h2>
+    <h2>Assimilação <% if !@historical && !@read_only && @campaign.in_progress? %><button type="button" class="tug-maximum-button" data-tug-max-picker="assimilation_level" data-tug-max-label="Assimilação" data-tug-max-current="<%= @character_sheet.assimilation_level %>" aria-label="Ajustar limite máximo de Assimilação"><%= @character_sheet.assimilation_level %><span aria-hidden="true">✎</span></button><% else %><strong aria-label="Máximo de Assimilação"><%= @character_sheet.assimilation_level %></strong><% end %></h2>
   </div>
   <div class="sheet-tug-current-row">
     <% if !@historical && !@read_only && @campaign.in_progress? %>

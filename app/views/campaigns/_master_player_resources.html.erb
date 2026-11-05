@@ -2,5 +2,11 @@
   <% [["health_points", "Saúde", sheet.maximum_health, "health"], ["determination_points", "Determinação", sheet.determination_level, "determination"], ["assimilation_points", "Assimilação", sheet.assimilation_level, "assimilation"]].each do |field, label, maximum, color| %>
     <button type="button" class="master-player-resource" data-master-resource="<%= field %>" data-member-id="<%= member.id %>" data-player-name="<%= sheet.name %>" data-resource-label="<%= label %>" data-current="<%= sheet.public_send(field) %>" data-maximum="<%= maximum %>" data-color="<%= color %>" data-update-url="<%= campaign_player_character_sheet_resources_path(@campaign, membership_id: member.id) %>" aria-label="Ajustar <%= label %> de <%= sheet.name %>"><span><%= label %></span><strong data-master-resource-value><%= sheet.public_send(field) || "—" %>/<%= maximum %></strong><span class="master-resource-pencil" aria-hidden="true">✎</span></button>
   <% end %>
-  <span class="master-player-condition" data-master-player-condition><%= sheet.health_points.nil? ? "Saúde não informada" : sheet.health_status %></span><span class="master-player-level">Nível de Assimilação <strong><%= sheet.assimilation_level %></strong></span><span class="master-player-xp"><%= sheet.experience_points %> XP</span>
+  <span class="master-player-condition" data-master-player-condition><%= sheet.health_points.nil? ? "Saúde não informada" : sheet.health_status %></span>
+  <div class="master-player-tug-levels" aria-label="Limites do Cabo de Guerra">
+    <% [["determination_level", "Determinação"], ["assimilation_level", "Assimilação"]].each do |field, label| %>
+      <button type="button" data-master-resource="<%= field %>" data-member-id="<%= member.id %>" data-player-name="<%= sheet.name %>" data-resource-label="Limite de <%= label %>" data-current="<%= sheet.public_send(field) %>" data-maximum="10" data-update-url="<%= campaign_player_character_sheet_resources_path(@campaign, membership_id: member.id) %>" aria-label="Ajustar limite de <%= label %> de <%= sheet.name %>"><span><%= label %> máx.</span><strong data-master-resource-value><%= sheet.public_send(field) %></strong><span aria-hidden="true">✎</span></button>
+    <% end %>
+  </div>
+  <span class="master-player-xp"><%= sheet.experience_points %> XP</span>
 </div>

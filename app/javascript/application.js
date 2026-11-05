@@ -691,6 +691,23 @@ document.addEventListener("submit", async (event) => {
 
 
 document.addEventListener("click", (event) => {
+  const tugPicker = event.target.closest("[data-tug-max-picker]");
+  if (tugPicker) {
+    const dialog = document.querySelector("[data-tug-dialog]");
+    if (!dialog) return;
+    dialog.querySelector('[name="character_sheet[resource]"]').value = tugPicker.dataset.tugMaxPicker;
+    dialog.querySelector('[name="character_sheet[expected_current]"]').value = tugPicker.dataset.tugMaxCurrent;
+    dialog.querySelector("[data-tug-dialog-title]").textContent = `Limite de ${tugPicker.dataset.tugMaxLabel}`;
+    const input = dialog.querySelector("[data-tug-dialog-value]");
+    input.value = tugPicker.dataset.tugMaxCurrent;
+    dialog.querySelector("[data-resource-dialog-feedback]").textContent = "";
+    dialog.showModal();
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.focus();
+    input.select();
+    return;
+  }
+  if (event.target.closest("[data-tug-dialog-close]")) event.target.closest("dialog").close();
   const picker = event.target.closest("[data-resource-picker]");
   if (picker) {
     const dialog = document.querySelector("[data-resource-dialog]");
@@ -710,6 +727,13 @@ document.addEventListener("click", (event) => {
     const rect = event.target.getBoundingClientRect();
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) event.target.close();
   }
+});
+document.addEventListener("input", (event) => {
+  if (!event.target.matches("[data-tug-dialog-value]")) return;
+  const field = event.target.form.querySelector('[name="character_sheet[resource]"]').value;
+  const counterpart = field === "determination_level" ? "Assimilação" : "Determinação";
+  const value = Number(event.target.value);
+  event.target.form.querySelector("[data-tug-counterpart]").textContent = event.target.value === "" || !Number.isInteger(value) || value < 0 || value > 10 ? "Escolha um valor entre 0 e 10." : `${counterpart} ficará com limite ${10 - value}.`;
 });
 
 
@@ -963,7 +987,10 @@ document.addEventListener("click", (event) => {
     dialog.querySelector("[data-master-resource-form]").action = trigger.dataset.updateUrl;
     dialog.querySelector("[data-master-resource-player]").textContent = trigger.dataset.playerName;
     dialog.querySelector("[data-master-resource-title]").textContent = trigger.dataset.resourceLabel;
-    dialog.querySelector("[data-master-resource-current]").textContent = `Atual: ${trigger.dataset.current || "Não informado"} · Máximo: ${trigger.dataset.maximum}`;
+    const isLimit = trigger.dataset.masterResource.endsWith("_level");
+    dialog.querySelector("[data-master-resource-current]").textContent = isLimit ? "Os dois limites somam 10. Os pontos atuais acompanham a mudança." : `Atual: ${trigger.dataset.current || "Não informado"} · Máximo: ${trigger.dataset.maximum}`;
+    const formLabel = dialog.querySelector('[for="master-resource-value"]');
+    formLabel.textContent = isLimit ? "Novo limite máximo" : "Novo valor atual";
     const input = dialog.querySelector('[name="value"]');
     input.value = trigger.dataset.current;
     input.max = trigger.dataset.maximum;
@@ -1001,8 +1028,8 @@ document.addEventListener("submit", async (event) => {
     card.querySelectorAll("[data-master-resource]").forEach((control) => {
       const field = control.dataset.masterResource;
       control.dataset.current = result.resources[field] ?? "";
-      control.dataset.maximum = result.resources[limits[field]];
-      control.querySelector("[data-master-resource-value]").textContent = `${result.resources[field] ?? "—"}/${result.resources[limits[field]]}`;
+      control.dataset.maximum = limits[field] ? result.resources[limits[field]] : 10;
+      control.querySelector("[data-master-resource-value]").textContent = limits[field] ? `${result.resources[field] ?? "—"}/${result.resources[limits[field]]}` : result.resources[field];
     });
     card.querySelector("[data-master-player-condition]").textContent = result.resources.health_status;
     document.dispatchEvent(new CustomEvent("campaign:form-saved", { detail: { form } }));

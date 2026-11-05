@@ -6,7 +6,13 @@ class CharacterSheetResourcesController < ApplicationController
   end
 
   def update
-    attributes = params.expect(character_sheet: [ :health_points, :determination_points, :assimilation_points, :resource, :delta, :expected_current ])
+    attributes = params.expect(character_sheet: [ :health_points, :determination_points, :assimilation_points, :resource, :value, :delta, :expected_current ])
+    if AdjustTugLevels::FIELDS.include?(attributes[:resource].to_s)
+      success = AdjustTugLevels.call(sheet: @character_sheet, actor: Current.user, field: attributes[:resource].to_s,
+        value: attributes[:value], expected_current: attributes[:expected_current])
+      render json: { message: success ? "Limites atualizados." : @character_sheet.errors.full_messages.join(". ") }, status: success ? :ok : :unprocessable_entity
+      return
+    end
     if attributes[:resource] && params[:direction].present?
       attributes[:delta] = if %w[-1 1].include?(params[:direction]) && params[:amount].to_s.match?(/\A[1-9]\d{0,5}\z/)
         (params[:amount].to_i * params[:direction].to_i).to_s
@@ -15,7 +21,7 @@ class CharacterSheetResourcesController < ApplicationController
       end
     end
     success = UpdateCharacterSheetResources.call(sheet: @character_sheet, actor: Current.user,
-      attributes: attributes.except(:resource, :delta, :expected_current), resource: attributes[:resource], delta: attributes[:delta], expected_current: attributes[:expected_current].presence)
+      attributes: attributes.except(:resource, :value, :delta, :expected_current), resource: attributes[:resource], delta: attributes[:delta], expected_current: attributes[:expected_current].presence)
     respond_to do |format|
       format.json { render json: { message: success ? "Recurso atualizado." : @character_sheet.errors.full_messages.join(". ") }, status: success ? :ok : :unprocessable_entity }
       format.html do

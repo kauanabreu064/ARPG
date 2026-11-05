@@ -43,6 +43,21 @@ class CharacterSheetResourcesControllerTest < ActionDispatch::IntegrationTest
     assert_equal [ 24, 9, 1 ], @sheet.reload.attributes.values_at("health_points", "determination_points", "assimilation_points")
   end
 
+  test "player changes Cabo de Guerra limits and current points follow the difference" do
+    assert_difference("CharacterSheetHistoryEntry.count", 1) do
+      patch campaign_character_sheet_resources_url(@campaign), params: { character_sheet: {
+        resource: "assimilation_level", value: 2, expected_current: 1 } }, as: :json
+    end
+    assert_response :success
+    assert_equal [ 8, 2, 8, 2 ], @sheet.reload.attributes.values_at("determination_level", "assimilation_level", "determination_points", "assimilation_points")
+    assert_equal "tug_adjustment", @sheet.history_entries.last.event_type
+    assert_includes @sheet.history_entries.last.change_lines, "Limite de Assimilação: 1 → 2"
+    patch campaign_character_sheet_resources_url(@campaign), params: { character_sheet: {
+      resource: "assimilation_level", value: 3, expected_current: 1 } }, as: :json
+    assert_response :unprocessable_entity
+    assert_equal 2, @sheet.reload.assimilation_level
+  end
+
   test "invalid inputs are rejected atomically and remain in form" do
     [ { health_points: 25 }, { determination_points: 10 }, { assimilation_points: 2 },
       { health_points: -1 }, { health_points: "1.5" }, { determination_points: "" },

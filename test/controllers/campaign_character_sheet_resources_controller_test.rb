@@ -39,6 +39,16 @@ class CampaignCharacterSheetResourcesControllerTest < ActionDispatch::Integratio
     assert_equal before, @sheet.reload.attributes
   end
 
+  test "master changes a maximum and the opposite side and points update together" do
+    assert_difference("CharacterSheetHistoryEntry.count", 1) do
+      patch resource_url, params: { character_sheet: { resource: "determination_level", value: 7,
+        expected_current: @sheet.determination_level.to_s } }, as: :json
+    end
+    assert_response :success
+    assert_equal [ 7, 3, 7, 3 ], @sheet.reload.attributes.values_at("determination_level", "assimilation_level", "determination_points", "assimilation_points")
+    assert_equal "tug_adjustment", @sheet.history_entries.last.event_type
+  end
+
   test "player foreign campaign draft and finished campaign cannot use master adjustment" do
     sign_in_as(@member.user)
     patch resource_url, params: {}, as: :json

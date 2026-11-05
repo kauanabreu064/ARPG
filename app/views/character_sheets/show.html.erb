@@ -53,3 +53,20 @@
   <header><button type="button" class="history-return-sheet" data-history-return-sheet>← Ficha</button><h2 id="sheet-history-title">Histórico da ficha</h2><button type="button" data-sheet-history-close aria-label="Fechar histórico">×</button></header>
   <div class="sheet-history-content" data-sheet-history-content aria-live="polite"></div>
 </dialog>
+<% if !@read_only && @campaign.in_progress? %>
+  <dialog class="sheet-tug-dialog" data-tug-dialog aria-labelledby="tug-dialog-title">
+    <button type="button" class="resource-dialog-close" data-tug-dialog-close aria-label="Fechar ajuste">×</button>
+    <p class="resource-dialog-eyebrow">Cabo de Guerra</p>
+    <h2 id="tug-dialog-title" data-tug-dialog-title>Limite máximo</h2>
+    <p class="resource-dialog-current">Os limites de Determinação e Assimilação somam 10. Os pontos atuais acompanham a mudança.</p>
+    <%= form_with url: campaign_character_sheet_resources_path(@campaign), method: :patch, scope: :character_sheet, data: { sheet_action: true }, class: "sheet-resource-control" do |form| %>
+      <%= form.hidden_field :resource, value: "determination_level" %>
+      <%= form.hidden_field :expected_current, value: "" %>
+      <%= form.label :value, "Novo limite máximo" %>
+      <%= form.number_field :value, min: 0, max: 10, required: true, data: { tug_dialog_value: true } %>
+      <p class="tug-dialog-counterpart" data-tug-counterpart></p>
+      <div class="resource-dialog-actions"><%= form.button "Aplicar limites →", type: :submit %></div>
+      <p class="resource-dialog-feedback" data-resource-dialog-feedback role="status"></p>
+    <% end %>
+  </dialog>
+<% end %>
