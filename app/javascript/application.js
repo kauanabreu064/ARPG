@@ -321,6 +321,14 @@ function initializeCreation() {
       floatingXP.hidden = entry.isIntersecting;
     }, { threshold: 0 });
     walletObserver.observe(form.querySelector(".investment-wallet"));
+    form.addEventListener("click", (event) => {
+      const stepper = event.target.closest("[data-investment-step]");
+      if (!stepper) return;
+      const input = stepper.closest(".investment-stepper").querySelector("[data-investment-upgrade]");
+      const value = Number(input.value || 0) + Number(stepper.dataset.investmentStep);
+      input.value = Math.min(Number(input.max), Math.max(Number(input.min), value));
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
     function refreshInvestments() {
       let spent = 0;
       form.querySelectorAll("[data-investment-card]").forEach((card) => {

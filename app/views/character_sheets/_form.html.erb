@@ -164,7 +164,11 @@
         <div class="investment-levels"><span>Base <b data-investment-base><%= @character_sheet.public_send(attribute) %></b></span><span>Nível final <b data-investment-final><%= @character_sheet.aptitude_value(attribute) %></b></span></div>
         <div class="investment-controls">
           <%= label_tag "upgrade_#{attribute}", "Aumentos comprados" %>
-          <%= number_field_tag "character_sheet[initial_aptitude_upgrades][#{attribute}]", @character_sheet.initial_aptitude_upgrades.is_a?(Hash) ? @character_sheet.initial_aptitude_upgrades.fetch(attribute, 0) : 0, min: 0, max: 5, step: 1, id: "upgrade_#{attribute}", data: { investment_upgrade: attribute } %>
+          <div class="investment-stepper">
+            <button type="button" data-investment-step="-1" aria-label="Diminuir aumento de <%= name %>">−</button>
+            <%= number_field_tag "character_sheet[initial_aptitude_upgrades][#{attribute}]", @character_sheet.initial_aptitude_upgrades.is_a?(Hash) ? @character_sheet.initial_aptitude_upgrades.fetch(attribute, 0) : 0, min: 0, max: 5, step: 1, id: "upgrade_#{attribute}", data: { investment_upgrade: attribute } %>
+            <button type="button" data-investment-step="1" aria-label="Aumentar <%= name %>">+</button>
+          </div>
         </div>
         <div class="investment-cost"><span data-investment-cost></span><span data-investment-next></span></div>
       </article>

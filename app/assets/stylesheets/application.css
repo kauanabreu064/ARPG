@@ -3881,3 +3881,20 @@ body.figma-page[data-mutation-atmosphere=true]::after { opacity: 1; }
 .sheet-event-cue-enter { animation: sheet-event-arrive .45s cubic-bezier(.18,.75,.25,1) both; }
 @keyframes sheet-event-arrive { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @media(prefers-reduced-motion:reduce) { .completed-sheet-page .sheet-balance-atmosphere::after,.sheet-event-cue-enter { animation: none; } .completed-sheet-page .sheet-balance-atmosphere,.completed-sheet-page .sheet-tug-track .tug-symbol-button { transition: none; } }
+
+/* Loja de XP: controles claros na criação e espaço estável durante uma compra. */
+.creation-page .investment-stepper { display: inline-flex; align-items: stretch; flex: none; border: 1px solid #bba36e72; border-radius: 5px; overflow: hidden; background: #1c2729; }
+.creation-page .investment-stepper button { display: grid; place-items: center; width: 2.3rem; min-height: 2.3rem; padding: 0; border: 0; background: #bba36e17; color: #e4d4aa; cursor: pointer; font: 600 1.25rem/1 Inter,sans-serif; transition: background-color .2s,color .2s; }
+.creation-page .investment-stepper button:hover,.creation-page .investment-stepper button:focus-visible { background: #bba36e40; color: #fff0c5; }
+.creation-page .investment-card .investment-stepper input { width: 2.6rem; max-width: 2.6rem; border: 0; border-left: 1px solid #bba36e44; border-right: 1px solid #bba36e44; border-radius: 0; background: #172124; color: #f0dda9; font-variant-numeric: tabular-nums; }
+.creation-page .investment-card .investment-cost { min-height: 1.6rem; align-items: center; }
+.creation-page .investment-card .investment-cost > span { white-space: nowrap; }
+.completed-sheet-page .campaign-xp-shop[open] > summary { position: sticky; top: 6rem; z-index: 3; background: #202a30f5; backdrop-filter: blur(10px); }
+.campaign-xp-shop .xp-investment-grid { grid-auto-rows: minmax(285px,auto); align-items: stretch; }
+.campaign-xp-shop .xp-investment-card { min-height: 285px; transition: border-color .22s,box-shadow .22s,background-color .22s; }
+.campaign-xp-shop .xp-investment-card:hover { border-color: #bca97888; box-shadow: 0 0 20px #bca97819; }
+.campaign-xp-shop .xp-investment-card footer { min-height: 4.4rem; align-content: center; }
+.campaign-xp-shop .xp-investment-card > form,.campaign-xp-shop .xp-request-state { min-height: 4.4rem; box-sizing: border-box; }
+.campaign-xp-shop .xp-shop-feedback { min-height: 3.4em; }
+@media(max-width:650px) { .completed-sheet-page .campaign-xp-shop[open] > summary { top: 7rem; } .campaign-xp-shop .xp-investment-grid { grid-auto-rows: auto; } }
+@media(prefers-reduced-motion:reduce) { .creation-page .investment-stepper button,.campaign-xp-shop .xp-investment-card { transition: none; } }
