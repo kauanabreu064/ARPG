@@ -11,7 +11,7 @@
     <div class="master-equipment-rule-copy">
       <span class="master-equipment-rule-eyebrow">CRIAÇÃO DE FICHA</span>
       <h4 id="master-equipment-rule-title">Equipamentos extras</h4>
-      <p><%= @campaign.initial_equipment_extras_allowed? ? "Até três itens comuns ou um artefato adicional, com Escassez até #{@campaign.initial_equipment_scarcity_limit}." : "Escolhas extras desativadas para esta mesa." %></p>
+      <p><%= @campaign.initial_equipment_extras_allowed? ? "Até três itens comuns ou um artefato adicional, Teto de Escassez: #{@campaign.initial_equipment_scarcity_limit}." : "Escolhas extras desativadas para esta mesa." %></p>
     </div>
     <span class="master-equipment-rule-state" data-enabled="<%= @campaign.initial_equipment_extras_allowed? %>"><%= @campaign.initial_equipment_extras_allowed? ? "Permitidos" : "Desativados" %></span>
     <% if @campaign.character_creation? %><%= link_to "Configurar →", edit_campaign_initial_equipment_rules_path(@campaign), class: "master-equipment-rule-action" %><% end %>
