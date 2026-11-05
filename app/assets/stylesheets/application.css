@@ -3835,3 +3835,16 @@ body.figma-page[data-mutation-atmosphere=true]::after { opacity: 1; }
 @media(max-width:750px) { .master-settings-grid { grid-template-columns: 1fr; gap: 1rem; } }
 @media(max-width:480px) { .master-late-arrivals .master-character-row { align-items: flex-start; flex-direction: column; } .master-settings .master-equipment-rule-action { margin-left: 0; } }
 @media(prefers-reduced-motion:reduce) { .master-workspace .master-settings-grid > section,.master-workspace .master-settings #initial-equipment-rules.master-equipment-rule,.master-late-arrivals .master-character-row a { transition: none; } }
+
+/* Centralização da composição de configurações do mestre. */
+.master-workspace .master-settings { box-sizing: border-box; width: min(100%, 1020px); margin-inline: auto; }
+.master-settings-heading { max-width: 720px; margin: 0 auto 2rem; text-align: center; }
+.master-workspace .master-settings-grid > section,
+.master-workspace .master-settings #initial-equipment-rules.master-equipment-rule { align-items: center; text-align: center; }
+.master-settings-section-head,.master-late-arrivals-title,.master-settings-section-foot { justify-content: center; }
+.master-workspace .master-settings-grid > section > p { margin-inline: auto; }
+.master-settings .master-equipment-rule-action { margin-left: 0; }
+.master-workspace .master-settings-grid .master-late-arrivals-empty { padding: 0; border-left: 0; }
+.master-late-arrivals-list { width: 100%; text-align: left; }
+.master-late-arrivals .master-character-row { text-align: left; }
+@media(max-width:480px) { .master-settings-heading { margin-bottom: 1.5rem; } }
