@@ -3904,3 +3904,10 @@ body.figma-page[data-mutation-atmosphere=true]::after { opacity: 1; }
 .completed-sheet-page .character-dashboard .sheet-tug-track .tug-blue.active { fill: #a67acf; stroke: #d3aeef; filter: drop-shadow(0 0 5px #a279d6aa); }
 .completed-sheet-page .character-dashboard .sheet-tug-track .tug-blue:not(.active) { stroke: #765c91; fill: #231d2d; }
 .completed-sheet-page .character-dashboard > .sheet-tug { --sheet-section-glow: 166 119 205; background: radial-gradient(ellipse at 0% 65%,#a348632a,transparent 62%),radial-gradient(ellipse at 100% 65%,#844db73d,transparent 62%),radial-gradient(ellipse at var(--sheet-tug-balance) 80%,#9c67b52b,transparent 60%); }
+
+/* A carta mantém sua cor de naipe, com Assimilação violeta aparecendo junto. */
+.sheet-mutation-card::before { border-right-color: #b688dd65; box-shadow: inset -12px 0 22px #8045ae18; }
+.sheet-mutation-card[data-mutation-category=H] { background-image: radial-gradient(ellipse at 80% 32%,#8654bb32,transparent 60%),repeating-linear-gradient(165deg,transparent 0 45px,#6699bc10 46px 47px),linear-gradient(155deg,#30263e,#1b2634); border-right-color: #a77ad08c; }
+.sheet-mutation-card[data-mutation-category=H] .mutation-wild-aura { background: radial-gradient(ellipse at 0 100%,#5fa4c899,transparent 70%),radial-gradient(ellipse at 100% 15%,#9a62ca70,transparent 65%); }
+.character-dashboard .sheet-mutation-card[data-mutation-category=H] > h3,.sheet-mutation-card[data-mutation-category=H] > h3 { background-image: radial-gradient(ellipse at 18% 28%,#234d6b 0 9%,transparent 19%),radial-gradient(ellipse at 73% 65%,#463063 0 8%,transparent 18%),linear-gradient(130deg,#b5d9e9 5%,#72a8cf 35%,#b18ad8 70%,#d0afea 95%); }
+body.figma-page::after { background: radial-gradient(ellipse at 36% 38%,rgb(var(--active-mutation-rgb, 149 132 190) / .29),transparent 66%),radial-gradient(ellipse at 82% 66%,#8751b14d,transparent 58%); }
