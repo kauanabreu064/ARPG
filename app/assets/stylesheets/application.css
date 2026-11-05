@@ -3991,3 +3991,16 @@ body[data-sheet-impact=xp] .campaign-xp-shop > summary { box-shadow: 0 0 26px #e
 .sheet-session-bar [data-session-resource=xp] strong { color: #eed190; text-shadow: 0 0 12px #d6ae5e66; }
 @media(max-width:650px) { .sheet-session-name { display: none; } .completed-sheet-page .sheet-session-bar { padding: 0 .35rem; } .sheet-session-bar a { flex: 1 1 0; min-width: 0; padding: .45rem .35rem; text-align: center; } .sheet-session-bar a span { font-size: .46rem; letter-spacing: .02em; } .sheet-session-bar a strong { font-size: 1.1rem; } }
 @media(prefers-reduced-motion:reduce) { .completed-sheet-page .sheet-session-bar { transition: none; } }
+
+/* A luz ambiente muda de cor conforme o capítulo da ficha que está em leitura. */
+@property --sheet-chapter-color { syntax: '<color>'; inherits: false; initial-value: #87a7af; }
+.completed-sheet-page .sheet-chapter-atmosphere { --sheet-chapter-color: #87a7af; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 42%,color-mix(in srgb,var(--sheet-chapter-color) 14%,transparent),transparent 69%); transition: --sheet-chapter-color 1s ease; }
+.sheet-chapter-atmosphere[data-chapter=aptitudes] { --sheet-chapter-color: #85ae9c; }
+.sheet-chapter-atmosphere[data-chapter=resources] { --sheet-chapter-color: #b86a7d; }
+.sheet-chapter-atmosphere[data-chapter=tug] { --sheet-chapter-color: #9573bd; }
+.sheet-chapter-atmosphere[data-chapter=purposes] { --sheet-chapter-color: #b79b64; }
+.sheet-chapter-atmosphere[data-chapter=characteristics] { --sheet-chapter-color: #beaa79; }
+.sheet-chapter-atmosphere[data-chapter=mutations] { --sheet-chapter-color: #8d6dbb; }
+.sheet-chapter-atmosphere[data-chapter=inventory] { --sheet-chapter-color: #6b9cab; }
+.sheet-chapter-atmosphere[data-chapter=experience] { --sheet-chapter-color: #d2ad67; }
+@media(prefers-reduced-motion:reduce) { .completed-sheet-page .sheet-chapter-atmosphere { transition: none; } }
