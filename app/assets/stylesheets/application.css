@@ -3870,7 +3870,6 @@ body.figma-page[data-mutation-atmosphere=true]::after { opacity: 1; }
 .completed-sheet-page .character-dashboard > #resources { background-image: repeating-linear-gradient(90deg,#ba6c7b09 0 1px,transparent 1px 28px); }
 .completed-sheet-page .character-dashboard > .sheet-purpose-group { background-image: radial-gradient(circle at 50% 0%,#b39a5220,transparent 45%); }
 .completed-sheet-page .character-dashboard > #characteristics { background-image: repeating-linear-gradient(135deg,#b6a36b08 0 1px,transparent 1px 30px); }
-.completed-sheet-page .character-dashboard > #inventory-state { background-image: repeating-linear-gradient(0deg,#77a9bd0a 0 1px,transparent 1px 26px); }
 
 /* A resposta da ficha é curta e não desloca os cards nem a loja. */
 .sheet-event-cue { position: fixed; right: clamp(1rem,4vw,3rem); bottom: clamp(1rem,4vw,2.5rem); z-index: 30; max-width: min(320px,calc(100vw - 2rem)); padding: .9rem 1.2rem; border: 1px solid #b5a47988; border-radius: 5px; background: #202a30ed; box-shadow: 0 14px 35px #0008,0 0 24px #b5a47933; color: #e6d7ae; font: 600 .78rem/1.4 Inter,sans-serif; letter-spacing: .04em; pointer-events: none; }
