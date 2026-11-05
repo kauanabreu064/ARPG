@@ -3853,13 +3853,13 @@ body.figma-page[data-mutation-atmosphere=true]::after { opacity: 1; }
 @property --balance-position { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
 @property --determination-opacity { syntax: '<number>'; inherits: false; initial-value: .2; }
 @property --assimilation-opacity { syntax: '<number>'; inherits: false; initial-value: .2; }
-.completed-sheet-page .sheet-balance-atmosphere { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse at 12% 28%,rgb(176 62 92 / var(--determination-opacity, .2)),transparent 58%),radial-gradient(ellipse at 88% 38%,rgb(70 126 178 / var(--assimilation-opacity, .2)),transparent 58%),radial-gradient(ellipse at var(--balance-position, 50%) 95%,#9669b01c,transparent 58%); transition: --balance-position .6s ease,--determination-opacity .6s ease,--assimilation-opacity .6s ease; }
+.completed-sheet-page .sheet-balance-atmosphere { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse at 12% 28%,rgb(176 62 92 / var(--determination-opacity, .2)),transparent 58%),radial-gradient(ellipse at 88% 38%,rgb(117 67 169 / var(--assimilation-opacity, .2)),transparent 58%),radial-gradient(ellipse at var(--balance-position, 50%) 95%,#a36fc636,transparent 58%); transition: --balance-position .6s ease,--determination-opacity .6s ease,--assimilation-opacity .6s ease; }
 .completed-sheet-page .sheet-balance-atmosphere::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg,transparent 36%,#8d609008 48%,transparent 61%); animation: sheet-balance-drift 12s ease-in-out infinite alternate; }
 @keyframes sheet-balance-drift { from { opacity: .35; transform: translateX(-2%); } to { opacity: .75; transform: translateX(2%); } }
 
 /* O fio do Cabo de Guerra une os símbolos sem alterar sua posição clicável. */
 .completed-sheet-page .sheet-tug-track { isolation: isolate; }
-.completed-sheet-page .sheet-tug-track::before { height: 3px !important; border-radius: 3px; background: linear-gradient(90deg,#cf7898 0%,#9b70ae var(--sheet-tug-balance,50%),#6eafd0 100%) !important; box-shadow: 0 0 16px #a779ad55; opacity: .8; }
+.completed-sheet-page .sheet-tug-track::before { height: 3px !important; border-radius: 3px; background: linear-gradient(90deg,#cf7898 0%,#9b70ae var(--sheet-tug-balance,50%),#a47ad5 100%) !important; box-shadow: 0 0 16px #a779ad55; opacity: .8; }
 .completed-sheet-page .sheet-tug-track .tug-symbol-button { transition: transform .22s ease,filter .22s ease; }
 .completed-sheet-page .sheet-tug-track .tug-symbol-button:hover:not(:disabled),.completed-sheet-page .sheet-tug-track .tug-symbol-button:focus-visible { transform: translateY(-3px) scale(1.1); filter: drop-shadow(0 0 8px #ae91b5); }
 .completed-sheet-page .sheet-tug-track .tug-symbol-button:active:not(:disabled) { transform: scale(.92); }
@@ -3898,3 +3898,9 @@ body.figma-page[data-mutation-atmosphere=true]::after { opacity: 1; }
 .campaign-xp-shop .xp-shop-feedback { min-height: 3.4em; }
 @media(max-width:650px) { .completed-sheet-page .campaign-xp-shop[open] > summary { top: 7rem; } .campaign-xp-shop .xp-investment-grid { grid-auto-rows: auto; } }
 @media(prefers-reduced-motion:reduce) { .creation-page .investment-stepper button,.campaign-xp-shop .xp-investment-card { transition: none; } }
+
+/* Assimilação tem um violeta próprio mesmo quando o personagem ainda tem poucos níveis. */
+.completed-sheet-page .character-dashboard .sheet-tug-heading h2:last-child,.completed-sheet-page .tug-current-blue { color: #c3a0eb; }
+.completed-sheet-page .character-dashboard .sheet-tug-track .tug-blue.active { fill: #a67acf; stroke: #d3aeef; filter: drop-shadow(0 0 5px #a279d6aa); }
+.completed-sheet-page .character-dashboard .sheet-tug-track .tug-blue:not(.active) { stroke: #765c91; fill: #231d2d; }
+.completed-sheet-page .character-dashboard > .sheet-tug { --sheet-section-glow: 166 119 205; background: radial-gradient(ellipse at 0% 65%,#a348632a,transparent 62%),radial-gradient(ellipse at 100% 65%,#844db73d,transparent 62%),radial-gradient(ellipse at var(--sheet-tug-balance) 80%,#9c67b52b,transparent 60%); }

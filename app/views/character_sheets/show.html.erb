@@ -4,7 +4,7 @@
 <% preview_health = Rails.env.development? && params[:preview_health].present? ? params[:preview_health].to_i.clamp(0, 100) : nil %>
 <% injury = 1.0 - preview_health / 100.0 if preview_health %>
 <div class="sheet-injury-atmosphere" aria-hidden="true" style="--injury-strength: <%= injury.round(4) %>; --injury-pulse-low: <%= (injury * 0.28).round(4) %>; --injury-pulse-high: <%= (injury * 0.7).round(4) %>; --injury-period: <%= (7 - injury * 4).round(2) %>s;"></div>
-<div class="sheet-balance-atmosphere" aria-hidden="true" style="--balance-position: <%= @character_sheet.determination_level * 10 %>%; --determination-opacity: <%= (0.1 + @character_sheet.determination_level * 0.022).round(3) %>; --assimilation-opacity: <%= (0.1 + @character_sheet.assimilation_level * 0.022).round(3) %>;"></div>
+<div class="sheet-balance-atmosphere" aria-hidden="true" style="--balance-position: <%= @character_sheet.determination_level * 10 %>%; --determination-opacity: <%= (0.1 + @character_sheet.determination_level * 0.022).round(3) %>; --assimilation-opacity: <%= (0.18 + @character_sheet.assimilation_level * 0.035).round(3) %>;"></div>
 <header class="completed-sheet-header">
   <%= link_to campaigns_path, class: "arpg-brand" do %>ASSIMILAÇÃO <small>FICHAS</small><% end %>
   <%= link_to "← Voltar à mesa", campaign_path(@campaign) %>
