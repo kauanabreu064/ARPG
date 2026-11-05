@@ -94,7 +94,7 @@
     <% else %>
       <strong class="tug-current-red" aria-label="Determinação atual"><%= @character_sheet.determination_points || "—" %></strong>
     <% end %>
-  <div class="sheet-tug-track">
+  <div class="sheet-tug-track" data-tug-track>
     <% 10.times do |point| %>
       <% if !@historical && !@read_only && @campaign.in_progress? %>
         <span class="tug-symbol-pair">

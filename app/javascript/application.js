@@ -3,6 +3,7 @@ import "./portrait_crop";
 import "./submission_guard";
 import "./mutation_card_motion";
 import "./experience_shop";
+import "./sheet_visuals";
 import { matchDraftPurposes } from "./draft_purposes";
 
 function initializeCreation() {
@@ -451,7 +452,7 @@ if (document.body.classList.contains("directory-page")) {
 
 function animateSheetPanel(element, opening = true) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return Promise.resolve();
-  return element.animate(opening ? [{ opacity: 0, transform: "translateY(7px)" }, { opacity: 1, transform: "translateY(0)" }] : [{ opacity: 1 }, { opacity: 0 }], { duration: opening ? 220 : 120, easing: "ease-out" }).finished.catch(() => {});
+  return element.animate(opening ? [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "translateY(0)" }] : [{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(-6px)" }], { duration: opening ? 300 : 180, easing: "cubic-bezier(.2,.7,.2,1)" }).finished.catch(() => {});
 }
 const returnToSheet = document.querySelector("[data-sheet-return]");
 const historyDialog = document.querySelector("[data-sheet-history-dialog]");
@@ -557,14 +558,19 @@ if (campOpener) {
   const sheet = document.querySelector("[data-sheet-main-content]");
   let busy = false;
   let switchingPanel = false;
+  let sheetScroll = 0;
+  let campScroll = 0;
   async function switchPanel(toCamp) {
     if (switchingPanel || panel.hidden === !toCamp) return;
     switchingPanel = true;
+    if (toCamp) sheetScroll = window.scrollY;
+    else campScroll = window.scrollY;
     const outgoing = toCamp ? sheet : panel;
     const incoming = toCamp ? panel : sheet;
     await animateSheetPanel(outgoing, false);
     outgoing.hidden = true;
     incoming.hidden = false;
+    window.scrollTo({ top: toCamp ? campScroll : sheetScroll, behavior: "instant" });
     campOpener.toggleAttribute("aria-current", toCamp);
     if (toCamp) { campOpener.setAttribute("aria-current", "page"); returnToSheet.removeAttribute("aria-current"); }
     else { returnToSheet.setAttribute("aria-current", "page"); campOpener.removeAttribute("aria-current"); }
@@ -655,6 +661,7 @@ document.addEventListener("submit", async (event) => {
     document.querySelectorAll("[data-inventory-item]").forEach((item) => { if (openItems.includes(item.dataset.inventoryItem)) item.querySelector("details")?.setAttribute("open", ""); });
     const atmosphere = page.querySelector(".sheet-injury-atmosphere");
     if (atmosphere) document.querySelector(".sheet-injury-atmosphere").setAttribute("style", atmosphere.getAttribute("style"));
+    document.dispatchEvent(new CustomEvent("sheet:state-updated", { detail: { page } }));
     if (form.dataset.aptitudeAdjustment) {
       const shop = document.querySelector("#experience-shop");
       const updatedShop = page.querySelector("#experience-shop");

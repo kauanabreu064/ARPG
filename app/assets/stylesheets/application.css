@@ -3848,3 +3848,36 @@ body.figma-page[data-mutation-atmosphere=true]::after { opacity: 1; }
 .master-late-arrivals-list { width: 100%; text-align: left; }
 .master-late-arrivals .master-character-row { text-align: left; }
 @media(max-width:480px) { .master-settings-heading { margin-bottom: 1.5rem; } }
+
+/* A atmosfera responde ao avanço do Cabo de Guerra e convive com a tensão da Saúde. */
+@property --balance-position { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
+@property --determination-opacity { syntax: '<number>'; inherits: false; initial-value: .2; }
+@property --assimilation-opacity { syntax: '<number>'; inherits: false; initial-value: .2; }
+.completed-sheet-page .sheet-balance-atmosphere { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse at 12% 28%,rgb(176 62 92 / var(--determination-opacity, .2)),transparent 58%),radial-gradient(ellipse at 88% 38%,rgb(70 126 178 / var(--assimilation-opacity, .2)),transparent 58%),radial-gradient(ellipse at var(--balance-position, 50%) 95%,#9669b01c,transparent 58%); transition: --balance-position .6s ease,--determination-opacity .6s ease,--assimilation-opacity .6s ease; }
+.completed-sheet-page .sheet-balance-atmosphere::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg,transparent 36%,#8d609008 48%,transparent 61%); animation: sheet-balance-drift 12s ease-in-out infinite alternate; }
+@keyframes sheet-balance-drift { from { opacity: .35; transform: translateX(-2%); } to { opacity: .75; transform: translateX(2%); } }
+
+/* O fio do Cabo de Guerra une os símbolos sem alterar sua posição clicável. */
+.completed-sheet-page .sheet-tug-track { isolation: isolate; }
+.completed-sheet-page .sheet-tug-track::before { height: 3px !important; border-radius: 3px; background: linear-gradient(90deg,#cf7898 0%,#9b70ae var(--sheet-tug-balance,50%),#6eafd0 100%) !important; box-shadow: 0 0 16px #a779ad55; opacity: .8; }
+.completed-sheet-page .sheet-tug-track .tug-symbol-button { transition: transform .22s ease,filter .22s ease; }
+.completed-sheet-page .sheet-tug-track .tug-symbol-button:hover:not(:disabled),.completed-sheet-page .sheet-tug-track .tug-symbol-button:focus-visible { transform: translateY(-3px) scale(1.1); filter: drop-shadow(0 0 8px #ae91b5); }
+.completed-sheet-page .sheet-tug-track .tug-symbol-button:active:not(:disabled) { transform: scale(.92); }
+.completed-sheet-page .sheet-tug-current-row > :is(strong,button) { text-shadow: 0 0 16px currentColor; }
+
+/* Cada capítulo mantém um motivo próprio, com luz contida na borda. */
+.completed-sheet-page .character-dashboard > :is(#resources,.sheet-purpose-group,#characteristics,#inventory-state) { isolation: isolate; }
+.completed-sheet-page .character-dashboard > #resources { background-image: repeating-linear-gradient(90deg,#ba6c7b09 0 1px,transparent 1px 28px); }
+.completed-sheet-page .character-dashboard > .sheet-purpose-group { background-image: radial-gradient(circle at 50% 0%,#b39a5220,transparent 45%); }
+.completed-sheet-page .character-dashboard > #characteristics { background-image: repeating-linear-gradient(135deg,#b6a36b08 0 1px,transparent 1px 30px); }
+.completed-sheet-page .character-dashboard > #inventory-state { background-image: repeating-linear-gradient(0deg,#77a9bd0a 0 1px,transparent 1px 26px); }
+
+/* A resposta da ficha é curta e não desloca os cards nem a loja. */
+.sheet-event-cue { position: fixed; right: clamp(1rem,4vw,3rem); bottom: clamp(1rem,4vw,2.5rem); z-index: 30; max-width: min(320px,calc(100vw - 2rem)); padding: .9rem 1.2rem; border: 1px solid #b5a47988; border-radius: 5px; background: #202a30ed; box-shadow: 0 14px 35px #0008,0 0 24px #b5a47933; color: #e6d7ae; font: 600 .78rem/1.4 Inter,sans-serif; letter-spacing: .04em; pointer-events: none; }
+.sheet-event-cue[hidden] { display: none; }
+.sheet-event-cue[data-kind=damage] { border-color: #c66d82aa; color: #ffd0d9; box-shadow: 0 14px 35px #0008,0 0 24px #be4e6b44; }
+.sheet-event-cue[data-kind=recovery] { border-color: #8ebca4aa; color: #d3f1d9; box-shadow: 0 14px 35px #0008,0 0 24px #81b69b44; }
+.sheet-event-cue[data-kind=mutation] { border-color: #ad82c6aa; color: #e9d1f8; box-shadow: 0 14px 35px #0008,0 0 24px #ab6ec644; }
+.sheet-event-cue-enter { animation: sheet-event-arrive .45s cubic-bezier(.18,.75,.25,1) both; }
+@keyframes sheet-event-arrive { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media(prefers-reduced-motion:reduce) { .completed-sheet-page .sheet-balance-atmosphere::after,.sheet-event-cue-enter { animation: none; } .completed-sheet-page .sheet-balance-atmosphere,.completed-sheet-page .sheet-tug-track .tug-symbol-button { transition: none; } }

@@ -32,6 +32,8 @@ document.addEventListener("submit", async (event) => {
     shop.replaceWith(updated);
     const dashboard = page.querySelector(".character-dashboard");
     if (dashboard) document.querySelector(".character-dashboard").innerHTML = dashboard.innerHTML;
+    document.dispatchEvent(new CustomEvent("sheet:state-updated", { detail: { page } }));
+    document.dispatchEvent(new CustomEvent("sheet:visual-event", { detail: { kind: "xp", message: "Investimento registrado" } }));
     const anchor = [...updated.querySelectorAll("[data-shop-card],[data-shop-purchase]")].find((item) => keyFor(item) === anchorKey);
     if (anchor) anchor.focus({ preventScroll: true });
     window.scrollTo({ top: anchor ? scroll + anchor.getBoundingClientRect().top - anchorTop : scroll, behavior: "instant" });
