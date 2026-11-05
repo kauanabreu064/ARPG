@@ -36,7 +36,7 @@
     </aside>
   <% end %>
   <p class="sheet-action-status" data-sheet-action-status role="status" aria-live="polite"></p>
-  <div class="sheet-event-cue" data-sheet-event-cue data-health="<%= @character_sheet.health_points %>" data-xp="<%= @character_sheet.experience_points %>" data-mutations="<%= @character_sheet.acquired_mutations.active.count %>" role="status" aria-live="polite" hidden></div>
+  <div class="sheet-event-cue" data-sheet-event-cue data-health="<%= @character_sheet.health_points %>" data-xp="<%= @character_sheet.experience_points %>" data-mutations="<%= @character_sheet.acquired_mutations.active.count %>" data-inventory-ids="<%= @character_sheet.current_inventory.map { |item| item.fetch('id') }.join(',') %>" role="status" aria-live="polite" hidden></div>
   <div data-sheet-main-content>
   <div class="character-dashboard"><%= render "details" %></div>
   <% if @campaign.in_progress? %><%= render "experience_shop" %><% end %>

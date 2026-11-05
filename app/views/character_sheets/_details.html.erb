@@ -1,5 +1,5 @@
 <% can_adjust_aptitudes = !@historical && @campaign.in_progress? && @character_sheet.creation_completed? %>
-<section class="sheet-profile" aria-labelledby="identity-heading">
+<section class="sheet-profile" aria-labelledby="identity-heading" data-health-level="<%= @character_sheet.health_level %>" style="--assimilation-intensity: <%= (@character_sheet.assimilation_level.fdiv(10)).round(2) %>;">
   <% unless @historical %>
     <div class="character-portrait"><% if @character_sheet.portrait.attached? %><%= image_tag campaign_character_portrait_path(@campaign, membership_id: @character_sheet.campaign_membership_id), alt: "Retrato de #{@character_sheet.name}" %><% else %><span class="character-portrait-placeholder" aria-hidden="true"><svg viewBox="0 0 80 100" fill="none"><circle cx="40" cy="30" r="15"/><path d="M13 86V77c0-15 12-27 27-27s27 12 27 27v9"/></svg><small>Retrato do personagem</small></span><% end %>
     <% unless @read_only || @campaign.finished? || ENV["PORTRAIT_UPLOADS_ENABLED"] == "false" %>
@@ -29,6 +29,17 @@
       <div><dt>Ocupação</dt><dd><%= @character_sheet.occupation %></dd></div>
       <div><dt>Idade</dt><dd><%= @character_sheet.age %> anos</dd></div>
       <div><dt>Geração</dt><dd><%= { "pre_collapse" => "Pré-Colapso", "collapse" => "Colapso", "post_collapse" => "Pós-Colapso" }[@character_sheet.generation] %></dd></div>
+    </dl>
+    <div class="sheet-profile-condition" data-health-condition>
+      <span class="sheet-condition-pulse" aria-hidden="true"></span>
+      <span>Condição atual</span>
+      <strong><%= @character_sheet.health_points.nil? ? "Não informada" : @character_sheet.health_status %></strong>
+    </div>
+    <dl class="sheet-profile-vitals" aria-label="Recursos do personagem">
+      <div data-vital="health"><dt>Saúde</dt><dd><%= @character_sheet.health_points || "—" %><small>/ <%= @character_sheet.maximum_health %></small></dd></div>
+      <div data-vital="determination"><dt>Determinação</dt><dd><%= @character_sheet.determination_points || "—" %><small>/ <%= @character_sheet.determination_level %></small></dd></div>
+      <div data-vital="assimilation"><dt>Assimilação</dt><dd><%= @character_sheet.assimilation_points || "—" %><small>/ <%= @character_sheet.assimilation_level %></small></dd></div>
+      <div data-vital="xp"><dt>XP disponível</dt><dd><%= @character_sheet.experience_points %></dd></div>
     </dl>
   </div>
   <dl class="sheet-profile-origin">
