@@ -1,4 +1,4 @@
-<details id="experience-shop" class="campaign-xp-shop" <%= 'open' if params[:shop] == 'open' %>>
+<details id="experience-shop" class="campaign-xp-shop" data-xp-available="<%= @character_sheet.experience_points.positive? %>" <%= 'open' if params[:shop] == 'open' %>>
   <summary><span class="xp-wallet-symbol" aria-hidden="true">✦</span><strong><%= @character_sheet.experience_points %> XP</strong><% if @character_sheet.experience_points.positive? %><span class="xp-shop-open">Investir XP ↗</span><% else %><span class="xp-shop-empty">Ver investimentos <span aria-hidden="true">⌄</span></span><% end %></summary>
   <div class="xp-shop-content">
     <p class="xp-shop-feedback" data-shop-feedback role="status"><%= flash[:alert] || flash[:notice] %></p>

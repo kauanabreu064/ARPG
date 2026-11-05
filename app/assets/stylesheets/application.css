@@ -3738,3 +3738,63 @@ body.figma-page[data-mutation-atmosphere=true]::after { opacity: 1; }
   body.figma-page::after, .initial-equipment-settings-page .initial-equipment-toggle, .initial-equipment-settings-page .initial-scarcity-option, .initial-equipment-settings-page .initial-equipment-save, .master-equipment-rule, .master-equipment-rule-action { transition: none; }
   .initial-equipment-settings-page .initial-scarcity-option:hover, .initial-equipment-settings-page .initial-equipment-save:not(:disabled):hover, .master-equipment-rule-action:hover { transform: none; }
 }
+
+/* Ficha viva: cada capítulo respira em sua própria cor sem deslocar o conteúdo. */
+.completed-sheet-page .character-dashboard { --sheet-glow: 153 184 195; }
+.completed-sheet-page .character-dashboard > :is(.sheet-profile,.sheet-aptitude-group,#resources,.sheet-tug,.sheet-purpose-group,#characteristics,#mutations,#inventory-state) { position: relative; --sheet-section-glow: 153 184 195; }
+.completed-sheet-page .character-dashboard > .sheet-profile { --sheet-section-glow: 161 189 194; }
+.completed-sheet-page .character-dashboard > .sheet-aptitude-group { --sheet-section-glow: 139 176 156; }
+.completed-sheet-page .character-dashboard > #resources { --sheet-section-glow: 192 117 136; }
+.completed-sheet-page .character-dashboard > .sheet-tug { --sheet-section-glow: 146 118 177; }
+.completed-sheet-page .character-dashboard > .sheet-purpose-group { --sheet-section-glow: 194 171 114; }
+.completed-sheet-page .character-dashboard > #characteristics { --sheet-section-glow: 198 170 115; }
+.completed-sheet-page .character-dashboard > #mutations { --sheet-section-glow: 155 127 184; }
+.completed-sheet-page .character-dashboard > #inventory-state { --sheet-section-glow: 129 169 187; }
+.completed-sheet-page .character-dashboard > :is(.sheet-profile,.sheet-aptitude-group,#resources,.sheet-tug,.sheet-purpose-group,#characteristics,#mutations,#inventory-state)::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; pointer-events: none; background: linear-gradient(90deg,transparent,rgb(var(--sheet-section-glow) / .65),transparent); opacity: .35; animation: sheet-section-breathe 8s ease-in-out infinite alternate; }
+.completed-sheet-page .character-dashboard > :is(.sheet-aptitude-group,.sheet-purpose-group,#mutations)::after { animation-delay: -3s; }
+.completed-sheet-page .character-dashboard > :is(.sheet-tug,#characteristics,#inventory-state)::after { animation-delay: -5s; }
+.completed-sheet-page .character-dashboard > :is(.sheet-profile,.sheet-aptitude-group,#resources,.sheet-tug,.sheet-purpose-group,#characteristics,#mutations,#inventory-state):hover::after { opacity: .9; }
+@keyframes sheet-section-breathe { from { opacity: .22; } to { opacity: .65; } }
+
+/* O saldo de XP tem luz própria; as faíscas ficam dentro da área clicável. */
+.completed-sheet-page .campaign-xp-shop > summary { position: relative; isolation: isolate; overflow: hidden; border-color: #bda66788; background: radial-gradient(ellipse at 18% 50%,#d9ad5133,transparent 42%),linear-gradient(110deg,#75644025,#25313888 75%); box-shadow: inset 0 1px #f5d98d22,0 0 18px #bd9b4e16; transition: border-color .3s,box-shadow .3s,background-color .3s; }
+.completed-sheet-page .campaign-xp-shop > summary > * { position: relative; z-index: 1; }
+.completed-sheet-page .campaign-xp-shop > summary::before { content: ""; position: absolute; inset: -30% 0; z-index: 0; pointer-events: none; background: radial-gradient(circle at 11% 22%,#ffe6a7 0 1px,transparent 3px),radial-gradient(circle at 23% 75%,#eec477 0 1px,transparent 3px),radial-gradient(circle at 49% 33%,#ffe4a0 0 1px,transparent 3px),radial-gradient(circle at 72% 63%,#e8b65e 0 1px,transparent 3px),radial-gradient(circle at 88% 29%,#ffe3a0 0 1px,transparent 3px); opacity: .7; animation: xp-sparks 5.4s ease-in-out infinite alternate; }
+.completed-sheet-page .campaign-xp-shop > summary::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(105deg,transparent 22%,#f2d49100 40%,#f2d49122 50%,#f2d49100 60%,transparent 78%); transform: translateX(-75%); animation: xp-light-sweep 8s ease-in-out infinite; }
+.completed-sheet-page .campaign-xp-shop[data-xp-available=false] > summary::before { opacity: .22; animation: none; }
+.completed-sheet-page .campaign-xp-shop[data-xp-available=false] > summary::after { animation: none; opacity: .25; }
+.completed-sheet-page .campaign-xp-shop > summary:hover,.completed-sheet-page .campaign-xp-shop > summary:focus-visible { border-color: #e1c278; box-shadow: inset 0 1px #f9e6b855,0 0 30px #d0a64e45,0 8px 22px #0003; background-color: #9a794019; }
+.campaign-xp-shop .xp-wallet-symbol { position: relative; display: inline-grid; place-items: center; flex: none; width: 2.15rem; height: 2.15rem; border: 1px solid #d7bb765c; border-radius: 50%; color: #f4d891; background: radial-gradient(circle,#8b6a342f,transparent 75%); text-shadow: 0 0 12px #f2ca72aa; box-shadow: 0 0 16px #dbb65c38; animation: xp-emblem-glow 4.2s ease-in-out infinite alternate; }
+.campaign-xp-shop .xp-wallet-symbol::before,.campaign-xp-shop .xp-wallet-symbol::after { content: "✦"; position: absolute; color: #ffe6ad; font: .55rem Inter,sans-serif; pointer-events: none; animation: xp-orbit 4.8s ease-in-out infinite; }
+.campaign-xp-shop .xp-wallet-symbol::before { left: -.65rem; top: -.35rem; }
+.campaign-xp-shop .xp-wallet-symbol::after { right: -.55rem; bottom: -.45rem; animation-delay: -2.5s; }
+.campaign-xp-shop > summary > strong { color: #f0d8a0; text-shadow: 0 0 16px #ddb66755; }
+.character-dashboard #resources > dl dd.sheet-xp-balance[data-xp-available=true] { color: #f0d394; text-shadow: 0 0 16px #dbad5c55; }
+@keyframes xp-sparks { from { opacity: .4; transform: translate3d(0,7px,0); } to { opacity: .9; transform: translate3d(10px,-9px,0); } }
+@keyframes xp-light-sweep { 0%,35% { transform: translateX(-75%); opacity: 0; } 50% { opacity: 1; } 70%,100% { transform: translateX(75%); opacity: 0; } }
+@keyframes xp-emblem-glow { from { box-shadow: 0 0 9px #dbb65c2c; } to { box-shadow: 0 0 23px #dbb65c70; } }
+@keyframes xp-orbit { 0%,100% { opacity: .2; transform: translateY(4px) scale(.8); } 50% { opacity: .9; transform: translateY(-5px) scale(1.2); } }
+
+/* Respostas curtas nos recursos, atributos, propósitos e inventário. */
+.completed-sheet-page .sheet-health-row,.completed-sheet-page .sheet-trait-card,.completed-sheet-page .sheet-inventory-item,.completed-sheet-page .sheet-aptitudes dt,.completed-sheet-page .sheet-aptitudes dd { transition: border-color .25s,background-color .25s,box-shadow .25s; }
+.completed-sheet-page .sheet-health-row:hover { border-color: #b79b9b88; background-color: #ad747416; }
+.completed-sheet-page .sheet-health-row.health-current { animation: sheet-current-health 5s ease-in-out infinite alternate; }
+.completed-sheet-page .sheet-trait-card:hover { border-color: #c3ab7b88; box-shadow: 0 8px 26px #0002,0 0 22px #bba36c20; }
+.completed-sheet-page .sheet-inventory-item:hover { border-color: #8cbbcb77; box-shadow: 0 8px 25px #0002,0 0 20px #82b3c11a; }
+.completed-sheet-page .sheet-aptitudes dt:hover,.completed-sheet-page .sheet-aptitudes dd:hover { background-color: #a5c5bb0b; }
+.completed-sheet-page .sheet-purpose-group li { transition: color .25s,text-shadow .25s; }
+.completed-sheet-page .sheet-purpose-group li:hover { color: #e0d2aa; text-shadow: 0 0 15px #c2a96c3d; }
+.completed-sheet-page .sheet-tug-track .tug-red.active { filter: drop-shadow(0 0 3px #cf7a91aa); }
+.completed-sheet-page .sheet-tug-track .tug-blue.active { filter: drop-shadow(0 0 3px #73b2d0aa); }
+@keyframes sheet-current-health { from { box-shadow: inset 0 0 0 1px #a1bfad25,0 0 0 #a1bfad00; } to { box-shadow: inset 0 0 0 1px #a1bfad38,0 0 13px #a1bfad35; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .completed-sheet-page .character-dashboard > :is(.sheet-profile,.sheet-aptitude-group,#resources,.sheet-tug,.sheet-purpose-group,#characteristics,#mutations,#inventory-state)::after,
+  .completed-sheet-page .campaign-xp-shop > summary::before,.completed-sheet-page .campaign-xp-shop > summary::after,
+  .campaign-xp-shop .xp-wallet-symbol,.campaign-xp-shop .xp-wallet-symbol::before,.campaign-xp-shop .xp-wallet-symbol::after,
+  .completed-sheet-page .sheet-health-row.health-current { animation: none; }
+  .completed-sheet-page .campaign-xp-shop > summary,
+  .completed-sheet-page .sheet-health-row,.completed-sheet-page .sheet-trait-card,.completed-sheet-page .sheet-inventory-item,
+  .completed-sheet-page .sheet-aptitudes dt,.completed-sheet-page .sheet-aptitudes dd,
+  .completed-sheet-page .sheet-purpose-group li { transition: none; }
+}

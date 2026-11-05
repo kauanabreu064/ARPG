@@ -78,7 +78,7 @@
     <dt><%= @historical ? "Condição nesta versão" : "Condição atual" %></dt><dd><%= @character_sheet.health_points.nil? ? "Não informado" : @character_sheet.health_status %></dd>
     <dt>Determinação <small>atual / limite</small></dt><dd><% if !@historical && !@read_only && @campaign.in_progress? %><button type="button" class="sheet-resource-value" data-resource-picker="determination_points" data-resource-label="Determinação" aria-label="Ajustar Determinação atual"><%= @character_sheet.determination_points || "Não informada" %> / <%= @character_sheet.determination_level %></button><% else %><%= @character_sheet.determination_points || "Não informada" %> / <%= @character_sheet.determination_level %><% end %></dd>
     <dt>Assimilação <small>atual / limite</small></dt><dd><% if !@historical && !@read_only && @campaign.in_progress? %><button type="button" class="sheet-resource-value" data-resource-picker="assimilation_points" data-resource-label="Assimilação" aria-label="Ajustar Assimilação atual"><%= @character_sheet.assimilation_points || "Não informada" %> / <%= @character_sheet.assimilation_level %></button><% else %><%= @character_sheet.assimilation_points || "Não informada" %> / <%= @character_sheet.assimilation_level %><% end %></dd>
-    <dt>XP</dt><dd><%= @character_sheet.experience_points %></dd>
+    <dt>XP</dt><dd class="sheet-xp-balance" data-xp-available="<%= @character_sheet.experience_points.positive? %>"><%= @character_sheet.experience_points %></dd>
   </dl>
   <% if !@historical && !@read_only && @campaign.in_progress? %><%= render "character_sheets/resource_controls" %><% end %>
 </section>
