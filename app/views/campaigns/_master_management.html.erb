@@ -6,15 +6,45 @@
     <% end %>
     <%= link_to (@campaign.in_progress? ? new_campaign_experience_adjustment_path(@campaign) : campaign_experience_adjustments_path(@campaign)) do %><span class="master-decision-icon" aria-hidden="true">✧</span><strong><%= @campaign.in_progress? ? "Dar XP" : "Operações de XP" %></strong><% end %>
   </nav></div>
-  <div class="master-settings"><h3>Configurações e entradas</h3><section id="initial-equipment-rules" class="master-equipment-rule" aria-labelledby="master-equipment-rule-title">
-    <span class="master-equipment-rule-mark" aria-hidden="true">◇</span>
-    <div class="master-equipment-rule-copy">
-      <span class="master-equipment-rule-eyebrow">CRIAÇÃO DE FICHA</span>
-      <h4 id="master-equipment-rule-title">Equipamentos extras</h4>
-      <p><%= @campaign.initial_equipment_extras_allowed? ? "Até três itens comuns ou um artefato adicional, Teto de Escassez: #{@campaign.initial_equipment_scarcity_limit}." : "Escolhas extras desativadas para esta mesa." %></p>
+  <div class="master-settings">
+    <header class="master-settings-heading">
+      <span class="master-settings-eyebrow">ORGANIZAÇÃO DA MESA</span>
+      <h3>Configurações e entradas</h3>
+      <p>As escolhas da criação e os jogadores que chegaram depois do início ficam reunidos aqui.</p>
+    </header>
+    <div class="master-settings-grid">
+      <section id="initial-equipment-rules" class="master-equipment-rule" aria-labelledby="master-equipment-rule-title">
+        <div class="master-settings-section-head">
+          <span class="master-settings-icon master-settings-icon-equipment" aria-hidden="true">◇</span>
+          <span class="master-equipment-rule-eyebrow">REGRAS DA CRIAÇÃO</span>
+        </div>
+        <h4 id="master-equipment-rule-title">Equipamentos extras</h4>
+        <p><%= @campaign.initial_equipment_extras_allowed? ? "Até três itens comuns ou um artefato adicional. Teto de Escassez: #{@campaign.initial_equipment_scarcity_limit}." : "Os jogadores seguem apenas os equipamentos iniciais da criação." %></p>
+        <div class="master-settings-section-foot">
+          <span class="master-equipment-rule-state" data-enabled="<%= @campaign.initial_equipment_extras_allowed? %>"><%= @campaign.initial_equipment_extras_allowed? ? "Permitidos" : "Desativados" %></span>
+          <% if @campaign.character_creation? %><%= link_to edit_campaign_initial_equipment_rules_path(@campaign), class: "master-equipment-rule-action" do %>Alterar regra <span aria-hidden="true">↗</span><% end %><% end %>
+        </div>
+      </section>
+      <section id="late-arrivals" class="master-late-arrivals" aria-labelledby="master-late-arrivals-title">
+        <% late_players = players.select(&:joined_after_start?) %>
+        <div class="master-settings-section-head">
+          <span class="master-settings-icon master-settings-icon-arrivals" aria-hidden="true">＋</span>
+          <span class="master-settings-eyebrow">PARTICIPANTES</span>
+        </div>
+        <div class="master-late-arrivals-title"><h4 id="master-late-arrivals-title">Entradas posteriores</h4><span><%= late_players.size %></span></div>
+        <% if late_players.any? %>
+          <div class="master-late-arrivals-list">
+            <% late_players.each do |player| %>
+              <div class="master-character-row">
+                <div><strong><%= player.character_sheet&.name.presence || player.user.email_address %></strong><small><%= player.character_sheet&.creation_completed? ? "Ficha concluída" : "Ficha em criação" %></small></div>
+                <%= link_to "Ajustes de entrada", campaign_edit_late_arrival_setup_path(@campaign, membership_id: player.id) %>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <p class="master-late-arrivals-empty"><%= @campaign.character_creation? ? "As entradas posteriores aparecerão quando a campanha estiver em andamento." : "Nenhum jogador entrou após o início da campanha." %></p>
+        <% end %>
+      </section>
     </div>
-    <span class="master-equipment-rule-state" data-enabled="<%= @campaign.initial_equipment_extras_allowed? %>"><%= @campaign.initial_equipment_extras_allowed? ? "Permitidos" : "Desativados" %></span>
-    <% if @campaign.character_creation? %><%= link_to "Configurar →", edit_campaign_initial_equipment_rules_path(@campaign), class: "master-equipment-rule-action" %><% end %>
-  </section>
-  <section id="late-arrivals"><h3>Entradas durante a campanha</h3><% late_players = players.select(&:joined_after_start?) %><% late_players.each do |player| %><div class="master-character-row"><div><strong><%= player.character_sheet&.name.presence || player.user.email_address %></strong><small><%= player.character_sheet&.creation_completed? ? "Ficha concluída" : "Ficha em criação" %></small></div><%= link_to "Ajustes de entrada", campaign_edit_late_arrival_setup_path(@campaign, membership_id: player.id) %></div><% end %><% if late_players.empty? %><p>Nenhum jogador entrou após o início da campanha.</p><% end %></section></div>
+  </div>
 </div>
