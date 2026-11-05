@@ -7,7 +7,7 @@ O Rails roda na Discloud; o PostgreSQL permanece no Neon. A migração usa o ban
 1. Reservar o subdomínio no painel e ajustar `ID` em `discloud.config` (sem `.discloud.app` ou `.discloud.dev`).
 2. Usar runtime Ruby compatível com Rails 8.1 (Ruby >= 3.2). Confirmar a versão nos logs antes de concluir a migração.
 3. Executar `bin/package-discloud` no ambiente de desenvolvimento com Ruby, Node, Yarn e dependências instalados. O ZIP em `tmp/arpg-discloud.zip` contém arquivos versionados e assets compilados. Não contém credenciais, banco local ou retratos locais. Os retratos publicados ficam no PostgreSQL e permanecem após novos deploys.
-4. Publicar esse ZIP no painel. A alocação inicial é 2048 MB, podendo ser revista conforme consumo observado; não é necessário alocar todo o plano Ruby a um processo.
+4. Publicar esse ZIP no painel na primeira instalação. As próximas atualizações podem sair automaticamente do GitHub. A alocação inicial é 2048 MB, podendo ser revista conforme consumo observado; não é necessário alocar todo o plano Ruby a um processo.
 
 ## Variáveis privadas no painel
 
@@ -21,7 +21,15 @@ O inicializador carrega o `.env` gerado pelo painel, configura produção, proxy
 
 ## Validar e atualizar
 
-Confirmar `/up`, login existente, campanhas, ficha, estilos/JavaScript e atualização entre sessões. Não modificar fichas reais apenas para testar. Ao atualizar código, gerar um novo pacote e usar a atualização da aplicação existente. O fluxo ZIP mantém as versões de `Gemfile.lock` e dispensa Node na hospedagem. Integração automática do GitHub exige um processo adicional de compilação de assets antes da publicação.
+Confirmar `/up`, login existente, campanhas, ficha, estilos/JavaScript e atualização entre sessões. Não modificar fichas reais apenas para testar. Ao atualizar código, o GitHub Actions executa o CI, compila os assets, monta o mesmo ZIP e atualiza a aplicação existente. O fluxo ZIP mantém as versões de `Gemfile.lock` e dispensa Node na hospedagem.
+
+### Ativar publicação automática pelo GitHub
+
+1. Na Discloud, copie seu **API token**. Ele dá acesso à conta inteira; não o cole no código, em issues ou em mensagens.
+2. No GitHub do repositório ARPG, abra **Settings → Secrets and variables → Actions → New repository secret** e crie `DISCLOUD_TOKEN` com esse token. As variáveis privadas da aplicação, como `DATABASE_URL` e `SECRET_KEY_BASE`, continuam somente no painel da Discloud.
+3. Em **Actions → Deploy Discloud → Run workflow**, execute uma vez para validar. A publicação automática ocorre após o workflow **CI** passar em cada push para `main`. Pull requests e CI com falha não publicam.
+
+O workflow atualiza apenas o aplicativo `arpg`; não cria outro nem executa seeds. Para voltar a uma versão anterior, use **Run workflow** no commit adequado ou publique manualmente o ZIP anterior. O histórico e os logs ficam em **Actions → Deploy Discloud**.
 
 Após validar, divulgar o novo endereço. Ao voltar ao Render, usar o mesmo banco; não restaurar um backup antigo sobre alterações feitas durante o teste. Não apagar o banco nem o serviço antigo como parte da validação.
 
