@@ -25,6 +25,13 @@
     <%= link_to campaign_character_sheet_history_path(@campaign, membership_id: @character_sheet.campaign_membership_id), data: { sheet_history_open: true } do %><span aria-hidden="true">◷</span> Histórico<% end %>
     <%= link_to campaign_path(@campaign), class: "sheet-toolbar-table" do %><span aria-hidden="true">⌂</span> Mesa<% end %>
   </nav>
+  <nav class="sheet-session-bar" data-sheet-session-bar aria-label="Recursos rápidos da ficha" aria-hidden="true" inert>
+    <span class="sheet-session-name" data-session-name><%= @character_sheet.name %></span>
+    <a href="#resources" data-session-resource="health"><span>Saúde</span><strong data-session-value="health"><%= @character_sheet.health_points || "—" %> / <%= @character_sheet.maximum_health %></strong></a>
+    <a href="#tug-of-war" data-session-resource="determination"><span>Determinação</span><strong data-session-value="determination"><%= @character_sheet.determination_points || "—" %> / <%= @character_sheet.determination_level %></strong></a>
+    <a href="#tug-of-war" data-session-resource="assimilation"><span>Assimilação</span><strong data-session-value="assimilation"><%= @character_sheet.assimilation_points || "—" %> / <%= @character_sheet.assimilation_level %></strong></a>
+    <% if @campaign.in_progress? %><a href="#experience-shop" data-session-resource="xp"><span>XP</span><strong data-session-value="xp"><%= @character_sheet.experience_points %></strong></a><% end %>
+  </nav>
   <% if flash[:alert] %><p role="alert"><%= flash[:alert] %></p><% end %>
   <% if flash[:notice] %><p><%= flash[:notice] %></p><% end %>
   <% if @purpose_cycle_notice %>
