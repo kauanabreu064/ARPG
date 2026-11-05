@@ -119,7 +119,9 @@ if (endpoint) {
     } catch { message("Sincronização indisponível. Tentando reconectar…"); }
     finally { checking = false; }
   }
-  setInterval(synchronize, 3000);
+  // Keep open tabs current without making every tab query the database at once.
+  const pollingInterval = 6000 + Math.floor(Math.random() * 2000);
+  setInterval(synchronize, pollingInterval);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) synchronize(); });
   window.addEventListener("focus", synchronize);
   document.addEventListener("focusout", () => { if (pending) setTimeout(synchronize, 1600); });
