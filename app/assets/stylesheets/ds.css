@@ -330,6 +330,6 @@ body.ds-page input[type=search].ds-filter__search:focus { border-bottom-color: v
 
 /* Celular: links de navegação isolados com área de toque mínima (o texto continua do mesmo tamanho) */
 @media (max-width: 650px) {
-  body.ds-page :is(.ds-auth__aside, .ds-auth__footer, .ds-campaign-card__foot, .history-pagination, .restoration-pagination, .assimilation-footer, .camp-footer, .master-inventory-navigation, .purpose-open-cycle, .purpose-cycle-footer) a,
+  body.ds-page :is(.ds-auth__aside, .ds-auth__footer, .ds-campaign-card__foot, .history-pagination, .restoration-pagination, .assimilation-footer, .camp-footer, .master-inventory-navigation, .purpose-open-cycle, .purpose-cycle-footer, .purpose-objective footer) a,
   body.ds-page :is(.password-change-cancel, .camp-toolbar__button) { display: inline-flex; align-items: center; min-height: var(--ds-tap); }
 }
