@@ -5,6 +5,15 @@ class AssimilationTest < ActiveSupport::TestCase
   include AssimilationTestHelper
   setup { prepare_shop }
 
+  # A extração do livro grudou palavras ("RecebeumpontoemSagacidade", "incluaReação,você").
+  test "catalog descriptions keep spaces between words" do
+    glued = AssimilationCatalog::MUTATIONS.values.filter_map do |mutation|
+      text = mutation.fetch("description")
+      mutation.fetch("key") if text.match?(/[[:lower:]]{2}[[:upper:]][[:lower:]]|[[:lower:]][,.;][[:alpha:]]|[[:alpha:]]{19,}/)
+    end
+    assert_empty glued
+  end
+
   test "catalog has 52 cards 273 distinct mutations exact symbol costs and prerequisites" do
     assert_equal 52, AssimilationCatalog::CARDS.size
     assert_equal 273, AssimilationCatalog::MUTATIONS.size

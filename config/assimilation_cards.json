@@ -107,7 +107,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "Sempre que o(a) Infectado(a) realizar um teste que incluaReação,vocêpodeusarumeparaadicionar A ao resultado.",
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Reação, você pode usar um e para adicionar A ao resultado.",
         "bonuses": {}
       },
       {
@@ -271,7 +271,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "Sempre que o(a) Infectado(a) realizar um teste que incluaResolução,vocêpodeusarumeparaadicionar Aaoresultado.",
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Resolução, você pode usar um e para adicionar A ao resultado.",
         "bonuses": {}
       },
       {
@@ -389,7 +389,7 @@
           "C": 0
         },
         "minimum_level": 5,
-        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Influência,adicioneAaoresultado.Podeser ativado com Persuasivo, acumulando os efeitos.",
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Influência, adicione A ao resultado. Pode ser ativado com Persuasivo, acumulando os efeitos.",
         "bonuses": {}
       },
       {
@@ -435,7 +435,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "Sempre que o(a) Infectado(a) realizar um teste que incluaPotência,vocêpodeusarumeparaadicionar A ao resultado.",
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Potência, você pode usar um e para adicionar A ao resultado.",
         "bonuses": {}
       },
       {
@@ -471,7 +471,7 @@
           "C": 0
         },
         "minimum_level": 5,
-        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Potência, adicione A ao resultado. PodeserativadoemconjuntocomRobusto, acumulando os efeitos.",
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Potência, adicione A ao resultado. Pode ser ativado em conjunto com Robusto, acumulando os efeitos.",
         "bonuses": {}
       },
       {
@@ -503,7 +503,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "RecebeumpontoemSagacidade–podeultrapassar o limite máximo.",
+        "description": "Recebe um ponto em Sagacidade – pode ultrapassar o limite máximo.",
         "bonuses": {
           "sagacity": 1
         }
@@ -761,7 +761,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "Gasteum eparaforçarumalvohesitanteaseguir uma sugestão simples, sem colocá-lo em risco e sem machucar pessoas importantes para ele.",
+        "description": "Gaste um e para forçar um alvo hesitante a seguir uma sugestão simples, sem colocá-lo em risco e sem machucar pessoas importantes para ele.",
         "bonuses": {}
       },
       {
@@ -1129,7 +1129,7 @@
           "C": 0
         },
         "minimum_level": 7,
-        "description": "Desenvolve asas de queratina orgânica capazes de voo pleno. Ações de Fuga recebem AA adicionais. A estrutura das asas impede o uso de coletes, mochilas ou vestimentasquecubramosombros ou o tórax.",
+        "description": "Desenvolve asas de queratina orgânica capazes de voo pleno. Ações de Fuga recebem AA adicionais. A estrutura das asas impede o uso de coletes, mochilas ou vestimentas que cubram os ombros ou o tórax.",
         "bonuses": {}
       }
     ],
@@ -1279,7 +1279,7 @@
           "C": 1
         },
         "minimum_level": 5,
-        "description": "O corpo do(a) Infectado(a) passa a reagir a alterações emocionais, adaptando sua aparência inconscientemente ao seu humor no momento. O(a) Infectado(a) adiciona AA em interações sociais, excetoquandoestátentandoesconderinformações, situação em que sofre penalidade de C adicional.",
+        "description": "O corpo do(a) Infectado(a) passa a reagir a alterações emocionais, adaptando sua aparência inconscientemente ao seu humor no momento. O(a) Infectado(a) adiciona AA em interações sociais, exceto quando está tentando esconder informações, situação em que sofre penalidade de C adicional.",
         "bonuses": {}
       },
       {
@@ -1291,7 +1291,7 @@
           "C": 0
         },
         "minimum_level": 7,
-        "description": "O(a)Infectado(a)conseguegastarume paraficar completamente invisível pelo restante da cena. O(a) Infectado(a) não pode voltar a ficar visível antes disso mesmo que deseje.",
+        "description": "O(a) Infectado(a) consegue gastar um e para ficar completamente invisível pelo restante da cena. O(a) Infectado(a) não pode voltar a ficar visível antes disso mesmo que deseje.",
         "bonuses": {}
       }
     ],
@@ -1347,7 +1347,7 @@
           "C": 1
         },
         "minimum_level": 3,
-        "description": "Asescamasseendurecemepodemretaliaraotoque, causando um 1 de dano em quem o atacar ou adiciona A para Neutralização da Ameaça, conforme o caso. O toque se torna áspero, adicionando C a manifestações táteis de afeto.",
+        "description": "As escamas se endurecem e podem retaliar ao toque, causando um 1 de dano em quem o atacar ou adiciona A para Neutralização da Ameaça, conforme o caso. O toque se torna áspero, adicionando C a manifestações táteis de afeto.",
         "bonuses": {}
       },
       {
@@ -1471,7 +1471,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "O sistema digestivo do(a) Infectado(a) pode consumir qualquer matéria orgânica. O odor de seus ácidos estomacais causa desconforto, gerando uma penalidadedeBemtestesqueincluamInfluência.",
+        "description": "O sistema digestivo do(a) Infectado(a) pode consumir qualquer matéria orgânica. O odor de seus ácidos estomacais causa desconforto, gerando uma penalidade de B em testes que incluam Influência.",
         "bonuses": {}
       },
       {
@@ -1679,7 +1679,7 @@
           "C": 0
         },
         "minimum_level": 5,
-        "description": "O(a)Infectado(a)emitevaporconstante,ofuscando a visão dos adversários. Ataques de longo alcance que mirem alvos na área sofrem duas P , aumentando em CC o custo de ativações ou perdendo AA dos resultados, conforme o caso. Ataques de longo alcance a partir da área afetada também sofrem duas P .",
+        "description": "O(a) Infectado(a) emite vapor constante, ofuscando a visão dos adversários. Ataques de longo alcance que mirem alvos na área sofrem duas P , aumentando em CC o custo de ativações ou perdendo AA dos resultados, conforme o caso. Ataques de longo alcance a partir da área afetada também sofrem duas P .",
         "bonuses": {}
       },
       {
@@ -1735,7 +1735,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "O cérebro está tão acelerado que antecipa e atrapalha uma Ameaça duranteoConflito.Emseuturno, gaste um e e escolha Reação ou Sagacidade como o Instinto da rolagem. Role seu teste e reserve os resultados, cada A pode anular C e cada B pode anular outra no resultado da Ameaça. Sua Ação se resolve antes da Ameaça com os pontos restantes, se houver.",
+        "description": "O cérebro está tão acelerado que antecipa e atrapalha uma Ameaça durante o Conflito. Em seu turno, gaste um e e escolha Reação ou Sagacidade como o Instinto da rolagem. Role seu teste e reserve os resultados, cada A pode anular C e cada B pode anular outra no resultado da Ameaça. Sua Ação se resolve antes da Ameaça com os pontos restantes, se houver.",
         "bonuses": {}
       },
       {
@@ -1839,7 +1839,7 @@
           "C": 1
         },
         "minimum_level": 5,
-        "description": "O fluxo sanguíneo direcionado permite regeneração localizada. Ao gastar um d mantém um dado adicional e Regenera um s. Quando o fizer, o(a) Infectado(a)nãopodeanularCemseusresultados de nenhuma forma.",
+        "description": "O fluxo sanguíneo direcionado permite regeneração localizada. Ao gastar um d mantém um dado adicional e Regenera um s. Quando o fizer, o(a) Infectado(a) não pode anular C em seus resultados de nenhuma forma.",
         "bonuses": {}
       },
       {
@@ -1895,7 +1895,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "Pelos corporais se tornam folhas e passa a realizar fotossíntese.Nãoprecisaconsumiralimentos.Basta o consumo habitual de água, contato direto com o solo e exposição à luz solar por duas horas diárias. Perde um d ao final do dia se não fizer.",
+        "description": "Pelos corporais se tornam folhas e passa a realizar fotossíntese. Não precisa consumir alimentos. Basta o consumo habitual de água, contato direto com o solo e exposição à luz solar por duas horas diárias. Perde um d ao final do dia se não fizer.",
         "bonuses": {}
       },
       {
@@ -2307,7 +2307,7 @@
           "C": 4
         },
         "minimum_level": 0,
-        "description": "A degradação física avança. O(a) Infectado(a) perde umssepassarmaisdeseishorassemingerirporção maior que cem gramas de alimento orgânico. Perde um ponto adicional a cada hora sem se alimentar depois das seis primeiras.",
+        "description": "A degradação física avança. O(a) Infectado(a) perde um s se passar mais de seis horas sem ingerir porção maior que cem gramas de alimento orgânico. Perde um ponto adicional a cada hora sem se alimentar depois das seis primeiras.",
         "bonuses": {}
       },
       {
@@ -2351,7 +2351,7 @@
           "C": 1
         },
         "minimum_level": 0,
-        "description": "Ocorpodo(a)Infectado(a)passaasecretarconstantemente uma substância pegajosa e de odor forte, mesmo em repouso. Sempre que o(a) Infectado(a) realizar testes que incluam Expressão em ambientes fechados ou com pouca ventilação, sofre uma penalidade de A.",
+        "description": "O corpo do(a) Infectado(a) passa a secretar constantemente uma substância pegajosa e de odor forte, mesmo em repouso. Sempre que o(a) Infectado(a) realizar testes que incluam Expressão em ambientes fechados ou com pouca ventilação, sofre uma penalidade de A.",
         "bonuses": {}
       },
       {
@@ -2399,7 +2399,7 @@
           "C": 5
         },
         "minimum_level": 0,
-        "description": "A secreção do corpo do(a) Infectado(a) se torna inflamável, fazendo com que qualquer contato com fogocauseumpontodedanoàSaúdeparacadae restante do(a) Infectado(a) e zerando esses pontos, deixando-o livre da secreção pelo restante da cena.",
+        "description": "A secreção do corpo do(a) Infectado(a) se torna inflamável, fazendo com que qualquer contato com fogo cause um ponto de dano à Saúde para cada e restante do(a) Infectado(a) e zerando esses pontos, deixando-o livre da secreção pelo restante da cena.",
         "bonuses": {}
       },
       {
@@ -2443,7 +2443,7 @@
           "C": 2
         },
         "minimum_level": 0,
-        "description": "Pequenasformaçõesósseasirregularesseacumulam em articulações e regiões móveis. Sempre que o(a) Infectado(a) realizar qualquer Ação com múltiplos movimentos corporais sucessivos – saltar e correr, atacar e se mover, levantar e atirar (...) – sofre penalidade de A por ação adicional, além dos custos normais da Ação.",
+        "description": "Pequenas formações ósseas irregulares se acumulam em articulações e regiões móveis. Sempre que o(a) Infectado(a) realizar qualquer Ação com múltiplos movimentos corporais sucessivos – saltar e correr, atacar e se mover, levantar e atirar (...) – sofre penalidade de A por ação adicional, além dos custos normais da Ação.",
         "bonuses": {}
       },
       {
@@ -2491,7 +2491,7 @@
           "C": 6
         },
         "minimum_level": 0,
-        "description": "A calcificação atinge grau tão severo que o(a) Infectado(a)sofreumapenalidadedeCCCadicionais em todos os testes físicos.",
+        "description": "A calcificação atinge grau tão severo que o(a) Infectado(a) sofre uma penalidade de CCC adicionais em todos os testes físicos.",
         "bonuses": {}
       }
     ],
@@ -2627,7 +2627,7 @@
           "C": 4
         },
         "minimum_level": 0,
-        "description": "As formações minerais atravessam a derme, provocando dor contínua e extrema sensibilidade ao contato rígido. O(a) Infectado(a) não pode usar peças de vestuário estruturadas ou armaduras rígidas — como coletes,trajesdecontenção ou qualquer equipamento similar. Além disso, caso não durma sobre uma superfície macia, sua próxima Recuperação não terá efeito.",
+        "description": "As formações minerais atravessam a derme, provocando dor contínua e extrema sensibilidade ao contato rígido. O(a) Infectado(a) não pode usar peças de vestuário estruturadas ou armaduras rígidas — como coletes, trajes de contenção ou qualquer equipamento similar. Além disso, caso não durma sobre uma superfície macia, sua próxima Recuperação não terá efeito.",
         "bonuses": {}
       },
       {
@@ -2719,7 +2719,7 @@
           "C": 5
         },
         "minimum_level": 0,
-        "description": "O cérebro passa a gerar alucinações táteis, visuais e sonoras espontâneas. Uma vez por sessão de jogo, emmomentosdegrandetensão,o(a)Assimilador(a) pode introduzir um estímulo falso, dificultando a Ação do(a) Infectado(a), com isso reduzindo em AA o resultado do teste. O(a) Assimilador(a) deve descrever a cena com as ilusões da alucinação e em seguida o que de fato aconteceu.",
+        "description": "O cérebro passa a gerar alucinações táteis, visuais e sonoras espontâneas. Uma vez por sessão de jogo, em momentos de grande tensão, o(a) Assimilador(a) pode introduzir um estímulo falso, dificultando a Ação do(a) Infectado(a), com isso reduzindo em AA o resultado do teste. O(a) Assimilador(a) deve descrever a cena com as ilusões da alucinação e em seguida o que de fato aconteceu.",
         "bonuses": {}
       },
       {
@@ -2843,7 +2843,7 @@
           "C": 2
         },
         "minimum_level": 0,
-        "description": "Asensibilidadeseexpandeparaocampoemocional. Sempre que o(a) Infectado(a) receber uma crítica, provocação ou escárnio (mesmo que narrativamente leve), sofre uma penalidade de B em todos os testes pelo restante da cena.",
+        "description": "A sensibilidade se expande para o campo emocional. Sempre que o(a) Infectado(a) receber uma crítica, provocação ou escárnio (mesmo que narrativamente leve), sofre uma penalidade de B em todos os testes pelo restante da cena.",
         "bonuses": {}
       },
       {
@@ -2911,7 +2911,7 @@
           "C": 1
         },
         "minimum_level": 0,
-        "description": "Ocorpodo(a)Infectado(a)respondecommovimentos bruscos a estímulos banais. Sempre que o(a) jogador(a) obtiver qualquer C em uma rolagem, o(a) Assimilador(a) pode narrar um pequeno espasmo ou reação involuntária, como um susto, chute leve ou se virar bruscamente.",
+        "description": "O corpo do(a) Infectado(a) responde com movimentos bruscos a estímulos banais. Sempre que o(a) jogador(a) obtiver qualquer C em uma rolagem, o(a) Assimilador(a) pode narrar um pequeno espasmo ou reação involuntária, como um susto, chute leve ou se virar bruscamente.",
         "bonuses": {}
       },
       {
@@ -3003,7 +3003,7 @@
           "C": 2
         },
         "minimum_level": 0,
-        "description": "A Assimilação desorganiza o acesso à linguagememsituaçõessociais.Semprequeo(a)Infectado(a) realizar testes que incluam Expressão ou Influência em diálogo com personagens do(a) Assimilador(a), sofre uma penalidade de A se tentar formular frases complexas ou expor argumentos longos.",
+        "description": "A Assimilação desorganiza o acesso à linguagem em situações sociais. Sempre que o(a) Infectado(a) realizar testes que incluam Expressão ou Influência em diálogo com personagens do(a) Assimilador(a), sofre uma penalidade de A se tentar formular frases complexas ou expor argumentos longos.",
         "bonuses": {}
       },
       {
@@ -3015,7 +3015,7 @@
           "C": 3
         },
         "minimum_level": 0,
-        "description": "O distúrbio afeta a memória verbal. O(a) Infectado(a) não consegue repetir corretamente instruções ourelatoscommaisdeumafrase.Semprequetentar transmitir informação recebida ou repassar mensagens, o conteúdo é truncado, invertido ou alterado. O(a) Assimilador(a) decide como a informação chega ao destino.",
+        "description": "O distúrbio afeta a memória verbal. O(a) Infectado(a) não consegue repetir corretamente instruções ou relatos com mais de uma frase. Sempre que tentar transmitir informação recebida ou repassar mensagens, o conteúdo é truncado, invertido ou alterado. O(a) Assimilador(a) decide como a informação chega ao destino.",
         "bonuses": {}
       },
       {
@@ -3051,7 +3051,7 @@
           "C": 6
         },
         "minimum_level": 0,
-        "description": "O colapso da linguagem é completo. O(a) Infectado(a) perde a capacidade de produzir fala compreensível durante as cenas de Conflito ou mesmo em situação de narrativa fluida que envolvam grande tensão. Se limita a emitir sons desconexos, sílabas soltas ou palavrastrocadas.Todasasaçõesquedependam de comunicação verbal devem ser substituídas por mímica, desenhos ousofrerpenalidadedeCCadicionais. A fala normal retorna apenas fora de cena ou com ajuda externa, como outro(a) Infectado(a)deintérpreteatravésdeumteste bem-sucedido de Influência.",
+        "description": "O colapso da linguagem é completo. O(a) Infectado(a) perde a capacidade de produzir fala compreensível durante as cenas de Conflito ou mesmo em situação de narrativa fluida que envolvam grande tensão. Se limita a emitir sons desconexos, sílabas soltas ou palavras trocadas. Todas as ações que dependam de comunicação verbal devem ser substituídas por mímica, desenhos ou sofrer penalidade de CC adicionais. A fala normal retorna apenas fora de cena ou com ajuda externa, como outro(a) Infectado(a) de intérprete através de um teste bem-sucedido de Influência.",
         "bonuses": {}
       }
     ],
@@ -3083,7 +3083,7 @@
           "C": 2
         },
         "minimum_level": 0,
-        "description": "Arecuperaçãodoorganismosetornaineficaz.Sempre que Regenerar qualquer quantidade de Saúde, o(a) Infectado(a) sofre 1 ponto de dano direto antes da Recuperação.",
+        "description": "A recuperação do organismo se torna ineficaz. Sempre que Regenerar qualquer quantidade de Saúde, o(a) Infectado(a) sofre 1 ponto de dano direto antes da Recuperação.",
         "bonuses": {}
       },
       {
@@ -3207,7 +3207,7 @@
           "C": 1
         },
         "minimum_level": 0,
-        "description": "A epiderme do(a) Infectado(a) se torna parcialmente transparente para otimizar a absorção solar. Enquanto exposto ao sol, Recupera um s por cena automaticamente.Contudo,sofreum1deataques baseados em calor ou luz intensa (como fogo, laser ou clarões bioluminescentes).",
+        "description": "A epiderme do(a) Infectado(a) se torna parcialmente transparente para otimizar a absorção solar. Enquanto exposto ao sol, Recupera um s por cena automaticamente. Contudo, sofre um 1 de ataques baseados em calor ou luz intensa (como fogo, laser ou clarões bioluminescentes).",
         "bonuses": {}
       },
       {
@@ -3295,7 +3295,7 @@
           "C": 1
         },
         "minimum_level": 0,
-        "description": "RecebeAadicionalemtestesqueincluamAtletismo ao correr, saltar ou escalar, mas sofre a penalidade de C adicional em testes que incluam Furtividade devido à rigidez dos movimentos.",
+        "description": "Recebe A adicional em testes que incluam Atletismo ao correr, saltar ou escalar, mas sofre a penalidade de C adicional em testes que incluam Furtividade devido à rigidez dos movimentos.",
         "bonuses": {}
       },
       {
@@ -3427,7 +3427,7 @@
           "C": 1
         },
         "minimum_level": 0,
-        "description": "Consegue respirar parcialmente pela pele em ambientesalagadiços,permanecendosubmersoporaté 10 minutos. No entanto, a pele do(a) Infectado(a) torna-se vulnerável, sofrendo um ponto de dano adicional contra ataques físicos.",
+        "description": "Consegue respirar parcialmente pela pele em ambientes alagadiços, permanecendo submerso por até 10 minutos. No entanto, a pele do(a) Infectado(a) torna-se vulnerável, sofrendo um ponto de dano adicional contra ataques físicos.",
         "bonuses": {}
       },
       {
@@ -3635,7 +3635,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "Detecta movimentos ou presenças num raio de 10 metros se estiver tocando o chão com as mãos ou pés descalços, mesmo na escuridão. Não identifica outrosdetalhes,somenteaintensidadeeadistância.",
+        "description": "Detecta movimentos ou presenças num raio de 10 metros se estiver tocando o chão com as mãos ou pés descalços, mesmo na escuridão. Não identifica outros detalhes, somente a intensidade e a distância.",
         "bonuses": {}
       },
       {
