@@ -43,6 +43,11 @@ body.ds-page {
   min-height: 100vh; margin: 0; padding: 0; max-width: none; width: auto; border: 0; background: var(--ds-bg); color: var(--ds-ink);
   font: 400 1rem/1.6 var(--ds-sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
+/* Algarismos alinhados em todo o sistema: a Cormorant usa algarismos antigos por padrão ("1d10" virava "ıdıo").
+   O atalho `font:`, usado em quase todo componente, zera font-variant-numeric e font-feature-settings, então
+   herdar do body não basta. !important só nesta propriedade, que nenhum outro estilo usa; tabular-nums,
+   definido via font-variant-numeric, continua valendo. */
+body.ds-page, body.ds-page * { font-feature-settings: "lnum" 1 !important; }
 body.ds-page *, body.ds-page *::before, body.ds-page *::after { box-sizing: border-box; }
 body.ds-page::before { /* atmosfera quente + grão do papel, sem cobrir o conteúdo */
   content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;

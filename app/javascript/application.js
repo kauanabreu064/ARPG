@@ -81,12 +81,19 @@ function initializeCreation() {
       finish.hidden = index !== steps.length - 1;
       try { sessionStorage.setItem(key, index); } catch (_) {}
     }
+    // Ao trocar de etapa a partir dos botões no fim da página, o título da nova etapa ficava acima da tela.
+    function revealStep(reduced) {
+      const top = steps[index].getBoundingClientRect().top;
+      if (top >= 0) return;
+      steps[index].scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
+    }
     let changingStep = false;
     async function changeStep(target) {
       if (changingStep || target === index || target < 0 || target >= steps.length) return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         index = target;
         display();
+        revealStep(true);
         return;
       }
       changingStep = true;
@@ -105,6 +112,7 @@ function initializeCreation() {
         const incoming = steps[index];
         incoming.classList.remove("step-enter");
         const newHeight = form.getBoundingClientRect().height;
+        revealStep(false);
         const heightAnimation = form.animate([
           { height: oldHeight + "px" }, { height: newHeight + "px" }
         ], { duration: 400, easing: "cubic-bezier(.22,1,.36,1)" });

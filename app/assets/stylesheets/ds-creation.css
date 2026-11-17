@@ -114,7 +114,9 @@ body.ds-page.creation-page .equipment-extra-panel select, body.ds-page.creation-
 
 /* Correções: pontos de etapa, campos de identidade e linhas herdadas */
 body.ds-page.creation-page .wizard-actions .creation-dots, body.ds-page.creation-page .wizard-actions nav { border: 0; background: none; padding: 0; }
-body.ds-page.creation-page .wizard-actions .creation-dots button { display: grid; place-items: center; width: 32px; height: 44px; padding: 0; margin: 0; border: 0; border-radius: 0; background: transparent; color: transparent; font-size: 0; letter-spacing: 0; text-transform: none; }
+/* Os 8 marcadores dividem o espaço entre as setas: em telas estreitas encolhem em vez de quebrar linha. */
+body.ds-page.creation-page .wizard-actions .creation-dots { flex-wrap: nowrap; min-width: 0; }
+body.ds-page.creation-page .wizard-actions .creation-dots button { display: grid; place-items: center; width: clamp(20px, calc((100vw - 150px) / 8), 32px); flex: 0 0 auto; height: 44px; padding: 0; margin: 0; border: 0; border-radius: 0; background: transparent; color: transparent; font-size: 0; letter-spacing: 0; text-transform: none; }
 body.ds-page.creation-page .wizard-actions .creation-dots button:hover { background: transparent; color: transparent; border: 0; }
 body.ds-page.creation-page .wizard-actions .creation-dots button::after { background: var(--ds-raised); border: 1px solid var(--ds-line-3); border-radius: 0; color: var(--ds-ink); font: 600 .6875rem var(--ds-sans); letter-spacing: .1em; text-transform: uppercase; }
 body.ds-page.creation-page .identity-composition .identity-name input:not([type=hidden]) { font: 400 clamp(2rem, 4vw, 3rem)/1.2 var(--ds-serif); color: var(--ds-ink); padding: .5rem 0; }
