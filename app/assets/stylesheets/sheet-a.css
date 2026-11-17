@@ -123,7 +123,7 @@ body.sheet-a .sheet-session-bar [data-session-resource=assimilation] strong { co
 #ficha .character-portrait-placeholder svg { stroke: var(--a-ink-3); opacity: .6; }
 #ficha .portrait-editor { position: static; margin-top: 12px; width: 100%; }
 #ficha .portrait-editor > summary { font: 500 .9375rem var(--a-sans); color: var(--a-ink-2); border: 1px solid var(--a-line-2); border-radius: 0; background: none; padding: 12px; }
-#ficha .sheet-profile-main { min-width: 0; }
+#ficha .sheet-profile-main { min-width: 0; container-type: inline-size; }
 #ficha .sheet-profile-campaign { margin: 0 0 14px; font: 600 .8125rem/1.4 var(--a-sans); letter-spacing: .14em; text-transform: uppercase; color: #b8aa8e; }
 #ficha .sheet-profile-campaign::before { content: "Arquivo de sobrevivente · "; }
 #ficha .sheet-profile-campaign span { color: var(--a-ink-3); }
@@ -144,6 +144,12 @@ body.sheet-a .sheet-session-bar [data-session-resource=assimilation] strong { co
 #ficha .sheet-profile-vitals > div + div { padding-left: 20px; border-left: 1px solid var(--a-line); }
 #ficha .sheet-profile-vitals dd { margin: 8px 0 0; font: 500 clamp(2.5rem, 4.6vw, 3.4rem)/1 var(--a-serif); font-variant-numeric: lining-nums tabular-nums; color: var(--a-ink); }
 #ficha .sheet-profile-vitals dd small { font-size: .5em; color: var(--a-ink-3); margin-left: .12em; }
+/* Os rótulos não quebram ("Determinação" tem ~126px). Ao lado do retrato a coluna aperta antes de a tela
+   ficar estreita, então a troca para 2 colunas segue a largura do bloco, não a da janela. */
+@container (max-width: 44rem) {
+  #ficha .sheet-profile-vitals { grid-template-columns: 1fr 1fr; }
+  #ficha .sheet-profile-vitals > div:nth-child(3) { padding-left: 0; border-left: 0; }
+}
 #ficha [data-vital=health] dd { color: #eca7ab; } #ficha [data-vital=determination] dd { color: var(--a-det-2); }
 #ficha [data-vital=assimilation] dd { color: var(--a-assim-2); } #ficha [data-vital=xp] dd { color: #ebd08f; }
 #ficha .sheet-profile-origin { grid-column: 1 / -1; display: block; max-width: 48rem; margin: clamp(18px, 2.4vw, 28px) 0 0; padding: 4px 0 4px 22px; border: 0; border-left: 3px double var(--a-ink-3); background: none; }
