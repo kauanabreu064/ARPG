@@ -24,12 +24,12 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: production
-      url: ${{ vars.DISCLOUD_APP_URL || 'https://arpg.discloud.app' }}
+      url: ${{ vars.DISCLOUD_APP_URL || 'https://arpg.discloud.dev' }}
     env:
       DISCLOUD_TOKEN: ${{ secrets.DISCLOUD_TOKEN }}
-      # Endereço público do app. A Discloud escolhe .app ou .dev ao criar o subdomínio no painel;
-      # se o subdomínio "arpg" estiver em .dev, defina a variável DISCLOUD_APP_URL no repositório.
-      APP_URL: ${{ vars.DISCLOUD_APP_URL || 'https://arpg.discloud.app' }}
+      # Endereço público do app (a Discloud fixou o subdomínio "arpg" em .dev ao publicar).
+      # Para outro endereço, como um domínio próprio, defina a variável DISCLOUD_APP_URL no repositório.
+      APP_URL: ${{ vars.DISCLOUD_APP_URL || 'https://arpg.discloud.dev' }}
     steps:
       - name: Verify deployment credential
         run: |
