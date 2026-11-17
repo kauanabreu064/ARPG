@@ -2,7 +2,7 @@
 <main class="master-xp-workspace">
   <header class="master-xp-intro"><span><%= @campaign.name %> · Evolução do grupo</span><h1>Reconheça a jornada.</h1><p>Selecione os personagens e defina quanto XP cada um recebe.</p></header>
   <% @adjustment.errors.full_messages.each do |message| %><p class="master-xp-error" role="alert"><%= message %></p><% end %>
-  <% if @players.empty? %><p class="master-xp-empty">Nenhum jogador com ficha concluída disponível.</p><% end %>
+  <% if @players.empty? %><p class="master-xp-empty ds-empty-inline">Nenhum jogador com ficha concluída disponível.</p><% end %>
   <%= form_with model: @adjustment, url: campaign_experience_adjustments_path(@campaign), class: "master-xp-form", data: { xp_distribution: true } do |form| %>
     <%= form.hidden_field :request_token %><%= hidden_field_tag "experience_adjustment[target_membership_ids][]", "" %>
     <div class="master-xp-selection-heading"><h2>Quem participou?</h2><div><button type="button" data-xp-select="all">Selecionar todos</button><button type="button" data-xp-select="none">Limpar</button></div></div>

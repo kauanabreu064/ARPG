@@ -71,3 +71,9 @@ dialog.master-inventory-catalog .inventory-catalog-option input { accent-color: 
 dialog.master-inventory-catalog .inventory-catalog-form > footer { border-top: 1px solid var(--ds-line-2); }
 dialog.master-inventory-catalog .inventory-catalog-empty, dialog.master-inventory-catalog .inventory-dialog-feedback { color: var(--ds-ink-3); }
 @media (prefers-reduced-motion: reduce) { dialog.master-inventory-catalog[open] { animation: none; } body.ds-page.master-inventory-page .master-inventory-editor { transition: none; } }
+
+/* Resíduos do visual antigo (bordas azuladas e cartões arredondados do application.css) */
+body.ds-page .master-inventory-items { border-top-color: var(--ds-line-2); }
+body.ds-page .master-inventory-items .sheet-inventory-item { background: var(--ds-surface); border-color: var(--ds-line-2); border-radius: 0; }
+body.ds-page .master-inventory-items p { color: var(--ds-ink-2); }
+body.ds-page.master-inventory-page .master-inventory-items > section.master-equipment-row { border-bottom-color: var(--ds-line); }

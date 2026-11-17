@@ -324,3 +324,6 @@ body.ds-page.creation-page .tug-labels > div { min-width: 0; }
   body.ds-page.creation-page .tug-labels strong { font-size: 2.6rem; }
   body.ds-page.creation-page .tug-center { font-size: 1.4rem; }
 }
+
+/* Etapas sem o cartão arredondado do visual antigo */
+body.ds-page.creation-page [data-creation-step] { border-radius: 0; }

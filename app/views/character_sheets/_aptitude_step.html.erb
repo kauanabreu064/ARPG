@@ -32,7 +32,7 @@
         <%= form.number_field attribute, min: 0, max: 2, hidden: true, data: { instinct_value: true, aptitude_value: true } %>
         <div class="instinct-markers" aria-label="Selecionar pontos de <%= name %>">
           <% (1..5).each do |level| %>
-            <button type="button" data-instinct-level="<%= level %>" aria-label="<%= name %>: <%= level %> ponto(s)" <%= "disabled" if level > 2 %>></button>
+            <button type="button" data-instinct-level="<%= level %>" aria-label="<%= name %>: <%= level %> <%= level == 1 ? "ponto" : "pontos" %>" <%= "disabled" if level > 2 %>></button>
           <% end %>
         </div>
       </div>

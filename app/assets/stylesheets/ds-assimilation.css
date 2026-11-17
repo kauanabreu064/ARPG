@@ -23,8 +23,6 @@ body.ds-page.assimilation-workshop-page .assimilation-event-row[data-status=canc
 .assimilation-workshop-page .assimilation-event-row h2 small, .assimilation-workshop-page .assimilation-event-row-top, .assimilation-workshop-page .assimilation-event-row-bottom, .assimilation-workshop-page .assimilation-event-row p { color: var(--ds-ink-3); }
 .assimilation-workshop-page .assimilation-event-row p { color: var(--ds-ink-2); }
 body.ds-page.assimilation-workshop-page .assimilation-event-row-status { background: none; color: var(--as-2); border: 1px solid var(--ds-line-3); border-radius: 0; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
-.assimilation-workshop-page .assimilation-events-empty, .assimilation-workshop-page .assimilation-events-empty p { color: var(--ds-ink-2); }
-.assimilation-workshop-page .assimilation-events-empty > span { color: var(--as-2); }
 
 /* Etapas do evento */
 body.ds-page.assimilation-workshop-page .assimilation-progress li { color: var(--ds-ink-3); }
@@ -272,3 +270,15 @@ body.ds-page.assimilation-workshop-page .assimilation-acquired-mutations > h2::b
   body.ds-page.assimilation-workshop-page .assimilation-completed { grid-template-columns: auto minmax(0, 1fr); }
   body.ds-page.assimilation-workshop-page .assimilation-completed > a { grid-column: 1 / -1; grid-row: auto; justify-self: stretch; margin-top: var(--ds-s2); text-align: center; }
 }
+
+/* Resíduos do visual antigo: botão azul genérico e bordas azuladas (application.css) */
+body.ds-page.assimilation-workshop-page .assimilation-cancel button { min-height: var(--ds-tap); margin: var(--ds-s2) 0 0; padding: 0 22px; border: 1px solid var(--ds-danger); border-radius: 0; background: none; color: var(--ds-danger); font: 600 .75rem/1 var(--ds-sans); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; transition: background var(--ds-t-fast), color var(--ds-t-fast); }
+body.ds-page.assimilation-workshop-page .assimilation-cancel button:hover { background: var(--ds-danger); color: var(--ds-bg); }
+body.ds-page .assimilation-event-row-bottom { border-top-color: var(--ds-line); }
+body.ds-page .assimilation-event-row-top, body.ds-page .assimilation-event-row-bottom { color: var(--ds-ink-3); }
+body.ds-page .assimilation-event-row-bottom > span { color: var(--ds-ink-2); }
+body.ds-page .assimilation-start-singular { border-left-color: var(--ds-line-2); }
+body.ds-page .assimilation-start-workflow .assimilation-start-singular { border-top-color: var(--ds-line-2); border-bottom-color: var(--ds-line); }
+body.ds-page .assimilation-start-singular summary { color: var(--ds-ink-2); }
+body.ds-page .assimilation-start-singular summary > span { color: var(--ds-ink-3); }
+body.ds-page .assimilation-start-singular .assimilation-singular-grid label { border-color: var(--ds-line-2); border-radius: 0; }

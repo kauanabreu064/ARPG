@@ -1,7 +1,7 @@
 <%= render "header" %>
 <main class="master-xp-workspace master-xp-records">
 <header class="xp-records-heading"><div><span class="inventory-eyebrow"><%= @campaign.name %> · Experiência</span><h1>Histórico de XP</h1><p>Cada concessão e correção, registrada para a mesa.</p></div><% if @campaign.in_progress? %><%= link_to "＋ Nova operação", new_campaign_experience_adjustment_path(@campaign), class: "xp-records-primary" %><% end %></header>
-<% if @adjustments.empty? %><div class="xp-records-empty"><span aria-hidden="true">◇</span><h2>A jornada ainda não rendeu XP.</h2><p>As operações do mestre aparecerão aqui.</p></div><% end %>
+<% if @adjustments.empty? %><div class="xp-records-empty ds-empty"><span aria-hidden="true">◇</span><h2>A jornada ainda não rendeu XP.</h2><p>As operações do mestre aparecerão aqui.</p></div><% end %>
 <div class="xp-records-list"><% @adjustments.each do |adjustment| %>
   <%= link_to campaign_experience_adjustment_path(@campaign, adjustment), class: "xp-record-row", data: { direction: adjustment.direction } do %>
     <span class="xp-record-amount"><%= adjustment.signed_amount.positive? ? "+" : "−" %><%= adjustment.amount %><small>XP</small></span>

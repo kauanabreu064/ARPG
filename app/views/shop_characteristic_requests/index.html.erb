@@ -1,7 +1,7 @@
 <%= render "header" %>
 <main class="characteristic-request-workspace">
   <header class="characteristic-request-intro"><span class="collective-eyebrow"><%= @campaign.name %> · Evolução do personagem</span><h1>Pedidos de Características</h1><p><%= @viewer.master? ? "Analise as aquisições propostas pelos jogadores. A aprovação desconta o XP e adiciona a Característica à ficha automaticamente." : "Acompanhe suas solicitações. Depois da aprovação do mestre, você confirma a compra com XP." %></p></header>
-  <% if @requests.empty? %><div class="characteristic-request-empty"><span aria-hidden="true">◇</span><h2>Nenhum pedido por aqui</h2><p>As solicitações feitas na loja da ficha aparecerão aqui.</p></div><% end %>
+  <% if @requests.empty? %><div class="characteristic-request-empty ds-empty"><span aria-hidden="true">◇</span><h2>Nenhum pedido por aqui</h2><p>As solicitações feitas na loja da ficha aparecerão aqui.</p></div><% end %>
   <%= render "shared/list_filter", items: ".characteristic-request-row", statuses: [ [ "pending", "Em análise" ], [ "approved", "Autorizados" ], [ "rejected", "Não aprovados" ], [ "purchased", "Confirmados" ] ] if @requests.any? %>
   <div class="characteristic-request-list"><% @requests.each do |request| %>
     <%= link_to campaign_shop_characteristic_request_path(@campaign, request), class: "characteristic-request-row" do %>

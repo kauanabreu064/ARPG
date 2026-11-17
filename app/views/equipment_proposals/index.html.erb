@@ -13,6 +13,6 @@
       </article>
     <% end %>
   </div>
-  <% if @proposals.empty? %><p class="workshop-empty">Nenhuma proposta disponível.</p><% end %>
+  <% if @proposals.empty? %><p class="workshop-empty ds-empty-inline">Nenhuma proposta disponível.</p><% end %>
   <nav class="workshop-pagination"><% if @proposals.size == 50 %><%= link_to "Propostas anteriores", campaign_equipment_proposals_path(@campaign, before: @proposals.last.id) %><% end %><%= link_to "Mais recentes", campaign_equipment_proposals_path(@campaign) if params[:before].present? %></nav>
 </main>

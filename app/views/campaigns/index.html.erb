@@ -25,7 +25,7 @@
     <%= form.select :sort, [["Atualizadas recentemente", "recent"], ["Nome da mesa", "name"]], { selected: @sort }, { data: { directory_sort: true }, class: "ds-select" } %>
     <noscript><%= form.submit "Aplicar", class: "ds-btn" %></noscript>
   <% end %>
-  <p class="ds-count"><%= @campaigns.size %> mesa(s) no seu espaço <span>Seu papel está indicado em cada mesa.</span></p>
+  <p class="ds-count"><%= @campaigns.size %> <%= @campaigns.size == 1 ? "mesa" : "mesas" %> no seu espaço <span>Seu papel está indicado em cada mesa.</span></p>
   <div class="ds-grid">
     <% @campaigns.each do |campaign| %>
       <% member = campaign.campaign_memberships.find { |item| item.user_id == Current.user.id } %>
@@ -36,7 +36,7 @@
         </div>
         <div class="ds-campaign-card__body">
           <h2 class="ds-title ds-title--sm"><%= link_to campaign.name, campaign_path(campaign) %></h2>
-          <p class="ds-hint">Mestre: <%= member.master? ? "Você" : (campaign.campaign_memberships.find(&:master?)&.user&.email_address || "Não definido") %> <span>·</span> <%= campaign.campaign_memberships.size %> participante(s)</p>
+          <p class="ds-hint">Mestre: <%= member.master? ? "Você" : (campaign.campaign_memberships.find(&:master?)&.user&.email_address || "Não definido") %> <span>·</span> <% participants = campaign.campaign_memberships.size %><%= participants %> <%= participants == 1 ? "participante" : "participantes" %></p>
         </div>
         <% pending = @pending_by_campaign[campaign.id] %>
         <% if pending && pending[:count].positive? %><p class="ds-campaign-card__pending" role="status"><span class="ds-campaign-card__pending-count"><%= pending[:count] %></span><span><%= pending[:parts].to_sentence(two_words_connector: " e ", last_word_connector: " e ") %></span></p><% end %>

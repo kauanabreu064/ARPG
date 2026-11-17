@@ -107,7 +107,7 @@
         <%= form.number_field attribute, min: 1, max: 3, hidden: true, data: { instinct_value: true } %>
         <div class="instinct-markers" data-instinct-markers="<%= attribute %>" aria-label="Selecionar pontos de <%= reference[:name] %>">
           <% (1..5).each do |level| %>
-            <button type="button" data-instinct-level="<%= level %>" aria-label="<%= reference[:name] %>: <%= level %> ponto(s)" <%= "disabled" if level > 3 %>><span aria-hidden="true"></span></button>
+            <button type="button" data-instinct-level="<%= level %>" aria-label="<%= reference[:name] %>: <%= level %> <%= level == 1 ? "ponto" : "pontos" %>" <%= "disabled" if level > 3 %>><span aria-hidden="true"></span></button>
           <% end %>
         </div>
       </div>
@@ -147,6 +147,8 @@
   <h2>Investimentos</h2>
   <p>Use seus 7 XP iniciais para melhorar Conhecimentos e Práticas ou adquirir Características. Cada aumento custa duas vezes o novo nível. Os pontos não gastos ficam disponíveis após a criação.</p>
   <div class="investment-wallet" aria-live="polite"><span>XP disponíveis</span><strong data-investment-balance><%= 7 - @character_sheet.characteristics_cost - @character_sheet.aptitude_upgrades_cost %></strong></div>
+  <%# Uma única região anunciada: resume quais Características mudaram de situação (antes, cada cartão tinha a sua). %>
+  <p class="visually-hidden" role="status" aria-live="polite" data-trait-announcer></p>
   <div class="investment-grid">
     <% InitialAptitudeAdvancement::APTITUDES.each do |attribute| %>
       <% name, page, description = AptitudeReference::ENTRIES.fetch(attribute) %>
@@ -204,7 +206,7 @@
                   <% end %>
                 </div>
               <% end %>
-              <span class="trait-availability" data-trait-availability aria-live="polite"></span>
+              <span class="trait-availability" data-trait-availability></span>
             </div>
             <footer>
               <span class="characteristic-selection">

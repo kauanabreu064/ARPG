@@ -44,6 +44,9 @@ class CampaignJourneyTest < ApplicationSystemTestCase
       log_in @player.email_address
       visit new_campaign_character_sheet_path(campaign)
       assert_selector "h2", text: "Quem é você?"
+      # Uma única região anunciada para as Características, não uma por cartão.
+      assert_selector "[data-trait-announcer][aria-live]", visible: :all, count: 1
+      assert_no_selector "[data-trait-availability][aria-live]", visible: :all
 
       marker_rows = page.evaluate_script(<<~JS)
         new Set([...document.querySelectorAll(".creation-dots button")].map((b) => Math.round(b.getBoundingClientRect().top))).size

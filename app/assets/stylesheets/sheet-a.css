@@ -1096,7 +1096,7 @@ body.sheet-a .sheet-history-dialog > header button:hover { color: var(--a-ink); 
 body.sheet-a .sheet-history-content { box-sizing: border-box; max-height: calc(min(88dvh, 880px) - 70px); padding: 24px 20px 28px; overflow-y: auto; color: var(--a-ink-2); }
 body.sheet-a .sheet-history-content[aria-busy="true"] { min-height: 340px; }
 body.sheet-a .sheet-history-content :is(h1, h2) { color: var(--a-ink); font-family: var(--a-serif); font-weight: 500; }
-body.sheet-a .sheet-history-content .history-empty { padding: 40px 12px; color: var(--a-ink-2); }
+body.sheet-a .sheet-history-content .history-empty { padding: 40px 12px; border: 0; color: var(--a-ink-2); }
 body.sheet-a .sheet-history-content .history-empty > span { color: var(--a-ink-3); }
 
 /* Transição entre páginas: cabeçalho e navegação ficam estáveis, só o conteúdo se troca */
@@ -1373,7 +1373,6 @@ body.sheet-history-page .history-decrease { color: #e0899a; }
 body.sheet-history-page .history-increase { color: #f4b98c; }
 body.sheet-history-page .history-pagination a, body.sheet-history-page .history-back { color: var(--h-ink-2); }
 body.sheet-history-page .history-pagination a:hover, body.sheet-history-page .history-back:hover { color: var(--h-ink); }
-body.sheet-history-page .history-empty, body.sheet-history-page .history-empty p, body.sheet-history-page .history-empty small, body.sheet-history-page .history-empty > span { color: var(--h-ink-3); }
 
 /* Páginas fora da ficha: o aviso fica sempre no topo (no celular, em largura total), nunca esticado */
 @media (max-width: 650px) {

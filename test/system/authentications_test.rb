@@ -13,6 +13,7 @@ class AuthenticationsTest < ApplicationSystemTestCase
 
     assert_current_path campaigns_path
     assert_selector "h1", text: "Minhas mesas"
+    assert_text "1 mesa no seu espaço"
   end
 
   test "visitors are sent to the login page" do

@@ -57,3 +57,8 @@ body.ds-page.camp-page .camp-footer { margin-top: var(--ds-s3); padding-top: var
   body.ds-page.camp-page .camp-base-attributes > div:nth-child(2n+1) { border-left: 0; padding-left: 0; }
   body.ds-page.camp-page .camp-reserve-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Celular: campos das Reservas com área de toque mínima */
+@media (max-width: 650px) {
+  body.ds-page.camp-page input[id^="camp-reserve-"] { min-height: var(--ds-tap); }
+}

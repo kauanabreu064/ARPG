@@ -59,8 +59,6 @@ body.ds-page.camp-page .camp-editor input[type=submit]:hover { background: var(-
 
 /* Histórico do acampamento */
 body.ds-page.camp-history-page .camp-history-workspace { padding-top: clamp(32px, 7vh, 72px); }
-.camp-history-page .history-empty, .camp-history-page .history-empty p { color: var(--ds-ink-2); }
-.camp-history-page .history-empty > span, .camp-history-page .history-empty small { color: var(--ds-ink-3); }
 .camp-history-page .camp-history-day > h2 { color: var(--ds-ink-3); border: 0; letter-spacing: .16em; font-weight: 600; }
 .camp-history-page .camp-history-time { color: var(--ds-ink-3); }
 .camp-history-page .camp-history-body { border-left: 1px solid var(--ds-line-2); }

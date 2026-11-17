@@ -25,7 +25,6 @@ body.ds-page.equipment-workshop-page .workshop-proposal-card:has([data-status=re
 body.ds-page.equipment-workshop-page .workshop-status { background: none; color: var(--ds-warn); border: 1px solid var(--ds-line-3); border-radius: 0; font: 600 .6875rem var(--ds-sans); letter-spacing: .14em; text-transform: uppercase; }
 body.ds-page.equipment-workshop-page .workshop-status[data-status=approved] { color: var(--ds-success); }
 body.ds-page.equipment-workshop-page .workshop-status[data-status=rejected] { color: var(--ds-danger); }
-.equipment-workshop-page .workshop-empty { color: var(--ds-ink-3); }
 
 /* Formulário de proposta */
 .equipment-workshop-page .workshop-proposal-form label { color: var(--ds-ink-3); font: 600 .6875rem var(--ds-sans); letter-spacing: .12em; text-transform: uppercase; }

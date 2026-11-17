@@ -30,8 +30,6 @@ body.ds-page.late-arrival-page .late-arrival-workspace .late-arrival-items artic
 .late-arrival-page .late-arrival-items article > p { color: var(--ds-ink-2); }
 body.ds-page.late-arrival-page .late-arrival-items .late-arrival-remove { color: var(--ds-ink-3); border: 0; border-bottom: 1px solid var(--ds-line-3); padding: 4px 0; background: none; font: 600 .6875rem var(--ds-sans); letter-spacing: .12em; text-transform: uppercase; }
 body.ds-page.late-arrival-page .late-arrival-items .late-arrival-remove:hover { color: var(--ds-danger); border-bottom-color: var(--ds-danger); background: none; }
-.late-arrival-page .late-arrival-empty, .late-arrival-page .late-arrival-empty p { color: var(--ds-ink-2); }
-.late-arrival-page .late-arrival-empty > span, .late-arrival-page .late-arrival-empty small { color: var(--ds-ink-3); }
 
 /* Adicionar do catálogo ou criar especial */
 body.ds-page.late-arrival-page .late-arrival-add { background: none; border: 0; border-top: 1px solid var(--ds-line-2); border-radius: 0; }

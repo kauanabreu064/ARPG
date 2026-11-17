@@ -21,8 +21,6 @@ body.ds-page.restoration-page .restoration-request[data-status=rejected] { borde
 body.ds-page.restoration-page :is(.restoration-status, .restoration-detail-status) { background: none; border: 1px solid var(--ds-line-3); border-radius: 0; color: var(--ds-warn); font: 600 .6875rem var(--ds-sans); letter-spacing: .12em; text-transform: uppercase; }
 body.ds-page.restoration-page :is(.restoration-request[data-status=approved] .restoration-status, .restoration-detail-status[data-status=approved]) { color: var(--ds-success); }
 body.ds-page.restoration-page :is(.restoration-request[data-status=rejected] .restoration-status, .restoration-detail-status[data-status=rejected]) { color: var(--ds-danger); }
-.restoration-page .restoration-empty, .restoration-page .restoration-empty p { color: var(--ds-ink-2); }
-.restoration-page .restoration-empty > span { color: var(--ds-ink-3); }
 
 /* Detalhe: link da ficha, política, comparações, decisão */
 body.ds-page.restoration-page .restoration-version-link { background: none; border: 0; border-top: 1px solid var(--ds-line-3); border-bottom: 1px solid var(--ds-line-2); border-radius: 0; color: var(--ds-ink); text-decoration: none; transition: background-color .2s ease; }

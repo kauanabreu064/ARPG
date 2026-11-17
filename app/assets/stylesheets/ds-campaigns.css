@@ -399,3 +399,22 @@ body.ds-campaign .workspace-panel p { color: var(--ds-ink-2); }
 /* Pendências no cartão da mesa */
 .ds-campaign-card__pending { display: flex; align-items: center; gap: var(--ds-s2); margin: 0; padding: 10px var(--ds-s3); border-top: 1px solid var(--ds-line); background: rgba(226, 134, 106, .06); color: var(--ds-ink); font: 400 .8125rem/1.4 var(--ds-sans); }
 .ds-campaign-card__pending-count { flex: none; display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; border: 1px solid var(--ds-warn); color: var(--ds-warn); font: 600 .6875rem var(--ds-sans); }
+
+/* Resíduos do visual antigo na mesa (bordas azuladas e cantos de 3px vindos do application.css) */
+body.ds-campaign .workspace-status { border-radius: 0; border-color: var(--ds-line-2); }
+body.ds-campaign.master-workspace .master-settings { border-top-color: var(--ds-line-2); }
+body.ds-campaign.master-workspace .master-settings-grid > section:hover { border-top-color: var(--ds-line-3) !important; background-color: #ede4d205 !important; }
+body.ds-campaign .master-settings-icon { border-radius: 0; border-color: var(--ds-line-2); color: var(--ds-ink-2); background: none; }
+body.ds-campaign .master-settings-icon-equipment { border-color: var(--ds-warn); color: var(--ds-warn); }
+body.ds-campaign .master-late-arrivals-empty { border-left-color: var(--ds-line-3); color: var(--ds-ink-3); }
+body.ds-campaign .master-player-actions { border-top-color: var(--ds-line); }
+body.ds-campaign .master-player-actions > a, body.ds-campaign .master-player-actions > .master-view-sheet { display: inline-flex; align-items: center; min-height: var(--ds-tap); padding: 0 2px; border: 0; border-bottom: 1px solid transparent; border-radius: 0; background: none; color: var(--ds-ink-2); font: 600 .6875rem var(--ds-sans); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; transition: color var(--ds-t-fast), border-color var(--ds-t-fast); }
+body.ds-campaign .master-player-actions > .master-view-sheet { color: var(--ds-ink); border-bottom-color: var(--ds-line-3); }
+body.ds-campaign .master-player-actions > a:hover { background: none; color: var(--ds-ink); border-bottom-color: var(--ds-ink-3); }
+body.ds-campaign .master-tool-grid.master-decision-buttons a { border: 0; border-right: 1px solid var(--ds-line); border-radius: 0; box-shadow: none; }
+body.ds-campaign .master-tool-grid.master-decision-buttons a:last-child { border-right: 0; }
+body.ds-campaign .master-tool-grid.master-decision-buttons a:hover { background: #ede4d20a; border-color: var(--ds-line); box-shadow: none; }
+body.ds-campaign .master-equipment-rule-state { border-radius: 0; border-color: var(--ds-line-2); background: none; }
+body.ds-campaign .master-equipment-rule-state[data-enabled="true"] { border-color: var(--ds-success); background: none; }
+body.ds-campaign .master-equipment-rule-state::before { border-radius: 0; box-shadow: none; transform: rotate(45deg); }
+body.ds-campaign .campaign-delete-panel > summary { border-radius: 0; }

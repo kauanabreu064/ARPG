@@ -27,8 +27,6 @@ body.ds-page.sheet-history-page .history-increase { color: var(--ds-success); }
 body.ds-page.sheet-history-page .history-change:hover { color: var(--ds-ink-2); }
 .sheet-history-page .history-entry-body > p { color: var(--ds-ink-3); font-size: .75rem; margin: 4px 0 6px; }
 .sheet-history-page .history-entry-hint, .sheet-history-page .history-entry-hint span { color: var(--ds-ink-3); font: 600 .6875rem var(--ds-sans); letter-spacing: .1em; text-transform: uppercase; }
-.sheet-history-page .history-empty, .sheet-history-page .history-empty p { color: var(--ds-ink-2); }
-.sheet-history-page .history-empty > span, .sheet-history-page .history-empty small { color: var(--ds-ink-3); }
 body.ds-page.sheet-history-page .history-pagination { margin-top: var(--ds-s4); padding-top: var(--ds-s2); border-top: 1px solid var(--ds-line-2); }
 body.ds-page.sheet-history-page .history-pagination a { color: var(--ds-ink-3); letter-spacing: .1em; text-transform: uppercase; font: 600 .6875rem var(--ds-sans); text-decoration: none; }
 body.ds-page.sheet-history-page .history-pagination a:hover { color: var(--ds-ink); }

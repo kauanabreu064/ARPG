@@ -16,6 +16,7 @@ import "./resource_dialog";
 import "./sheet_toast";
 import { campSkeletonHtml, historySkeletonHtml, errorHtml, readReserves, diffReserves, flashReserves } from "./camp_motion";
 import { matchDraftPurposes } from "./draft_purposes";
+import { traitAnnouncement } from "./trait_announcement";
 
 function initializeCreation() {
   document.querySelectorAll("[data-creation-wizard]").forEach((form) => {
@@ -533,6 +534,7 @@ function initializeCreation() {
       balance.classList.toggle("points-exceeded", spent > 7);
       floatingXP.querySelector("[data-floating-xp]").textContent = 7 - spent;
       floatingXP.classList.toggle("points-exceeded", spent > 7);
+      const unlocked = [], locked = [];
       form.querySelectorAll("[data-trait-requirements]").forEach((card) => {
         const actual = {};
         card.querySelectorAll("[data-requirement-attribute]").forEach((requirement) => {
@@ -555,8 +557,20 @@ function initializeCreation() {
         card.classList.toggle("trait-missing-requirement", !eligible);
 
         card.classList.toggle("trait-available", eligible);
-        card.querySelector("[data-trait-availability]").textContent = !eligible ? "Requisitos não atendidos" : !affordable ? "XP insuficiente" : selected ? "Selecionada" : "Disponível";
+        const availability = card.querySelector("[data-trait-availability]");
+        const state = !eligible ? "Requisitos não atendidos" : !affordable ? "XP insuficiente" : selected ? "Selecionada" : "Disponível";
+        const usable = eligible && affordable;
+        if (availability.dataset.usable !== undefined && availability.dataset.usable !== String(usable)) {
+          (usable ? unlocked : locked).push(card.querySelector("h3")?.textContent.trim());
+        }
+        availability.dataset.usable = String(usable);
+        availability.textContent = state;
       });
+      // Anuncia só o que mudou, numa região única, para o leitor de tela não ler dezenas de cartões.
+      const announcer = form.querySelector("[data-trait-announcer]");
+      if (announcer && (unlocked.length || locked.length)) {
+        announcer.textContent = traitAnnouncement(unlocked, locked);
+      }
     }
     form.addEventListener("input", refreshInvestments);
     form.addEventListener("change", refreshInvestments);

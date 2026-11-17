@@ -23,8 +23,6 @@ body.ds-page.characteristic-request-page .characteristic-request-row:has([data-s
 .characteristic-request-page .characteristic-request-mark { color: var(--ds-ink-3); }
 .characteristic-request-page .characteristic-request-row small { color: var(--ds-ink-3); letter-spacing: .1em; text-transform: uppercase; font-weight: 600; }
 .characteristic-request-page .characteristic-request-row h2 { color: var(--ds-ink); }
-.characteristic-request-page .characteristic-request-empty, .characteristic-request-page .characteristic-request-empty p { color: var(--ds-ink-2); }
-.characteristic-request-page .characteristic-request-empty > span { color: var(--ds-ink-3); }
 
 /* Detalhe */
 .characteristic-request-page .characteristic-request-steps { color: var(--ds-ink-3); font: 600 .6875rem var(--ds-sans); letter-spacing: .1em; text-transform: uppercase; }

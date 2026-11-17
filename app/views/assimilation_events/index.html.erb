@@ -13,7 +13,7 @@
       <% end %></li>
     <% end %>
   </ul>
-  <% if @events.empty? %><div class="assimilation-events-empty"><span aria-hidden="true">◈</span><h2>Nenhuma transformação registrada</h2><p><%= @viewer.player? ? "Quando o mestre iniciar uma Assimilação, você receberá um aviso na ficha, abaixo do Cabo de Guerra." : "Os eventos iniciados para os personagens aparecerão aqui." %></p></div><% end %>
+  <% if @events.empty? %><div class="assimilation-events-empty ds-empty"><span aria-hidden="true">◈</span><h2>Nenhuma transformação registrada</h2><p><%= @viewer.player? ? "Quando o mestre iniciar uma Assimilação, você receberá um aviso na ficha, abaixo do Cabo de Guerra." : "Os eventos iniciados para os personagens aparecerão aqui." %></p></div><% end %>
 
   <nav class="assimilation-footer"><% if @events.size == 30 %><%= link_to "Eventos anteriores", campaign_assimilation_events_path(@campaign, before: @events.last.id) %><% end %><% if params[:before].present? %><%= link_to "Mais recentes", campaign_assimilation_events_path(@campaign) %><% end %><%= link_to (@viewer.player? ? "Voltar às mutações na ficha" : "Voltar à mesa"), (@viewer.player? ? campaign_character_sheet_path(@campaign, anchor: "mutations") : campaign_path(@campaign)) %></nav>
 </main>
