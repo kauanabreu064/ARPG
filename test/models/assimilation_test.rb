@@ -14,6 +14,16 @@ class AssimilationTest < ActiveSupport::TestCase
     assert_empty glued
   end
 
+  # Os ícones do livro viraram letras soltas na extração: e (Ponto de Assimilação), d (Ponto de Determinação),
+  # s (ponto de Saúde) e S (nível de Saúde). A, B e C continuam como símbolos dos dados.
+  test "catalog descriptions spell out resource points instead of stray glyph letters" do
+    stray = AssimilationCatalog::MUTATIONS.values.filter_map do |mutation|
+      text = mutation.fetch("description")
+      mutation.fetch("key") if text.match?(/(?<![\p{L}\d(])[dsS](?![\p{L}\d)´’])|(?<!\p{L})(?:um|dois|cada|todos os|gasta|gaste)\s+e(?=[\s,.;])/)
+    end
+    assert_empty stray
+  end
+
   test "catalog has 52 cards 273 distinct mutations exact symbol costs and prerequisites" do
     assert_equal 52, AssimilationCatalog::CARDS.size
     assert_equal 273, AssimilationCatalog::MUTATIONS.size
