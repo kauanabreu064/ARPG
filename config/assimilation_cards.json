@@ -61,7 +61,7 @@
           "C": 0
         },
         "minimum_level": 5,
-        "description": "Sempre que alguém realizar um teste na presença do(a) Infectado(a), você pode gastar um d para escolher um dado para ser rolado novamente, substituindo o resultado anterior.",
+        "description": "Sempre que alguém realizar um teste na presença do(a) Infectado(a), você pode gastar um Ponto de Determinação para escolher um dado para ser rolado novamente, substituindo o resultado anterior.",
         "bonuses": {}
       },
       {
@@ -107,7 +107,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Reação, você pode usar um e para adicionar A ao resultado.",
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Reação, você pode usar um Ponto de Assimilação para adicionar A ao resultado.",
         "bonuses": {}
       },
       {
@@ -189,7 +189,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Percepção, você pode usar um e para adicionar A ao resultado.",
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Percepção, você pode usar um Ponto de Assimilação para adicionar A ao resultado.",
         "bonuses": {}
       },
       {
@@ -271,7 +271,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Resolução, você pode usar um e para adicionar A ao resultado.",
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Resolução, você pode usar um Ponto de Assimilação para adicionar A ao resultado.",
         "bonuses": {}
       },
       {
@@ -353,7 +353,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Influência, você pode usar um e para adicionar A ao resultado.",
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Influência, você pode usar um Ponto de Assimilação para adicionar A ao resultado.",
         "bonuses": {}
       },
       {
@@ -435,7 +435,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Potência, você pode usar um e para adicionar A ao resultado.",
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Potência, você pode usar um Ponto de Assimilação para adicionar A ao resultado.",
         "bonuses": {}
       },
       {
@@ -517,7 +517,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Sagacidade, você pode usar um e para adicionar A ao resultado.",
+        "description": "Sempre que o(a) Infectado(a) realizar um teste que inclua Sagacidade, você pode usar um Ponto de Assimilação para adicionar A ao resultado.",
         "bonuses": {}
       },
       {
@@ -585,7 +585,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "Ignora a penalidade do S 4 (Laceração).",
+        "description": "Ignora a penalidade do nível de Saúde 4 (Laceração).",
         "bonuses": {}
       },
       {
@@ -597,7 +597,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "Pode se Regenerar sem ajuda médica mesmo quando reduzido ao S 2 (Debilitação) no Tempo de Recuperação de uma semana.",
+        "description": "Pode se Regenerar sem ajuda médica mesmo quando reduzido ao nível de Saúde 2 (Debilitação) no Tempo de Recuperação de uma semana.",
         "bonuses": {}
       },
       {
@@ -609,7 +609,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "Recebe um s adicional em cada S.",
+        "description": "Recebe um ponto de Saúde adicional em cada nível de Saúde.",
         "bonuses": {
           "health_per_level": 1
         }
@@ -623,7 +623,7 @@
           "C": 0
         },
         "minimum_level": 3,
-        "description": "Ao concluir uma Recuperação, dobre os s Regenerados.",
+        "description": "Ao concluir uma Recuperação, dobre os pontos de Saúde Regenerados.",
         "bonuses": {}
       },
       {
@@ -635,7 +635,7 @@
           "C": 0
         },
         "minimum_level": 5,
-        "description": "Regenera uma quantidade de s igual à soma de Resolução e Potência após cada cena.",
+        "description": "Regenera uma quantidade de Saúde igual à soma de Resolução e Potência após cada cena.",
         "bonuses": {}
       },
       {
@@ -647,7 +647,7 @@
           "C": 0
         },
         "minimum_level": 7,
-        "description": "É capaz de se regenerar completamente em apenas um dia desde que não perca seu último s, incluindo partes perdidas do corpo e sequelas ou cicatrizes.",
+        "description": "É capaz de se regenerar completamente em apenas um dia desde que não perca seu último ponto de Saúde, incluindo partes perdidas do corpo e sequelas ou cicatrizes.",
         "bonuses": {}
       }
     ],
@@ -681,7 +681,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "Pode gastar um d para reavivar toda vegetação morta ou severamente danificada que esteja a até cinco metros, restaurando seu estado saudável original.",
+        "description": "Pode gastar um Ponto de Determinação para reavivar toda vegetação morta ou severamente danificada que esteja a até cinco metros, restaurando seu estado saudável original.",
         "bonuses": {}
       },
       {
@@ -729,7 +729,7 @@
           "C": 0
         },
         "minimum_level": 7,
-        "description": "Gaste todos seus e para fazer com que a flora e fauna locais cresçam violentamente em um raio de um quilômetro por ponto gasto. Enquanto durar a cena, as plantas e animais se movem e obedecem à vontade do(a) Infectado(a). Qualquer teste da flora ou fauna rola 2 para cada e gasto na ativação e mantém dois dados.",
+        "description": "Gaste todos seus Pontos de Assimilação para fazer com que a flora e fauna locais cresçam violentamente em um raio de um quilômetro por ponto gasto. Enquanto durar a cena, as plantas e animais se movem e obedecem à vontade do(a) Infectado(a). Qualquer teste da flora ou fauna rola 2 para cada Ponto de Assimilação gasto na ativação e mantém dois dados.",
         "bonuses": {}
       }
     ],
@@ -761,7 +761,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "Gaste um e para forçar um alvo hesitante a seguir uma sugestão simples, sem colocá-lo em risco e sem machucar pessoas importantes para ele.",
+        "description": "Gaste um Ponto de Assimilação para forçar um alvo hesitante a seguir uma sugestão simples, sem colocá-lo em risco e sem machucar pessoas importantes para ele.",
         "bonuses": {}
       },
       {
@@ -841,7 +841,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "Gaste um e para anular o resultado em um teste que inclua Furtividade. Role novamente e mantendo o novo resultado uma vez por teste.",
+        "description": "Gaste um Ponto de Assimilação para anular o resultado em um teste que inclua Furtividade. Role novamente e mantendo o novo resultado uma vez por teste.",
         "bonuses": {}
       },
       {
@@ -921,7 +921,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "Gaste um e para manter clareza e força de vontade até o fim da cena ao entrar no Estado Suscetível (pag. 59), permitindo ao(à) Infectado(a) continuar usando d, mesmo que com isso reduza o d Nível de Determinação e tenha que usar os pontos do Nível seguinte.",
+        "description": "Gaste um Ponto de Assimilação para manter clareza e força de vontade até o fim da cena ao entrar no Estado Suscetível (pag. 59), permitindo ao(à) Infectado(a) continuar usando Pontos de Determinação, mesmo que com isso reduza o Nível de Determinação e tenha que usar os pontos do Nível seguinte.",
         "bonuses": {}
       },
       {
@@ -945,7 +945,7 @@
           "C": 0
         },
         "minimum_level": 3,
-        "description": "Ao obter AA ou mais em um teste de Atletismo, Restaura um d no fim da cena. Máximo de um ponto por cena.",
+        "description": "Ao obter AA ou mais em um teste de Atletismo, Restaura um Ponto de Determinação no fim da cena. Máximo de um ponto por cena.",
         "bonuses": {}
       },
       {
@@ -957,7 +957,7 @@
           "C": 0
         },
         "minimum_level": 5,
-        "description": "Gaste dois d para ignorar qualquer penalidade decorrente da redução do S na rodada.",
+        "description": "Gaste dois Pontos de Determinação para ignorar qualquer penalidade decorrente da redução do nível de Saúde na rodada.",
         "bonuses": {}
       },
       {
@@ -1001,7 +1001,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "Gaste um e para anular C no resultado de qualquer teste do(a) Infectado(a) em Conflito.",
+        "description": "Gaste um Ponto de Assimilação para anular C no resultado de qualquer teste do(a) Infectado(a) em Conflito.",
         "bonuses": {}
       },
       {
@@ -1025,7 +1025,7 @@
           "C": 0
         },
         "minimum_level": 3,
-        "description": "Gasta dois e para substituir o nível no Instinto selecionado para o teste pelo seu E para definir a pilha de dados rolados.",
+        "description": "Gasta dois Pontos de Assimilação para substituir o nível no Instinto selecionado para o teste pelo seu E para definir a pilha de dados rolados.",
         "bonuses": {}
       },
       {
@@ -1037,7 +1037,7 @@
           "C": 0
         },
         "minimum_level": 5,
-        "description": "Consegue pagar custos de e utilizados por aliados.",
+        "description": "Consegue pagar custos de Pontos de Assimilação utilizados por aliados.",
         "bonuses": {}
       },
       {
@@ -1049,7 +1049,7 @@
           "C": 0
         },
         "minimum_level": 7,
-        "description": "Não gasta e para as próprias ativações.",
+        "description": "Não gasta Pontos de Assimilação para as próprias ativações.",
         "bonuses": {}
       }
     ],
@@ -1069,7 +1069,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "Gasta um d para usar a característica Letal (pag. 98) ao morder. Depois de ingerir carne crua, ignora o custo pelas próximas 4 horas.",
+        "description": "Gasta um Ponto de Determinação para usar a característica Letal (pag. 98) ao morder. Depois de ingerir carne crua, ignora o custo pelas próximas 4 horas.",
         "bonuses": {}
       },
       {
@@ -1081,7 +1081,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "Gasta um e para se deslocar debaixo d´água na velocidade normal. Perde um nível em Furtividade (mínimo 0).",
+        "description": "Gasta um Ponto de Assimilação para se deslocar debaixo d´água na velocidade normal. Perde um nível em Furtividade (mínimo 0).",
         "bonuses": {}
       },
       {
@@ -1185,7 +1185,7 @@
           "C": 0
         },
         "minimum_level": 3,
-        "description": "Pelo custo de um e, a pele do(a) Infectado(a) libera compostos químicos que geram uma P a seres vivos pelo restante da cena, aumentando em C o custo de ativações ou anulando A em testes, conforme o caso. O odor liberado provoca uma redução de A em testes sociais do(a) Infectado(a) e do atacante afetado por 2 cenas, contando a cena em que foi usado.",
+        "description": "Pelo custo de um Ponto de Assimilação, a pele do(a) Infectado(a) libera compostos químicos que geram uma P a seres vivos pelo restante da cena, aumentando em C o custo de ativações ou anulando A em testes, conforme o caso. O odor liberado provoca uma redução de A em testes sociais do(a) Infectado(a) e do atacante afetado por 2 cenas, contando a cena em que foi usado.",
         "bonuses": {}
       },
       {
@@ -1197,7 +1197,7 @@
           "C": 0
         },
         "minimum_level": 5,
-        "description": "O(a) Infectado(a) pode controlar pequenas alterações de cor, calor ou textura em sua pele. Gaste um e para adicionar AA em um teste que inclua Furtividade, disfarce ou atuação corporal por cena. Roupas que cobrem o tronco anulam o efeito.",
+        "description": "O(a) Infectado(a) pode controlar pequenas alterações de cor, calor ou textura em sua pele. Gaste um Ponto de Assimilação para adicionar AA em um teste que inclua Furtividade, disfarce ou atuação corporal por cena. Roupas que cobrem o tronco anulam o efeito.",
         "bonuses": {}
       },
       {
@@ -1209,7 +1209,7 @@
           "C": 0
         },
         "minimum_level": 7,
-        "description": "A pele se torna um sistema de absorção sensorial completo. O(a) Infectado(a) detecta sinais elétricos, variações de temperatura e vibrações em um raio de 3 quilômetros. Pode ignorar testes que incluam Percepção em situações em que a informação seja tátil, auditiva ou sísmica. A pele queima sob sol direto, levando à perda de três s por hora exposta sem proteção.",
+        "description": "A pele se torna um sistema de absorção sensorial completo. O(a) Infectado(a) detecta sinais elétricos, variações de temperatura e vibrações em um raio de 3 quilômetros. Pode ignorar testes que incluam Percepção em situações em que a informação seja tátil, auditiva ou sísmica. A pele queima sob sol direto, levando à perda de três pontos de Saúde por hora exposta sem proteção.",
         "bonuses": {}
       }
     ],
@@ -1229,7 +1229,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "A pigmentação da pele do(a) Infectado(a) pode se fundir ao ambiente. Adicione A em testes que incluam Furtividade ao se manter imóvel. Perde um d sempre que sofre queimaduras de sol, mesmo que suaves.",
+        "description": "A pigmentação da pele do(a) Infectado(a) pode se fundir ao ambiente. Adicione A em testes que incluam Furtividade ao se manter imóvel. Perde um Ponto de Determinação sempre que sofre queimaduras de sol, mesmo que suaves.",
         "bonuses": {}
       },
       {
@@ -1291,7 +1291,7 @@
           "C": 0
         },
         "minimum_level": 7,
-        "description": "O(a) Infectado(a) consegue gastar um e para ficar completamente invisível pelo restante da cena. O(a) Infectado(a) não pode voltar a ficar visível antes disso mesmo que deseje.",
+        "description": "O(a) Infectado(a) consegue gastar um Ponto de Assimilação para ficar completamente invisível pelo restante da cena. O(a) Infectado(a) não pode voltar a ficar visível antes disso mesmo que deseje.",
         "bonuses": {}
       }
     ],
@@ -1439,7 +1439,7 @@
           "C": 0
         },
         "minimum_level": 5,
-        "description": "Por três e o(a) Infectado(a) pode, até o final da cena, estender e projetar seus ossos para fora do corpo, fazendo a função de exoesqueleto. Fontes de dano cortante ou perfurante (incluindo balas de armas de fogo de até médio calibre) são ignoradas nesse tempo, período em que o(a) Infectado(a) não pode mover sua mandíbula, impossibilitado de falar.",
+        "description": "Por três Pontos de Assimilação o(a) Infectado(a) pode, até o final da cena, estender e projetar seus ossos para fora do corpo, fazendo a função de exoesqueleto. Fontes de dano cortante ou perfurante (incluindo balas de armas de fogo de até médio calibre) são ignoradas nesse tempo, período em que o(a) Infectado(a) não pode mover sua mandíbula, impossibilitado de falar.",
         "bonuses": {}
       },
       {
@@ -1495,7 +1495,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "Regenera um s por refeição completa, mas não consegue comer comida processada.",
+        "description": "Regenera um ponto de Saúde por refeição completa, mas não consegue comer comida processada.",
         "bonuses": {}
       },
       {
@@ -1507,7 +1507,7 @@
           "C": 0
         },
         "minimum_level": 3,
-        "description": "O(a) Infectado(a) pode gastar um e e A de seu resultado em Ação para expelir ácido digestivo em um alvo, causando uma P , aumentando em C o custo de suas as ativações ou reduzindo em A os resultados obtidos em testes, conforme o caso. Este efeito dura uma rodada por E do(a) Infectado(a). A saliva do(a) Infectado(a) é ácida e causa queimaduras, mesmo quando não há intenção.",
+        "description": "O(a) Infectado(a) pode gastar um Ponto de Assimilação e A de seu resultado em Ação para expelir ácido digestivo em um alvo, causando uma P , aumentando em C o custo de suas as ativações ou reduzindo em A os resultados obtidos em testes, conforme o caso. Este efeito dura uma rodada por E do(a) Infectado(a). A saliva do(a) Infectado(a) é ácida e causa queimaduras, mesmo quando não há intenção.",
         "bonuses": {}
       },
       {
@@ -1519,7 +1519,7 @@
           "C": 0
         },
         "minimum_level": 5,
-        "description": "O(a) Infectado(a) não sofre nenhum tipo de intoxicação ou envenenamento, porém não sente prazer em refeições, mesmo que especiais – o(a) Infectado(a) não Restaura Determinação d comendo algo raro ou que goste muito, como para outros personagens.",
+        "description": "O(a) Infectado(a) não sofre nenhum tipo de intoxicação ou envenenamento, porém não sente prazer em refeições, mesmo que especiais – o(a) Infectado(a) não Restaura Pontos de Determinação comendo algo raro ou que goste muito, como para outros personagens.",
         "bonuses": {}
       },
       {
@@ -1531,7 +1531,7 @@
           "C": 0
         },
         "minimum_level": 7,
-        "description": "O(a) Infectado(a) pode se alimentar de qualquer coisa que consiga mastigar e engolir. Se ficar um dia inteiro sem comer sofre grave desconforto estomacal e perde um ponto de Determinação d por hora.",
+        "description": "O(a) Infectado(a) pode se alimentar de qualquer coisa que consiga mastigar e engolir. Se ficar um dia inteiro sem comer sofre grave desconforto estomacal e perde um ponto de Determinação por hora.",
         "bonuses": {}
       }
     ],
@@ -1563,7 +1563,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "Prende a respiração por até 5 minutos sem realizar testes. Odores fortes ou ataques ao olfato resultam em perda de um ponto de Determinação d.",
+        "description": "Prende a respiração por até 5 minutos sem realizar testes. Odores fortes ou ataques ao olfato resultam em perda de um ponto de Determinação.",
         "bonuses": {}
       },
       {
@@ -1599,7 +1599,7 @@
           "C": 0
         },
         "minimum_level": 5,
-        "description": "O controle respiratório restaura o equilíbrio psicológico. Ao perder d pode perder e no lugar – se aplica apenas para perda, não para usos ativos de d.",
+        "description": "O controle respiratório restaura o equilíbrio psicológico. Ao perder Pontos de Determinação pode perder Pontos de Assimilação no lugar – se aplica apenas para perda, não para usos ativos de Pontos de Determinação.",
         "bonuses": {}
       },
       {
@@ -1643,7 +1643,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "O(a) Infectado(a) absorve parte do calor do ambiente. Aquece objetos ou pessoas ao toque, impede hipotermia de personagens ou reduz a temperatura de alimentos. Sua Regeneração de s é reduzida pela metade sem fontes de calor para absorver.",
+        "description": "O(a) Infectado(a) absorve parte do calor do ambiente. Aquece objetos ou pessoas ao toque, impede hipotermia de personagens ou reduz a temperatura de alimentos. Sua Regeneração de Saúde é reduzida pela metade sem fontes de calor para absorver.",
         "bonuses": {}
       },
       {
@@ -1655,7 +1655,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "Libera pulsos de calor. Gastar um e aumenta a temperatura ambiente, penalizando em A por fatiga todos os presentes na cena nos testes que incluam Resolução ou Potência. Ou aumentam em C o custo das Ativações de Ameaça.",
+        "description": "Libera pulsos de calor. Gastar um Ponto de Assimilação aumenta a temperatura ambiente, penalizando em A por fatiga todos os presentes na cena nos testes que incluam Resolução ou Potência. Ou aumentam em C o custo das Ativações de Ameaça.",
         "bonuses": {}
       },
       {
@@ -1667,7 +1667,7 @@
           "C": 0
         },
         "minimum_level": 3,
-        "description": "O sangue aquece e acelera a circulação, melhorando reflexos. Gastar um e permite manter dois dados adicionais em testes que incluam Reação. Isso sobrecarrega o corpo fazendo-o perder um d em ações físicas até o fim da cena.",
+        "description": "O sangue aquece e acelera a circulação, melhorando reflexos. Gastar um Ponto de Assimilação permite manter dois dados adicionais em testes que incluam Reação. Isso sobrecarrega o corpo fazendo-o perder um Ponto de Determinação em ações físicas até o fim da cena.",
         "bonuses": {}
       },
       {
@@ -1691,7 +1691,7 @@
           "C": 0
         },
         "minimum_level": 7,
-        "description": "O controle e conversão de temperatura atingem seu ápice. Gastando todos os e, pode-se alterar a temperatura de toda uma região. Cada ponto de e investido dessa maneira altera a temperatura em 3 graus Celsius (3o C) para mais ou para menos.",
+        "description": "O controle e conversão de temperatura atingem seu ápice. Gastando todos os Pontos de Assimilação, pode-se alterar a temperatura de toda uma região. Cada Ponto de Assimilação investido dessa maneira altera a temperatura em 3 graus Celsius (3o C) para mais ou para menos.",
         "bonuses": {}
       }
     ],
@@ -1711,7 +1711,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "A resposta cognitiva do(a) Infectado(a) se aprimora. Ao gastar um e pode repetir um teste que inclua Conhecimentos, mantendo o segundo resultado. Contudo, a sobrecarga sensorial causa insônia — sua Recuperação não Restaura d se não estiver em ambiente isolado, silencioso e escuro por um descanso de ao menos 6 horas.",
+        "description": "A resposta cognitiva do(a) Infectado(a) se aprimora. Ao gastar um Ponto de Assimilação pode repetir um teste que inclua Conhecimentos, mantendo o segundo resultado. Contudo, a sobrecarga sensorial causa insônia — sua Recuperação não Restaura Pontos de Determinação se não estiver em ambiente isolado, silencioso e escuro por um descanso de ao menos 6 horas.",
         "bonuses": {}
       },
       {
@@ -1723,7 +1723,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "Reflexos involuntários que o fazem prever padrões repetitivos. Ao ser alvejado por um segundo efeito danoso, reduz o dano sofrido em um ponto. Perde um d se estímulos visuais ou sonoros simultâneos estão em cena.",
+        "description": "Reflexos involuntários que o fazem prever padrões repetitivos. Ao ser alvejado por um segundo efeito danoso, reduz o dano sofrido em um ponto. Perde um Ponto de Determinação se estímulos visuais ou sonoros simultâneos estão em cena.",
         "bonuses": {}
       },
       {
@@ -1735,7 +1735,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "O cérebro está tão acelerado que antecipa e atrapalha uma Ameaça durante o Conflito. Em seu turno, gaste um e e escolha Reação ou Sagacidade como o Instinto da rolagem. Role seu teste e reserve os resultados, cada A pode anular C e cada B pode anular outra no resultado da Ameaça. Sua Ação se resolve antes da Ameaça com os pontos restantes, se houver.",
+        "description": "O cérebro está tão acelerado que antecipa e atrapalha uma Ameaça durante o Conflito. Em seu turno, gaste um Ponto de Assimilação e escolha Reação ou Sagacidade como o Instinto da rolagem. Role seu teste e reserve os resultados, cada A pode anular C e cada B pode anular outra no resultado da Ameaça. Sua Ação se resolve antes da Ameaça com os pontos restantes, se houver.",
         "bonuses": {}
       },
       {
@@ -1747,7 +1747,7 @@
           "C": 0
         },
         "minimum_level": 3,
-        "description": "Prevê possíveis falhas em Ações de outros Infectados. Gastar um e adiciona B ao resultado do teste de um aliado fora de Conflito dando-lhe conselhos. As previsões tornam a convivência difícil, gerando penalidade de C nos testes que incluam Influência ou Expressão.",
+        "description": "Prevê possíveis falhas em Ações de outros Infectados. Gastar um Ponto de Assimilação adiciona B ao resultado do teste de um aliado fora de Conflito dando-lhe conselhos. As previsões tornam a convivência difícil, gerando penalidade de C nos testes que incluam Influência ou Expressão.",
         "bonuses": {}
       },
       {
@@ -1771,7 +1771,7 @@
           "C": 0
         },
         "minimum_level": 7,
-        "description": "O cérebro alcança hiperconectividade dando acesso a informações do ambiente e dos próprios instintos. Permite pedir uma informação oculta ao(à) Assimilador(a) por cena gastando e e não precisa de testes. Profundidade, precisão e relevância da informação da Aventura aumentam a cada ponto gasto.",
+        "description": "O cérebro alcança hiperconectividade dando acesso a informações do ambiente e dos próprios instintos. Permite pedir uma informação oculta ao(à) Assimilador(a) por cena gastando Pontos de Assimilação e não precisa de testes. Profundidade, precisão e relevância da informação da Aventura aumentam a cada ponto gasto.",
         "bonuses": {}
       }
     ],
@@ -1803,7 +1803,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "A circulação controlada permite Restaurar o dobro da quantidade normal de d em toda Recuperação em que o(a) Infectado(a) tiver sua Saúde completa.",
+        "description": "A circulação controlada permite Restaurar o dobro da quantidade normal de Pontos de Determinação em toda Recuperação em que o(a) Infectado(a) tiver sua Saúde completa.",
         "bonuses": {}
       },
       {
@@ -1815,7 +1815,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "O sangue retece os músculos com força explosiva. Gaste um e para manter dois dados adicionais em testes que incluam Potência ou Atletismo. Perde um s no fim da rodada.",
+        "description": "O sangue retece os músculos com força explosiva. Gaste um Ponto de Assimilação para manter dois dados adicionais em testes que incluam Potência ou Atletismo. Perde um ponto de Saúde no fim da rodada.",
         "bonuses": {}
       },
       {
@@ -1827,7 +1827,7 @@
           "C": 0
         },
         "minimum_level": 3,
-        "description": "Reduz o fluxo sanguíneo quase parando o coração por até 5 minutos. Uma dieta pobre em ferro considera as penalidades de S como um Nível inferior.",
+        "description": "Reduz o fluxo sanguíneo quase parando o coração por até 5 minutos. Uma dieta pobre em ferro considera as penalidades de nível de Saúde como um Nível inferior.",
         "bonuses": {}
       },
       {
@@ -1839,7 +1839,7 @@
           "C": 1
         },
         "minimum_level": 5,
-        "description": "O fluxo sanguíneo direcionado permite regeneração localizada. Ao gastar um d mantém um dado adicional e Regenera um s. Quando o fizer, o(a) Infectado(a) não pode anular C em seus resultados de nenhuma forma.",
+        "description": "O fluxo sanguíneo direcionado permite regeneração localizada. Ao gastar um Ponto de Determinação mantém um dado adicional e Regenera um ponto de Saúde. Quando o fizer, o(a) Infectado(a) não pode anular C em seus resultados de nenhuma forma.",
         "bonuses": {}
       },
       {
@@ -1851,7 +1851,7 @@
           "C": 0
         },
         "minimum_level": 7,
-        "description": "O sistema cardiovascular entra em estado de hiperfluxo. Gaste todos os e para manter um dado adicional por ponto gasto em Ações físicas pelo restante da cena.",
+        "description": "O sistema cardiovascular entra em estado de hiperfluxo. Gaste todos os Pontos de Assimilação para manter um dado adicional por ponto gasto em Ações físicas pelo restante da cena.",
         "bonuses": {}
       }
     ],
@@ -1871,7 +1871,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "O(a) Infectado(a) sente a vida vegetal ao seu redor. Ao gastar um e sente a presença, tipo e condição de plantas num raio de 30 metros, desde que esteja descalço ou com os pés nus no solo.",
+        "description": "O(a) Infectado(a) sente a vida vegetal ao seu redor. Ao gastar um Ponto de Assimilação sente a presença, tipo e condição de plantas num raio de 30 metros, desde que esteja descalço ou com os pés nus no solo.",
         "bonuses": {}
       },
       {
@@ -1895,7 +1895,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "Pelos corporais se tornam folhas e passa a realizar fotossíntese. Não precisa consumir alimentos. Basta o consumo habitual de água, contato direto com o solo e exposição à luz solar por duas horas diárias. Perde um d ao final do dia se não fizer.",
+        "description": "Pelos corporais se tornam folhas e passa a realizar fotossíntese. Não precisa consumir alimentos. Basta o consumo habitual de água, contato direto com o solo e exposição à luz solar por duas horas diárias. Perde um Ponto de Determinação ao final do dia se não fizer.",
         "bonuses": {}
       },
       {
@@ -1907,7 +1907,7 @@
           "C": 0
         },
         "minimum_level": 3,
-        "description": "Ao repousar, de seu corpo nascem finas raízes por onde se extrai água e nutrientes do solo mantendo estabilidade mesmo em terrenos difíceis. Dormir sem contato direto com o solo impede de Restaurar d.",
+        "description": "Ao repousar, de seu corpo nascem finas raízes por onde se extrai água e nutrientes do solo mantendo estabilidade mesmo em terrenos difíceis. Dormir sem contato direto com o solo impede de Restaurar Pontos de Determinação.",
         "bonuses": {}
       },
       {
@@ -1919,7 +1919,7 @@
           "C": 0
         },
         "minimum_level": 5,
-        "description": "Reduza um S completo para nutrir um bioma local, regenerando parte da flora: remove contaminações e restaura o solo criando conexão permanente e um vínculo emocional com o local. Testemunhar a degradação de um bioma conectado causa perda de um d.",
+        "description": "Reduza um nível de Saúde completo para nutrir um bioma local, regenerando parte da flora: remove contaminações e restaura o solo criando conexão permanente e um vínculo emocional com o local. Testemunhar a degradação de um bioma conectado causa perda de um Ponto de Determinação.",
         "bonuses": {}
       },
       {
@@ -1931,7 +1931,7 @@
           "C": 0
         },
         "minimum_level": 7,
-        "description": "O corpo assume propriedades vegetais. Gaste dois e para converter o terreno num raio de 20 metros em um ambiente regenerativo. Aliados que tocarem o solo Regeneram um s por rodada durante a cena. Mortos nesse ambiente fazem suas raízes se espalharem criando nova vegetação local com o dobro da biodiversidade original — uma marca permanente de sua existência.",
+        "description": "O corpo assume propriedades vegetais. Gaste dois Pontos de Assimilação para converter o terreno num raio de 20 metros em um ambiente regenerativo. Aliados que tocarem o solo Regeneram um ponto de Saúde por rodada durante a cena. Mortos nesse ambiente fazem suas raízes se espalharem criando nova vegetação local com o dobro da biodiversidade original — uma marca permanente de sua existência.",
         "bonuses": {}
       }
     ],
@@ -1951,7 +1951,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "O olfato sofre mutações e se expandem por receptores epidérmicos. Identifica substâncias químicas simples e percebe odores em níveis residuais, incluindo feromônios, álcool ou putrefação. Essa sensibilidade causa desconforto e perda de um d se passar mais de 5 minutos exposto a odores intensos.",
+        "description": "O olfato sofre mutações e se expandem por receptores epidérmicos. Identifica substâncias químicas simples e percebe odores em níveis residuais, incluindo feromônios, álcool ou putrefação. Essa sensibilidade causa desconforto e perda de um Ponto de Determinação se passar mais de 5 minutos exposto a odores intensos.",
         "bonuses": {}
       },
       {
@@ -1963,7 +1963,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "O organismo distingue compostos orgânicos detectando agentes tóxicos ou contaminantes antes de ingeri-los, tocá-los ou inalá-los. Essa sensibilidade impede o consumo de comidas com cheiro acentuado, inclusive preparos bem temperados. Ingerir esses alimentos nas últimas 12 horas impede a Restauração de d.",
+        "description": "O organismo distingue compostos orgânicos detectando agentes tóxicos ou contaminantes antes de ingeri-los, tocá-los ou inalá-los. Essa sensibilidade impede o consumo de comidas com cheiro acentuado, inclusive preparos bem temperados. Ingerir esses alimentos nas últimas 12 horas impede a Restauração de Pontos de Determinação.",
         "bonuses": {}
       },
       {
@@ -1987,7 +1987,7 @@
           "C": 1
         },
         "minimum_level": 3,
-        "description": "Detecta alterações hormonais, percebendo medo, desejo, repulsa, hesitação ou mentira baseado em alterações químicas. Gasta um e para detectar nuances ou intenções emocionais do alvo. Adicione seus dados de Percepção a testes que incluam Expressão ou Influência com este alvo. Sofre penalidade de C em testes do mesmo tipo se realizados com mais de 5 pessoas no ambiente pela mistura de odores.",
+        "description": "Detecta alterações hormonais, percebendo medo, desejo, repulsa, hesitação ou mentira baseado em alterações químicas. Gasta um Ponto de Assimilação para detectar nuances ou intenções emocionais do alvo. Adicione seus dados de Percepção a testes que incluam Expressão ou Influência com este alvo. Sofre penalidade de C em testes do mesmo tipo se realizados com mais de 5 pessoas no ambiente pela mistura de odores.",
         "bonuses": {}
       },
       {
@@ -2011,7 +2011,7 @@
           "C": 2
         },
         "minimum_level": 7,
-        "description": "O sistema quimiorreceptor se integra completamente com sua função cognitiva. Gaste três e para “ler” o estado químico de qualquer área, estrutura, objeto ou cadáver, recebe uma revelação precisa do(a) Assimilador(a) sobre o passado do alvo — inclusive fatores biológicos ocultos, não revelados em testes convencionais. Essa conexão e a percepção que tudo se degrada gera penalidade de BB em testes que incluam Resolução.",
+        "description": "O sistema quimiorreceptor se integra completamente com sua função cognitiva. Gaste três Pontos de Assimilação para “ler” o estado químico de qualquer área, estrutura, objeto ou cadáver, recebe uma revelação precisa do(a) Assimilador(a) sobre o passado do alvo — inclusive fatores biológicos ocultos, não revelados em testes convencionais. Essa conexão e a percepção que tudo se degrada gera penalidade de BB em testes que incluam Resolução.",
         "bonuses": {}
       }
     ],
@@ -2031,7 +2031,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "O metabolismo opera de forma acelerada. Ao Regenerar Saúde s, Recupera um ponto adicional. Precisa consumir o triplo de calorias diárias ou perde um ponto de Saúde s por dia.",
+        "description": "O metabolismo opera de forma acelerada. Ao Regenerar Saúde, Recupera um ponto adicional. Precisa consumir o triplo de calorias diárias ou perde um ponto de Saúde por dia.",
         "bonuses": {}
       },
       {
@@ -2055,7 +2055,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "Gaste dois d para acelerar a Recuperação. Regenera quatro s e sofre penalidade de A em testes físicos até o final da cena. Pode ser ativada uma vez por cena e não funciona em Conflito.",
+        "description": "Gaste dois Pontos de Determinação para acelerar a Recuperação. Regenera quatro pontos de Saúde e sofre penalidade de A em testes físicos até o final da cena. Pode ser ativada uma vez por cena e não funciona em Conflito.",
         "bonuses": {}
       },
       {
@@ -2079,7 +2079,7 @@
           "C": 0
         },
         "minimum_level": 5,
-        "description": "Induz breves surtos hormonais que o tornam mais eficiente. Gaste dois e para manter dois dados adicionais em teste físico. Após a Ação, perde um s para cada C mantida no resultado.",
+        "description": "Induz breves surtos hormonais que o tornam mais eficiente. Gaste dois Pontos de Assimilação para manter dois dados adicionais em teste físico. Após a Ação, perde um ponto de Saúde para cada C mantida no resultado.",
         "bonuses": {}
       },
       {
@@ -2091,7 +2091,7 @@
           "C": 0
         },
         "minimum_level": 7,
-        "description": "Atinge domínio total sobre sua fisiologia. Gaste todos os e e distribua da maneira que preferir entre Potência, Reação e/ou Resolução. O nível desses Instintos não pode ultrapassar seu E. Sofre dano de um s por rodada até que desative o efeito.",
+        "description": "Atinge domínio total sobre sua fisiologia. Gaste todos os Pontos de Assimilação e distribua da maneira que preferir entre Potência, Reação e/ou Resolução. O nível desses Instintos não pode ultrapassar seu E. Sofre dano de um ponto de Saúde por rodada até que desative o efeito.",
         "bonuses": {}
       }
     ],
@@ -2147,7 +2147,7 @@
           "C": 4
         },
         "minimum_level": 0,
-        "description": "A atrofia atinge o sistema digestivo do(a) Infectado(a), fazendo com que precise comer constantemente (mínimo de 3 vezes por hora) em pequenas quantidades ou sua próxima fase de Recuperação não terá efeito. Se o(a) Infectado(a) ingere porções maiores de alimento, tudo que foi ingerido é regurgitado e perde um d e um s.",
+        "description": "A atrofia atinge o sistema digestivo do(a) Infectado(a), fazendo com que precise comer constantemente (mínimo de 3 vezes por hora) em pequenas quantidades ou sua próxima fase de Recuperação não terá efeito. Se o(a) Infectado(a) ingere porções maiores de alimento, tudo que foi ingerido é regurgitado e perde um Ponto de Determinação e um ponto de Saúde.",
         "bonuses": {}
       },
       {
@@ -2159,7 +2159,7 @@
           "C": 5
         },
         "minimum_level": 0,
-        "description": "A atrofia gera uma perda significativa de resistência. Sempre que o(a) Infectado(a) falhar em qualquer teste que inclua Potência ou Resolução, sofre um ponto de dano à Saúde s por C mantida.",
+        "description": "A atrofia gera uma perda significativa de resistência. Sempre que o(a) Infectado(a) falhar em qualquer teste que inclua Potência ou Resolução, sofre um ponto de dano à Saúde por C mantida.",
         "bonuses": {}
       },
       {
@@ -2171,7 +2171,7 @@
           "C": 6
         },
         "minimum_level": 0,
-        "description": "A falência atinge nível sistêmico que fragiliza todo o corpo do(a) Infectado(a). Todo dano físico e todas as penalidades de S são dobrados contra ele.",
+        "description": "A falência atinge nível sistêmico que fragiliza todo o corpo do(a) Infectado(a). Todo dano físico e todas as penalidades de nível de Saúde são dobrados contra ele.",
         "bonuses": {}
       }
     ],
@@ -2215,7 +2215,7 @@
           "C": 3
         },
         "minimum_level": 0,
-        "description": "A instabilidade neuromuscular gera tremores involuntários sob estresse. Perde um d adicional por C mantida em qualquer teste.",
+        "description": "A instabilidade neuromuscular gera tremores involuntários sob estresse. Perde um Ponto de Determinação adicional por C mantida em qualquer teste.",
         "bonuses": {}
       },
       {
@@ -2239,7 +2239,7 @@
           "C": 5
         },
         "minimum_level": 0,
-        "description": "A progressão da falha neural compromete a resistência corporal, amplificando a percepção da dor. Sempre que o(a) Infectado(a) sofrer dano físico direto, perde um d. Caso o dano reduza seu S, perde dois d.",
+        "description": "A progressão da falha neural compromete a resistência corporal, amplificando a percepção da dor. Sempre que o(a) Infectado(a) sofrer dano físico direto, perde um Ponto de Determinação. Caso o dano reduza seu nível de Saúde, perde dois Pontos de Determinação.",
         "bonuses": {}
       },
       {
@@ -2307,7 +2307,7 @@
           "C": 4
         },
         "minimum_level": 0,
-        "description": "A degradação física avança. O(a) Infectado(a) perde um s se passar mais de seis horas sem ingerir porção maior que cem gramas de alimento orgânico. Perde um ponto adicional a cada hora sem se alimentar depois das seis primeiras.",
+        "description": "A degradação física avança. O(a) Infectado(a) perde um ponto de Saúde se passar mais de seis horas sem ingerir porção maior que cem gramas de alimento orgânico. Perde um ponto adicional a cada hora sem se alimentar depois das seis primeiras.",
         "bonuses": {}
       },
       {
@@ -2319,7 +2319,7 @@
           "C": 5
         },
         "minimum_level": 0,
-        "description": "A assimilação do sistema digestivo atinge estágio crítico de ineficiência no consumo alimentar. Se o(a) Infectado(a) ficar um dia inteiro (24 horas) sem comer, perde todos os seus d, se tornando Suscetível.",
+        "description": "A assimilação do sistema digestivo atinge estágio crítico de ineficiência no consumo alimentar. Se o(a) Infectado(a) ficar um dia inteiro (24 horas) sem comer, perde todos os seus Pontos de Determinação, se tornando Suscetível.",
         "bonuses": {}
       },
       {
@@ -2331,7 +2331,7 @@
           "C": 6
         },
         "minimum_level": 0,
-        "description": "O controle sobre o apetite enfraquece. Caso não tenha se alimentado por duas cenas inteiras, o(a) Infectado(a) perde o controle para a fome desde o início da terceira cena. Se isso acontecer, qualquer Ação que o(a) Infectado(a) tentar que não vise exclusivamente a ingestão de matéria orgânica será rolada com Resolução como o Instinto selecionado. O(a) Infectado(a) perde um d para cada E sempre que o fizer. Após saciar a fome o(a) Infectado(a) volta para o controle do(a) jogador(a) e precisa lidar com as consequências de seus atos.",
+        "description": "O controle sobre o apetite enfraquece. Caso não tenha se alimentado por duas cenas inteiras, o(a) Infectado(a) perde o controle para a fome desde o início da terceira cena. Se isso acontecer, qualquer Ação que o(a) Infectado(a) tentar que não vise exclusivamente a ingestão de matéria orgânica será rolada com Resolução como o Instinto selecionado. O(a) Infectado(a) perde um Ponto de Determinação para cada E sempre que o fizer. Após saciar a fome o(a) Infectado(a) volta para o controle do(a) jogador(a) e precisa lidar com as consequências de seus atos.",
         "bonuses": {}
       }
     ],
@@ -2399,7 +2399,7 @@
           "C": 5
         },
         "minimum_level": 0,
-        "description": "A secreção do corpo do(a) Infectado(a) se torna inflamável, fazendo com que qualquer contato com fogo cause um ponto de dano à Saúde para cada e restante do(a) Infectado(a) e zerando esses pontos, deixando-o livre da secreção pelo restante da cena.",
+        "description": "A secreção do corpo do(a) Infectado(a) se torna inflamável, fazendo com que qualquer contato com fogo cause um ponto de dano à Saúde para cada Ponto de Assimilação restante do(a) Infectado(a) e zerando esses pontos, deixando-o livre da secreção pelo restante da cena.",
         "bonuses": {}
       },
       {
@@ -2411,7 +2411,7 @@
           "C": 6
         },
         "minimum_level": 0,
-        "description": "A secreção de seu corpo é tóxica. Qualquer toque causa um 1 de dano. Dormir no mesmo cômodo fechado que o(a) Infectado(a) exige de qualquer outra personagem um teste de Resolução com Medicina que tenha pelo menos AA ou perde um S completo.",
+        "description": "A secreção de seu corpo é tóxica. Qualquer toque causa um 1 de dano. Dormir no mesmo cômodo fechado que o(a) Infectado(a) exige de qualquer outra personagem um teste de Resolução com Medicina que tenha pelo menos AA ou perde um nível de Saúde completo.",
         "bonuses": {}
       }
     ],
@@ -2523,7 +2523,7 @@
           "C": 2
         },
         "minimum_level": 0,
-        "description": "A sensibilidade começa a reagir negativamente à radiação solar. Sempre que o(a) Infectado(a) passar mais de trinta minutos sob luz solar direta, perde um d e um s.",
+        "description": "A sensibilidade começa a reagir negativamente à radiação solar. Sempre que o(a) Infectado(a) passar mais de trinta minutos sob luz solar direta, perde um Ponto de Determinação e um ponto de Saúde.",
         "bonuses": {}
       },
       {
@@ -2535,7 +2535,7 @@
           "C": 3
         },
         "minimum_level": 0,
-        "description": "A fotossensibilidade provoca enxaquecas severas. Sempre que o(a) Infectado(a) passar uma cena inteira em local iluminado, não Restaura d em sua próxima Recuperação.",
+        "description": "A fotossensibilidade provoca enxaquecas severas. Sempre que o(a) Infectado(a) passar uma cena inteira em local iluminado, não Restaura Pontos de Determinação em sua próxima Recuperação.",
         "bonuses": {}
       },
       {
@@ -2615,7 +2615,7 @@
           "C": 3
         },
         "minimum_level": 0,
-        "description": "As estruturas cristalinas tornam-se um condutor elétrico e comprometem o funcionamento das glândulas sudoríparas, dificultando a regulação térmica. Sempre que o(a) Infectado(a) sofrer dano elétrico, o valor do dano é dobrado. Sempre que sofrer dano por calor ou queimadura, perde também um d.",
+        "description": "As estruturas cristalinas tornam-se um condutor elétrico e comprometem o funcionamento das glândulas sudoríparas, dificultando a regulação térmica. Sempre que o(a) Infectado(a) sofrer dano elétrico, o valor do dano é dobrado. Sempre que sofrer dano por calor ou queimadura, perde também um Ponto de Determinação.",
         "bonuses": {}
       },
       {
@@ -2639,7 +2639,7 @@
           "C": 5
         },
         "minimum_level": 0,
-        "description": "O corpo do(a) Infectado(a) passa a liberar resíduos oxidados pelas formações minerais, secretando um muco que enferruja qualquer equipamento ou artefato metálico em contato com o corpo do(a) Infectado(a) por uma cena completa, reduzindo um nível de Qualidade. Adicionalmente, sempre que estiver segurando um equipamento metálico que não seja um artefato e gastar um e, qualquer C mantida no resultado reduz um nível de Qualidade do equipamento.",
+        "description": "O corpo do(a) Infectado(a) passa a liberar resíduos oxidados pelas formações minerais, secretando um muco que enferruja qualquer equipamento ou artefato metálico em contato com o corpo do(a) Infectado(a) por uma cena completa, reduzindo um nível de Qualidade. Adicionalmente, sempre que estiver segurando um equipamento metálico que não seja um artefato e gastar um Ponto de Assimilação, qualquer C mantida no resultado reduz um nível de Qualidade do equipamento.",
         "bonuses": {}
       },
       {
@@ -2651,7 +2651,7 @@
           "C": 6
         },
         "minimum_level": 0,
-        "description": "A infecção mineral é Assimilada ao sangue, sobrecarregando o fígado. O(a) Infectado(a) precisa fazer tratamento semanal com sangria ou desenvolverá cirrose hepática. Caso desenvolva a doença o(a) Infectado(a) perde um S por semana até que faça um transplante de fígado que exige tratamento cirúrgico com o teste de Medicina de pelo menos AAAAA.",
+        "description": "A infecção mineral é Assimilada ao sangue, sobrecarregando o fígado. O(a) Infectado(a) precisa fazer tratamento semanal com sangria ou desenvolverá cirrose hepática. Caso desenvolva a doença o(a) Infectado(a) perde um nível de Saúde por semana até que faça um transplante de fígado que exige tratamento cirúrgico com o teste de Medicina de pelo menos AAAAA.",
         "bonuses": {}
       }
     ],
@@ -2683,7 +2683,7 @@
           "C": 2
         },
         "minimum_level": 0,
-        "description": "A audição do(a) Infectado(a) se torna aguda e sensível. Qualquer som repentino ou alto pode provocar vertigem ou desorientação. Sempre que estiver exposto a ruídos intensos (explosões, sirenes, gritos), perde um d.",
+        "description": "A audição do(a) Infectado(a) se torna aguda e sensível. Qualquer som repentino ou alto pode provocar vertigem ou desorientação. Sempre que estiver exposto a ruídos intensos (explosões, sirenes, gritos), perde um Ponto de Determinação.",
         "bonuses": {}
       },
       {
@@ -2775,7 +2775,7 @@
           "C": 3
         },
         "minimum_level": 0,
-        "description": "A Assimilação afeta as terminações nervosas, tornando-as hipersensíveis ao toque. Sempre que o(a) Infectado(a) for tocado firmemente ou sofrer dano, perde um d.",
+        "description": "A Assimilação afeta as terminações nervosas, tornando-as hipersensíveis ao toque. Sempre que o(a) Infectado(a) for tocado firmemente ou sofrer dano, perde um Ponto de Determinação.",
         "bonuses": {}
       },
       {
@@ -2787,7 +2787,7 @@
           "C": 4
         },
         "minimum_level": 0,
-        "description": "Os órgãos redundantes drenam recursos fisiológicos. Sempre que o(a) Infectado(a) ativar uma Recuperação, restaura apenas metade dos s e d, arredondado para cima. Se já tiver outra penalidade que afete a Recuperação, apenas a mais severa deve ser aplicada.",
+        "description": "Os órgãos redundantes drenam recursos fisiológicos. Sempre que o(a) Infectado(a) ativar uma Recuperação, restaura apenas metade dos pontos de Saúde e de Determinação, arredondado para cima. Se já tiver outra penalidade que afete a Recuperação, apenas a mais severa deve ser aplicada.",
         "bonuses": {}
       },
       {
@@ -2855,7 +2855,7 @@
           "C": 3
         },
         "minimum_level": 0,
-        "description": "O limiar de dor do(a) Infectado(a) se reduz drasticamente. Toda vez que sofrer dano físico por ataque corpo a corpo ou queda, perde um d.",
+        "description": "O limiar de dor do(a) Infectado(a) se reduz drasticamente. Toda vez que sofrer dano físico por ataque corpo a corpo ou queda, perde um Ponto de Determinação.",
         "bonuses": {}
       },
       {
@@ -2891,7 +2891,7 @@
           "C": 6
         },
         "minimum_level": 0,
-        "description": "O sistema nervoso entra em colapso ao ser exposto a múltiplos estímulos simultâneos. Sempre que houver três ou mais fontes de estímulo (danos, ruídos, cheiros, calor...), o(a) Infectado(a) perde imediatamente um s e um d e não pode manter mais do que um dado em qualquer teste feito até o fim da cena.",
+        "description": "O sistema nervoso entra em colapso ao ser exposto a múltiplos estímulos simultâneos. Sempre que houver três ou mais fontes de estímulo (danos, ruídos, cheiros, calor...), o(a) Infectado(a) perde imediatamente um ponto de Saúde e um Ponto de Determinação e não pode manter mais do que um dado em qualquer teste feito até o fim da cena.",
         "bonuses": {}
       }
     ],
@@ -2959,7 +2959,7 @@
           "C": 5
         },
         "minimum_level": 0,
-        "description": "A Assimilação interfere na rotina motora. O(a) Infectado(a) não consegue permanecer imóvel por mais de um minuto, mesmo que queira. Sempre que for necessário repousar ou aguardar em posição, ele perde um d por minuto.",
+        "description": "A Assimilação interfere na rotina motora. O(a) Infectado(a) não consegue permanecer imóvel por mais de um minuto, mesmo que queira. Sempre que for necessário repousar ou aguardar em posição, ele perde um Ponto de Determinação por minuto.",
         "bonuses": {}
       },
       {
@@ -3119,7 +3119,7 @@
           "C": 5
         },
         "minimum_level": 0,
-        "description": "O corpo perde consistência nas respostas. Sempre que o(a) Infectado(a) usar um d para manter dados adicionais, ele deve descartar automaticamente A ou B do resultado, escolhido pelo(a) Assimilador(a).",
+        "description": "O corpo perde consistência nas respostas. Sempre que o(a) Infectado(a) usar um Ponto de Determinação para manter dados adicionais, ele deve descartar automaticamente A ou B do resultado, escolhido pelo(a) Assimilador(a).",
         "bonuses": {}
       },
       {
@@ -3151,7 +3151,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "A cada hora imóvel com os pés ou mãos em contato direto com vegetação viva ou solo úmido, entra em estado de simbiose e Regenera um s. Dobra todo dano sofrido nesse período. Sofrer dano interrompe o efeito.",
+        "description": "A cada hora imóvel com os pés ou mãos em contato direto com vegetação viva ou solo úmido, entra em estado de simbiose e Regenera um ponto de Saúde. Dobra todo dano sofrido nesse período. Sofrer dano interrompe o efeito.",
         "bonuses": {}
       },
       {
@@ -3163,7 +3163,7 @@
           "C": 1
         },
         "minimum_level": 0,
-        "description": "Se for reduzido aos S 1 ou 2, o(a) Infectado(a) pode optar por permanecer imóvel por 6 horas em contato com solo fértil para habilitar sua Recuperação como se estivesse no S 3. Se for interrompido durante o processo, qualquer teste de Medicina para viabilizar a Recuperação receberá C adicional no resultado.",
+        "description": "Se for reduzido aos níveis de Saúde 1 ou 2, o(a) Infectado(a) pode optar por permanecer imóvel por 6 horas em contato com solo fértil para habilitar sua Recuperação como se estivesse no nível de Saúde 3. Se for interrompido durante o processo, qualquer teste de Medicina para viabilizar a Recuperação receberá C adicional no resultado.",
         "bonuses": {}
       },
       {
@@ -3195,7 +3195,7 @@
           "C": 0
         },
         "minimum_level": 0,
-        "description": "Durante o dia, enquanto estiver exposto à luz solar direta por pelo menos 1 hora, pode gastar um d para dispensar a necessidade de alimentação e água por 24 horas. Esse efeito não se acumula e é anulado por ambientes sem luz natural (interiores, subsolo ou neblina densa).",
+        "description": "Durante o dia, enquanto estiver exposto à luz solar direta por pelo menos 1 hora, pode gastar um Ponto de Determinação para dispensar a necessidade de alimentação e água por 24 horas. Esse efeito não se acumula e é anulado por ambientes sem luz natural (interiores, subsolo ou neblina densa).",
         "bonuses": {}
       },
       {
@@ -3207,7 +3207,7 @@
           "C": 1
         },
         "minimum_level": 0,
-        "description": "A epiderme do(a) Infectado(a) se torna parcialmente transparente para otimizar a absorção solar. Enquanto exposto ao sol, Recupera um s por cena automaticamente. Contudo, sofre um 1 de ataques baseados em calor ou luz intensa (como fogo, laser ou clarões bioluminescentes).",
+        "description": "A epiderme do(a) Infectado(a) se torna parcialmente transparente para otimizar a absorção solar. Enquanto exposto ao sol, Recupera um ponto de Saúde por cena automaticamente. Contudo, sofre um 1 de ataques baseados em calor ou luz intensa (como fogo, laser ou clarões bioluminescentes).",
         "bonuses": {}
       },
       {
@@ -3351,7 +3351,7 @@
           "C": 1
         },
         "minimum_level": 0,
-        "description": "Passa a cavar buracos para dormir em segurança, perde um d se não dormir em uma toca.",
+        "description": "Passa a cavar buracos para dormir em segurança, perde um Ponto de Determinação se não dormir em uma toca.",
         "bonuses": {}
       }
     ],
