@@ -1,16 +1,49 @@
 require "test_helper"
 
+# Durante uma navegação, o Chrome às vezes responde "unknown error: ... Node with given id does not
+# belong to the document" em vez de "stale element reference". É o mesmo caso de elemento obsoleto,
+# que o Capybara já repete sozinho; só esta mensagem é convertida, outros erros seguem iguais.
+module ChromeDetachedNodeAsStale
+  def error
+    ex = super
+    if ex.is_a?(Selenium::WebDriver::Error::UnknownError) && ex.message.include?("does not belong to the document")
+      Selenium::WebDriver::Error::StaleElementReferenceError.new(ex.message)
+    else
+      ex
+    end
+  end
+end
+Selenium::WebDriver::Remote::Response.prepend(ChromeDetachedNodeAsStale)
+
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   driven_by :selenium, using: :headless_chrome, screen_size: [ 1400, 1400 ]
 
+  # Movimento reduzido: sem a transição entre documentos (@view-transition), que no Chrome sem janela
+  # às vezes cancelava o envio de formulários logo após uma navegação, e sem animações de entrada.
+  setup { emulate_motion("reduce") }
+
   private
-    # Espera o redirecionamento do login: um `visit` logo em seguida competiria com ele.
+    # Marca a página e espera a marca sumir: o próximo `visit` não compete com o redirecionamento.
     def log_in(email, password: "password", expect_success: true)
       visit new_session_path
+      page.execute_script("document.body.dataset.beforeLogin = '1'")
       fill_in "E-mail", with: email
       fill_in "Senha", with: password
       click_button "Entrar →"
+      assert_no_selector "body[data-before-login]"
       assert_selector ".ds-account" if expect_success
+    end
+
+    # Os testes rodam com movimento reduzido; este bloco liga as animações só onde o comportamento depende delas.
+    def with_full_motion
+      emulate_motion("no-preference")
+      yield
+    ensure
+      emulate_motion("reduce")
+    end
+
+    def emulate_motion(value)
+      page.driver.browser.execute_cdp("Emulation.setEmulatedMedia", features: [ { name: "prefers-reduced-motion", value: value } ])
     end
 
     # Telas estreitas: o layout de celular tem regras próprias (folhas, marcadores, grades).

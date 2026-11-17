@@ -42,23 +42,26 @@ class CampaignJourneyTest < ApplicationSystemTestCase
 
     with_viewport(375, 812) do
       log_in @player.email_address
-      visit new_campaign_character_sheet_path(campaign)
-      assert_selector "h2", text: "Quem é você?"
-      # Uma única região anunciada para as Características, não uma por cartão.
-      assert_selector "[data-trait-announcer][aria-live]", visible: :all, count: 1
-      assert_no_selector "[data-trait-availability][aria-live]", visible: :all
+      # O bug da rolagem só acontece com a animação de troca de etapa: liga o movimento só aqui.
+      with_full_motion do
+        visit new_campaign_character_sheet_path(campaign)
+        assert_selector "h2", text: "Quem é você?"
+        # Uma única região anunciada para as Características, não uma por cartão.
+        assert_selector "[data-trait-announcer][aria-live]", visible: :all, count: 1
+        assert_no_selector "[data-trait-availability][aria-live]", visible: :all
 
-      marker_rows = page.evaluate_script(<<~JS)
-        new Set([...document.querySelectorAll(".creation-dots button")].map((b) => Math.round(b.getBoundingClientRect().top))).size
-      JS
-      assert_equal 1, marker_rows, "os marcadores de etapa quebraram em mais de uma linha"
+        marker_rows = page.evaluate_script(<<~JS)
+          new Set([...document.querySelectorAll(".creation-dots button")].map((b) => Math.round(b.getBoundingClientRect().top))).size
+        JS
+        assert_equal 1, marker_rows, "os marcadores de etapa quebraram em mais de uma linha"
 
-      find("[data-next-step]").click
-      assert_selector "h2", text: "O que te move?"
-      # A rolagem é suave: espera o título da nova etapa entrar na tela.
-      assert wait_until { page.evaluate_script(<<~JS) }, "o título da nova etapa ficou fora da tela"
-        (() => { const t = [...document.querySelectorAll("h2")].find((h) => h.textContent.includes("O que te move?")).getBoundingClientRect().top; return t >= 0 && t < innerHeight; })()
-      JS
+        find("[data-next-step]").click
+        assert_selector "h2", text: "O que te move?"
+        # A rolagem é suave: espera o título da nova etapa entrar na tela.
+        assert wait_until { page.evaluate_script(<<~JS) }, "o título da nova etapa ficou fora da tela"
+          (() => { const t = [...document.querySelectorAll("h2")].find((h) => h.textContent.includes("O que te move?")).getBoundingClientRect().top; return t >= 0 && t < innerHeight; })()
+        JS
+      end
     end
   end
 end

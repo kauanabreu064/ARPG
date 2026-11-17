@@ -7,3 +7,12 @@ db/schema.rb linguist-generated
 vendor/* linguist-vendored
 config/credentials/*.yml.enc diff=rails_credentials
 config/credentials.yml.enc diff=rails_credentials
+
+# Scripts executados em Linux (Docker, Discloud, CI) ficam sempre com LF, mesmo
+# em checkout no Windows com core.autocrlf: com CRLF o shebang vira "ruby\r".
+bin/* text eol=lf
+script/* text eol=lf
+*.sh text eol=lf
+Dockerfile text eol=lf
+Procfile* text eol=lf
+config.ru text eol=lf

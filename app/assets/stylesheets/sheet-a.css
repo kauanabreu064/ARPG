@@ -621,8 +621,9 @@ body.sheet-a dialog.apt-panel[open] .apt-body > * { animation: apt-rise .3s var(
 body.sheet-a dialog.apt-panel[open] .apt-body > :nth-child(2) { animation-delay: .06s; } body.sheet-a dialog.apt-panel[open] .apt-body > :nth-child(3) { animation-delay: .12s; }
 body.sheet-a dialog.apt-panel[open] .apt-marks i.on { animation: apt-mark .3s cubic-bezier(.2, .8, .2, 1) .2s both; }
 
-/* 9 · Transição entre páginas (Ficha, Histórico, Acampamento, Menu) */
-@view-transition { navigation: auto; }
+/* 9 · Transição entre páginas (Ficha, Histórico, Acampamento, Menu).
+   Esta regra vale para todas as páginas do app; quem pede movimento reduzido navega sem ela. */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 @keyframes pg-out { to { opacity: 0; transform: translateY(-4px); } }
 @keyframes pg-in { from { opacity: 0; transform: translateY(8px); } }
 ::view-transition-old(root) { animation: pg-out .2s ease-in both; }

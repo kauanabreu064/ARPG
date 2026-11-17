@@ -24,8 +24,9 @@ bin/rails db:prepare
 bin/dev
 ```
 
-A aplicação não possui cadastro público nem usuários de exemplo nos seeds.
-Crie um usuário local pelo console, informando uma senha própria:
+Crie uma conta pelo cadastro público (`/registration/new`, link “Criar minha conta”
+no login). Os seeds não trazem usuários de exemplo; se preferir, crie um usuário
+local pelo console, informando uma senha própria:
 
 ```sh
 bin/rails console
@@ -52,10 +53,21 @@ que ela aponta para esse banco antes de preparar ou executar os testes.
 yarn build
 RAILS_ENV=test bin/rails db:prepare
 bin/rails test
+node --test test/javascript/*.test.mjs
+bin/rails test:system
 bin/rubocop
 bin/brakeman --no-pager
 bin/bundler-audit
 ```
+
+Os testes de retrato precisam da `libvips` instalada (`apt-get install libvips`).
+Os testes de sistema (`test/system`) abrem o Chrome sem janela pelo Selenium, que
+baixa o navegador sozinho; no Linux/WSL ele precisa das bibliotecas `libnss3` e
+`libasound2t64`. Eles cobrem login, a jornada mestre → convite → jogador → ficha
+e regressões visuais (celular, recursos do mestre, algarismos).
+
+Em checkout no Windows, o `.gitattributes` mantém `bin/`, `script/`, `Dockerfile`
+e `Procfile*` com fim de linha LF; não converta esses arquivos para CRLF.
 
 Regressões de convites:
 

@@ -61,7 +61,7 @@ Implementado:
 
 Limitações:
 
-- Não há cadastro público de contas nem seeds permanentes de usuários de demonstração.
+- O cadastro público existe (`/registration/new`); não há seeds permanentes de usuários de demonstração.
 - Convites e entrada tardia estão implementados; remoção de participantes e outras mudanças de composição não fazem parte desta entrega.
 - Testes de instância desatualizada do convite não substituem uma bateria de concorrência real.
 
