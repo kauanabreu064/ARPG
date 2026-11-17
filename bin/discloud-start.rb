@@ -2,6 +2,8 @@
 # frozen_string_literal: true
 
 Dir.chdir(File.expand_path("..", __dir__))
+# A Discloud usa Ruby "latest"; a versão no log mostra quando o runtime mudar.
+warn "Iniciando com Ruby #{RUBY_VERSION}"
 require "bundler/setup"
 require "dotenv"
 Dotenv.load(".env")

@@ -52,6 +52,13 @@ jobs:
 
   test:
     runs-on: ubuntu-latest
+    # A Discloud roda Ruby "latest" (série 4.0) e não oferece versão fixa compatível com o Rails 8.1
+    # (só 3.1.0 e 2.7.5). Por isso os testes rodam também na série da produção.
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby: [ default, "4.0" ]
+    name: test (ruby ${{ matrix.ruby }})
 
     services:
       postgres:
@@ -79,6 +86,7 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
+          ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
 
       - name: Check repeated-submit protection
