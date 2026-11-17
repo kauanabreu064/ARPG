@@ -1,0 +1,4 @@
+Símbolos oficiais do sistema (Sucesso A, Adaptação B, Pressão C).
+Quando houver autorização de uso, coloque aqui A.svg, B.svg e C.svg (ou .png/.webp): silhueta sólida sobre fundo
+transparente, proporção original. A ficha passa a usá-los automaticamente, na cor de cada símbolo.
+Enquanto não existirem, a ficha mostra marcadores provisórios discretos.

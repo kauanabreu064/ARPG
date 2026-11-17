@@ -9,7 +9,6 @@
     <fieldset class="assimilation-preview-content">
   <% end %>
   <header class="assimilation-intro"><span class="assimilation-eyebrow"><%= @sheet.name %> · Evento #<%= @event.id %></span><h1>A mudança começou</h1><p>Registre o que aconteceu na mesa e descubra como a Assimilação transforma seu personagem.</p><div class="assimilation-event-meta"><span><%= AssimilationEvent::STATES.fetch(@event.status) %></span><span>Nível <%= @event.level %></span></div></header>
-  <% flash.each do |type, message| %><p class="assimilation-feedback" role="status"><%= message %></p><% end %>
   <ol class="assimilation-progress" aria-label="Etapas da Assimilação">
     <% [["Resultado", @event.awaiting_roll?], ["Cartas", @event.awaiting_cards?], ["Mutações", @event.shopping?], ["Conclusão", @event.completed?]].each_with_index do |(label, current), index| %><li <%= 'aria-current=step' if current %>><% if @preview_step %><%= link_to campaign_assimilation_event_path(@campaign, @event, preview_step: index + 1), aria: { label: "Etapa #{index + 1}: #{label}" } do %><span><%= index + 1 %></span><%= label %><% end %><% else %><span><%= index + 1 %></span><%= label %><% end %></li><% end %>
   </ol>
@@ -23,7 +22,7 @@
       <%= form_with url: campaign_assimilation_event_path(@campaign, @event), method: (@preview_step ? :get : :patch), scope: :assimilation, namespace: :roll do |form| %>
         <%= hidden_field_tag :operation, "roll" %><%= hidden_field_tag :revision, @event.revision %>
         <p class="assimilation-entry-hint">Conte os símbolos que saíram nos dados. Use + e − para registrar cada resultado.</p>
-        <div class="assimilation-symbol-inputs"><% symbol_names.each do |key, label| %><div class="assimilation-symbol-counter" data-symbol="<%= key %>"><span class="assimilation-symbol-badge" aria-hidden="true"><%= RuleSymbols::NAMES.fetch(key) %></span><%= form.label key, label %><p><%= { "A" => "O que você conquista", "B" => "Como você se transforma", "C" => "O peso da mudança" }.fetch(key) %></p><div class="assimilation-counter-controls"><button type="button" data-assimilation-count="-1" aria-label="Diminuir <%= label.downcase %>">−</button><%= form.number_field key, value: @event.raw_symbols.fetch(key, 0), min: 0, required: true, aria: { label: label } %><button type="button" data-assimilation-count="1" aria-label="Adicionar <%= label.downcase %>">+</button></div></div><% end %></div>
+        <div class="assimilation-symbol-inputs assimilation-roll-record" role="group" aria-label="Símbolos obtidos nos dados"><% symbol_names.each do |key, label| %><div class="assimilation-symbol-counter" data-symbol="<%= key %>"><span class="assimilation-symbol-badge" aria-hidden="true"><%= rule_symbol_icon(key) %></span><%= form.label key, label %><p><%= { "A" => "O que você conquista", "B" => "Como você se transforma", "C" => "O peso da mudança" }.fetch(key) %></p><div class="assimilation-counter-controls"><button type="button" data-assimilation-count="-1" aria-label="Diminuir <%= label.downcase %>">−</button><%= form.number_field key, value: @event.raw_symbols.fetch(key, 0), min: 0, required: true, aria: { label: label } %><button type="button" data-assimilation-count="1" aria-label="Adicionar <%= label.downcase %>">+</button></div></div><% end %></div>
         <% %w[A B C].each do |key| %><%= form.hidden_field "modifier_#{key}", value: @event.roll_modifiers.fetch(key, 0) %><% end %>
         <%= form.hidden_field :justification, value: @event.roll_justification %>
         <%= form.hidden_field :clarity_of_purpose, value: @event.clarity_of_purpose? ? "1" : "0" %>
@@ -32,7 +31,7 @@
     </details>
   <% end %>
   <% unless @event.awaiting_roll? %>
-    <section class="assimilation-result"><h2><%= @event.shopping? ? "Símbolos disponíveis" : "Resultado do teste" %></h2><div class="assimilation-symbol-balances"><% symbol_names.each do |key, label| %><div data-symbol="<%= key %>"><span><%= label %></span><strong data-assimilation-balance="<%= key %>"><%= @event.shopping? ? @event.remaining.fetch(key) : @event.symbols.fetch(key, 0) %></strong><small><% if @event.shopping? %><%= @event.spent.fetch(key) %> gastos<% end %></small></div><% end %></div><% if @event.clarity_of_purpose? %><p>Clareza de Propósito anulou as Pressões deste resultado.</p><% end %></section>
+    <section class="assimilation-result"><h2><%= @event.shopping? ? "Símbolos disponíveis" : "Resultado do teste" %></h2><div class="assimilation-symbol-balances assimilation-roll-record" role="group" aria-label="Símbolos do teste"><% symbol_names.each do |key, label| %><div data-symbol="<%= key %>"><span class="assimilation-balance-icon" aria-hidden="true"><%= rule_symbol_icon(key) %></span><span class="assimilation-balance-name"><%= label %></span><strong data-assimilation-balance="<%= key %>"><%= @event.shopping? ? @event.remaining.fetch(key) : @event.symbols.fetch(key, 0) %></strong><small><% if @event.shopping? %><%= @event.spent.fetch(key) %> gastos<% end %></small></div><% end %></div><% if @event.clarity_of_purpose? %><p>Clareza de Propósito anulou as Pressões deste resultado.</p><% end %></section>
   <% end %>
   <% if can_correct && @event.awaiting_cards? %>
     <details class="assimilation-step-panel" <%= "open" if @event.awaiting_cards? %>><summary><span>02</span><%= @event.awaiting_cards? ? "Registrar cartas físicas" : "Consultar ou corrigir as cartas" %></summary>
@@ -51,13 +50,16 @@
     </details>
   <% end %>
   <% if @event.shopping? %>
+    <%# Só as opções possíveis agora: nível e saldo suficientes e ainda não adquiridas (na prévia o saldo é simulado no navegador, e as que deixam de caber somem a cada compra). %>
+    <% shop_mutations = @event.available_mutations.select { |mutation| (@preview_step || !@owned_keys.include?(mutation.fetch("key"))) && @event.level >= mutation.fetch("minimum_level") && mutation.fetch("cost").all? { |key, cost| @event.remaining.fetch(key) >= cost } } %>
     <section class="assimilation-mutation-shop"><header><span class="assimilation-eyebrow">A natureza cobra seu preço</span><h2>Escolha suas mutações</h2><p>Escolha uma mutação e clique em “Adquirir mutação” abaixo da carta. O custo é descontado dos símbolos disponíveis acima, não do XP. Gaste todo o saldo para concluir; cada mutação só pode ser adquirida uma vez.</p></header>
       <% if @preview_step %><p class="assimilation-shop-preview-note">Compras de demonstração: teste o gasto dos símbolos sem alterar sua ficha. Ao recarregar, a simulação recomeça.</p><% end %>
-      <div class="assimilation-mutation-options" data-mutation-gallery><% @event.available_mutations.each do |mutation| %><% catalog = AssimilationCatalog::MUTATIONS.fetch(mutation.fetch("key")) %><div class="assimilation-mutation-option" style="--mutation-rgb: <%= AssimilationCatalog.visual_palette(catalog) %>;">
-        <%= render "character_sheets/mutation_card", mutation: catalog %>
-        <div class="assimilation-mutation-purchase"><p><strong><%= mutation.fetch("cost").select { |key, value| value.positive? }.map { |key, value| "#{value} #{symbol_names.fetch(key)}" }.join(" + ") %></strong><small>Nível mínimo <%= mutation.fetch("minimum_level") %></small></p>
+      <div class="assimilation-mutation-options" data-mutation-gallery><% shop_mutations.each do |mutation| %><% catalog = AssimilationCatalog::MUTATIONS.fetch(mutation.fetch("key")) %><div class="assimilation-mutation-option" style="--mutation-rgb: <%= AssimilationCatalog.visual_palette(catalog) %>;">
+        <%= render "character_sheets/mutation_card", mutation: catalog, owned_keys: @owned_keys %>
+        <div class="assimilation-mutation-purchase"><p class="assimilation-cost-line"><span class="assimilation-cost-chips" role="img" aria-label="Custo: <%= mutation.fetch("cost").select { |key, value| value.positive? }.map { |key, value| "#{value} #{symbol_names.fetch(key)}" }.join(" + ") %>"><% mutation.fetch("cost").select { |key, value| value.positive? }.each do |key, value| %><span class="assimilation-cost" data-symbol="<%= key %>" aria-hidden="true"><span class="assimilation-cost-icon"><%= rule_symbol_icon(key) %></span><strong><%= value %></strong></span><% end %></span><small>Nível mínimo <%= mutation.fetch("minimum_level") %></small></p>
           <% if @preview_step %><button type="button" data-preview-mutation-buy data-cost='<%= mutation.fetch("cost").to_json %>' data-level="<%= mutation.fetch("minimum_level") %>" data-event-level="<%= @event.level %>" <%= "disabled" if @event.level < mutation.fetch("minimum_level") || mutation.fetch("cost").any? { |key, cost| @event.remaining.fetch(key) < cost } %>>Adquirir mutação</button><% elsif @owned_keys.include?(mutation.fetch("key")) %><span class="assimilation-owned">✓ Já adquirida</span><% elsif active && owner %><% eligible = @event.level >= mutation.fetch("minimum_level") && mutation.fetch("cost").all? { |key, cost| @event.remaining.fetch(key) >= cost } %><%= button_to "Adquirir mutação", buy_campaign_assimilation_event_path(@campaign, @event), params: { mutation_key: mutation.fetch("key"), request_token: SecureRandom.uuid }, disabled: @preview_step.present? || !eligible %><% unless eligible %><small>Confira o saldo e o nível exigido.</small><% end %><% end %>
         </div></div><% end %></div>
+      <% if shop_mutations.empty? %><p class="assimilation-shop-empty">Nenhuma mutação cabe no saldo restante. <%= @event.remaining.values.any?(&:positive?) ? "O mestre conduz a solução para os símbolos que sobraram." : "Você já pode concluir a Assimilação." %></p><% end %>
       <p class="assimilation-rule-note">Aumentos permanentes são aplicados à ficha. Ativações e demais efeitos são resolvidos na mesa. Se as cartas não permitirem gastar todo o saldo, o mestre conduz a solução.</p>
       <% if active && owner %><div class="assimilation-complete"><%= button_to "Concluir Assimilação", campaign_assimilation_event_path(@campaign, @event), method: :patch, params: { operation: "complete", revision: @event.revision, assimilation: { A: 0 } }, disabled: @preview_step.present? || @event.remaining.values.any?(&:positive?) %><% if @event.remaining.values.any?(&:positive?) %><p>Gaste os símbolos restantes para concluir.</p><% end %></div><% end %>
     </section>
@@ -70,7 +72,7 @@
       <section class="assimilation-acquired-mutations" aria-label="Mutações adquiridas neste evento">
         <h2>Mutações desta transformação</h2>
         <div class="sheet-mutation-cards" data-mutation-gallery>
-          <% acquired.each do |mutation| %><%= render "character_sheets/mutation_card", mutation: mutation %><% end %>
+          <% acquired.each do |mutation| %><%= render "character_sheets/mutation_card", mutation: mutation, owned_keys: @owned_keys %><% end %>
         </div>
       </section>
     <% end %>

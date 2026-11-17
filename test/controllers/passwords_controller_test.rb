@@ -114,4 +114,26 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
     def assert_notice(text)
       assert_select "[role=status], [role=alert]", /#{text}/
     end
+
+  test "as telas de recuperação usam o design system e se ligam ao login" do
+    get new_password_path
+    assert_select "body.ds-page.ds-auth-page"
+    assert_select "form.ds-form[action=?]", passwords_path
+    assert_select "input.ds-input[type=email][name=email_address][required]"
+    assert_select "button.ds-btn[type=submit]"
+    assert_select "a.ds-link[href=?]", new_session_path
+    get edit_password_path(@user.password_reset_token)
+    assert_select "form.ds-form input.ds-input[type=password][name=password][minlength='8']"
+    assert_select "input.ds-input[type=password][name=password_confirmation]"
+    assert_select "a.ds-link[href=?]", new_session_path
+  end
+
+  test "o e-mail de recuperação tem identidade própria e mantém o link e o aviso de validade" do
+    mail = PasswordsMailer.reset(@user)
+    html = mail.html_part.body.decoded
+    assert_includes html, "#0d0c0b"
+    assert_includes html, "Definir nova senha"
+    assert_includes html, "Este link expira em 15 minutos."
+    assert_match(%r{href="[^"]*/passwords/[^/]+/edit"}, html)
+  end
 end

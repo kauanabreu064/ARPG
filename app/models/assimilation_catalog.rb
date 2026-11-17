@@ -1,7 +1,20 @@
 class AssimilationCatalog
   CARDS = JSON.parse(Rails.root.join("config/assimilation_cards.json").read).freeze
   CATEGORIES = { "F" => "Evolutivas — Copas", "G" => "Adaptativas — Ouros", "H" => "Inoportunas — Espadas", "I" => "Singulares — Paus" }.freeze
+  ART = (YAML.safe_load_file(Rails.root.join("config/mutation_art.yml")) || {}).freeze
   MUTATIONS = CARDS.flat_map { |card, entry| entry.fetch("mutations").map { |mutation| [ mutation.fetch("key"), mutation.merge("card" => card, "card_name" => entry.fetch("name")) ] } }.to_h.freeze
+  # Ilustração opcional da mutação (config/mutation_art.yml); nil quando não há arte ou o arquivo não existe.
+  def self.art(key)
+    path = ART[key.to_s]
+    path if path.present? && Rails.root.join("app/assets/images", path).file?
+  end
+
+  # Arte original do Aspecto (app/assets/images/cards/<carta>.webp), compartilhada por todas as suas mutações.
+  def self.card_art(card_key)
+    path = "cards/#{card_key}.webp"
+    path if card_key.present? && Rails.root.join("app/assets/images", path).file?
+  end
+
   def self.visual_palette(reference)
     return "94 164 199" if reference&.fetch("card", "").to_s.end_with?("H")
 
@@ -18,7 +31,7 @@ class AssimilationCatalog
     end
   end
 
-  def self.display_description(mutation)
+  def self.display_description(mutation, symbols = false)
     description = if mutation["name"] == "Sensibilidade" && mutation["card_name"] == "Assimilação Sensitiva"
       MUTATIONS.fetch("AF:1").fetch("description")
     elsif mutation["name"] == "Rigidez Articular" && mutation["card_name"] == "Assimilação Atrofiante"
@@ -26,7 +39,7 @@ class AssimilationCatalog
     else
       mutation["description"]
     end
-    RuleSymbols.text(description)
+    RuleSymbols.text(description, symbols: symbols)
   end
 
   # Symbols on conventional dice, as listed in the rulebook (p. 43).

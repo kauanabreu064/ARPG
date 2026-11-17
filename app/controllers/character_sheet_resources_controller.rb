@@ -5,6 +5,12 @@ class CharacterSheetResourcesController < ApplicationController
     redirect_to campaign_character_sheet_path(@campaign, anchor: "resources")
   end
 
+  # Prévia sem gravar: usa o modelo da ficha para limites, condição física e avisos de regra.
+  def preview
+    result = ResourcePreview.call(sheet: @character_sheet, resource: params[:resource].to_s, delta: params[:delta])
+    render json: result, status: result[:error] && !result.key?(:resource) ? :unprocessable_entity : :ok
+  end
+
   def update
     attributes = params.expect(character_sheet: [ :health_points, :determination_points, :assimilation_points, :resource, :value, :delta, :expected_current ])
     if AdjustTugLevels::FIELDS.include?(attributes[:resource].to_s)

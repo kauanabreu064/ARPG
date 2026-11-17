@@ -68,7 +68,7 @@ class CharacterInventoriesControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to campaign_character_sheet_url(@campaign, anchor: "inventory-state")
     follow_redirect!
     assert_response :success
-    assert_select "form", count: 0
+    assert_select "main form", count: 0
     assert_no_difference("CharacterSheetHistoryEntry.count") do
       patch campaign_character_inventory_url(@campaign, membership_id: @member.id), params: { operation: "add",
         inventory: { revision: @sheet.inventory_revision, catalog_key: "common:faca", quantity: "1" } }

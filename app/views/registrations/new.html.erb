@@ -1,10 +1,35 @@
-<% content_for :body_class, "figma-page login-page registration-page" %>
-<div class="login-shell">
-  <aside class="login-story"><div class="arpg-brand">ASSIMILAÇÃO <small>FICHAS</small></div><div class="login-message"><h1>Uma nova<br>história espera.</h1><p>Crie sua conta para entrar na mesa, preparar seu personagem e acompanhar a campanha.</p></div><small class="eyebrow">MESAS <span>—</span> PERSONAGENS <span>—</span> HISTÓRIAS</small></aside>
-  <main class="login-access"><p class="eyebrow access-label">▪ SEU PRIMEIRO PASSO</p><div class="login-form"><h2>Crie sua conta.</h2><p>Se você chegou por um convite, voltará a ele depois do cadastro.</p>
-    <% if flash[:alert] %><p role="alert"><%= flash[:alert] %></p><% end %>
-    <% if @user.errors.any? %><ul class="registration-errors" role="alert"><% @user.errors.each do |error| %><li><%= error.type == :confirmation ? "As senhas precisam ser iguais." : error.type == :blank && error.attribute == :password ? "Informe uma senha." : error.type == :password_too_long ? "Use uma senha com até 72 bytes." : error.message %></li><% end %></ul><% end %>
-    <%= form_with model: @user, url: registration_path do |form| %><%= form.label :email_address, "E-mail" %><%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "email", placeholder: "seu@email.com", maxlength: 254 %><%= form.label :password, "Senha" %><%= form.password_field :password, required: true, minlength: 8, maxlength: 72, autocomplete: "new-password", placeholder: "Pelo menos 8 caracteres", value: nil %><%= form.label :password_confirmation, "Confirme sua senha" %><%= form.password_field :password_confirmation, required: true, minlength: 8, maxlength: 72, autocomplete: "new-password", placeholder: "Digite novamente", value: nil %><%= form.submit "Criar minha conta →", class: "login-submit" %><% end %>
-    <div class="account-create-access"><span>Já tem uma conta?</span><%= link_to "Entrar →", new_session_path %></div>
-  </div><small class="eyebrow">◎ PT-BR</small></main>
+<% content_for :body_class, "ds-page ds-auth-page registration-page" %>
+<% content_for :inline_flash, "1" %>
+<div class="ds-auth">
+  <%= render "shared/auth_story", headline: [ "Uma nova", "história espera." ], lead: "Crie sua conta para entrar na mesa, preparar seu personagem e acompanhar a campanha." %>
+  <main class="ds-auth__access">
+    <p class="ds-eyebrow">Seu primeiro passo</p>
+    <div class="ds-auth__panel ds-enter">
+      <h2 class="ds-title ds-title--md">Crie sua conta.</h2>
+      <p class="ds-lead">Se você chegou por um convite, voltará a ele depois do cadastro.</p>
+      <%= render "shared/inline_flash" %>
+      <% if @user.errors.any? %>
+        <ul class="ds-alert ds-alert--error registration-errors" role="alert">
+          <% @user.errors.each do |error| %><li><%= error.type == :confirmation ? "As senhas precisam ser iguais." : error.type == :blank && error.attribute == :password ? "Informe uma senha." : error.type == :password_too_long ? "Use uma senha com até 72 bytes." : error.message %></li><% end %>
+        </ul>
+      <% end %>
+      <%= form_with model: @user, url: registration_path, class: "ds-form" do |form| %>
+        <div class="ds-field">
+          <%= form.label :email_address, "E-mail" %>
+          <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "email", placeholder: "seu@email.com", maxlength: 254, class: "ds-input" %>
+        </div>
+        <div class="ds-field">
+          <%= form.label :password, "Senha" %>
+          <%= form.password_field :password, required: true, minlength: 8, maxlength: 72, autocomplete: "new-password", placeholder: "Pelo menos 8 caracteres", value: nil, class: "ds-input" %>
+        </div>
+        <div class="ds-field">
+          <%= form.label :password_confirmation, "Confirme sua senha" %>
+          <%= form.password_field :password_confirmation, required: true, minlength: 8, maxlength: 72, autocomplete: "new-password", placeholder: "Digite novamente", value: nil, class: "ds-input" %>
+        </div>
+        <%= form.submit "Criar minha conta →", class: "ds-btn ds-btn--block" %>
+      <% end %>
+      <div class="ds-auth__aside"><span>Já tem uma conta?</span><%= link_to "Entrar →", new_session_path, class: "ds-link" %></div>
+    </div>
+    <p class="ds-eyebrow">PT-BR</p>
+  </main>
 </div>

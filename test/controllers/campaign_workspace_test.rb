@@ -40,7 +40,7 @@ class CampaignWorkspaceTest < ActionDispatch::IntegrationTest
     assert_select ".master-preparation-tools", count: 0
     assert_select ".master-settings #initial-equipment-rules", count: 1
     assert_select ".master-settings #late-arrivals", count: 1
-    assert_select "a[href=?]", campaign_master_screen_path(@campaign), count: 1
+    assert_select "main a[href=?]", campaign_master_screen_path(@campaign), count: 1
   end
   test "master sees only unused invitation link and player never sees it" do
     @member.update!(role: :master)
@@ -127,5 +127,30 @@ class CampaignWorkspaceTest < ActionDispatch::IntegrationTest
       assert_select ".workspace-shortcuts, .workspace-management", count: 0
       assert_select "a[href=?]", campaign_equipment_proposals_path(@campaign), count: 0
     end
+  end
+
+  test "campaign tabs follow the role and mark the current area" do
+    master = @campaign.campaign_memberships.create!(user: users(:two), role: :master)
+    sign_in_as(master.user)
+    @campaign.in_progress!
+    get campaign_camp_url(@campaign)
+    assert_select ".ds-subnav a[aria-current=page]", text: "Acampamento"
+    %w[Mesa Acampamento Propósitos Assimilação Equipamentos XP Escudo].each { |label| assert_select ".ds-subnav a", text: label }
+    sign_in_as(@member.user)
+    get campaign_url(@campaign)
+    assert_select ".ds-subnav a[aria-current=page]", text: "Mesa"
+    assert_select ".ds-subnav a", text: "XP", count: 0
+    assert_select ".ds-subnav a", text: "Equipamentos", count: 0
+  end
+
+  test "next action line points the master to pending work and the player to the sheet" do
+    master = @campaign.campaign_memberships.create!(user: users(:two), role: :master)
+    sign_in_as(@member.user)
+    get campaign_url(@campaign)
+    assert_select ".ds-next .ds-next__link", text: /Criar ficha/
+    @campaign.in_progress!
+    sign_in_as(master.user)
+    get campaign_url(@campaign)
+    assert_select ".ds-next", count: 0
   end
 end

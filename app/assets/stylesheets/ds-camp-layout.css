@@ -1,0 +1,59 @@
+/* Acampamento (página própria): composição compacta de ficha coletiva.
+   Escopado em body.camp-page; o painel dentro da ficha mantém o layout da ficha. */
+body.ds-page.camp-page > .camp-workspace { padding-top: clamp(20px, 4vh, 40px); padding-bottom: var(--ds-s4); }
+body.ds-page.camp-page .camp-page-intro { padding: 0 0 var(--ds-s3); }
+body.ds-page.camp-page .camp-page-intro h1 { margin: 4px 0; font-size: clamp(2rem, 4vw, 2.7rem); }
+body.ds-page.camp-page .camp-page-intro p { margin: 0; font-size: .875rem; }
+body.ds-page.camp-page .camp-feedback { margin: 0 0 var(--ds-s2); padding: 8px 12px; border: 0; border-left: 2px solid var(--ds-ink-2); background: rgba(237,228,210,.04); font-size: .8125rem; }
+
+/* Refúgio: nome à esquerda, atributos numa faixa só */
+body.ds-page.camp-page .camp-base-overview { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: var(--ds-s2) var(--ds-s4); align-items: center; padding: var(--ds-s3) 0; }
+body.ds-page.camp-page .camp-base-overview > header { text-align: left; }
+body.ds-page.camp-page .camp-base-overview h2 { margin: 2px 0; font-size: clamp(1.6rem, 3vw, 2rem); line-height: 1.1; }
+body.ds-page.camp-page .camp-base-overview > header > p { margin: 0; font-size: .8125rem; color: var(--ds-ink-3); }
+body.ds-page.camp-page .camp-base-attributes { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; margin: 0; }
+body.ds-page.camp-page .camp-base-attributes > div { min-width: 0; padding: 2px 6px 2px 10px; text-align: left; border-left: 1px solid var(--ds-line); }
+body.ds-page.camp-page .camp-base-attributes dt { margin: 0; letter-spacing: .06em; hyphens: manual; font-size: .5875rem; line-height: 1.35; min-height: 2.7em; }
+body.ds-page.camp-page .camp-base-attributes dd { margin: 4px 0 0; font-size: 1.5rem; line-height: 1.1; }
+body.ds-page.camp-page .camp-base-overview > .camp-rule-note { grid-column: 1 / -1; margin: 0; text-align: left; font-size: .75rem; }
+
+/* Reservas: uma tabela fina de 6 colunas em vez de 12 cartões */
+body.ds-page.camp-page .camp-reserves { margin: var(--ds-s4) 0 var(--ds-s3); }
+body.ds-page.camp-page .camp-section-heading h3 { margin: 2px 0 0; font-size: 1.5rem; }
+body.ds-page.camp-page .camp-reserves > .camp-rule-note { margin: 4px 0 0; font-size: .75rem; }
+body.ds-page.camp-page .camp-reserve-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin: var(--ds-s2) 0 0; border-top: 1px solid var(--ds-line-2); border-left: 1px solid var(--ds-line); }
+body.ds-page.camp-page .camp-workspace .camp-reserve-grid .camp-reserve[data-camp-resource] { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 2px; padding: 10px 12px; margin: 0; background: transparent; border: 0; border-right: 1px solid var(--ds-line); border-bottom: 1px solid var(--ds-line); border-top: 0; border-radius: 0; box-shadow: none; transition: background-color .2s ease; }
+body.ds-page.camp-page .camp-workspace .camp-reserve-grid .camp-reserve[data-camp-resource]:hover, body.ds-page.camp-page .camp-workspace .camp-reserve-grid .camp-reserve[data-camp-resource]:focus-within { background: rgba(237,228,210,.04); border-top: 0; border-right-color: var(--ds-line); }
+body.ds-page.camp-page .camp-workspace .camp-reserve-grid .camp-reserve-empty[data-camp-resource] { background: transparent; border-top: 0; }
+body.ds-page.camp-page .camp-reserve[data-camp-resource] dt { display: flex; align-items: center; gap: 6px; margin: 0; font-size: .625rem; letter-spacing: .1em; }
+body.ds-page.camp-page .camp-reserve[data-camp-resource] dt::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: rgb(var(--supply-rgb) / .85); }
+body.ds-page.camp-page .camp-reserve-empty[data-camp-resource] dt::before { background: rgb(var(--supply-rgb) / .3); }
+body.ds-page.camp-page .camp-reserve[data-camp-resource] dd { margin: 0; font-size: 1.6rem; line-height: 1.1; }
+body.ds-page.camp-page .camp-workspace .camp-reserve-grid .camp-reserve[data-camp-resource] input[type=number]:not([type=hidden]) { width: 4rem; text-align: left; font: 400 1.6rem/1.1 var(--ds-serif); }
+
+/* Anotações e habitantes lado a lado, mais densos */
+body.ds-page.camp-page .camp-community { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--ds-s5); padding: var(--ds-s3) 0 0; }
+body.ds-page.camp-page .camp-community h3 { margin: 2px 0 var(--ds-s2); font-size: 1.5rem; }
+body.ds-page.camp-page .camp-shared-notes textarea { min-height: 150px; padding: 8px 0; font-size: .9375rem; line-height: 1.7; }
+body.ds-page.camp-page .camp-shared-notes > p { margin: 0; font-size: .9375rem; line-height: 1.7; }
+body.ds-page.camp-page .camp-player-record, body.ds-page.camp-page .camp-npc-record { padding: 10px 0; gap: var(--ds-s2); }
+body.ds-page.camp-page .camp-npc-record > header { align-items: baseline; gap: var(--ds-s2); }
+body.ds-page.camp-page .camp-npc-record h4, body.ds-page.camp-page .camp-inhabitant-identity h4 { font-size: 1.3rem; line-height: 1.2; margin: 0; }
+body.ds-page.camp-page .camp-npc-record p { margin: 2px 0 0; font-size: .8125rem; }
+body.ds-page.camp-page .camp-npc-divider { margin: var(--ds-s3) 0 0; padding-bottom: 6px; border-bottom: 1px solid var(--ds-line-2); color: var(--ds-ink-3); font: 600 .625rem var(--ds-sans); letter-spacing: .16em; text-transform: uppercase; }
+body.ds-page.camp-page .camp-inhabitant-avatar { flex-basis: 30px; height: 30px; font-size: .6rem; }
+body.ds-page.camp-page .camp-inhabitant-condition { margin-left: auto; font-size: .75rem; color: var(--ds-ink-3); }
+body.ds-page.camp-page .camp-footer { margin-top: var(--ds-s3); padding-top: var(--ds-s2); }
+
+@media (max-width: 900px) {
+  body.ds-page.camp-page .camp-base-overview { grid-template-columns: 1fr; }
+  body.ds-page.camp-page .camp-base-attributes { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: var(--ds-s2); }
+  body.ds-page.camp-page .camp-base-attributes > div:nth-child(4n+1) { border-left: 0; padding-left: 0; }
+  body.ds-page.camp-page .camp-reserve-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body.ds-page.camp-page .camp-community { grid-template-columns: 1fr; gap: var(--ds-s4); }
+}
+@media (max-width: 480px) {
+  body.ds-page.camp-page .camp-base-attributes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.ds-page.camp-page .camp-base-attributes > div:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  body.ds-page.camp-page .camp-reserve-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

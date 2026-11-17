@@ -1,0 +1,5 @@
+<%# Avisos do site (flash) como cartões discretos no padrão da ficha; animação e fechamento em sheet_toast.js %>
+<div class="sheet-toasts" data-sheet-toasts aria-live="polite">
+  <% if flash[:alert].present? %><div class="sheet-toast is-alert" data-sheet-toast role="alert"><span class="sheet-toast-mark" aria-hidden="true">◆</span><p><%= flash[:alert] %></p><button type="button" class="sheet-toast-close" data-sheet-toast-close aria-label="Fechar aviso">×</button></div><% end %>
+  <% if flash[:notice].present? %><div class="sheet-toast" data-sheet-toast role="status"><span class="sheet-toast-mark" aria-hidden="true">◆</span><p><%= flash[:notice] %></p><button type="button" class="sheet-toast-close" data-sheet-toast-close aria-label="Fechar aviso">×</button></div><% end %>
+</div>

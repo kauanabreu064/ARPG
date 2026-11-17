@@ -1,0 +1,274 @@
+/* Assimilação (eventos e transformações): paleta do sistema, violeta como acento da Assimilação.
+   As cartas de mutação mantêm a arte própria; aqui só a moldura da página. */
+body.ds-page.assimilation-workshop-page { --as: var(--ds-assim); --as-2: var(--ds-assim-2); background: var(--ds-bg); color: var(--ds-ink-2); font-family: var(--ds-sans); min-height: 100svh; }
+body.ds-page.assimilation-workshop-page .assimilation-workshop { margin-top: clamp(28px, 6vh, 64px); }
+.assimilation-workshop-page .assimilation-eyebrow, .assimilation-workshop-page .assimilation-record-eyebrow { color: var(--ds-ink-2); letter-spacing: .2em; font: 600 .6875rem var(--ds-sans); text-transform: uppercase; }
+.assimilation-workshop-page .assimilation-intro h1 { color: var(--ds-ink); border: 0; padding: 0; }
+.assimilation-workshop-page .assimilation-intro p, .assimilation-workshop-page .assimilation-workshop > p { color: var(--ds-ink-2); }
+.assimilation-workshop-page :is(h2, h3, h4) { color: var(--ds-ink); border: 0; font-family: var(--ds-serif); }
+.assimilation-workshop-page .assimilation-feedback { color: var(--ds-ink-2); border-left: 2px solid var(--as); padding: 8px 12px; background: rgba(149,119,189,.06); }
+.assimilation-workshop-page .assimilation-rule-note, .assimilation-workshop-page .assimilation-entry-hint, .assimilation-workshop-page .assimilation-draw-help, .assimilation-workshop-page .assimilation-start-hint { color: var(--ds-ink-3); }
+.assimilation-workshop-page .assimilation-danger { color: var(--ds-danger); border-left: 2px solid var(--ds-danger); background: rgba(224,137,154,.06); padding: 8px 12px; border-radius: 0; }
+body.ds-page.assimilation-workshop-page .assimilation-event-meta span { background: none; border: 1px solid var(--ds-line-3); border-radius: 0; color: var(--ds-ink-2); letter-spacing: .1em; text-transform: uppercase; font-weight: 600; }
+.assimilation-workshop-page a { color: var(--ds-ink-2); }
+.assimilation-workshop-page a:hover { color: var(--ds-ink); }
+.assimilation-workshop-page :is(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid var(--as-2); outline-offset: 3px; }
+
+/* Lista de eventos */
+body.ds-page.assimilation-workshop-page .assimilation-event-row { background: var(--ds-surface); border: 1px solid var(--ds-line-2); border-left: 3px solid var(--as); border-radius: 0; box-shadow: none; transition: border-color .2s ease, background-color .2s ease, transform .25s cubic-bezier(.2,.8,.2,1); }
+body.ds-page.assimilation-workshop-page .assimilation-event-row:hover { background: var(--ds-raised); border-color: var(--ds-line-3); border-left-color: var(--as-2); transform: translateY(-2px); }
+body.ds-page.assimilation-workshop-page .assimilation-event-row[data-status=completed] { border-left-color: var(--ds-success); }
+body.ds-page.assimilation-workshop-page .assimilation-event-row[data-status=cancelled], body.ds-page.assimilation-workshop-page .assimilation-event-row[data-status=reverted] { border-left-color: var(--ds-line-3); background: transparent; }
+.assimilation-workshop-page .assimilation-event-row h2 { color: var(--ds-ink); }
+.assimilation-workshop-page .assimilation-event-row h2 small, .assimilation-workshop-page .assimilation-event-row-top, .assimilation-workshop-page .assimilation-event-row-bottom, .assimilation-workshop-page .assimilation-event-row p { color: var(--ds-ink-3); }
+.assimilation-workshop-page .assimilation-event-row p { color: var(--ds-ink-2); }
+body.ds-page.assimilation-workshop-page .assimilation-event-row-status { background: none; color: var(--as-2); border: 1px solid var(--ds-line-3); border-radius: 0; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+.assimilation-workshop-page .assimilation-events-empty, .assimilation-workshop-page .assimilation-events-empty p { color: var(--ds-ink-2); }
+.assimilation-workshop-page .assimilation-events-empty > span { color: var(--as-2); }
+
+/* Etapas do evento */
+body.ds-page.assimilation-workshop-page .assimilation-progress li { color: var(--ds-ink-3); }
+body.ds-page.assimilation-workshop-page .assimilation-progress li span { background: none; border: 1px solid var(--ds-line-3); border-radius: 0; color: var(--ds-ink-3); }
+body.ds-page.assimilation-workshop-page .assimilation-progress li[aria-current] { color: var(--ds-ink); }
+body.ds-page.assimilation-workshop-page .assimilation-progress li[aria-current] span { background: var(--as); border-color: var(--as); color: #0d0c0b; }
+body.ds-page.assimilation-workshop-page .assimilation-preview, body.ds-page.assimilation-workshop-page .assimilation-preview div { background: none; border-color: var(--ds-line-2); border-radius: 0; }
+.assimilation-workshop-page .assimilation-dice-instruction h2, .assimilation-workshop-page .assimilation-dice-instruction strong { color: var(--ds-ink); }
+.assimilation-workshop-page .assimilation-dice-instruction p { color: var(--ds-ink-2); }
+body.ds-page.assimilation-workshop-page :is(.assimilation-dice-instruction, .assimilation-result, .assimilation-step-panel, .assimilation-mutation-shop, .assimilation-completed, .assimilation-complete, .assimilation-event-audit, .assimilation-cancel, .assimilation-start-panel, .assimilation-roll-breakdown, .assimilation-acquired-mutations) { background: none; border-left: 0; border-right: 0; border-radius: 0; box-shadow: none; }
+body.ds-page.assimilation-workshop-page :is(.assimilation-result, .assimilation-step-panel, .assimilation-event-audit, .assimilation-cancel, .assimilation-start-panel) { border-top: 1px solid var(--ds-line-2); border-bottom: 0; }
+.assimilation-workshop-page :is(.assimilation-step-panel, .assimilation-event-audit, .assimilation-cancel, .assimilation-start-panel, .assimilation-modifiers, .assimilation-roll-breakdown) > summary { color: var(--ds-ink-2); font: 600 .6875rem var(--ds-sans); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
+.assimilation-workshop-page .assimilation-step-panel > summary > span:first-child { color: var(--as-2); }
+
+/* Símbolos, cartas e entradas */
+body.ds-page.assimilation-workshop-page :is(.assimilation-symbol-counter, .assimilation-draw-card, .assimilation-symbol-balances > div) { background: var(--ds-surface); border: 1px solid var(--ds-line-2); border-radius: 0; box-shadow: none; }
+.assimilation-workshop-page .assimilation-symbol-balances strong, .assimilation-workshop-page .assimilation-draw-card strong { color: var(--ds-ink); }
+.assimilation-workshop-page .assimilation-symbol-balances span, .assimilation-workshop-page .assimilation-draw-card small, .assimilation-workshop-page .assimilation-card-inputs small { color: var(--ds-ink-3); }
+body.ds-page.assimilation-workshop-page .assimilation-card-slot { background: transparent; border: 1px solid var(--ds-line-3); border-radius: 0; color: var(--ds-ink-2); transition: border-color .2s ease, background-color .2s ease, transform .2s cubic-bezier(.2,.8,.2,1); }
+body.ds-page.assimilation-workshop-page .assimilation-card-slot:hover { border-color: var(--as-2); background: rgba(149,119,189,.08); transform: translateY(-2px); }
+body.ds-page.assimilation-workshop-page :is(input:not([type=hidden]):not([type=submit]):not([type=radio]):not([type=checkbox]), select, textarea) { background: transparent; color: var(--ds-ink); border: 1px solid var(--ds-line-2); border-radius: 0; }
+body.ds-page.assimilation-workshop-page :is(input, select, textarea):focus { outline: none; border-color: var(--as-2); }
+.assimilation-workshop-page :is(input[type=radio], input[type=checkbox]) { accent-color: var(--as); }
+body.ds-page.assimilation-workshop-page :is(.assimilation-start-player, .assimilation-start-types label, .assimilation-singular-grid label) { background: var(--ds-surface); border: 1px solid var(--ds-line-2); border-radius: 0; color: var(--ds-ink-2); transition: border-color .2s ease, background-color .2s ease; }
+body.ds-page.assimilation-workshop-page :is(.assimilation-start-player, .assimilation-start-types label, .assimilation-singular-grid label):has(input:checked) { background: var(--ds-raised); border-color: var(--as); box-shadow: inset 3px 0 0 var(--as); }
+.assimilation-workshop-page :is(.assimilation-start-player strong, .assimilation-start-types strong) { color: var(--ds-ink); }
+.assimilation-workshop-page :is(.assimilation-start-player small, .assimilation-start-types small) { color: var(--ds-ink-3); }
+.assimilation-workshop-page .assimilation-start-panel :is(h2, h3), .assimilation-workshop-page .assimilation-start-types legend { color: var(--ds-ink); }
+
+/* Loja de mutações */
+.assimilation-workshop-page .assimilation-mutation-shop > header h2 { color: var(--ds-ink); }
+.assimilation-workshop-page .assimilation-mutation-purchase strong { color: var(--ds-ink); }
+.assimilation-workshop-page .assimilation-mutation-purchase small { color: var(--ds-ink-3); }
+.assimilation-workshop-page .assimilation-shop-preview-note { color: var(--ds-ink-3); }
+.assimilation-workshop-page .assimilation-owned, .assimilation-workshop-page .assimilation-completed > span { color: var(--ds-success); }
+
+/* Botões */
+body.ds-page.assimilation-workshop-page :is(input[type=submit], .assimilation-form-actions button, .assimilation-mutation-purchase button, .assimilation-complete button, .assimilation-start-confirm button, .assimilation-completed a) { width: auto; background: transparent; color: var(--ds-ink-2); border: 1px solid var(--ds-line-3); border-radius: 0; box-shadow: none; font: 600 .75rem var(--ds-sans); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; cursor: pointer; transform: none; transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+body.ds-page.assimilation-workshop-page :is(input[type=submit], .assimilation-form-actions button, .assimilation-mutation-purchase button, .assimilation-complete button, .assimilation-start-confirm button, .assimilation-completed a):hover:not(:disabled) { background: var(--ds-ink); color: #0d0c0b; border-color: var(--ds-ink); transform: none; box-shadow: none; }
+body.ds-page.assimilation-workshop-page :is(input[type=submit], button):disabled { opacity: .45; cursor: not-allowed; }
+body.ds-page.assimilation-workshop-page .assimilation-complete button:not(:disabled), body.ds-page.assimilation-workshop-page .assimilation-start-confirm button:not(:disabled) { background: var(--ds-ink); color: #0d0c0b; border-color: var(--ds-ink); }
+.assimilation-workshop-page .assimilation-footer { border-top: 1px solid var(--ds-line-2); }
+.assimilation-workshop-page .assimilation-footer a { color: var(--ds-ink-3); letter-spacing: .1em; text-transform: uppercase; font: 600 .6875rem var(--ds-sans); }
+.assimilation-workshop-page .assimilation-footer a:hover { color: var(--ds-ink); }
+
+/* Janela de escolha de carta */
+dialog.assimilation-rank-dialog { background: #0e0c0b; color: var(--ds-ink-2); border: 1px solid var(--ds-line-3); border-top: 2px solid var(--as); border-radius: 0; box-shadow: 0 40px 90px -20px #000; }
+dialog.assimilation-rank-dialog::backdrop { background: rgba(8,7,6,.78); }
+.assimilation-rank-dialog h2 { color: var(--ds-ink); font-family: var(--ds-serif); }
+.assimilation-rank-dialog button.assimilation-rank-close { background: transparent; color: var(--ds-ink-2); border: 0; }
+.assimilation-rank-grid button { background: transparent; border: 1px solid var(--ds-line-3); border-radius: 0; color: var(--ds-ink); }
+.assimilation-rank-grid button:hover, .assimilation-rank-grid button[aria-pressed=true] { background: rgba(149,119,189,.14); border-color: var(--as-2); }
+
+/* Histórico do evento (registros) */
+body.ds-page.assimilation-workshop-page .assimilation-record { background: var(--ds-surface); border: 1px solid var(--ds-line-2); border-radius: 0; }
+.assimilation-workshop-page :is(.assimilation-record-level strong, .assimilation-record-symbols dd > strong) { color: var(--ds-ink); }
+.assimilation-workshop-page :is(.assimilation-record-symbols dt > span, .assimilation-record-symbols dd > small, .assimilation-records-count) { color: var(--ds-ink-3); }
+@media (prefers-reduced-motion: reduce) { body.ds-page.assimilation-workshop-page :is(.assimilation-event-row, .assimilation-card-slot) { transition: none; transform: none; } }
+
+/* Registro dos dados: Sucessos, Adaptações e Pressões numa composição só, em colunas alinhadas */
+body.ds-page.assimilation-workshop-page .assimilation-roll-record { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: var(--ds-s3) 0; border-top: 1px solid var(--ds-line-3); border-bottom: 1px solid var(--ds-line-2); }
+body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-symbol-counter { --symbol-color: var(--ds-ink-2); display: grid; justify-items: center; align-content: start; gap: 4px; padding: var(--ds-s3) var(--ds-s2); background: none; border: 0; border-radius: 0; box-shadow: none; text-align: center; }
+body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-symbol-counter + .assimilation-symbol-counter { border-left: 1px solid var(--ds-line); }
+body.ds-page.assimilation-workshop-page .assimilation-roll-record [data-symbol=A] { --symbol-color: #f3d78c; }
+body.ds-page.assimilation-workshop-page .assimilation-roll-record [data-symbol=B] { --symbol-color: #c6dde6; }
+body.ds-page.assimilation-workshop-page .assimilation-roll-record [data-symbol=C] { --symbol-color: #f58db0; }
+body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-symbol-badge { display: grid; place-items: center; width: auto; min-width: 0; height: auto; margin: 0; padding: 0; background: none; border: 0; border-radius: 0; color: var(--symbol-color); }
+.assimilation-workshop-page .assimilation-roll-record .assimilation-symbol-badge .rule-sym { display: block; width: 34px; height: 34px; }
+body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-symbol-counter > label { display: block !important; margin: 0; color: var(--ds-ink-2); font: 600 .6875rem var(--ds-sans); letter-spacing: .16em; text-transform: uppercase; }
+body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-symbol-counter > p { margin: 0 0 var(--ds-s1); color: var(--ds-ink-3); font: 400 .75rem/1.4 var(--ds-sans); }
+body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-counter-controls { display: grid; grid-template-columns: 44px minmax(3.2rem, 5.5rem) 44px; align-items: center; justify-content: center; gap: 4px; width: 100%; }
+body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-counter-controls button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; margin: 0; background: transparent; color: var(--symbol-color); border: 1px solid var(--ds-line-2); border-radius: 0; box-shadow: none; font: 400 1.4rem/1 var(--ds-sans); letter-spacing: 0; text-transform: none; transition: background-color .15s ease, border-color .15s ease, transform .12s ease; }
+body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-counter-controls button:hover { background: color-mix(in srgb, var(--symbol-color) 14%, transparent); border-color: color-mix(in srgb, var(--symbol-color) 55%, transparent); color: var(--symbol-color); transform: none; }
+body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-counter-controls button:active { transform: scale(.92); }
+body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-counter-controls input[type=number] { width: 100%; padding: 0; background: transparent !important; color: var(--symbol-color); border: 0 !important; border-radius: 0; text-align: center; font: 500 3.2rem/1.1 var(--ds-serif); appearance: textfield; }
+body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-counter-controls input[type=number]:focus { outline: none; background: rgba(237,228,210,.04); }
+
+/* Botão de registrar */
+body.ds-page.assimilation-workshop-page .assimilation-step-panel .assimilation-form-actions { display: flex; justify-content: center; margin-top: var(--ds-s3); }
+body.ds-page.assimilation-workshop-page .assimilation-step-panel .assimilation-form-actions input[type=submit] { min-width: 15rem; padding: 14px 28px; background: var(--ds-ink); color: #0d0c0b; border-color: var(--ds-ink); }
+body.ds-page.assimilation-workshop-page .assimilation-step-panel .assimilation-form-actions input[type=submit]:hover:not(:disabled) { background: var(--ds-ink-2); border-color: var(--ds-ink-2); }
+
+@media (max-width: 560px) {
+  body.ds-page.assimilation-workshop-page .assimilation-roll-record { grid-template-columns: 1fr; }
+  body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-symbol-counter { grid-template-columns: 34px minmax(0, 1fr) auto; grid-template-areas: "icon name controls" "icon desc controls"; justify-items: start; align-items: center; gap: 0 var(--ds-s2); padding: var(--ds-s2) 0; text-align: left; }
+  body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-symbol-counter + .assimilation-symbol-counter { border-left: 0; border-top: 1px solid var(--ds-line); }
+  body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-symbol-badge { grid-area: icon; }
+  body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-symbol-counter > label { grid-area: name; }
+  body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-symbol-counter > p { grid-area: desc; margin: 0; }
+  body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-counter-controls { grid-area: controls; grid-template-columns: 44px 3.4rem 44px; width: auto; }
+  body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-counter-controls input[type=number] { font-size: 2.4rem; }
+  body.ds-page.assimilation-workshop-page .assimilation-step-panel .assimilation-form-actions input[type=submit] { width: 100% !important; }
+}
+@media (prefers-reduced-motion: reduce) { body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-counter-controls button { transition: none; transform: none; } }
+
+/* Botões + e −: anel fino com sinal desenhado; a área clicável continua 44 × 44 */
+body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-counter-controls button[data-assimilation-count] { position: relative; width: 44px; height: 44px; padding: 0; background: none; border: 0; border-radius: 50%; font-size: 0; color: var(--symbol-color); cursor: pointer; transition: transform .12s ease; }
+body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-counter-controls button[data-assimilation-count]::before { content: ""; position: absolute; inset: 5px; border: 1px solid color-mix(in srgb, var(--symbol-color) 38%, transparent); border-radius: 50%; transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease; }
+body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-counter-controls button[data-assimilation-count]::after { content: ""; position: absolute; inset: 0; background: linear-gradient(currentColor, currentColor) center / 14px 1.5px no-repeat; opacity: .85; transition: opacity .18s ease; }
+body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-counter-controls button[data-assimilation-count="1"]::after { background: linear-gradient(currentColor, currentColor) center / 14px 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 14px no-repeat; }
+body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-counter-controls button[data-assimilation-count]:hover { background: none; border: 0; }
+body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-counter-controls button[data-assimilation-count]:hover::before { background: color-mix(in srgb, var(--symbol-color) 14%, transparent); border-color: color-mix(in srgb, var(--symbol-color) 75%, transparent); box-shadow: 0 0 14px color-mix(in srgb, var(--symbol-color) 20%, transparent); }
+body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-counter-controls button[data-assimilation-count]:hover::after { opacity: 1; }
+body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-counter-controls button[data-assimilation-count]:active { transform: scale(.88); }
+body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-counter-controls button[data-assimilation-count]:active::before { background: color-mix(in srgb, var(--symbol-color) 26%, transparent); }
+body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-counter-controls button[data-assimilation-count]:focus-visible { outline: none; }
+body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-counter-controls button[data-assimilation-count]:focus-visible::before { border-color: var(--symbol-color); box-shadow: 0 0 0 2px var(--ds-bg), 0 0 0 3px var(--symbol-color); }
+@media (prefers-reduced-motion: reduce) { body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-counter-controls button[data-assimilation-count], body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-counter-controls button[data-assimilation-count]::before, body.ds-page.assimilation-workshop-page .assimilation-roll-record .assimilation-counter-controls button[data-assimilation-count]::after { transition: none; transform: none; } }
+
+/* Passo 2 · Cartas: um registro de quatro linhas (naipes) em vez de quatro cartões grandes */
+body.ds-page.assimilation-workshop-page .assimilation-draw-intro { text-align: center; }
+body.ds-page.assimilation-workshop-page .assimilation-draw-intro h2 { margin: 4px 0 6px; }
+body.ds-page.assimilation-workshop-page .assimilation-card-inputs { display: block; margin: var(--ds-s3) 0 var(--ds-s2); border-top: 1px solid var(--ds-line-3); border-bottom: 1px solid var(--ds-line-2); }
+body.ds-page.assimilation-workshop-page .assimilation-card-inputs .assimilation-draw-card { --draw-color: var(--ds-ink-2); display: grid; grid-template-columns: minmax(10rem, 15rem) minmax(0, 1fr); align-items: center; gap: 4px var(--ds-s4); padding: var(--ds-s3) 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
+body.ds-page.assimilation-workshop-page .assimilation-card-inputs .assimilation-draw-card + .assimilation-draw-card { border-top: 1px solid var(--ds-line); }
+body.ds-page.assimilation-workshop-page .assimilation-draw-card[data-card-category=F] { --draw-color: #e0899a; }
+body.ds-page.assimilation-workshop-page .assimilation-draw-card[data-card-category=G] { --draw-color: #d9b3c4; }
+body.ds-page.assimilation-workshop-page .assimilation-draw-card[data-card-category=H] { --draw-color: #a9c6d8; }
+body.ds-page.assimilation-workshop-page .assimilation-draw-card[data-card-category=I] { --draw-color: #c8abeb; }
+body.ds-page.assimilation-workshop-page .assimilation-draw-card > header { grid-column: 1; margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 2px var(--ds-s2); }
+body.ds-page.assimilation-workshop-page .assimilation-draw-suit { font-size: 1.6rem; line-height: 1; color: var(--draw-color); }
+body.ds-page.assimilation-workshop-page .assimilation-draw-card header label { display: block; margin: 0; color: var(--ds-ink); font: 400 1.25rem/1.15 var(--ds-serif); letter-spacing: 0; text-transform: none; }
+body.ds-page.assimilation-workshop-page .assimilation-draw-card header small { display: block; margin: 2px 0 0; color: var(--ds-ink-3); font: 400 .75rem/1.35 var(--ds-sans); }
+body.ds-page.assimilation-workshop-page .assimilation-draw-card header strong { margin: 0; color: var(--draw-color); font: 500 1.9rem/1 var(--ds-serif); }
+body.ds-page.assimilation-workshop-page .assimilation-draw-card .assimilation-card-slots { grid-column: 2; gap: var(--ds-s2); }
+body.ds-page.assimilation-workshop-page .assimilation-draw-card > p { grid-column: 2; margin: 0; color: var(--ds-ink-3); font: 400 .75rem/1.5 var(--ds-sans); }
+body.ds-page.assimilation-workshop-page .assimilation-draw-card:has(.assimilation-card-slot) > p { display: none; }
+body.ds-page.assimilation-workshop-page .assimilation-draw-card .assimilation-card-slot { width: 52px; height: 72px; gap: 2px; padding: 4px; background: transparent; border: 1px dashed color-mix(in srgb, var(--draw-color) 40%, transparent); border-radius: 0; color: var(--ds-ink-3); }
+body.ds-page.assimilation-workshop-page .assimilation-draw-card .assimilation-card-slot strong { font: 400 1.5rem/1 var(--ds-serif); color: inherit; }
+body.ds-page.assimilation-workshop-page .assimilation-draw-card .assimilation-card-slot span { color: var(--draw-color); font-size: .75rem; }
+body.ds-page.assimilation-workshop-page .assimilation-draw-card .assimilation-card-slot[data-rank]:not([data-rank=""]) { border-style: solid; border-color: color-mix(in srgb, var(--draw-color) 70%, transparent); background: color-mix(in srgb, var(--draw-color) 9%, transparent); color: var(--ds-ink); }
+body.ds-page.assimilation-workshop-page .assimilation-draw-card .assimilation-card-slot:hover { border-color: var(--draw-color); background: color-mix(in srgb, var(--draw-color) 14%, transparent); color: var(--ds-ink); transform: translateY(-3px); }
+body.ds-page.assimilation-workshop-page .assimilation-draw-card .assimilation-card-slot:active { transform: translateY(0) scale(.96); }
+body.ds-page.assimilation-workshop-page .assimilation-draw-help { margin: 0 0 var(--ds-s2); text-align: center; }
+@media (max-width: 640px) {
+  body.ds-page.assimilation-workshop-page .assimilation-card-inputs .assimilation-draw-card { grid-template-columns: 1fr; }
+  body.ds-page.assimilation-workshop-page .assimilation-draw-card .assimilation-card-slots, body.ds-page.assimilation-workshop-page .assimilation-draw-card > p { grid-column: 1; }
+}
+
+/* Resultado do teste / símbolos disponíveis: mesmo registro em colunas, só leitura */
+body.ds-page.assimilation-workshop-page .assimilation-result { text-align: center; padding-top: var(--ds-s3); }
+body.ds-page.assimilation-workshop-page .assimilation-result > h2 { margin: 0 0 var(--ds-s2); font: 400 1.5rem/1.2 var(--ds-serif); color: var(--ds-ink); }
+body.ds-page.assimilation-workshop-page .assimilation-symbol-balances.assimilation-roll-record { margin: 0 0 var(--ds-s2); }
+body.ds-page.assimilation-workshop-page .assimilation-symbol-balances > div { --symbol-color: var(--ds-ink-2); display: grid; justify-items: center; align-content: start; gap: 2px; padding: var(--ds-s3) var(--ds-s2); background: none !important; border: 0; border-radius: 0; box-shadow: none; text-align: center; }
+body.ds-page.assimilation-workshop-page .assimilation-symbol-balances > div + div { border-left: 1px solid var(--ds-line); }
+body.ds-page.assimilation-workshop-page .assimilation-symbol-balances > [data-symbol=A] { --symbol-color: #f3d78c; }
+body.ds-page.assimilation-workshop-page .assimilation-symbol-balances > [data-symbol=B] { --symbol-color: #c6dde6; }
+body.ds-page.assimilation-workshop-page .assimilation-symbol-balances > [data-symbol=C] { --symbol-color: #f58db0; }
+.assimilation-workshop-page .assimilation-balance-icon { display: grid; place-items: center; color: var(--symbol-color); }
+.assimilation-workshop-page .assimilation-balance-icon .rule-sym { display: block; width: 30px; height: 30px; }
+body.ds-page.assimilation-workshop-page .assimilation-balance-name { color: var(--ds-ink-2); font: 600 .6875rem var(--ds-sans); letter-spacing: .16em; text-transform: uppercase; }
+body.ds-page.assimilation-workshop-page .assimilation-symbol-balances > div > strong { display: block; margin: 4px 0 0; color: var(--symbol-color); font: 500 3rem/1.05 var(--ds-serif); font-variant-numeric: lining-nums tabular-nums; }
+body.ds-page.assimilation-workshop-page .assimilation-symbol-balances > div > small { display: block; min-height: 1.2em; margin: 0; color: var(--ds-ink-3); font: 400 .75rem/1.4 var(--ds-sans); }
+@media (max-width: 560px) {
+  body.ds-page.assimilation-workshop-page .assimilation-symbol-balances > div { grid-template-columns: 30px minmax(0, 1fr) auto; grid-template-areas: "icon name num" "icon small num"; justify-items: start; align-items: center; gap: 0 var(--ds-s2); padding: var(--ds-s2) 0; text-align: left; }
+  body.ds-page.assimilation-workshop-page .assimilation-symbol-balances > div + div { border-left: 0; border-top: 1px solid var(--ds-line); }
+  .assimilation-workshop-page .assimilation-balance-icon { grid-area: icon; }
+  body.ds-page.assimilation-workshop-page .assimilation-balance-name { grid-area: name; }
+  body.ds-page.assimilation-workshop-page .assimilation-symbol-balances > div > strong { grid-area: num; margin: 0; font-size: 2.2rem; }
+  body.ds-page.assimilation-workshop-page .assimilation-symbol-balances > div > small { grid-area: small; }
+}
+
+/* Janela "Qual carta você sorteou?" */
+dialog.assimilation-rank-dialog { padding: var(--ds-s4); background: #0e0c0b; background-image: none; }
+dialog.assimilation-rank-dialog h2 { margin: 0; color: var(--ds-ink); font: 400 clamp(1.7rem, 4vw, 2.2rem)/1.15 var(--ds-serif); }
+dialog.assimilation-rank-dialog > p { color: var(--ds-ink-3); font: 400 .8125rem var(--ds-sans); letter-spacing: 0; margin: 6px 0 var(--ds-s3); }
+dialog.assimilation-rank-dialog[data-card-category] .assimilation-rank-grid button { background: transparent; border: 1px solid var(--ds-line-3); border-radius: 0; color: var(--ds-ink); font: 400 1.4rem/1.1 var(--ds-serif); box-shadow: none; transition: border-color .18s ease, background-color .18s ease, transform .18s cubic-bezier(.2,.8,.2,1); }
+dialog.assimilation-rank-dialog[data-card-category] .assimilation-rank-grid button span { color: var(--draw-color, var(--ds-ink-2)); }
+dialog.assimilation-rank-dialog[data-card-category] .assimilation-rank-grid button:hover { background: color-mix(in srgb, var(--draw-color, #c8abeb) 12%, transparent); border-color: var(--draw-color, var(--ds-ink-2)); transform: translateY(-2px); }
+dialog.assimilation-rank-dialog[data-card-category] .assimilation-rank-grid button[aria-pressed=true] { background: color-mix(in srgb, var(--draw-color, #c8abeb) 20%, transparent); border-color: var(--draw-color, var(--ds-ink)); box-shadow: inset 0 -2px 0 var(--draw-color, var(--ds-ink)); }
+dialog.assimilation-rank-dialog .assimilation-rank-close { color: var(--ds-ink-3); font: 600 .6875rem var(--ds-sans); letter-spacing: .14em; text-transform: uppercase; border-bottom: 1px solid var(--ds-line-3); border-radius: 0; padding: 4px 0; margin-top: var(--ds-s3); }
+dialog.assimilation-rank-dialog .assimilation-rank-close:hover { color: var(--ds-ink); border-bottom-color: var(--ds-ink); }
+@media (prefers-reduced-motion: reduce) { dialog.assimilation-rank-dialog[data-card-category] .assimilation-rank-grid button { transition: none; transform: none; } }
+
+/* Janela de carta: abre no lugar (sem voltar ao topo), com animação suave e na cor do naipe */
+body.ds-page > dialog.assimilation-rank-dialog { position: fixed; inset: 0; margin: auto; z-index: 100; max-height: min(88vh, 720px); overflow-y: auto; }
+dialog.assimilation-rank-dialog[data-card-category] { --draw-color: #c8abeb; border-top: 2px solid var(--draw-color); box-shadow: 0 40px 90px -20px #000, 0 0 70px -30px color-mix(in srgb, var(--draw-color) 55%, transparent); }
+dialog.assimilation-rank-dialog[data-card-category=F] { --draw-color: #e0899a; }
+dialog.assimilation-rank-dialog[data-card-category=G] { --draw-color: #d9b3c4; }
+dialog.assimilation-rank-dialog[data-card-category=H] { --draw-color: #a9c6d8; }
+dialog.assimilation-rank-dialog[data-card-category=I] { --draw-color: #c8abeb; }
+dialog.assimilation-rank-dialog::before { display: block; margin: 0 0 6px; text-align: center; color: var(--draw-color); font-size: 1.7rem; line-height: 1; }
+dialog.assimilation-rank-dialog[data-card-category=F]::before { content: "♥"; }
+dialog.assimilation-rank-dialog[data-card-category=G]::before { content: "♦"; }
+dialog.assimilation-rank-dialog[data-card-category=H]::before { content: "♠"; }
+dialog.assimilation-rank-dialog[data-card-category=I]::before { content: "♣"; }
+dialog.assimilation-rank-dialog[data-card-category] h2 { color: color-mix(in srgb, var(--ds-ink) 82%, var(--draw-color)); text-align: center; }
+dialog.assimilation-rank-dialog[data-card-category] > p { text-align: center; }
+dialog.assimilation-rank-dialog[data-card-category] .assimilation-rank-close { display: block; margin-left: auto; margin-right: auto; }
+dialog.assimilation-rank-dialog[data-card-category] .assimilation-rank-close:hover { color: var(--draw-color); border-bottom-color: var(--draw-color); }
+dialog.assimilation-rank-dialog[open] { animation: rank-dialog-in .32s cubic-bezier(.2,.8,.2,1) both; }
+dialog.assimilation-rank-dialog[open]::backdrop { animation: rank-backdrop-in .32s ease both; }
+dialog.assimilation-rank-dialog[open] .assimilation-rank-grid button { animation: rank-chip-in .38s cubic-bezier(.2,.8,.2,1) both; }
+dialog.assimilation-rank-dialog[open] .assimilation-rank-grid button:nth-child(1) { animation-delay: .04s; } dialog.assimilation-rank-dialog[open] .assimilation-rank-grid button:nth-child(2) { animation-delay: .07s; } dialog.assimilation-rank-dialog[open] .assimilation-rank-grid button:nth-child(3) { animation-delay: .10s; } dialog.assimilation-rank-dialog[open] .assimilation-rank-grid button:nth-child(4) { animation-delay: .13s; }
+dialog.assimilation-rank-dialog[open] .assimilation-rank-grid button:nth-child(n+5) { animation-delay: .16s; }
+@keyframes rank-dialog-in { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes rank-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rank-chip-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { dialog.assimilation-rank-dialog[open], dialog.assimilation-rank-dialog[open]::backdrop, dialog.assimilation-rank-dialog[open] .assimilation-rank-grid button { animation: none; } }
+
+/* Aviso "Evento atualizado.": neutro, sem roxo */
+body.ds-page.assimilation-workshop-page .assimilation-feedback { background: none; border: 0; border-top: 1px solid var(--ds-line-2); border-bottom: 1px solid var(--ds-line); border-left: 0; border-radius: 0; padding: 10px 0; color: var(--ds-ink-2); text-align: center; font-size: .875rem; }
+
+/* Passo 3 · Mutações: abertura, custo com símbolos e botão de compra */
+body.ds-page.assimilation-workshop-page .assimilation-mutation-shop { margin-top: var(--ds-s5); }
+body.ds-page.assimilation-workshop-page .assimilation-mutation-shop > header { margin-bottom: var(--ds-s4); padding-top: var(--ds-s3); border-top: 1px solid var(--ds-line-3); }
+body.ds-page.assimilation-workshop-page .assimilation-mutation-shop > header h2 { margin: 4px 0 8px; font: 400 clamp(1.8rem, 4vw, 2.4rem)/1.15 var(--ds-serif); }
+body.ds-page.assimilation-workshop-page .assimilation-mutation-shop > header p { color: var(--ds-ink-2); font-size: .9375rem; }
+body.ds-page.assimilation-workshop-page .assimilation-mutation-purchase { display: grid; gap: var(--ds-s2); padding: var(--ds-s2) 2px 0; text-align: left; }
+body.ds-page.assimilation-workshop-page .assimilation-cost-line { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-s2); margin: 0; padding-bottom: var(--ds-s1); border-bottom: 1px solid var(--ds-line); }
+body.ds-page.assimilation-workshop-page .assimilation-cost-chips { display: inline-flex; align-items: center; gap: var(--ds-s2); flex-wrap: wrap; }
+body.ds-page.assimilation-workshop-page .assimilation-cost { --symbol-color: var(--ds-ink-2); display: inline-flex; align-items: center; gap: 6px; }
+body.ds-page.assimilation-workshop-page .assimilation-cost[data-symbol=A] { --symbol-color: #f3d78c; }
+body.ds-page.assimilation-workshop-page .assimilation-cost[data-symbol=B] { --symbol-color: #c6dde6; }
+body.ds-page.assimilation-workshop-page .assimilation-cost[data-symbol=C] { --symbol-color: #f58db0; }
+.assimilation-workshop-page .assimilation-cost-icon { display: grid; place-items: center; color: var(--symbol-color); }
+.assimilation-workshop-page .assimilation-cost-icon .rule-sym { display: block; width: 22px; height: 22px; }
+body.ds-page.assimilation-workshop-page .assimilation-cost strong { color: var(--symbol-color); font: 500 1.6rem/1 var(--ds-serif); font-variant-numeric: lining-nums; }
+body.ds-page.assimilation-workshop-page .assimilation-cost-line small { display: block; margin: 0; color: var(--ds-ink-3); font: 600 .625rem var(--ds-sans); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+body.ds-page.assimilation-workshop-page .assimilation-mutation-purchase form { margin: 0; }
+body.ds-page.assimilation-workshop-page .assimilation-mutation-purchase button { width: 100%; padding: 13px 16px; background: transparent; color: var(--ds-ink); border: 1px solid var(--ds-line-3); }
+body.ds-page.assimilation-workshop-page .assimilation-mutation-purchase button:hover:not(:disabled) { background: var(--ds-ink); color: #0d0c0b; border-color: var(--ds-ink); }
+body.ds-page.assimilation-workshop-page .assimilation-mutation-purchase button:disabled { border-style: dashed; border-color: var(--ds-line-2); color: var(--ds-ink-3); opacity: 1; cursor: not-allowed; }
+body.ds-page.assimilation-workshop-page .assimilation-owned { display: block; padding: 13px 16px; text-align: center; border: 1px solid color-mix(in srgb, var(--ds-success) 45%, transparent); color: var(--ds-success); font: 600 .75rem var(--ds-sans); letter-spacing: .1em; text-transform: uppercase; }
+body.ds-page.assimilation-workshop-page .assimilation-mutation-shop > .assimilation-rule-note { margin: var(--ds-s4) auto 0; max-width: 62ch; text-align: center; color: var(--ds-ink-3); }
+body.ds-page.assimilation-workshop-page .assimilation-complete { margin-top: var(--ds-s4); padding-top: var(--ds-s3); border-top: 1px solid var(--ds-line-2); display: grid; justify-items: center; gap: var(--ds-s2); text-align: center; }
+body.ds-page.assimilation-workshop-page .assimilation-complete form { margin: 0; }
+body.ds-page.assimilation-workshop-page .assimilation-complete button { min-width: 15rem; padding: 14px 28px; }
+body.ds-page.assimilation-workshop-page .assimilation-complete button:disabled { background: transparent; color: var(--ds-ink-3); border: 1px dashed var(--ds-line-3); opacity: 1; }
+body.ds-page.assimilation-workshop-page .assimilation-complete p { margin: 0; color: var(--ds-ink-3); font-size: .8125rem; }
+@media (max-width: 480px) { body.ds-page.assimilation-workshop-page .assimilation-cost-line { flex-wrap: wrap; } body.ds-page.assimilation-workshop-page .assimilation-complete button { width: 100%; } }
+body.ds-page.assimilation-workshop-page .assimilation-shop-empty { margin: var(--ds-s4) auto; max-width: 52ch; padding: var(--ds-s3) 0; border-top: 1px solid var(--ds-line-2); border-bottom: 1px solid var(--ds-line); text-align: center; color: var(--ds-ink-2); }
+body.ds-page.assimilation-workshop-page .assimilation-mutation-option[hidden] { display: none; }
+
+/* Passo 4 · Conclusão: resumo compacto, link claro e as mutações logo em seguida */
+body.ds-page.assimilation-workshop-page .assimilation-completed { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 2px var(--ds-s3); margin: var(--ds-s4) 0 0; padding: var(--ds-s3) 0; border-top: 1px solid var(--ds-line-3); border-bottom: 1px solid var(--ds-line-2); text-align: left; }
+body.ds-page.assimilation-workshop-page .assimilation-completed > span { grid-row: 1 / span 2; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid color-mix(in srgb, var(--ds-success) 55%, transparent); border-radius: 50%; color: var(--ds-success); font-size: 1rem; }
+body.ds-page.assimilation-workshop-page .assimilation-completed > h2 { margin: 0; color: var(--ds-ink); font: 400 clamp(1.4rem, 3vw, 1.8rem)/1.2 var(--ds-serif); }
+body.ds-page.assimilation-workshop-page .assimilation-completed > p { grid-column: 2; margin: 0; color: var(--ds-ink-2); font-size: .875rem; }
+body.ds-page.assimilation-workshop-page .assimilation-completed > a { grid-column: 3; grid-row: 1 / span 2; justify-self: end; padding: 12px 18px; white-space: nowrap; }
+body.ds-page.assimilation-workshop-page .assimilation-acquired-mutations { margin-top: var(--ds-s4); }
+body.ds-page.assimilation-workshop-page .assimilation-acquired-mutations > h2 { margin: 0 0 var(--ds-s3); text-align: center; font: 400 clamp(1.5rem, 3vw, 1.9rem)/1.2 var(--ds-serif); color: var(--ds-ink); }
+body.ds-page.assimilation-workshop-page .assimilation-acquired-mutations > h2::before { content: "Adquiridas neste evento"; display: block; margin-bottom: 4px; color: var(--ds-ink-3); font: 600 .6875rem var(--ds-sans); letter-spacing: .18em; text-transform: uppercase; }
+@media (max-width: 640px) {
+  body.ds-page.assimilation-workshop-page .assimilation-completed { grid-template-columns: auto minmax(0, 1fr); }
+  body.ds-page.assimilation-workshop-page .assimilation-completed > a { grid-column: 1 / -1; grid-row: auto; justify-self: stretch; margin-top: var(--ds-s2); text-align: center; }
+}

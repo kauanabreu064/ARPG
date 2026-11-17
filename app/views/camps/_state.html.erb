@@ -1,8 +1,9 @@
 <% editable = local_assigns.fetch(:editable, false) %>
 <% players = local_assigns.fetch(:players, []) %>
+<% npc_ids = local_assigns[:npc_ids] %>
 <div class="camp-state">
   <section class="camp-base-overview">
-    <header><span class="camp-eyebrow">Nosso refúgio</span><h2><%= state.fetch("base")["name"].presence || "Acampamento" %></h2><p><%= state.fetch("base")["location"].presence || "Localização ainda não registrada" %></p></header>
+    <header><span class="camp-eyebrow">Nosso refúgio</span><h2><%= (state.fetch("base")["name"].presence.then { |name| name == "Acampamento" ? nil : name }) || "Refúgio sem nome" %></h2><p><%= state.fetch("base")["location"].presence || "Localização ainda não registrada" %></p></header>
     <dl class="camp-base-attributes">
       <% Camp::FIELD_LABELS.except("name", "location").each do |key, label| %>
         <div><dt><%= label %></dt><dd><%= state.fetch("base")[key].presence || "—" %></dd></div>
@@ -42,9 +43,9 @@
         </div>
       <% end %>
       <% if players.any? && state.fetch("npcs").any? %><h4 class="camp-npc-divider">Outros habitantes</h4><% end %>
-      <% state.fetch("npcs").each do |npc| %>
+      <% state.fetch("npcs").each_with_index do |npc, npc_index| %>
         <div class="camp-npc-record">
-          <header><h4><%= npc.fetch("name") %></h4><span class="camp-npc-health">Saúde <strong><%= npc["health_current"] || "?" %> / <%= npc["health_maximum"] || "?" %></strong></span></header>
+          <header><h4><%= npc.fetch("name") %></h4><% if npc_ids && npc_ids[npc_index] %><button type="button" class="camp-npc-edit-link" data-camp-dialog-open="camp-dialog-npc-<%= npc_ids[npc_index] %>">Editar<span class="visually-hidden"> <%= npc.fetch("name") %></span></button><% end %><span class="camp-npc-health">Saúde <strong><%= npc["health_current"] || "?" %> / <%= npc["health_maximum"] || "?" %></strong></span></header>
           <p class="camp-npc-mood"><span>Satisfação</span> <%= npc.fetch("satisfaction").presence || "Não informada" %></p>
           <% if npc.fetch("notes").present? %><p><%= npc.fetch("notes") %></p><% end %>
           <% if npc.fetch("requests").any? %><ul class="camp-npc-requests"><% npc.fetch("requests").each do |request| %><li data-request-state="<%= request.fetch("status") %>"><%= request.fetch("description") %> — <span><%= CampNpcRequest::STATUSES.fetch(request.fetch("status")) %></span></li><% end %></ul><% end %>

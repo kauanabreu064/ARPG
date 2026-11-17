@@ -1,5 +1,5 @@
-<% content_for :body_class, "figma-page master-screen-page" %>
-<header class="completed-sheet-header"><%= link_to campaigns_path, class: "arpg-brand" do %>ASSIMILAÇÃO <small>FICHAS</small><% end %><%= link_to "← Voltar à mesa", campaign_path(@campaign) %></header>
+<% content_for :body_class, "ds-page ds-campaign master-screen-page" %>
+<%= render "shared/app_header", current: :campaigns, role: "Mestre", back: [ "← Voltar à mesa", campaign_path(@campaign) ] %>
 <main class="master-screen-main" data-master-screen>
   <header class="master-screen-intro"><span><%= @campaign.name %> · Consulta rápida</span><h1>Escudo do mestre</h1><p>As regras à mão, para manter a história em movimento.</p></header>
   <div class="master-screen-layout">

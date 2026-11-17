@@ -1,5 +1,7 @@
-<% content_for :body_class, "figma-page completed-sheet-page historical-sheet-page" %>
-<div class="sheet-history-shell completed-sheet-page history-version-shell">
+<% content_for :body_class, "figma-page completed-sheet-page historical-sheet-page#{" sheet-a" if sheet_visual_a?}" %>
+<%= render "shared/app_header", current: :campaigns, back: (@membership.user_id == Current.user.id ? [ "← Voltar à ficha", campaign_character_sheet_path(@campaign) ] : [ "← Voltar à mesa", campaign_path(@campaign) ]) %>
+<div <%= sheet_visual_a? ? tag.attributes({ id: "ficha" }.merge(ficha_attributes(@character_sheet))) : "".html_safe %> class="sheet-history-shell completed-sheet-page history-version-shell">
+  <% if sheet_visual_a? %><div class="a-atmos" aria-hidden="true"></div><% end %>
   <%= link_to "← Voltar ao histórico", campaign_character_sheet_history_path(@campaign, membership_id: @membership.id), class: "history-back" %>
   <header class="history-version-intro">
     <span class="history-eyebrow">Versão anterior</span>

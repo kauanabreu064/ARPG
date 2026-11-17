@@ -1,7 +1,6 @@
 <%= render "header" %>
 <main class="restoration-workspace restoration-detail">
 <% if @preview_restoration %><p class="restoration-collective-note">Prévia visual · nenhum pedido foi enviado ao mestre.</p><% end %>
-<% if flash[:notice] %><p><%= flash[:notice] %></p><% end %>
 <header class="restoration-intro restoration-detail-intro">
   <span class="restoration-eyebrow"><%= @request.character_sheet.name %> · <%= @preview_restoration ? "Prévia do pedido" : "Pedido ##{@request.id}" %></span>
   <h1>Voltar a este momento</h1>

@@ -1,7 +1,6 @@
 <%= render "header" %>
 <main class="assimilation-workshop assimilation-event-directory">
   <header class="assimilation-intro"><span class="assimilation-eyebrow"><%= @campaign.name %> · Transformações</span><h1>Eventos de Assimilação</h1><p><%= @viewer.player? ? "Acompanhe as transformações do seu personagem. Continue um evento pendente ou consulte o que já aconteceu." : "Acompanhe os eventos dos personagens e inicie novas Assimilações quando a história exigir." %></p></header>
-  <% flash.each do |type, message| %><p class="assimilation-feedback" role="status"><%= message %></p><% end %>
   <% if @viewer.master? && @campaign.in_progress? %><%= render "start_form" %><% end %>
   <ul class="assimilation-event-list" aria-label="Eventos registrados">
     <% @events.each do |event| %>

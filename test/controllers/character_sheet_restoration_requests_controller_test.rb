@@ -41,7 +41,7 @@ class CharacterSheetRestorationRequestsControllerTest < ActionDispatch::Integrat
 
     get request_url(request)
     assert_response :success
-    assert_select "form", count: 0
+    assert_select "main form", count: 0
   end
 
   test "master approves complete individual state after seeing later changes and preserves collectives" do
@@ -141,11 +141,11 @@ class CharacterSheetRestorationRequestsControllerTest < ActionDispatch::Integrat
       assert_redirected_to campaign_url(@campaign)
       get campaign_character_sheet_history_entry_url(@campaign, membership_id: @membership.id, id: @entry.id)
       assert_response :success
-      assert_select "form", count: 0
+      assert_select "main form", count: 0
       sign_in_as(@master.user)
       get request_url(request)
       assert_response :success
-      assert_select "form", count: 0
+      assert_select "main form", count: 0
       assert_no_difference("CharacterSheetHistoryEntry.count") { review(request, token: token) }
       assert request.reload.pending?
       assert_equal 19, @sheet.reload.health_points

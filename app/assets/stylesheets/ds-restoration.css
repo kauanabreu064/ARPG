@@ -1,0 +1,61 @@
+/* Pedidos de restauração da ficha: paleta e componentes do sistema. */
+body.ds-page.restoration-page { background: var(--ds-bg); color: var(--ds-ink-2); font-family: var(--ds-sans); min-height: 100svh; }
+body.ds-page.restoration-page .restoration-workspace { margin-top: clamp(28px, 6vh, 64px); }
+.restoration-page :is(.restoration-eyebrow, .restoration-request-number) { color: var(--ds-ink-2); letter-spacing: .2em; font: 600 .6875rem var(--ds-sans); text-transform: uppercase; }
+.restoration-page .restoration-intro h1 { color: var(--ds-ink); border: 0; padding: 0; }
+.restoration-page .restoration-intro p, .restoration-page .restoration-intro small { color: var(--ds-ink-2); }
+.restoration-page :is(h2, h3) { color: var(--ds-ink); border: 0; font-family: var(--ds-serif); }
+.restoration-page .restoration-workspace p { color: var(--ds-ink-2); }
+.restoration-page a { color: var(--ds-ink-2); }
+.restoration-page a:hover { color: var(--ds-ink); }
+.restoration-page :is(a, button, summary):focus-visible { outline: 2px solid var(--ds-ink-2); outline-offset: 3px; }
+.restoration-page .restoration-collective-note { color: var(--ds-ink-3); font-size: .8125rem; text-align: center; }
+
+/* Lista de pedidos */
+body.ds-page.restoration-page .restoration-request { background: var(--ds-surface); border: 1px solid var(--ds-line-2); border-left: 3px solid var(--ds-warn); border-radius: 0; box-shadow: none; text-decoration: none; transition: border-color .2s ease, background-color .2s ease, transform .25s cubic-bezier(.2,.8,.2,1); }
+body.ds-page.restoration-page .restoration-request:hover { background: var(--ds-raised); border-color: var(--ds-line-3); transform: translateY(-2px); }
+body.ds-page.restoration-page .restoration-request[data-status=approved] { border-left-color: var(--ds-success); }
+body.ds-page.restoration-page .restoration-request[data-status=rejected] { border-left-color: var(--ds-danger); }
+.restoration-page .restoration-request h2 { color: var(--ds-ink); }
+.restoration-page :is(.restoration-target-date, .restoration-request-bottom, .restoration-request-bottom span) { color: var(--ds-ink-3); }
+body.ds-page.restoration-page :is(.restoration-status, .restoration-detail-status) { background: none; border: 1px solid var(--ds-line-3); border-radius: 0; color: var(--ds-warn); font: 600 .6875rem var(--ds-sans); letter-spacing: .12em; text-transform: uppercase; }
+body.ds-page.restoration-page :is(.restoration-request[data-status=approved] .restoration-status, .restoration-detail-status[data-status=approved]) { color: var(--ds-success); }
+body.ds-page.restoration-page :is(.restoration-request[data-status=rejected] .restoration-status, .restoration-detail-status[data-status=rejected]) { color: var(--ds-danger); }
+.restoration-page .restoration-empty, .restoration-page .restoration-empty p { color: var(--ds-ink-2); }
+.restoration-page .restoration-empty > span { color: var(--ds-ink-3); }
+
+/* Detalhe: link da ficha, política, comparações, decisão */
+body.ds-page.restoration-page .restoration-version-link { background: none; border: 0; border-top: 1px solid var(--ds-line-3); border-bottom: 1px solid var(--ds-line-2); border-radius: 0; color: var(--ds-ink); text-decoration: none; transition: background-color .2s ease; }
+body.ds-page.restoration-page .restoration-version-link:hover { background: rgba(237,228,210,.04); }
+.restoration-page .restoration-version-link small { color: var(--ds-ink-3); }
+body.ds-page.restoration-page :is(.restoration-policy, .restoration-comparison, .restoration-decision) { background: none; border-radius: 0; box-shadow: none; }
+body.ds-page.restoration-page .restoration-comparison { border: 0; border-top: 1px solid var(--ds-line-2); }
+body.ds-page.restoration-page .restoration-policy details { border-color: var(--ds-line); }
+.restoration-page .restoration-policy summary { color: var(--ds-ink-2); font: 600 .6875rem var(--ds-sans); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+.restoration-page .restoration-comparison-caption, .restoration-page .restoration-no-changes { color: var(--ds-ink-3); }
+.restoration-page .restoration-no-changes > span { color: var(--ds-success); }
+body.ds-page.restoration-page .restoration-change-item { background: var(--ds-surface); border: 1px solid var(--ds-line-2); border-left: 3px solid var(--ds-line-3); border-radius: 0; box-shadow: none; }
+body.ds-page.restoration-page .restoration-change-item[data-direction=increase] { border-left-color: var(--ds-success); }
+body.ds-page.restoration-page .restoration-change-item[data-direction=decrease] { border-left-color: var(--ds-health); }
+.restoration-page .restoration-change-item h3 { color: var(--ds-ink); }
+.restoration-page .restoration-change-item[data-direction=increase] .restoration-change-delta { color: var(--ds-success); }
+.restoration-page .restoration-change-item[data-direction=decrease] .restoration-change-delta { color: var(--ds-health); }
+.restoration-page :is(.restoration-change-label, .restoration-value-label, .restoration-change-arrow) { color: var(--ds-ink-3); }
+.restoration-page .restoration-change-values p { color: var(--ds-ink); }
+body.ds-page.restoration-page .restoration-decision { border: 0; border-top: 1px solid var(--ds-line-3); }
+body.ds-page.restoration-page .restoration-decision button { width: auto; padding: 12px 20px; background: transparent; color: var(--ds-ink-2); border: 1px solid var(--ds-line-3); border-radius: 0; box-shadow: none; font: 600 .6875rem var(--ds-sans); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transform: none; transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+body.ds-page.restoration-page .restoration-decision button[value=approve] { background: var(--ds-ink); color: #0d0c0b; border-color: var(--ds-ink); }
+body.ds-page.restoration-page .restoration-decision button:hover { background: var(--ds-ink-2); color: #0d0c0b; border-color: var(--ds-ink-2); transform: none; }
+body.ds-page.restoration-page .restoration-decision button[value=reject]:hover { background: var(--ds-danger); border-color: var(--ds-danger); }
+.restoration-page .restoration-pagination { border-top: 1px solid var(--ds-line-2); }
+.restoration-page .restoration-pagination a { color: var(--ds-ink-3); letter-spacing: .1em; text-transform: uppercase; font: 600 .6875rem var(--ds-sans); }
+.restoration-page .restoration-pagination a:hover { color: var(--ds-ink); }
+@media (prefers-reduced-motion: reduce) { body.ds-page.restoration-page .restoration-request { transition: none; transform: none; } }
+
+/* Respiro entre títulos, legendas e comparações */
+body.ds-page.restoration-page .restoration-comparison { padding-top: var(--ds-s3); margin-top: var(--ds-s4); }
+body.ds-page.restoration-page .restoration-comparison > h2 { margin: 0 0 var(--ds-s1); font: 400 clamp(1.5rem, 3vw, 1.9rem)/1.2 var(--ds-serif); }
+body.ds-page.restoration-page .restoration-comparison-caption { margin: 0 0 var(--ds-s3); font-size: .875rem; }
+body.ds-page.restoration-page .restoration-change-list { display: grid; gap: var(--ds-s2); }
+body.ds-page.restoration-page .restoration-collective-note { margin: var(--ds-s4) auto var(--ds-s2); max-width: 56ch; }
+body.ds-page.restoration-page .restoration-request-list { display: grid; gap: var(--ds-s2); list-style: none; padding: 0; }

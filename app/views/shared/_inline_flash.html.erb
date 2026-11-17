@@ -1,0 +1,3 @@
+<%# Avisos do site dentro do formulário (páginas que declaram content_for :inline_flash). %>
+<% if flash[:alert].present? %><p class="ds-alert ds-alert--error" role="alert"><%= flash[:alert] %></p><% end %>
+<% if flash[:notice].present? %><p class="ds-alert ds-alert--success" role="status"><%= flash[:notice] %></p><% end %>

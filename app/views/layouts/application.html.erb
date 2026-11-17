@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
   <head>
-    <title><%= content_for(:title) || "Arpg" %></title>
+    <title><%= content_for(:title) || (@campaign&.persisted? ? "#{@campaign.name} · Assimilação" : "Assimilação · Fichas") %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Arpg">
+    <meta name="application-name" content="Assimilação">
     <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -16,6 +16,8 @@
       <%= tag.meta name: "campaign-sync-url", content: directory_campaign_updates_path %>
       <%= tag.meta name: "campaign-sync-version", content: CampaignUpdatesController.directory_version(Current.user) %>
     <% end %>
+    <%# Página devolvida por um envio (ex.: 422): recarregar reenviaria o formulário. %>
+    <% unless request.get? || request.head? %><meta name="page-from-submit" content="1"><% end %>
     <%= yield :head %>
 
     <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
@@ -31,9 +33,7 @@
   </head>
 
   <body class="<%= content_for(:body_class) %>">
-    <% if flash[:alert] %>
-      <p><%= flash[:alert] %></p>
-    <% end %>
+    <%= render "shared/flash" unless content_for?(:inline_flash) %>
 
     <%= yield %>
   </body>

@@ -1,10 +1,7 @@
 <% confirmed = @selection.persisted? && @selection.confirmed_at_in_database.present? %>
-<% content_for :body_class, "figma-page collective-creation-page collective-selection-page" %>
-<header class="completed-sheet-header">
-  <%= link_to campaigns_path, class: "arpg-brand" do %>ASSIMILAÇÃO <small>FICHAS</small><% end %>
-  <%= link_to "← Voltar à mesa", campaign_path(@campaign) %>
-</header>
-<main class="collective-creation-main collective-selection-main">
+<% content_for :body_class, "ds-page ds-campaign collective-creation-page collective-selection-page" %>
+<%= render "shared/app_header", current: :campaigns, back: [ "← Voltar à mesa", campaign_path(@campaign) ] %>
+<main class="ds-enter collective-creation-main collective-selection-main">
   <header class="collective-intro">
     <p class="collective-eyebrow"><%= @campaign.name %> · Adesão coletiva</p>
     <h1><%= confirmed ? "Um propósito em comum" : "Escolha pelo que lutar" %></h1>
@@ -14,7 +11,6 @@
       <p>Escolha a proposta de outro participante para acompanhar o seu propósito. Sua escolha dá força a um objetivo compartilhado pelo grupo.</p>
     <% end %>
   </header>
-<% if flash[:notice] %><p class="collective-feedback" role="status"><%= flash[:notice] %></p><% end %>
 <% @selection.errors.full_messages.each do |message| %><p class="collective-errors" role="alert"><%= message %></p><% end %>
 <% if confirmed %>
   <div class="collective-confirmed-badge"><span aria-hidden="true">✓</span> Adesão confirmada</div>

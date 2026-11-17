@@ -1,7 +1,6 @@
 <%= render "header" %>
 <main class="equipment-workshop">
   <header class="workshop-intro"><span class="inventory-eyebrow"><%= @campaign.name %> · Equipamento personalizado</span><h1>Dê forma à sua ideia</h1><p>Descreva o que seu personagem criou ou encontrou. O mestre revisa a proposta antes de adicioná-la ao inventário e ao catálogo da mesa.</p></header>
-  <% if flash[:alert] %><p class="workshop-error" role="alert"><%= flash[:alert] %></p><% end %>
   <% if @proposal.errors.any? %><ul class="workshop-error" role="alert"><% @proposal.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul><% end %>
   <% if @revision %><p class="workshop-info">Nova proposta baseada em <%= @revision.name %> (#<%= @revision.id %>). Exemplares e aprovações anteriores serão preservados.</p><% end %>
   <%= form_with model: @proposal, url: campaign_equipment_proposals_path(@campaign), class: "workshop-proposal-form" do |form| %>

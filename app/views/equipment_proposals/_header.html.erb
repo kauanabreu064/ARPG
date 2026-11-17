@@ -1,5 +1,2 @@
-<% content_for :body_class, "figma-page equipment-workshop-page" %>
-<header class="completed-sheet-header">
-  <%= link_to campaigns_path, class: "arpg-brand" do %>ASSIMILAÇÃO <small>FICHAS</small><% end %>
-  <%= link_to (@viewer.player? ? "← Voltar à ficha" : "← Voltar à mesa"), (@viewer.player? ? campaign_character_sheet_path(@campaign, anchor: "inventory-state") : campaign_path(@campaign)) %>
-</header>
+<% content_for :body_class, "ds-page ds-campaign equipment-workshop-page" %>
+<%= render "shared/app_header", current: :campaigns, back: (@viewer.player? ? [ "← Voltar à ficha", campaign_character_sheet_path(@campaign, anchor: "inventory-state") ] : [ "← Voltar à mesa", campaign_path(@campaign) ]) %>

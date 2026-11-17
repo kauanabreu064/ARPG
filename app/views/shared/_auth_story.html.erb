@@ -1,0 +1,11 @@
+<%# Coluna editorial das páginas de acesso. locals: headline (lista de linhas), lead %>
+<aside class="ds-auth__story ds-enter">
+  <div class="ds-brand">ASSIMILAÇÃO <small>FICHAS</small></div>
+  <div class="ds-auth__message">
+    <p class="ds-eyebrow">Arquivo de sobreviventes</p>
+    <h1 class="ds-title"><%= safe_join(Array(headline), tag.br) %></h1>
+    <hr class="ds-rule ds-rule--short">
+    <p class="ds-lead"><%= lead %></p>
+  </div>
+  <p class="ds-eyebrow ds-auth__trail">Mesas <i>—</i> Personagens <i>—</i> Histórias</p>
+</aside>

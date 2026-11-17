@@ -448,4 +448,60 @@ class CharacterSheetsControllerTest < ActionDispatch::IntegrationTest
     assert_equal original_potency, sheet.reload.potency
     assert_not sheet.creation_completed?
   end
+
+  test "completing with problems shows grouped pending items near the conclusion button" do
+    sheet = character_sheets(:one)
+    sheet.campaign_membership.campaign.character_creation!
+    sign_in_as(sheet.campaign_membership.user)
+
+    patch campaign_character_sheet_url(sheet.campaign_membership.campaign), params: {
+      complete: "true",
+      character_sheet: { name: "", occupation: "", significant_event: "", initial_equipment_package: "" }
+    }
+
+    assert_response :unprocessable_entity
+    assert_select "[data-creation-issues]" do
+      assert_select "button[data-issues-toggle]", text: "Ver pendências"
+      assert_select ".creation-issues__panel[hidden]"
+      assert_select "[data-issue-step='Identidade'] button[data-issue-goto='Identidade']"
+      assert_select "[data-issue-step='Identidade'] li[data-issue-field='name']", text: "Nome: preencha este campo."
+      assert_select "[data-issue-step='Equipamentos'] button[data-issue-goto='Equipamentos']"
+    end
+    assert_select "form[data-creation-wizard] [data-creation-issues] + .wizard-actions"
+    assert_select "h2", text: "Corrija os erros abaixo:", count: 0
+    assert_no_match(/can't be blank|translation missing/i, response.body)
+    assert_select "input[name='character_sheet[name]']"
+  end
+
+  test "draft autosave returns the same Portuguese messages" do
+    sheet = character_sheets(:one)
+    sheet.campaign_membership.campaign.character_creation!
+    sign_in_as(sheet.campaign_membership.user)
+
+    patch campaign_character_sheet_url(sheet.campaign_membership.campaign, format: :json),
+      params: { draft_revision: sheet.draft_revision, character_sheet: { age: "abc" } }
+
+    body = JSON.parse(response.body)
+    assert body["errors"].all? { |message| message.is_a?(String) }
+    assert_no_match(/is not a number|can't be blank/i, body["errors"].join(" "))
+  end
+
+  test "after a failed completion the autosave keeps working with the saved revision" do
+    sheet = character_sheets(:one)
+    campaign = sheet.campaign_membership.campaign
+    campaign.character_creation!
+    sign_in_as(sheet.campaign_membership.user)
+
+    patch campaign_character_sheet_url(campaign), params: {
+      complete: "true", character_sheet: { name: "", occupation: "", significant_event: "", initial_equipment_package: "" }
+    }
+    assert_response :unprocessable_entity
+    revision = css_select("form[data-creation-wizard]").first["data-revision"]
+    assert_equal sheet.reload.draft_revision, revision
+
+    patch campaign_character_sheet_url(campaign, format: :json),
+      params: { draft_revision: revision, character_sheet: { occupation: "Mecânico" } }
+    assert_response :success
+    assert_equal "Mecânico", sheet.reload.occupation
+  end
 end

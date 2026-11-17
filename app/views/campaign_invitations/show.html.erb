@@ -1,15 +1,23 @@
-<% content_for :body_class, "figma-page invitation-page" %>
+<% content_for :body_class, "ds-page ds-campaign" %>
 <% campaign = @invitation.campaign %>
 <% player_count = campaign.campaign_memberships.where(role: :player).count %>
-<header class="completed-sheet-header"><%= link_to campaigns_path, class: "arpg-brand" do %>ASSIMILAÇÃO <small>FICHAS</small><% end %><%= link_to "Minhas mesas →", campaigns_path %></header>
-<main class="invitation-workspace">
-  <% if @preview_invitation %><p class="invitation-preview-note">Prévia visual · este convite não adiciona participantes.</p><% end %>
-  <div class="invitation-emblem" aria-hidden="true"><span>⌁</span></div>
-  <span class="invitation-eyebrow">Um lugar à sua espera</span>
-  <h1><%= campaign.name %></h1>
-  <p class="invitation-welcome">Você recebeu um convite para fazer parte desta história.<br>Reúna-se ao grupo e dê vida ao seu personagem.</p>
-  <div class="invitation-table-info"><span><i aria-hidden="true"></i><%= campaign.in_progress? ? "Campanha em andamento" : "Criação de personagens" %></span><span><%= player_count %> <%= player_count == 1 ? "jogador na mesa" : "jogadores na mesa" %></span></div>
-  <div class="invitation-action"><%= button_to accept_campaign_invitation_path(params[:id]), method: :post, disabled: @preview_invitation.present?, class: "invitation-accept" do %><span>Aceitar convite</span><span aria-hidden="true">→</span><% end %></div>
-  <p class="invitation-next"><%= campaign.in_progress? ? "A mesa já começou. Você fará suas escolhas individuais, e o mestre definirá seus ajustes de entrada antes da conclusão da ficha." : "Depois de entrar, você poderá criar sua ficha. A preparação coletiva começa quando todos estiverem prontos e o mestre autorizar." %></p>
-  <%= link_to "Voltar às minhas mesas", campaigns_path, class: "invitation-return" %>
+<% master = campaign.campaign_memberships.includes(:user).find(&:master?) %>
+<%= render "shared/app_header", current: :campaigns %>
+<main class="ds-invite ds-enter">
+  <% if @preview_invitation %><p class="ds-alert">Prévia visual · este convite não adiciona participantes.</p><% end %>
+  <header class="ds-invite__head">
+    <p class="ds-eyebrow">Convite para a mesa</p>
+    <h1 class="ds-title"><%= campaign.name %></h1>
+    <span class="ds-status" data-status="pending">Convite válido · uso único</span>
+  </header>
+  <dl class="ds-invite__facts">
+    <% if master %><div><dt>Mestre</dt><dd title="<%= master.user.email_address %>"><%= master.user.email_address %></dd></div><% end %>
+    <div><dt>Fase</dt><dd><span class="ds-status" data-status="<%= campaign.status %>"><%= campaign.in_progress? ? "Em andamento" : "Criação de fichas" %></span></dd></div>
+    <div><dt>Grupo</dt><dd><%= player_count %> <%= player_count == 1 ? "jogador" : "jogadores" %></dd></div>
+  </dl>
+  <div class="ds-invite__actions">
+    <%= button_to accept_campaign_invitation_path(params[:id]), method: :post, disabled: @preview_invitation.present?, class: "ds-btn ds-btn--block invitation-accept" do %><span>Aceitar convite</span><span aria-hidden="true">→</span><% end %>
+    <%= link_to "Voltar às minhas mesas", campaigns_path, class: "ds-link invitation-return" %>
+  </div>
+  <p class="ds-hint"><%= campaign.in_progress? ? "A mesa já começou. O mestre definirá seus ajustes de entrada antes de você concluir a ficha." : "Ao entrar, você poderá criar sua ficha. A preparação do grupo começa quando todos estiverem prontos." %></p>
 </main>

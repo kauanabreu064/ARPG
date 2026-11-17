@@ -19,7 +19,7 @@ class AssimilationEventsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "a.assimilation-event-row[data-status=awaiting_roll]", count: 1
     assert_select "a.assimilation-event-row", text: /Continuar evento/
-    assert_select "form", count: 0
+    assert_select "main form", count: 0
     get campaign_assimilation_event_url(@campaign, event)
     assert_response :success
     assert_select "strong", text: "1d10 + 1d12"
@@ -39,7 +39,7 @@ class AssimilationEventsControllerTest < ActionDispatch::IntegrationTest
     get campaign_assimilation_event_url(@campaign, event)
     assert_select '.assimilation-acquired-mutations [data-mutation-gallery] .sheet-mutation-card[tabindex="0"]', count: 1
     assert_select ".mutation-wild-aura", count: 1
-    assert_select "form", count: 0
+    assert_select "main form", count: 0
     get campaign_player_character_sheet_url(@campaign, membership_id: @member.id)
     assert_select '[data-mutation-gallery] .sheet-mutation-card[tabindex="0"]', count: 1
     assert_select ".mutation-wild-aura", count: 1
@@ -92,7 +92,7 @@ class AssimilationEventsControllerTest < ActionDispatch::IntegrationTest
     @campaign.finished!
     get campaign_assimilation_event_url(@campaign, event)
     assert_response :success
-    assert_select "form", count: 0
+    assert_select "main form", count: 0
     assert_no_difference("AcquiredMutation.count") do
       post buy_campaign_assimilation_event_url(@campaign, event), params: { mutation_key: "AH:2", request_token: SecureRandom.uuid }
     end

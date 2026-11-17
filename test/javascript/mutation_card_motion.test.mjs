@@ -23,6 +23,10 @@ test('mouse entry lifts, pointer position tilts, and leaving removes all motion 
   handlers.pointermove({target:card,pointerType:'mouse',clientX:300,clientY:0});
   assert.equal(properties.get('--card-tilt-x'), '10.00deg');
   assert.equal(properties.get('--card-tilt-y'), '7.00deg');
+  assert.equal(properties.get('--glare-x'), '100.0%');
+  assert.equal(properties.get('--glare-y'), '0.0%');
+  assert.equal(properties.get('--shadow-x'), '-16.0px');
+  assert.equal(properties.get('--shadow-y'), '8.0px');
   handlers.pointerout({target:card,relatedTarget:null});
   assert.equal(card.dataset.cardRaised, undefined);
   assert.equal(properties.size, 0);

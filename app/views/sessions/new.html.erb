@@ -1,30 +1,27 @@
-<% content_for :body_class, "figma-page login-page" %>
-<div class="login-shell">
-  <aside class="login-story">
-    <div class="arpg-brand">ASSIMILAÇÃO <small>FICHAS</small></div>
-    <div class="login-message">
-      <h1>Gerencie suas<br>campanhas.</h1>
-      <p>Organize suas sessões e acompanhe o progresso das suas campanhas em um só lugar.</p>
-    </div>
-    <small class="eyebrow">MESAS <span>—</span> PERSONAGENS <span>—</span> HISTÓRIAS</small>
-  </aside>
-  <main class="login-access">
-    <p class="eyebrow access-label">▪ ÁREA DE ACESSO</p>
-    <div class="login-form">
-      <h2>Acesse sua conta.</h2>
-      <p>Entre para acessar suas mesas, seus personagens e as histórias em andamento.</p>
-      <% if flash[:alert] %><p role="alert"><%= flash[:alert] %></p><% end %>
-      <% if flash[:notice] %><p role="status"><%= flash[:notice] %></p><% end %>
-      <%= form_with url: session_path do |form| %>
-        <%= form.label :email_address, "E-mail" %>
-        <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "seu@email.com", value: params[:email_address] %>
-        <%= form.label :password, "Senha" %>
-        <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Digite sua senha", maxlength: 72 %>
-        <div class="password-recovery"><%= link_to "Esqueci minha senha", new_password_path %></div>
-        <%= form.submit "Entrar →", class: "login-submit" %>
+<% content_for :body_class, "ds-page ds-auth-page" %>
+<% content_for :inline_flash, "1" %>
+<div class="ds-auth">
+  <%= render "shared/auth_story", headline: [ "Gerencie suas", "campanhas." ], lead: "Organize suas sessões e acompanhe o progresso das suas campanhas em um só lugar." %>
+  <main class="ds-auth__access">
+    <p class="ds-eyebrow">Área de acesso</p>
+    <div class="ds-auth__panel ds-enter">
+      <h2 class="ds-title ds-title--md">Acesse sua conta.</h2>
+      <p class="ds-lead">Entre para acessar suas mesas, seus personagens e as histórias em andamento.</p>
+      <%= render "shared/inline_flash" %>
+      <%= form_with url: session_path, class: "ds-form" do |form| %>
+        <div class="ds-field">
+          <%= form.label :email_address, "E-mail" %>
+          <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "seu@email.com", value: params[:email_address], class: "ds-input" %>
+        </div>
+        <div class="ds-field">
+          <%= form.label :password, "Senha" %>
+          <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Digite sua senha", maxlength: 72, class: "ds-input" %>
+        </div>
+        <div class="ds-auth__footer"><%= link_to "Esqueci minha senha", new_password_path, class: "ds-link" %></div>
+        <%= form.submit "Entrar →", class: "ds-btn ds-btn--block" %>
       <% end %>
-      <div class="account-create-access"><span>Primeira vez por aqui?</span><%= link_to "Criar minha conta →", new_registration_path %></div>
+      <div class="ds-auth__aside"><span>Primeira vez por aqui?</span><%= link_to "Criar minha conta →", new_registration_path, class: "ds-link" %></div>
     </div>
-    <small class="eyebrow">◎ PT-BR</small>
+    <p class="ds-eyebrow">PT-BR</p>
   </main>
 </div>

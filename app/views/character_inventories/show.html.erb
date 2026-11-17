@@ -1,10 +1,10 @@
-<% content_for :body_class, "figma-page master-inventory-page" %>
-<header class="completed-sheet-header"><%= link_to campaigns_path, class: "arpg-brand" do %>ASSIMILAÇÃO <small>FICHAS</small><% end %><%= link_to "← Voltar à mesa", campaign_path(@campaign) %></header>
+<% content_for :body_class, "ds-page ds-campaign master-inventory-page" %>
+<%= render "shared/app_header", current: :campaigns, role: "Mestre", back: [ "← Voltar à mesa", campaign_path(@campaign) ] %>
 <main class="master-inventory-workspace">
 <header class="master-inventory-intro"><div><span class="inventory-eyebrow"><%= @campaign.name %> / <%= @sheet.name %></span><h1>Inventário<span>.</span></h1><p>Equipamentos, descobertas e o que resta da jornada.</p></div><% if @campaign.in_progress? %><button type="button" class="master-inventory-add" data-inventory-add-open><span aria-hidden="true">＋</span> Adicionar equipamento</button><% end %></header>
 <nav class="master-inventory-navigation"><%= link_to "← Ficha de #{@sheet.name}", campaign_player_character_sheet_path(@campaign, membership_id: @member.id) %><div><%= link_to "Histórico", campaign_character_sheet_history_path(@campaign, membership_id: @member.id) %><%= link_to "Equipamentos personalizados ↗", campaign_equipment_proposals_path(@campaign) %></div></nav>
-<% flash.each do |type, message| %><p role="status"><%= message %></p><% end %>
 <div class="master-inventory-list-heading"><span>EQUIPAMENTOS <small><%= @sheet.current_inventory.size %></small></span><span>Quantidade · Qualidade</span></div>
+<%= render "shared/list_filter", items: ".master-equipment-row", search: "Buscar no inventário" if @sheet.current_inventory.size > 5 %>
 <div class="master-inventory-items">
 <% revision = @sheet.inventory_revision %>
 <% @sheet.current_inventory.each do |item| %>

@@ -47,6 +47,15 @@ if (typeof document !== "undefined") {
     image.src = existing.src;
   }
 
+  // Editor de retrato como painel modal (ficha "Arquivo Biológico"): fecha por ×, Esc ou clique fora.
+  document.addEventListener("click", (event) => {
+    if (event.target.matches?.("[data-portrait-close]")) event.target.closest("details").open = false;
+    else if (event.target.matches?.("details.portrait-editor[open]") && document.body.classList.contains("sheet-a")) event.target.open = false;
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") document.querySelectorAll("details.portrait-editor[open]").forEach((d) => { d.open = false; });
+  });
+
   document.addEventListener("toggle", (event) => {
     if (event.target.matches?.("details.portrait-editor[open]")) initializeExistingPortrait(event.target.querySelector("[data-portrait-form]"));
   }, true);

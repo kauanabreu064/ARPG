@@ -1,0 +1,125 @@
+/* Acampamento (páginas próprias): paleta e componentes do sistema.
+   Tudo escopado em body.camp-page / body.camp-history-page: o painel do acampamento dentro da ficha mantém o visual da ficha. */
+body.ds-page.camp-page, body.ds-page.camp-history-page { background: var(--ds-bg); color: var(--ds-ink-2); font-family: var(--ds-sans); min-height: 100svh; }
+body.ds-page.camp-page > .camp-workspace { max-width: 1040px; margin: 0 auto; padding: clamp(32px, 7vh, 72px) var(--ds-gutter) var(--ds-s5); }
+.camp-page .camp-workspace { --camp-sage: var(--ds-ink-2); color: var(--ds-ink-2); }
+.camp-page .camp-eyebrow, .camp-history-page .history-eyebrow { color: var(--ds-ink-2); letter-spacing: .2em; font-weight: 600; }
+.camp-page .camp-page-intro h1, .camp-history-page .history-intro h1 { color: var(--ds-ink); border: 0; padding: 0; font-family: var(--ds-serif); font-size: clamp(2.4rem, 5vw, 3.4rem); }
+.camp-page .camp-page-intro p, .camp-history-page .history-intro > p { color: var(--ds-ink-2); font-size: .9375rem; }
+.camp-page .camp-feedback { color: var(--ds-ink-2); border: 1px solid var(--ds-line-2); padding: var(--ds-s2); }
+.camp-page .camp-workspace p { color: var(--ds-ink-2); }
+
+/* Refúgio */
+body.ds-page.camp-page .camp-base-overview { background: none; border-top: 1px solid var(--ds-line-3); border-bottom: 1px solid var(--ds-line-2); }
+.camp-page .camp-base-overview h2 { color: var(--ds-ink); border: 0; font-family: var(--ds-serif); }
+.camp-page .camp-base-overview > header > p { color: var(--ds-ink-2); }
+.camp-page .camp-base-attributes dt { color: var(--ds-ink-3); letter-spacing: .12em; text-transform: uppercase; font-weight: 600; font-size: .6875rem; }
+.camp-page .camp-base-attributes dd { color: var(--ds-ink); }
+.camp-page .camp-rule-note { color: var(--ds-ink-3); }
+
+/* Reservas: cada recurso mantém sua cor só como acento fino */
+.camp-page .camp-workspace h3 { color: var(--ds-ink); border: 0; font-family: var(--ds-serif); }
+.camp-page .camp-total { color: var(--ds-ink-3); letter-spacing: .1em; text-transform: uppercase; font-weight: 600; }
+.camp-page .camp-total strong { color: var(--ds-ink); }
+body.ds-page.camp-page .camp-workspace .camp-reserve[data-camp-resource] { background: var(--ds-surface); border: 1px solid var(--ds-line-2); border-top: 2px solid rgb(var(--supply-rgb) / .75); border-radius: 0; box-shadow: none; transition: border-color .2s ease, background-color .2s ease; }
+body.ds-page.camp-page .camp-workspace .camp-reserve[data-camp-resource]:hover, body.ds-page.camp-page .camp-workspace .camp-reserve[data-camp-resource]:focus-within { background: var(--ds-raised); border-color: var(--ds-line-3); border-top-color: rgb(var(--supply-rgb)); }
+body.ds-page.camp-page .camp-workspace .camp-reserve-empty[data-camp-resource] { background: transparent; border-top-color: rgb(var(--supply-rgb) / .3); }
+.camp-page .camp-reserve[data-camp-resource] dt { color: var(--ds-ink-2); letter-spacing: .1em; text-transform: uppercase; font-weight: 600; font-size: .6875rem; }
+.camp-page .camp-reserve[data-camp-resource] dd, .camp-page .camp-workspace .camp-reserve[data-camp-resource] input[type=number]:not([type=hidden]) { color: var(--ds-ink); }
+.camp-page .camp-reserve-empty[data-camp-resource] dd, .camp-page .camp-reserve-empty[data-camp-resource] input[type=number] { color: var(--ds-ink-3) !important; }
+
+/* Comunidade */
+body.ds-page.camp-page .camp-community { border-top: 1px solid var(--ds-line-2); }
+body.ds-page.camp-page .camp-shared-notes textarea { background: transparent; color: var(--ds-ink); border: 0; border-bottom: 1px solid var(--ds-line-3); border-radius: 0; }
+body.ds-page.camp-page .camp-shared-notes textarea:focus { outline: none; border-bottom-color: var(--ds-ink-2); background: rgba(237,228,210,.03); }
+.camp-page .camp-shared-notes > p { color: var(--ds-ink-2); }
+.camp-page .camp-player-record, .camp-page .camp-npc-record { border-bottom: 1px solid var(--ds-line); }
+body.ds-page.camp-page .camp-inhabitant-avatar { border: 1px solid var(--ds-line-3); background: var(--ds-surface); color: var(--ds-ink-2); }
+.camp-page .camp-inhabitant-identity h4, .camp-page .camp-npc-record h4 { color: var(--ds-ink); font-family: var(--ds-serif); }
+.camp-page .camp-inhabitant-identity span, .camp-page .camp-npc-mood > span, .camp-page .camp-empty-state { color: var(--ds-ink-3); }
+.camp-page .camp-npc-health { color: var(--ds-ink-3); }
+.camp-page .camp-npc-health strong { color: var(--ds-health, #e0899a); }
+.camp-page .camp-npc-requests li { color: var(--ds-ink-2); }
+.camp-page .camp-npc-requests li[data-request-state=completed] { color: var(--ds-success); }
+.camp-page .camp-npc-requests li[data-request-state=cancelled] { color: var(--ds-ink-3); }
+.camp-page .camp-autosave-status { color: var(--ds-ink-3); }
+.camp-page .camp-autosave-status.camp-save-error { color: var(--ds-danger); }
+
+/* Edição (mestre) */
+body.ds-page.camp-page .camp-editor { border: 0; border-top: 1px solid var(--ds-line-2); border-radius: 0; background: none; }
+.camp-page .camp-editor > summary { color: var(--ds-ink-2); letter-spacing: .12em; text-transform: uppercase; font-weight: 600; font-size: .6875rem; }
+.camp-page .camp-editor label { color: var(--ds-ink-3); letter-spacing: .1em; text-transform: uppercase; font-weight: 600; font-size: .6875rem; }
+body.ds-page.camp-page .camp-editor :is(input:not([type=submit]):not([type=hidden]), textarea, select) { background: rgba(20,17,15,.6); color: var(--ds-ink); border: 1px solid var(--ds-line-2); border-radius: 0; }
+body.ds-page.camp-page .camp-editor :is(input, textarea, select):focus { outline: none; border-color: var(--ds-ink-2); }
+body.ds-page.camp-page .camp-editor input[type=submit] { background: transparent; color: var(--ds-ink-2); border: 1px solid var(--ds-line-3); border-radius: 0; font: 600 .75rem var(--ds-sans); letter-spacing: .1em; text-transform: uppercase; transition: background-color .2s ease, color .2s ease; }
+body.ds-page.camp-page .camp-editor input[type=submit]:hover { background: var(--ds-ink); color: #0d0c0b; border-color: var(--ds-ink); }
+.camp-page .camp-footer { border-top: 1px solid var(--ds-line-2); }
+.camp-page .camp-footer a { color: var(--ds-ink-3); letter-spacing: .1em; text-transform: uppercase; font-weight: 600; }
+.camp-page .camp-footer a:hover { color: var(--ds-ink); }
+
+/* Histórico do acampamento */
+body.ds-page.camp-history-page .camp-history-workspace { padding-top: clamp(32px, 7vh, 72px); }
+.camp-history-page .history-empty, .camp-history-page .history-empty p { color: var(--ds-ink-2); }
+.camp-history-page .history-empty > span, .camp-history-page .history-empty small { color: var(--ds-ink-3); }
+.camp-history-page .camp-history-day > h2 { color: var(--ds-ink-3); border: 0; letter-spacing: .16em; font-weight: 600; }
+.camp-history-page .camp-history-time { color: var(--ds-ink-3); }
+.camp-history-page .camp-history-body { border-left: 1px solid var(--ds-line-2); }
+.camp-history-page .history-category { color: var(--ds-ink-3); letter-spacing: .14em; font-weight: 600; }
+.camp-history-page .camp-history-changes { color: var(--ds-ink); font-family: var(--ds-serif); }
+.camp-history-page .camp-history-body .history-increase { color: var(--ds-success); }
+.camp-history-page .camp-history-body .history-decrease { color: var(--ds-health, #e0899a); }
+.camp-history-page .camp-history-actor, .camp-history-page .camp-history-note { color: var(--ds-ink-3); }
+.camp-history-page .camp-history-snapshots > details { background: none; }
+.camp-history-page .camp-history-snapshots > details > summary { color: var(--ds-ink-2); border-bottom: 1px solid var(--ds-line); letter-spacing: .12em; text-transform: uppercase; font: 600 .6875rem var(--ds-sans); }
+.camp-history-page .history-pagination { border-top: 1px solid var(--ds-line-2); }
+.camp-history-page .history-pagination a { color: var(--ds-ink-3); letter-spacing: .1em; text-transform: uppercase; font-weight: 600; }
+.camp-history-page .history-pagination a:hover { color: var(--ds-ink); }
+@media (prefers-reduced-motion: reduce) { body.ds-page.camp-page .camp-workspace .camp-reserve[data-camp-resource], body.ds-page.camp-page .camp-editor input[type=submit] { transition: none; } }
+
+/* Seções herdadas do estilo antigo: sem filete lateral nem caixa */
+body.ds-page.camp-page .camp-workspace section { border-left: 0; border-right: 0; border-radius: 0; box-shadow: none; }
+body.ds-page.camp-page .camp-base-overview { padding: var(--ds-s4) 0; }
+
+/* Histórico do acampamento: cabeçalho centralizado, datas como divisores e mudanças em escala de leitura */
+body.ds-page.camp-history-page .camp-history-workspace { max-width: 860px; margin: 0 auto; padding: clamp(24px, 6vh, 56px) var(--ds-gutter) var(--ds-s5); }
+body.ds-page.camp-history-page .history-intro { text-align: center; margin: 0 auto var(--ds-s4); max-width: 620px; }
+body.ds-page.camp-history-page .history-intro h1 { margin: 6px 0 var(--ds-s2); font-size: clamp(2rem, 4.5vw, 2.8rem); line-height: 1.1; }
+body.ds-page.camp-history-page .history-intro > p { max-width: none; margin: 0 auto; text-align: center; font-size: .9375rem; line-height: 1.7; }
+body.ds-page.camp-history-page .camp-history-day { margin-top: var(--ds-s4); }
+body.ds-page.camp-history-page .camp-history-day > h2 { display: flex; align-items: center; gap: var(--ds-s2); margin: 0 0 var(--ds-s2); padding: 0; color: var(--ds-ink-2); font: 600 .6875rem var(--ds-sans); letter-spacing: .2em; font-variant-numeric: lining-nums; }
+body.ds-page.camp-history-page .camp-history-day > h2::after { content: ""; flex: 1; height: 1px; background: var(--ds-line-2); }
+body.ds-page.camp-history-page .camp-history-workspace .camp-history-entry { grid-template-columns: 56px minmax(0, 1fr); gap: var(--ds-s2); }
+body.ds-page.camp-history-page .camp-history-time { gap: 10px; font-size: .75rem; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+body.ds-page.camp-history-page .camp-history-time span { color: var(--ds-ink-3); font-size: .9rem; }
+body.ds-page.camp-history-page .camp-history-body { padding: 0 0 var(--ds-s4) var(--ds-s3); }
+body.ds-page.camp-history-page .camp-history-changes { gap: 4px; margin: 6px 0 8px; font: 400 1.2rem/1.35 var(--ds-serif); }
+body.ds-page.camp-history-page .camp-history-changes li { color: var(--ds-ink); }
+body.ds-page.camp-history-page .camp-history-actor { margin: 0 0 var(--ds-s2); font-size: .75rem; }
+body.ds-page.camp-history-page .camp-history-snapshots { gap: 0; border-top: 1px solid var(--ds-line); }
+body.ds-page.camp-history-page .camp-history-snapshots > details > summary { padding: 10px 0; }
+body.ds-page.camp-history-page .camp-history-note { max-width: 56ch; margin: var(--ds-s4) auto; }
+@media (max-width: 600px) { body.ds-page.camp-history-page .camp-history-workspace .camp-history-entry { grid-template-columns: 44px minmax(0, 1fr); } body.ds-page.camp-history-page .camp-history-body { padding-left: var(--ds-s2); } }
+
+/* Estados antes/depois dentro do histórico: sem caixas herdadas, escala compacta */
+body.ds-page.camp-history-page .camp-history-snapshots .camp-state section { background: none; border: 0; border-radius: 0; box-shadow: none; padding: var(--ds-s2) 0; margin: 0; }
+body.ds-page.camp-history-page .camp-history-snapshots .camp-state { padding: var(--ds-s2) 0 var(--ds-s3); border-bottom: 1px solid var(--ds-line); }
+body.ds-page.camp-history-page .camp-history-snapshots .camp-base-overview { display: block; border: 0; border-top: 1px solid var(--ds-line); padding: var(--ds-s2) 0; text-align: left; }
+body.ds-page.camp-history-page .camp-history-snapshots .camp-base-overview > header { text-align: left; }
+body.ds-page.camp-history-page .camp-history-snapshots .camp-base-overview h2 { margin: 2px 0; font-size: 1.4rem; line-height: 1.15; color: var(--ds-ink); }
+body.ds-page.camp-history-page .camp-history-snapshots .camp-base-overview > header > p { margin: 0; font-size: .8125rem; color: var(--ds-ink-3); }
+body.ds-page.camp-history-page .camp-history-snapshots .camp-base-attributes { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ds-s2) var(--ds-s2); margin: var(--ds-s2) 0 0; }
+body.ds-page.camp-history-page .camp-history-snapshots .camp-base-attributes > div { text-align: left; padding: 0; border: 0; }
+body.ds-page.camp-history-page .camp-history-snapshots .camp-base-attributes dt { margin: 0; font-size: .625rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--ds-ink-3); }
+body.ds-page.camp-history-page .camp-history-snapshots .camp-base-attributes dd { margin: 2px 0 0; font-size: 1.3rem; color: var(--ds-ink); }
+body.ds-page.camp-history-page .camp-history-snapshots .camp-rule-note { text-align: left; margin: var(--ds-s2) 0 0; font-size: .75rem; color: var(--ds-ink-3); }
+body.ds-page.camp-history-page .camp-history-snapshots .camp-reserve-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin: var(--ds-s1) 0 0; border-top: 1px solid var(--ds-line-2); border-left: 1px solid var(--ds-line); }
+body.ds-page.camp-history-page .camp-history-snapshots .camp-reserve { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; background: none; border: 0; border-right: 1px solid var(--ds-line); border-bottom: 1px solid var(--ds-line); border-radius: 0; box-shadow: none; }
+body.ds-page.camp-history-page .camp-history-snapshots .camp-reserve dt { font-size: .625rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ds-ink-3); }
+body.ds-page.camp-history-page .camp-history-snapshots .camp-reserve dd { margin: 0; font-size: 1.25rem; color: var(--ds-ink); }
+body.ds-page.camp-history-page .camp-history-snapshots .camp-reserve-empty dd { color: var(--ds-ink-3); }
+body.ds-page.camp-history-page .camp-history-snapshots :is(.camp-section-heading h3, .camp-community h3) { margin: 0 0 var(--ds-s1); font-size: 1.15rem; color: var(--ds-ink); }
+body.ds-page.camp-history-page .camp-history-snapshots .camp-community { grid-template-columns: 1fr 1fr; gap: var(--ds-s4); border-top: 1px solid var(--ds-line); padding-top: var(--ds-s2); }
+body.ds-page.camp-history-page .camp-history-snapshots :is(.camp-npc-record, .camp-player-record) { padding: 8px 0; border-bottom: 1px solid var(--ds-line); }
+body.ds-page.camp-history-page .camp-history-snapshots :is(.camp-npc-record h4, .camp-inhabitant-identity h4) { margin: 0; font-size: 1.1rem; color: var(--ds-ink); }
+body.ds-page.camp-history-page .camp-history-snapshots :is(p, small, .camp-shared-notes > p) { color: var(--ds-ink-2); font-size: .8125rem; }
+@media (max-width: 700px) { body.ds-page.camp-history-page .camp-history-snapshots .camp-reserve-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } body.ds-page.camp-history-page .camp-history-snapshots .camp-base-attributes { grid-template-columns: repeat(2, minmax(0, 1fr)); } body.ds-page.camp-history-page .camp-history-snapshots .camp-community { grid-template-columns: 1fr; } }

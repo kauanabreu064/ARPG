@@ -1,2 +1,10 @@
-<h1>Home#index</h1>
-<p>Find me in app/views/home/index.html.erb</p>
+<%# A raiz redireciona para a lista de campanhas (ou para o login). Esta página só existe como esqueleto no design system. %>
+<% content_for :body_class, "ds-page ds-home-page" %>
+<main class="ds-auth__access ds-enter">
+  <div class="ds-brand">ASSIMILAÇÃO <small>FICHAS</small></div>
+  <div class="ds-auth__panel">
+    <p class="ds-eyebrow">Arquivo de sobreviventes</p>
+    <h1 class="ds-title">Gerencie suas<br>campanhas.</h1>
+    <%= link_to "Ir para minhas mesas →", campaigns_path, class: "ds-btn" %>
+  </div>
+</main>

@@ -106,6 +106,8 @@ class CharacterSheetsController < ApplicationController
             if request.format.json?
               return render_draft_result(status: @draft_conflict ? :conflict : :unprocessable_entity)
             end
+            # A revisão do rascunho vem do banco: os valores recusados ficam só em memória.
+            @draft_revision = CharacterSheet.find(@character_sheet.id).draft_revision
             build_missing_personal_purposes
             render :edit, status: :unprocessable_entity
         end
@@ -130,7 +132,7 @@ class CharacterSheetsController < ApplicationController
     end
 
     def render_draft_result(status: :ok)
-      errors = @draft_conflict ? [ "A ficha mudou em outra aba. Recarregue antes de continuar." ] : @character_sheet.errors.full_messages
+      errors = @draft_conflict ? [ "A ficha mudou em outra aba. Recarregue antes de continuar." ] : CharacterCreationIssues.for(@character_sheet).map(&:message)
       # Failed nested updates remain in memory; the next revision must describe the database.
       @character_sheet.reload if status != :ok && @character_sheet.persisted?
       render json: {

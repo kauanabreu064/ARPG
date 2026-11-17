@@ -1,5 +1,5 @@
-<% content_for :body_class, "figma-page camp-history-page" %>
-<header class="completed-sheet-header"><%= link_to campaigns_path, class: "arpg-brand" do %>ASSIMILAÇÃO <small>FICHAS</small><% end %><%= link_to "← Voltar ao acampamento", campaign_camp_path(@campaign) %></header>
+<% content_for :body_class, "ds-page ds-campaign camp-history-page" %>
+<%= render "shared/app_header", current: :campaigns, back: [ "← Voltar ao acampamento", campaign_camp_path(@campaign) ] %>
 <main class="camp-history-workspace">
   <header class="history-intro"><span class="history-eyebrow">Memórias do refúgio</span><h1>Histórico do acampamento</h1><p>Recursos, habitantes e decisões que moldaram a base. Consulte cada mudança e os estados completos antes e depois.</p></header>
   <% if @entries.empty? %><div class="history-empty"><span aria-hidden="true">◷</span><p>O acampamento ainda não tem registros.</p><small>As próximas alterações aparecerão aqui.</small></div><% end %>

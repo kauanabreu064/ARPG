@@ -1,2 +1,2 @@
-<% content_for :body_class, "figma-page master-xp-page" %>
-<header class="completed-sheet-header"><%= link_to campaigns_path, class: "arpg-brand" do %>ASSIMILAÇÃO <small>FICHAS</small><% end %><%= link_to "← Voltar à mesa", campaign_path(@campaign) %></header>
+<% content_for :body_class, "ds-page ds-campaign master-xp-page" %>
+<%= render "shared/app_header", current: :campaigns, role: "Mestre", back: [ "← Voltar à mesa", campaign_path(@campaign) ] %>

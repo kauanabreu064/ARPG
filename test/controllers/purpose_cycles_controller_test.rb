@@ -67,13 +67,25 @@ class PurposeCyclesControllerTest < ActionDispatch::IntegrationTest
     @campaign.finished!
     get campaign_purpose_cycle_url(@campaign, @cycle)
     assert_response :success
-    assert_select "form", count: 0
+    assert_select "main form", count: 0
     get campaign_purpose_cycles_url(@campaign)
     assert_response :success
-    assert_select "form", count: 0
+    assert_select "main form", count: 0
     assert_no_difference("PurposeActivityEntry.count") do
       patch fulfill_campaign_purpose_cycles_url(@campaign), params: { reference: @other_legacy.reference }
     end
     assert_response :redirect
+  end
+
+  test "submitting a choice or proposal without a value answers with a message instead of failing" do
+    fulfill_and_start
+    sign_in_as(@member.user)
+    patch campaign_purpose_cycle_url(@campaign, @cycle), params: { operation: "propose" }
+    assert_redirected_to campaign_purpose_cycle_url(@campaign, @cycle)
+    assert flash[:alert].present?
+    propose_all
+    patch campaign_purpose_cycle_url(@campaign, @cycle), params: { operation: "choose" }
+    assert_redirected_to campaign_purpose_cycle_url(@campaign, @cycle)
+    assert flash[:alert].present?
   end
 end

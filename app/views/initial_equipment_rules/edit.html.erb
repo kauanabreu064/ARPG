@@ -1,15 +1,42 @@
-<% content_for :body_class, "figma-page initial-equipment-settings-page" %>
-<header class="completed-sheet-header"><%= link_to campaigns_path, class: "arpg-brand" do %>ASSIMILAÇÃO <small>FICHAS</small><% end %><%= link_to "← Voltar à mesa", campaign_path(@campaign) %></header>
-<main class="initial-equipment-settings">
-  <header class="initial-equipment-intro"><span><%= @campaign.name %> · <%= @campaign.initial_equipment_rules_configured? ? "Preparação da mesa" : "Etapa 2 de 3" %></span><h1>Antes de partir.</h1><p>Defina se os jogadores poderão escolher equipamentos extras ao criar seus personagens. Depois disso, você poderá enviar os convites.</p></header>
-  <% if @campaign.errors.any? %><p class="initial-equipment-error" role="alert">Confira as opções. Para autorizar extras, escolha um teto de Escassez entre 0 e 6.</p><% end %>
-  <%= form_with model: @campaign, url: campaign_initial_equipment_rules_path(@campaign), method: :patch, data: { initial_equipment_settings: true }, class: "initial-equipment-settings-form" do |form| %>
-    <label class="initial-equipment-toggle"><%= form.check_box :initial_equipment_extras_allowed, data: { initial_extras_allowed: true } %><span class="initial-equipment-toggle-track" aria-hidden="true"></span><span><strong>Permitir equipamentos extras</strong><small>Você decide se essa escolha estará disponível para os jogadores.</small></span></label>
-    <div class="initial-equipment-allowance"><div><strong>3</strong><span>equipamentos comuns</span></div><span class="initial-equipment-or">ou</span><div><strong>1</strong><span>artefato adicional</span></div></div>
-    <%= form.hidden_field :initial_equipment_scarcity_limit, value: "" %>
-    <fieldset class="initial-equipment-scarcity" data-initial-extras-settings><legend>Até onde eles podem escolher?</legend><p>O limite vale para os equipamentos extras. Itens com Escassez igual ou inferior ficam disponíveis.</p><div class="initial-scarcity-options"><% [[0, "Abundante"], [1, "Corriqueiro"], [2, "Comum"], [3, "Incomum"], [4, "Atípico"], [5, "Raro"], [6, "Quase Extinto"]].each do |level, label| %><label class="initial-scarcity-option"><%= form.radio_button :initial_equipment_scarcity_limit, level, data: { initial_scarcity: true, scarcity_label: label } %><strong><%= level %></strong><span><%= label %></span></label><% end %></div></fieldset>
-    <div class="initial-equipment-rule-summary" data-initial-equipment-summary role="status" aria-live="polite"></div>
-    <%= form.button type: :submit, class: "initial-equipment-save" do %><span><%= @campaign.initial_equipment_rules_configured? ? "Salvar configuração" : "Confirmar e continuar" %></span><span aria-hidden="true">→</span><% end %>
-    <p class="initial-equipment-settings-note">Essa configuração pode ser alterada pelo mestre durante a preparação da campanha.</p>
+<% content_for :body_class, "ds-page ds-campaign ds-campaign-new ds-campaign-rules" %>
+<% configured = @campaign.initial_equipment_rules_configured? %>
+<%= render "shared/app_header", current: :campaigns, back: [ "← Voltar à mesa", campaign_path(@campaign) ] %>
+<main class="ds-create ds-enter">
+  <div class="ds-create__head">
+    <p class="ds-eyebrow"><%= @campaign.name %> · <%= configured ? "Preparação da mesa" : "Etapa 2 de 3" %></p>
+    <h1 class="ds-title">Antes de partir.</h1>
+    <p class="ds-lead">Defina se os jogadores poderão escolher equipamentos extras ao criar seus personagens. Depois disso, você poderá enviar os convites.</p>
+  </div>
+  <%= form_with model: @campaign, url: campaign_initial_equipment_rules_path(@campaign), method: :patch, data: { initial_equipment_settings: true }, class: "ds-form ds-rules" do |form| %>
+    <% if @campaign.errors.any? %><p class="ds-alert ds-alert--error" role="alert">Confira as opções. Para autorizar extras, escolha um teto de Escassez entre 0 e 6.</p><% end %>
+    <label class="ds-switch">
+      <%= form.check_box :initial_equipment_extras_allowed, data: { initial_extras_allowed: true } %>
+      <span class="ds-switch__track" aria-hidden="true"></span>
+      <span class="ds-switch__text"><strong>Permitir equipamentos extras</strong><small>Você decide se essa escolha estará disponível para os jogadores.</small></span>
+    </label>
+    <%# Só aparece com os extras autorizados (o CSS acompanha o estado do interruptor). %>
+    <div class="ds-extras"><div class="ds-extras__inner">
+      <p class="ds-allowance"><span class="ds-allowance__label">Cada jogador pode escolher</span><span><strong>3</strong> equipamentos comuns</span><i>ou</i><span><strong>1</strong> artefato adicional</span></p>
+      <%= form.hidden_field :initial_equipment_scarcity_limit, value: "" %>
+      <fieldset class="ds-scale" data-initial-extras-settings>
+        <legend>Até onde eles podem escolher?</legend>
+        <p class="ds-hint">O limite vale para os equipamentos extras. Itens com Escassez igual ou inferior ficam disponíveis.</p>
+        <div class="ds-scale__options">
+          <% [[0, "Abundante"], [1, "Corriqueiro"], [2, "Comum"], [3, "Incomum"], [4, "Atípico"], [5, "Raro"], [6, "Quase Extinto"]].each do |level, label| %>
+            <label class="ds-scale__option"><%= form.radio_button :initial_equipment_scarcity_limit, level, data: { initial_scarcity: true, scarcity_label: label } %><span><strong><%= level %></strong><em><%= label %></em></span></label>
+          <% end %>
+        </div>
+      </fieldset>
+    </div></div>
+    <div class="ds-hint ds-rules__summary" data-initial-equipment-summary role="status" aria-live="polite"></div>
+    <%= form.button type: :submit, class: "ds-btn ds-btn--block initial-equipment-save" do %><span><%= configured ? "Salvar configuração" : "Confirmar e continuar" %></span><span aria-hidden="true">→</span><% end %>
+    <p class="ds-hint">Essa configuração pode ser alterada pelo mestre durante a preparação da campanha.</p>
+  <% end %>
+  <% unless configured %>
+    <ol class="ds-steps" aria-label="Primeiros passos">
+      <li><span>01</span> Nomeie a mesa</li>
+      <li aria-current="step"><span>02</span> Defina os extras</li>
+      <li><span>03</span> Convide o grupo</li>
+    </ol>
   <% end %>
 </main>

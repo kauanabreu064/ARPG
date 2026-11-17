@@ -2,7 +2,6 @@
 <main class="purpose-cycle-workspace">
 <% if @preview_cycle %><p class="purpose-cycle-guidance">Prévia visual · nenhum ciclo foi iniciado na mesa.</p><fieldset class="purpose-cycle-preview" <%= "disabled" unless @cycle.choosing? %>><% end %>
 <header class="purpose-cycle-intro"><span class="collective-eyebrow"><%= @campaign.name %> · Ciclo <%= @cycle.number %></span><h1>Um novo motivo para seguir</h1><p>O mundo mudou. O que vocês querem construir juntos agora?</p><span class="purpose-cycle-phase"><%= PurposeCycle::STATES.fetch(@cycle.status) %></span></header>
-<% flash.each do |type, message| %><p role="status"><%= message %></p><% end %>
 <p class="purpose-cycle-rule">Os propósitos ainda não cumpridos continuam. Os novos passam a valer na sua ficha assim que você confirmar sua escolha.</p>
 <% if @participant && @campaign.in_progress? %>
   <% if @cycle.proposing? && @participant.submitted_at.nil? %>

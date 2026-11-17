@@ -1,0 +1,27 @@
+<% content_for :body_class, "ds-page ds-campaign password-change-page" %>
+<% content_for :inline_flash, "1" %>
+<%= render "shared/app_header", current: nil, back: [ "← Voltar às mesas", campaigns_path ] %>
+<main class="ds-create ds-enter">
+  <div class="ds-create__head">
+    <p class="ds-eyebrow">Sua conta</p>
+    <h1 class="ds-title">Alterar senha.</h1>
+    <p class="ds-lead">Confirme a senha atual e escolha uma nova. Os outros acessos à sua conta serão encerrados.</p>
+  </div>
+  <%= form_with url: password_change_path, method: :patch, class: "ds-form" do |form| %>
+    <%= render "shared/inline_flash" %>
+    <div class="ds-field">
+      <%= form.label :current_password, "Senha atual" %>
+      <%= form.password_field :current_password, required: true, autofocus: true, autocomplete: "current-password", maxlength: 72, class: "ds-input" %>
+    </div>
+    <div class="ds-field">
+      <%= form.label :password, "Nova senha" %>
+      <%= form.password_field :password, required: true, minlength: 8, maxlength: 72, autocomplete: "new-password", placeholder: "Pelo menos 8 caracteres", class: "ds-input" %>
+    </div>
+    <div class="ds-field">
+      <%= form.label :password_confirmation, "Confirme a nova senha" %>
+      <%= form.password_field :password_confirmation, required: true, maxlength: 72, autocomplete: "new-password", placeholder: "Repita a nova senha", class: "ds-input" %>
+    </div>
+    <%= form.button type: :submit, class: "ds-btn ds-btn--block password-change-submit" do %><span>Salvar nova senha</span><span aria-hidden="true">→</span><% end %>
+    <%= link_to "Cancelar", campaigns_path, class: "ds-link password-change-cancel" %>
+  <% end %>
+</main>

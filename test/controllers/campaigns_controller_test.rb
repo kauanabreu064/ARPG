@@ -284,4 +284,13 @@ class CampaignsControllerTest < ActionDispatch::IntegrationTest
     assert_equal "A campanha já foi iniciada.", flash[:alert]
     assert campaign.in_progress?
   end
+
+  test "campaign cards show the user's pending work" do
+    campaign = Campaign.create!(name: "Mesa com pendência", status: :character_creation)
+    campaign.campaign_memberships.create!(user: users(:one), role: :player)
+    sign_in_as(users(:one))
+    get campaigns_url
+    assert_response :success
+    assert_select ".campaign-card .ds-campaign-card__pending", text: /1 ficha a concluir/
+  end
 end

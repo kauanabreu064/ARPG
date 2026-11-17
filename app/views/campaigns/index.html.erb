@@ -1,47 +1,49 @@
-<% content_for :body_class, "figma-page campaigns-page directory-page" %>
-<header class="campaigns-header">
-  <div class="arpg-brand">ASSIMILAÇÃO <small>FICHAS</small></div>
-  <nav aria-label="Navegação principal"><%= link_to "Minhas mesas", campaigns_path, aria: { current: "page" } %></nav>
-  <details class="account-menu"><summary><span class="account-avatar" aria-hidden="true"><%= Current.user.email_address.first(2).upcase %></span><%= Current.user.email_address %></summary><%= button_to "Sair", session_path, method: :delete %></details>
-</header>
-<main class="campaigns-main">
-  <div class="campaigns-title">
-    <div><p class="eyebrow">SEU ESPAÇO DE CAMPANHAS</p><h1>Minhas mesas</h1><p>Suas campanhas e histórias em andamento.</p></div>
-    <%= link_to new_campaign_path, class: "primary-link" do %><span aria-hidden="true">＋</span> Criar mesa<% end %>
+<% content_for :body_class, "ds-page ds-campaign" %>
+<%= render "shared/app_header", current: :campaigns %>
+<main class="ds-main ds-enter">
+  <div class="ds-pagehead">
+    <div>
+      <p class="ds-eyebrow">Seu espaço de campanhas</p>
+      <h1 class="ds-title">Minhas mesas</h1>
+      <p class="ds-lead">Suas campanhas e histórias em andamento.</p>
+    </div>
+    <%= link_to new_campaign_path, class: "ds-btn primary-link" do %><span aria-hidden="true">＋</span> Criar mesa<% end %>
   </div>
-  <%= form_with url: campaigns_path, method: :get, class: "campaign-filters" do |form| %>
-    <div class="role-filters">
+  <%= form_with url: campaigns_path, method: :get, class: "campaign-filters ds-filters" do |form| %>
+    <div class="ds-tabs">
       <% { "all" => "Todas", "master" => "Como mestre", "player" => "Como jogador" }.each do |role, label| %>
-        <%= link_to "#{label}  #{@role_counts.fetch(role)}", campaigns_path(role: role, q: params[:q], sort: @sort), aria: { current: @role == role ? "page" : nil } %>
+        <%= link_to campaigns_path(role: role, q: params[:q], sort: @sort), aria: { current: @role == role ? "page" : nil } do %><%= label %> <span class="ds-tabs__count"><%= @role_counts.fetch(role) %></span><% end %>
       <% end %>
     </div>
     <%= form.hidden_field :role, value: @role %>
     <%= form.label :q, "Buscar mesa", class: "visually-hidden" %>
-    <div class="directory-search">
-      <%= form.search_field :q, value: params[:q], placeholder: "Buscar mesa" %>
-      <%= form.button "⌕", type: "submit", aria: { label: "Buscar mesas" } %>
+    <div class="ds-search">
+      <%= form.search_field :q, value: params[:q], placeholder: "Buscar mesa", class: "ds-input" %>
+      <%= form.button "⌕", type: "submit", class: "ds-btn ds-btn--quiet", aria: { label: "Buscar mesas" } %>
     </div>
     <%= form.label :sort, "Ordenar mesas", class: "visually-hidden" %>
-    <%= form.select :sort, [["Atualizadas recentemente", "recent"], ["Nome da mesa", "name"]], { selected: @sort }, { data: { directory_sort: true } } %>
-    <noscript><%= form.submit "Aplicar" %></noscript>
+    <%= form.select :sort, [["Atualizadas recentemente", "recent"], ["Nome da mesa", "name"]], { selected: @sort }, { data: { directory_sort: true }, class: "ds-select" } %>
+    <noscript><%= form.submit "Aplicar", class: "ds-btn" %></noscript>
   <% end %>
-  <p class="campaign-count"><%= @campaigns.size %> mesa(s) no seu espaço <span>Seu papel está indicado em cada mesa.</span></p>
-  <div class="campaign-grid">
+  <p class="ds-count"><%= @campaigns.size %> mesa(s) no seu espaço <span>Seu papel está indicado em cada mesa.</span></p>
+  <div class="ds-grid">
     <% @campaigns.each do |campaign| %>
       <% member = campaign.campaign_memberships.find { |item| item.user_id == Current.user.id } %>
-      <article class="campaign-card">
-        <div class="campaign-cover campaign-art-<%= %w[ruins station refuge][(campaign.id - 1) % 3] %>">
-          <span class="role-badge"><%= member.master? ? "Mestre" : "Jogador" %></span>
-          <span class="campaign-status" data-status="<%= campaign.status %>"><%= { "character_creation" => "Criação de ficha", "in_progress" => "Em andamento", "finished" => "Finalizada" }.fetch(campaign.status) %></span>
+      <article class="campaign-card ds-card ds-campaign-card" data-status="<%= campaign.status %>">
+        <div class="ds-campaign-card__cover ds-art-<%= %w[ruins station refuge][(campaign.id - 1) % 3] %>">
+          <span class="ds-chip"><%= member.master? ? "Mestre" : "Jogador" %></span>
+          <span class="ds-status" data-status="<%= campaign.status %>"><%= { "character_creation" => "Criação de ficha", "in_progress" => "Em andamento", "finished" => "Finalizada" }.fetch(campaign.status) %></span>
         </div>
-        <div class="campaign-card-content">
-          <div class="campaign-card-heading"><h2><%= link_to campaign.name, campaign_path(campaign) %></h2></div>
-          <p class="campaign-metadata">Mestre: <%= member.master? ? "Você" : (campaign.campaign_memberships.find(&:master?)&.user&.email_address || "Não definido") %> <span>·</span> <%= campaign.campaign_memberships.size %> participante(s)</p>
+        <div class="ds-campaign-card__body">
+          <h2 class="ds-title ds-title--sm"><%= link_to campaign.name, campaign_path(campaign) %></h2>
+          <p class="ds-hint">Mestre: <%= member.master? ? "Você" : (campaign.campaign_memberships.find(&:master?)&.user&.email_address || "Não definido") %> <span>·</span> <%= campaign.campaign_memberships.size %> participante(s)</p>
         </div>
-        <footer><%= link_to member.master? ? "Gerenciar mesa →" : "Acessar mesa →", campaign_path(campaign) %></footer>
+        <% pending = @pending_by_campaign[campaign.id] %>
+        <% if pending && pending[:count].positive? %><p class="ds-campaign-card__pending" role="status"><span class="ds-campaign-card__pending-count"><%= pending[:count] %></span><span><%= pending[:parts].to_sentence(two_words_connector: " e ", last_word_connector: " e ") %></span></p><% end %>
+        <footer class="ds-campaign-card__foot"><%= link_to member.master? ? "Gerenciar mesa →" : "Acessar mesa →", campaign_path(campaign), class: "ds-link" %></footer>
       </article>
     <% end %>
   </div>
-  <% if @campaigns.empty? %><div class="campaign-empty"><h2>Nenhuma mesa encontrada</h2><p>Crie uma mesa ou entre pelo link de convite enviado pelo mestre.</p></div><% end %>
-  <p class="campaign-footnote">Cada mesa reúne as fichas e os registros da campanha.</p>
+  <% if @campaigns.empty? %><div class="ds-empty"><strong>Nenhuma mesa encontrada</strong><p>Crie uma mesa ou entre pelo link de convite enviado pelo mestre.</p><%= link_to "Criar mesa", new_campaign_path, class: "ds-btn" %></div><% end %>
+  <p class="ds-hint">Cada mesa reúne as fichas e os registros da campanha.</p>
 </main>

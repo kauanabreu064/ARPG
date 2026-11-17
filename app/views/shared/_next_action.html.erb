@@ -1,0 +1,9 @@
+<%# Próxima ação do usuário nesta mesa (papel e fase), em uma linha. %>
+<% next_action = campaign_next_action %>
+<% if next_action %>
+  <aside class="ds-next" aria-label="O que fazer agora">
+    <span class="ds-next__mark" aria-hidden="true"></span>
+    <p class="ds-next__text"><span class="ds-next__eyebrow">Agora</span><%= next_action[0] %></p>
+    <%= link_to "#{next_action[1]} →", next_action[2], class: "ds-next__link" %>
+  </aside>
+<% end %>

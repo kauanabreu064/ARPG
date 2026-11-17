@@ -1,0 +1,16 @@
+<%# Filtro de lista. locals: items (seletor CSS dos itens), statuses ([[valor, rótulo], ...] ou []), search (rótulo do campo ou nil) %>
+<% statuses = local_assigns.fetch(:statuses, []) %>
+<div class="ds-filter" data-list-filter data-filter-items="<%= items %>">
+  <% if local_assigns[:search] %>
+    <label class="visually-hidden" for="list-filter-search"><%= search %></label>
+    <input type="search" id="list-filter-search" class="ds-filter__search" placeholder="<%= search %>" autocomplete="off" data-filter-search>
+  <% end %>
+  <% if statuses.any? %>
+    <div class="ds-filter__chips" role="group" aria-label="Filtrar por situação">
+      <button type="button" data-filter-status="all" aria-pressed="true">Todos</button>
+      <% statuses.each do |value, label| %><button type="button" data-filter-status="<%= value %>" aria-pressed="false"><%= label %></button><% end %>
+    </div>
+  <% end %>
+  <span class="ds-filter__count" data-filter-count aria-live="polite"></span>
+  <p class="ds-filter__empty" data-filter-empty hidden>Nada encontrado com esses filtros.</p>
+</div>

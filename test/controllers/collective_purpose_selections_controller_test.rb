@@ -51,6 +51,16 @@ class CollectivePurposeSelectionsControllerTest < ActionDispatch::IntegrationTes
     end
   end
 
+  test "submitting without choosing any proposal shows an error instead of failing" do
+    [ {}, { confirm: "true" } ].each do |extra|
+      patch campaign_collective_purpose_selection_url(@campaign), params: extra
+      assert_response :unprocessable_entity
+      assert_select "form.collective-choice-form"
+      assert_select ".collective-errors", text: "Escolha uma proposta antes de continuar."
+    end
+    assert_not @campaign.reload.all_players_ready?
+  end
+
   test "rejects an empty confirmation" do
     choose(nil, confirm: true)
     assert_response :unprocessable_entity

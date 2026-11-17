@@ -2,22 +2,19 @@
 <% players = @campaign.campaign_memberships.where(role: :player).includes(:user, :character_sheet, :collective_purpose_selection).to_a %>
 <% sheets_ready = players.any? && players.all? { |player| player.character_sheet&.creation_completed? } %>
 <% preparation_complete = @campaign.character_creation? && @campaign.all_players_ready? %>
-<% content_for :body_class, "figma-page campaigns-page campaign-workspace#{@membership.master? ? (@campaign.in_progress? ? " master-workspace master-session" : " master-workspace") : ""}#{workspace_available ? "" : " workspace-onboarding"}" %>
-<header class="campaigns-header">
-  <%= link_to campaigns_path, class: "arpg-brand" do %>ASSIMILAÇÃO <small>FICHAS</small><% end %>
-  <nav aria-label="Navegação principal"><%= link_to "Minhas mesas", campaigns_path %></nav>
-  <span class="workspace-role"><%= @membership.master? ? "Mestre" : "Jogador" %></span>
-</header>
-<main class="workspace-main">
+<% content_for :body_class, "ds-page ds-campaign campaign-workspace#{@membership.master? ? " master-workspace" : ""}" %>
+<%= render "shared/app_header", current: :campaigns, role: (@membership.master? ? "Mestre" : "Jogador") %>
+<main class="workspace-main ds-main ds-enter">
   <% if @preview_collective_started %><p class="master-preview-note" role="status">Prévia do evento iniciado · as propostas estão liberadas. Nenhum evento real foi iniciado.</p><% end %>
   <% if @preview_collective_ready %><p class="master-preview-note" role="status">Prévia: todas as fichas concluídas. Nenhum evento foi iniciado; o botão está desativado nesta demonstração.</p><% end %>
-  <div class="workspace-heading">
-    <p class="eyebrow">SUA CAMPANHA</p>
-    <h1><%= @campaign.name %></h1>
-    <span class="workspace-status"><%= { "character_creation" => (preparation_complete ? "Pronta para começar" : "Criação de ficha"), "in_progress" => "Em andamento", "finished" => "Finalizada" }.fetch(@campaign.status) %></span>
+  <div class="workspace-heading ds-pagehead">
+    <p class="eyebrow ds-eyebrow">Sua mesa</p>
+    <h1 class="ds-title"><%= @campaign.name %></h1>
+    <span class="workspace-status ds-status" data-status="<%= @campaign.status %>"><%= { "character_creation" => (preparation_complete ? "Pronta para começar" : "Criação de ficha"), "in_progress" => "Em andamento", "finished" => "Finalizada" }.fetch(@campaign.status) %></span>
   </div>
+  <%= render "shared/next_action" %>
   <% if workspace_available && !@campaign.character_creation? %>
-  <nav class="workspace-shortcuts" aria-label="Áreas da campanha">
+  <nav class="workspace-shortcuts ds-shortcuts" aria-label="Áreas da campanha">
     <% if @membership.master? %><%= link_to campaign_camp_path(@campaign), class: "master-area-camp" do %><span><i aria-hidden="true">⌂</i> REFÚGIO</span><strong>Acampamento</strong><small>Base, recursos e habitantes ↗</small><% end %><% end %>
     <%= link_to campaign_purpose_cycles_path(@campaign), class: "master-area-purposes" do %><span><i aria-hidden="true">◎</i> OBJETIVOS</span><strong>Propósitos</strong><small>Histórias e novos ciclos ↗</small><% end %>
     <%= link_to campaign_assimilation_events_path(@campaign), class: "master-area-assimilation" do %><span><i aria-hidden="true">◈</i> TRANSFORMAÇÃO</span><strong>Assimilação</strong><small>Eventos e mutações ↗</small><% end %>
@@ -25,11 +22,9 @@
   </nav>
   <% end %>
   <div class="workspace-columns">
-    <section class="workspace-panel workspace-character<%= " master-session-tools" if @membership.master? && @campaign.in_progress? %>">
-      <% if @membership.master? %><p class="eyebrow">CONDUZA A HISTÓRIA</p><% end %>
-      <h2><%= @membership.master? ? (@campaign.character_creation? ? "Preparação da mesa" : "Controle da campanha") : (@character_sheet&.name.presence || "Dê vida ao seu personagem") %></h2>
-<% if flash[:alert] %><p role="alert"><%= flash[:alert] %></p><% end %>
-<% if flash[:notice] %><p><%= flash[:notice] %></p><% end %>
+    <section class="workspace-panel ds-panel workspace-character<%= " master-session-tools" if @membership.master? && @campaign.in_progress? %>">
+      <p class="eyebrow ds-eyebrow"><%= @membership.master? ? "Conduza a história" : "Seu personagem" %></p>
+      <h2 class="ds-title ds-title--md"><%= @membership.master? ? (@campaign.character_creation? ? "Preparação da mesa" : "Controle da campanha") : (@character_sheet&.name.presence || "Dê vida ao seu personagem") %></h2>
 <% if @membership.master? %>
   <%= render "master_preparation" %>
 
@@ -39,20 +34,20 @@
 
     <% if !@character_sheet.creation_completed? %>
       <%= link_to "Continuar criação",
-                  edit_campaign_character_sheet_path(@campaign) %>
+                  edit_campaign_character_sheet_path(@campaign), class: "ds-btn" %>
 
     <% else %>
       <% if @membership.collective_purposes_available? %>
         <% if @campaign.collective_proposals_ready? %>
-          <%= link_to (@membership.collective_purpose_selection&.confirmed_at? ? "Ver seus propósitos" : "Escolher propósito coletivo"), edit_campaign_collective_purpose_selection_path(@campaign) %>
+          <%= link_to (@membership.collective_purpose_selection&.confirmed_at? ? "Ver seus propósitos" : "Escolher propósito coletivo"), edit_campaign_collective_purpose_selection_path(@campaign), class: "ds-btn" %>
         <% else %>
-          <%= link_to "Propósito coletivo", edit_campaign_collective_purposes_path(@campaign) %>
+          <%= link_to "Propósito coletivo", edit_campaign_collective_purposes_path(@campaign), class: "ds-btn" %>
         <% end %>
       <% else %>
-        <%= link_to "Consultar ficha", campaign_character_sheet_path(@campaign) %>
+        <%= link_to "Consultar ficha", campaign_character_sheet_path(@campaign), class: "ds-btn" %>
       <% end %>
       <% if @campaign.character_creation? %>
-        <p class="sheet-complete-status">✓ Ficha concluída</p>
+        <p class="sheet-complete-status ds-note">✓ Ficha concluída</p>
         <p><%= preparation_complete ? "Todos confirmaram seus propósitos. Aguarde o mestre iniciar a campanha." : sheets_ready ? (@campaign.collective_preparation_authorized_at? ? "Preparação coletiva autorizada. Definam os propósitos do grupo." : "Todas as fichas estão prontas. Aguarde o mestre autorizar a preparação coletiva.") : "Aguarde todos criarem suas fichas para começarmos os propósitos coletivos." %></p>
       <% end %>
     <% end %>
@@ -60,19 +55,19 @@
   <% else %>
     <p>
       <%= link_to "Criar ficha",
-                  new_campaign_character_sheet_path(@campaign) %>
+                  new_campaign_character_sheet_path(@campaign), class: "ds-btn" %>
     </p>
   <% end %>
 
 <% end %>
     </section>
-    <section class="workspace-panel workspace-players">
-      <p class="eyebrow">QUEM ESTÁ À MESA</p><h2><%= @membership.master? && @campaign.in_progress? ? "Personagens da sessão" : "Participantes" %></h2>
-      <% if @membership.master? && players.empty? %><p class="master-empty-participants">Sua mesa está criada. Os jogadores aparecerão aqui assim que aceitarem seus convites.</p><% end %>
-      <div class="workspace-members">
+    <section class="workspace-panel ds-panel workspace-players">
+      <p class="eyebrow ds-eyebrow">Quem está à mesa</p><h2 class="ds-title ds-title--md"><%= @membership.master? && @campaign.in_progress? ? "Personagens da sessão" : "Participantes" %></h2>
+      <% if @membership.master? && players.empty? %><p class="master-empty-participants ds-empty-inline">Sua mesa está criada. Os jogadores aparecerão aqui assim que aceitarem seus convites.</p><% end %>
+      <div class="workspace-members ds-list">
         <% (@membership.master? ? players : @campaign.campaign_memberships.includes(:user, :character_sheet, :collective_purpose_selection)).each do |member| %>
-          <div class="workspace-member" data-master-player="<%= member.id %>">
-            <span class="account-avatar" aria-hidden="true"><%= member.user.email_address.first(2).upcase %></span>
+          <div class="workspace-member ds-list__row" data-master-player="<%= member.id %>">
+            <span class="ds-avatar" aria-hidden="true"><%= member.user.email_address.first(2).upcase %></span>
             <div><strong><%= member.character_sheet&.name.presence || member.user.email_address %></strong>
               <small><%= member.master? ? "Mestre" : "Jogador" %><% if member.player? %> · <%= (member.collective_purpose_selection&.confirmed_at? && !(@membership.master? && @campaign.in_progress?)) ? "✓ Preparação concluída" : member.character_sheet&.creation_completed? ? "✓ Ficha concluída" : (member.character_sheet ? "Ficha em criação" : "Ainda não criou a ficha") %><% end %></small>
               <% if @membership.master? && @campaign.in_progress? && member.character_sheet&.creation_completed? %><%= render "master_player_resources", sheet: member.character_sheet, member: member %><% end %>
@@ -84,22 +79,25 @@
     </section>
   </div>
   <% if workspace_available && players.any? %>
-  <section class="workspace-panel workspace-management">
-    <p class="eyebrow">RECURSOS DA CAMPANHA</p><h2><%= @membership.master? ? "Área do mestre" : "Informações da mesa" %></h2>
+  <section class="workspace-panel ds-panel workspace-management">
+    <p class="eyebrow ds-eyebrow">Recursos da campanha</p><h2 class="ds-title ds-title--md"><%= @membership.master? ? "Área do mestre" : "Informações da mesa" %></h2>
     <%= render "master_management" %>
   </section>
   <% end %>
   <% if @membership.master? %>
-    <details class="campaign-delete-panel">
-      <summary><span class="campaign-delete-icon" aria-hidden="true">⌫</span><span>Apagar mesa</span><span class="campaign-delete-chevron" aria-hidden="true">⌄</span></summary>
-      <div class="campaign-delete-content">
-        <p class="campaign-delete-eyebrow">ÁREA DE EXCLUSÃO</p>
-        <h2>Apagar <%= @campaign.name %>?</h2>
-        <p>Esta ação é permanente. A mesa, as fichas, os equipamentos e os históricos serão apagados. As contas dos participantes continuarão existindo.</p>
-        <%= form_with url: campaign_path(@campaign), method: :delete do |form| %>
-          <%= form.label :confirmation_name do %>Para confirmar, digite <strong><%= @campaign.name %></strong><% end %>
-          <%= form.text_field :confirmation_name, required: true, autocomplete: "off", spellcheck: false, placeholder: "Nome exato da mesa" %>
-          <%= form.submit "Apagar mesa permanentemente" %>
+    <details class="campaign-delete-panel ds-danger">
+      <summary>
+        <span class="ds-danger__title"><strong>Apagar mesa</strong><small>Remove a campanha e todos os seus registros. Não há como desfazer.</small></span>
+        <span class="ds-danger__toggle" aria-hidden="true">Apagar…</span>
+      </summary>
+      <div class="campaign-delete-content ds-danger__body">
+        <p class="ds-danger__lead">Ao apagar <strong><%= @campaign.name %></strong>, serão removidos a mesa, as fichas, os equipamentos e os históricos. As contas dos participantes continuam existindo.</p>
+        <%= form_with url: campaign_path(@campaign), method: :delete, class: "ds-form ds-danger__form" do |form| %>
+          <div class="ds-field">
+            <%= form.label :confirmation_name do %>Para confirmar, digite o nome da mesa: <strong><%= @campaign.name %></strong><% end %>
+            <%= form.text_field :confirmation_name, required: true, autocomplete: "off", spellcheck: false, placeholder: "Nome exato da mesa", class: "ds-input" %>
+          </div>
+          <%= form.submit "Apagar mesa permanentemente", class: "ds-btn ds-btn--danger" %>
         <% end %>
       </div>
     </details>

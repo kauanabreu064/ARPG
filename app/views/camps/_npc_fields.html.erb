@@ -1,5 +1,5 @@
-<p><%= form.label :name, "Nome" %><%= form.text_field :name, value: npc.name, required: true, maxlength: 200 %></p>
-<p><%= form.label :health_current, "Saúde atual" %><%= form.number_field :health_current, value: npc.health_current, min: 0 %></p>
-<p><%= form.label :health_maximum, "Saúde máxima" %><%= form.number_field :health_maximum, value: npc.health_maximum, min: 0 %></p>
-<p><%= form.label :satisfaction, "Satisfação" %><%= form.text_area :satisfaction, value: npc.satisfaction, maxlength: 2000 %></p>
-<p><%= form.label :notes, "Anotações do NPC" %><%= form.text_area :notes, value: npc.notes, maxlength: 2000 %></p>
+<div class="camp-field camp-field--wide"><%= form.label :name, "Nome" %><%= form.text_field :name, value: npc.name, required: true, maxlength: 200 %></div>
+<div class="camp-field"><%= form.label :health_current, "Saúde atual" %><%= form.number_field :health_current, value: npc.health_current, min: 0 %></div>
+<div class="camp-field"><%= form.label :health_maximum, "Saúde máxima" %><%= form.number_field :health_maximum, value: npc.health_maximum, min: 0 %></div>
+<div class="camp-field camp-field--full"><%= form.label :satisfaction, "Satisfação" %><%= form.text_area :satisfaction, value: npc.satisfaction, maxlength: 2000, rows: 2 %></div>
+<div class="camp-field camp-field--full"><%= form.label :notes, "Anotações do NPC" %><%= form.text_area :notes, value: npc.notes, maxlength: 2000, rows: 2 %></div>

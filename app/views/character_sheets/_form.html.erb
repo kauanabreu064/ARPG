@@ -13,18 +13,10 @@
     <% end %>
   </section>
 <% end %>
-<% if @character_sheet.errors.any? %>
-  <h2>Corrija os erros abaixo:</h2>
-
-  <ul>
-    <% @character_sheet.errors.full_messages.each do |message| %>
-      <li><%= message %></li>
-    <% end %>
-  </ul>
-<% end %>
+<% issue_groups = CharacterCreationIssues.grouped(@character_sheet) %>
 
 <%= form_with model: @character_sheet,
-              url: campaign_character_sheet_path(@campaign), data: { creation_wizard: true, revision: @character_sheet.draft_revision, persisted: @character_sheet.persisted? } do |form| %>
+              url: campaign_character_sheet_path(@campaign), data: { creation_wizard: true, revision: (@draft_revision || @character_sheet.draft_revision), persisted: @character_sheet.persisted? } do |form| %>
   <div class="wizard-toolbar" hidden>
     <p class="eyebrow">CRIAÇÃO DA FICHA</p>
     <p role="status" aria-live="polite" data-save-status></p>
@@ -247,6 +239,8 @@
       </article>
     <% end %>
   </div>
+  <%# Só aparece quando o mestre autorizou extras (ou quando o rascunho já tem itens extras a revisar). %>
+  <% if @campaign.initial_equipment_extras_allowed? || Array(@character_sheet.initial_extra_equipment_keys).any? || @character_sheet.initial_artifact_key.present? %>
   <div class="equipment-divider"><span>ALÉM DO ESSENCIAL</span></div>
   <div class="equipment-extra-panel">
   <h2>Equipamentos comuns extras</h2>
@@ -287,7 +281,51 @@
     <p>O mestre não autorizou um artefato inicial extra.</p>
   <% end %>
   </div>
+  <% end %>
   </section>
+  <aside class="creation-summary" data-creation-summary hidden aria-label="Resumo antes de concluir">
+    <p class="creation-summary__title">Antes de concluir</p>
+    <dl>
+      <div><dt>Nome</dt><dd data-summary="name">—</dd></div>
+      <div><dt>Ocupação</dt><dd data-summary="occupation">—</dd></div>
+      <div><dt>Geração</dt><dd data-summary="generation">—</dd></div>
+      <div><dt>Instintos</dt><dd data-summary="instincts">—</dd></div>
+      <div><dt>Conhecimentos e Práticas</dt><dd data-summary="aptitudes">—</dd></div>
+      <div><dt>Cabo de Guerra</dt><dd data-summary="tug">—</dd></div>
+      <div><dt>XP não gasto</dt><dd data-summary="xp">—</dd></div>
+      <div><dt>Pacote inicial</dt><dd data-summary="package">—</dd></div>
+    </dl>
+  </aside>
+  <% if issue_groups.any? %>
+    <% issue_total = issue_groups.sum { |_, list| list.size } %>
+    <div class="creation-issues" data-creation-issues>
+      <p class="creation-issues__bar" role="status">
+        <span class="creation-issues__mark" aria-hidden="true"></span>
+        <span class="creation-issues__text">Sua ficha possui <strong data-issues-summary><%= issue_total == 1 ? "1 pendência" : "#{issue_total} pendências" %></strong></span>
+        <button type="button" class="creation-issues__toggle" data-issues-toggle aria-expanded="false" aria-controls="creation-issues-panel">Ver pendências</button>
+      </p>
+      <div class="creation-issues__panel" id="creation-issues-panel" role="region" aria-label="Pendências da ficha" hidden>
+        <div class="creation-issues__head">
+          <p class="creation-issues__title">O que falta para concluir</p>
+          <button type="button" class="creation-issues__close" data-issues-close aria-label="Fechar pendências">×</button>
+        </div>
+        <ol class="creation-issues__groups">
+          <% issue_groups.each do |step, list| %>
+            <li data-issue-step="<%= step %>">
+              <div class="creation-issues__row">
+                <span class="creation-issues__step"><%= step %></span>
+                <span class="creation-issues__count" data-issue-count><%= list.size %></span>
+                <button type="button" class="creation-issues__go" data-issue-goto="<%= step %>">Corrigir</button>
+              </div>
+              <ul>
+                <% list.each do |issue| %><li data-issue-field="<%= issue.field %>" data-issue-text="<%= issue.message %>" data-issue-kind="<%= issue.kind %>"><%= issue.message %></li><% end %>
+              </ul>
+            </li>
+          <% end %>
+        </ol>
+      </div>
+    </div>
+  <% end %>
   <div class="wizard-actions">
     <button type="button" data-previous-step aria-label="Etapa anterior" hidden>←</button>
     <nav class="creation-dots" aria-label="Etapas da criação" data-step-navigation></nav>

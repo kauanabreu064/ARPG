@@ -101,6 +101,7 @@ if (endpoint) {
         const panelResponse = await fetch(url, { headers: { Accept: "text/html" }, cache: "no-store" });
         if (!panelResponse.ok || panelResponse.redirected) throw new Error("panel");
         const page = new DOMParser().parseFromString(await panelResponse.text(), "text/html");
+        page.querySelectorAll(".sheet-toasts, .ds-appbar").forEach((node) => node.remove()); // o painel não recebe cabeçalho nem avisos do site
         // Recheck after fetching: never replace a form edited during the request.
         if (blocked(panel, historyDialog)) { message("Há atualizações na campanha. Elas aparecerão quando você terminar este ajuste."); return; }
         if (history && historyDialog.dataset.syncUrl !== url) return;
@@ -113,6 +114,8 @@ if (endpoint) {
         document.dispatchEvent(new CustomEvent("campaign:panel-refreshed", { detail: { kind: history ? "history" : "camp" } }));
         message("");
       } else {
+        // Página que veio de um envio recusado: recarregar reenviaria o formulário antigo.
+        if (document.querySelector('meta[name="page-from-submit"]')) { message("Há atualizações na campanha. Recarregue a página quando terminar este ajuste."); return; }
         try { saveView(); } catch { /* Storage may be unavailable; refresh still works. */ }
         location.reload();
       }

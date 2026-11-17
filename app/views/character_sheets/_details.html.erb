@@ -1,3 +1,31 @@
+<% apt_keys = %i[influence perception potency reaction resolution sagacity biology erudition engineering geography medicine security weapons athletics expression stealth manufacturing survival] %>
+<% hp_per_level = @character_sheet.health_per_level %>
+<span hidden data-ficha-state data-level="<%= sheet_visual_level(@character_sheet) %>" data-health="<%= @character_sheet.health_level %>" data-pressure="<%= @character_sheet.assimilation_pressure.to_i %>"
+  data-hp="<%= @character_sheet.health_points %>" data-hp-max="<%= @character_sheet.maximum_health %>" data-hp-marks="<%= (1..6).map { |level| @character_sheet.health_points.nil? ? 0 : [ [ @character_sheet.health_points - ((level - 1) * hp_per_level), 0 ].max, hp_per_level ].min }.join(",") %>"
+  data-det-level="<%= @character_sheet.determination_level %>" data-assim-level="<%= @character_sheet.assimilation_level %>" data-xp="<%= @character_sheet.experience_points %>"
+  data-aptitudes="<%= apt_keys.map { |key| @character_sheet.aptitude_value(key) }.join(",") %>"
+  data-mutations="<%= @historical ? "" : @character_sheet.acquired_mutations.active.pluck(:mutation_key).join(",") %>"
+  data-inventory="<%= @historical ? "" : @character_sheet.current_inventory.map { |item| [ item["id"], item["quantity"], item["quality"], Zlib.crc32(item["notes"].to_s) ].join(":") }.join("|") %>"></span>
+<% if sheet_visual_a? %>
+<svg class="a-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+  <linearGradient id="a-g-det" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a94b45"/><stop offset=".55" stop-color="#e2866a"/><stop offset="1" stop-color="#f3b78a"/></linearGradient>
+  <linearGradient id="a-g-assim" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#4f3377"/><stop offset=".5" stop-color="#8f6fc0"/><stop offset="1" stop-color="#c6a9ea"/></linearGradient>
+  <%# Membrana: relevo iluminado por ruído fractal, só dentro da forma (triângulos da Assimilação). Três intensidades por faixa de nível. %>
+  <% [ [ 1, ".035 .07", 2.2 ], [ 2, ".05 .1", 3.4 ], [ 3, ".06 .13", 4.6 ] ].each do |step, frequency, scale| %>
+    <filter id="a-membrane-<%= step %>" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="<%= frequency %>" numOctaves="3" seed="<%= 4 + step %>" result="noise"/>
+      <feDiffuseLighting in="noise" surfaceScale="<%= scale %>" diffuseConstant="1.15" lighting-color="#d9c2f5" result="light"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting>
+      <feComposite in="light" in2="SourceAlpha" operator="in" result="lit"/>
+      <feBlend in="lit" in2="SourceGraphic" mode="multiply"/>
+    </filter>
+    <%# Contorno que vacila: usado nas molduras de cartas e do Cabo de Guerra conforme o nível. %>
+    <filter id="a-wobble-<%= step %>" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency=".022 .03" numOctaves="2" seed="<%= 11 + step %>" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="<%= [ 2.5, 5, 8 ][step - 1] %>" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  <% end %>
+</defs></svg>
+<% end %>
 <% can_adjust_aptitudes = !@historical && @campaign.in_progress? && @character_sheet.creation_completed? %>
 <section class="sheet-profile" aria-labelledby="identity-heading" data-health-level="<%= @character_sheet.health_level %>" style="--assimilation-intensity: <%= (@character_sheet.assimilation_level.fdiv(10)).round(2) %>;">
   <% unless @historical %>
@@ -5,7 +33,9 @@
     <% unless @read_only || @campaign.finished? || ENV["PORTRAIT_UPLOADS_ENABLED"] == "false" %>
       <details class="portrait-editor">
         <summary><span class="portrait-camera-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 6l1.5-2h5L16 6h3a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 012-2h3Z"/><circle cx="12" cy="13" r="4"/></svg></span><%= @character_sheet.portrait.attached? ? "Trocar retrato" : "Adicionar retrato" %><span class="portrait-editor-chevron" aria-hidden="true">⌄</span></summary>
+        <div class="portrait-panel">
         <%= form_with url: campaign_character_portrait_path(@campaign, membership_id: @character_sheet.campaign_membership_id), method: :patch, multipart: true, data: { portrait_form: true } do |form| %>
+          <% if sheet_visual_a? %><div class="portrait-dialog-head"><strong>Retrato do personagem</strong><button type="button" class="portrait-close" data-portrait-close aria-label="Fechar">×</button></div><% end %>
           <label class="portrait-file-picker"><span class="portrait-upload-icon" aria-hidden="true">↑</span><span>Escolher imagem</span><%= form.file_field :portrait, accept: "image/jpeg,image/png,image/webp", required: true, aria: { label: "Escolher imagem do personagem" }, data: { portrait_file: true } %></label>
           <span class="portrait-file-name" data-portrait-file-name>Nenhuma imagem selecionada</span>
           <div class="portrait-crop" data-portrait-crop hidden>
@@ -18,6 +48,7 @@
           <%= form.submit "Salvar retrato →", class: "portrait-save-button" %>
         <% end %>
         <% if @character_sheet.portrait.attached? %><%= button_to "Remover retrato", campaign_character_portrait_path(@campaign, membership_id: @character_sheet.campaign_membership_id), method: :delete %><% end %>
+        </div>
       </details>
     <% end %></div>
   <% end %>
@@ -35,10 +66,11 @@
       <span>Condição atual</span>
       <strong><%= @character_sheet.health_points.nil? ? "Não informada" : @character_sheet.health_status %></strong>
     </div>
+    <% if sheet_visual_a? %><p class="a-stamp" aria-label="Estado de contaminação"><span>Contaminação</span><b data-ficha-stamp><%= sheet_stamp(@character_sheet) %></b></p><% end %>
     <dl class="sheet-profile-vitals" aria-label="Recursos do personagem">
-      <div data-vital="health"><dt>Saúde</dt><dd><%= @character_sheet.health_points || "—" %><small>/ <%= @character_sheet.maximum_health %></small></dd></div>
-      <div data-vital="determination"><dt>Determinação</dt><dd><%= @character_sheet.determination_points || "—" %><small>/ <%= @character_sheet.determination_level %></small></dd></div>
-      <div data-vital="assimilation"><dt>Assimilação</dt><dd><%= @character_sheet.assimilation_points || "—" %><small>/ <%= @character_sheet.assimilation_level %></small></dd></div>
+      <div data-vital="health"><dt>Saúde</dt><dd><% if !@historical && !@read_only && @campaign.in_progress? %><button type="button" class="vital-button" data-resource-picker="health_points" data-resource-label="Saúde" aria-label="Ajustar Saúde"><%= @character_sheet.health_points || "—" %><small>/ <%= @character_sheet.maximum_health %></small></button><% else %><%= @character_sheet.health_points || "—" %><small>/ <%= @character_sheet.maximum_health %></small><% end %></dd></div>
+      <div data-vital="determination"><dt>Determinação</dt><dd><% if !@historical && !@read_only && @campaign.in_progress? %><button type="button" class="vital-button" data-resource-picker="determination_points" data-resource-label="Determinação" aria-label="Ajustar Determinação"><%= @character_sheet.determination_points || "—" %><small>/ <%= @character_sheet.determination_level %></small></button><% else %><%= @character_sheet.determination_points || "—" %><small>/ <%= @character_sheet.determination_level %></small><% end %></dd></div>
+      <div data-vital="assimilation"><dt>Assimilação</dt><dd><% if !@historical && !@read_only && @campaign.in_progress? %><button type="button" class="vital-button" data-resource-picker="assimilation_points" data-resource-label="Assimilação" aria-label="Ajustar Assimilação"><%= @character_sheet.assimilation_points || "—" %><small>/ <%= @character_sheet.assimilation_level %></small></button><% else %><%= @character_sheet.assimilation_points || "—" %><small>/ <%= @character_sheet.assimilation_level %></small><% end %></dd></div>
       <div data-vital="xp"><dt>XP disponível</dt><dd><%= @character_sheet.experience_points %></dd></div>
     </dl>
   </div>
@@ -47,6 +79,7 @@
     <dd><%= simple_format(@character_sheet.significant_event) %></dd>
   </dl>
 </section>
+<% if sheet_visual_a? %><header class="a-sec-head" aria-hidden="true"><span class="a-no"></span><span class="a-title">Aptidões</span><span class="a-rule"></span></header><% end %>
 <div class="sheet-aptitude-group">
 <% {
   "Instintos" => { influence: "Influência", perception: "Percepção", potency: "Potência", reaction: "Reação", resolution: "Resolução", sagacity: "Sagacidade" },
@@ -106,6 +139,7 @@
       <strong class="tug-current-red" aria-label="Determinação atual"><%= @character_sheet.determination_points || "—" %></strong>
     <% end %>
   <div class="sheet-tug-track" data-tug-track>
+    <% if sheet_visual_a? %><span class="tug-division" aria-hidden="true"></span><% end %>
     <% 10.times do |point| %>
       <% if !@historical && !@read_only && @campaign.in_progress? %>
         <span class="tug-symbol-pair">
@@ -113,11 +147,11 @@
             <% current = @character_sheet.public_send(field) %>
             <% filled = position <= current.to_i %>
             <% target = filled ? position - 1 : position %>
-            <button type="button" class="tug-symbol-button" data-resource-position="<%= field %>" data-resource-current="<%= current %>" data-resource-target="<%= target %>" aria-label="<%= filled ? "Gastar #{current.to_i - target}" : "Recuperar #{target - current.to_i}" %> de <%= label %>; ficar com <%= target %> pontos" <%= "disabled" if position > maximum || current.nil? %>><svg viewBox="0 0 28 32" aria-hidden="true"><path class="tug-<%= color %> <%= "active" if filled %>" d="<%= color == "red" ? "M3 3 L28 16 L3 29 Z" : "M25 3 L0 16 L25 29 Z" %>"/></svg></button>
+            <button type="button" class="tug-symbol-button" data-resource-position="<%= field %>" data-resource-current="<%= current %>" data-resource-target="<%= target %>" aria-label="<%= filled ? "Gastar #{current.to_i - target}" : "Recuperar #{target - current.to_i}" %> de <%= label %>; ficar com <%= target %> pontos" <%= "disabled" if position > maximum || current.nil? %>><svg viewBox="0 0 28 32" <%= 'preserveAspectRatio="none"'.html_safe if sheet_visual_a? %> aria-hidden="true"><path class="tug-<%= color %> <%= "active" if filled %>" d="<%= color == "red" ? "M3 3 L28 16 L3 29 Z" : "M25 3 L0 16 L25 29 Z" %>"/></svg></button>
           <% end %>
         </span>
       <% else %>
-        <svg viewBox="0 0 56 32" aria-hidden="true"><path class="tug-red <%= "active" if point < @character_sheet.determination_points.to_i %>" d="M3 3 L28 16 L3 29 Z"/><path class="tug-blue <%= "active" if point >= 10 - @character_sheet.assimilation_points.to_i %>" d="M53 3 L28 16 L53 29 Z"/></svg>
+        <svg viewBox="0 0 56 32" <%= 'preserveAspectRatio="none"'.html_safe if sheet_visual_a? %> aria-hidden="true"><path class="tug-red <%= "active" if point < @character_sheet.determination_points.to_i %> <%= "tug-out" if point >= @character_sheet.determination_level %>" d="M3 3 L28 16 L3 29 Z"/><path class="tug-blue <%= "active" if point >= 10 - @character_sheet.assimilation_points.to_i %> <%= "tug-out" if point < @character_sheet.determination_level %>" d="M53 3 L28 16 L53 29 Z"/></svg>
       <% end %>
     <% end %>
   </div>
@@ -137,6 +171,7 @@
     </div>
   <% end %>
 </section>
+<% if sheet_visual_a? %><header class="a-sec-head" aria-hidden="true"><span class="a-no"></span><span class="a-title">Propósitos</span><span class="a-rule"></span></header><% end %>
 <div class="sheet-purpose-group">
 <section id="personal-purposes">
   <h2>Propósitos pessoais</h2>

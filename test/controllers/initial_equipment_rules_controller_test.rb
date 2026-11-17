@@ -64,6 +64,17 @@ class InitialEquipmentRulesControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "a página das regras usa o design system e mantém os ganchos do formulário" do
+    get edit_campaign_initial_equipment_rules_url(@campaign)
+    assert_select "body.ds-page.ds-campaign-rules"
+    assert_select "form[data-initial-equipment-settings].ds-form[action=?]", campaign_initial_equipment_rules_path(@campaign)
+    assert_select "input[type=checkbox][name='campaign[initial_equipment_extras_allowed]'][data-initial-extras-allowed]"
+    assert_select "fieldset[data-initial-extras-settings] input[type=radio][data-initial-scarcity]", count: 7
+    assert_select "[data-initial-equipment-summary][role=status]"
+    assert_select "button[type=submit]", text: /Confirmar e continuar/
+    assert_select "ol.ds-steps li[aria-current=step]", text: /Defina os extras/
+  end
+
   private
 
   def save_rules(allowed, limit)

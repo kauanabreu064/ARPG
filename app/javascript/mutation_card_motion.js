@@ -17,8 +17,7 @@ export function installMutationCardMotion(doc) {
   function lower(card) {
     if (!card) return;
     delete card.dataset.cardRaised;
-    card.style.removeProperty("--card-tilt-x");
-    card.style.removeProperty("--card-tilt-y");
+    for (const name of ["--card-tilt-x", "--card-tilt-y", "--glare-x", "--glare-y", "--shadow-x", "--shadow-y"]) card.style.removeProperty(name);
     clearIllumination(card);
   }
   doc.addEventListener("pointerover", (event) => {
@@ -40,6 +39,11 @@ export function installMutationCardMotion(doc) {
     const y = Math.max(-1, Math.min(1, (event.clientY - rect.top) / rect.height * 2 - 1));
     card.style.setProperty("--card-tilt-x", (5 - y * 5).toFixed(2) + "deg");
     card.style.setProperty("--card-tilt-y", (x * 7).toFixed(2) + "deg");
+    // A luz vem do ponteiro e a sombra cai do lado oposto, como numa carta de papel sobre a mesa.
+    card.style.setProperty("--glare-x", ((x + 1) * 50).toFixed(1) + "%");
+    card.style.setProperty("--glare-y", ((y + 1) * 50).toFixed(1) + "%");
+    card.style.setProperty("--shadow-x", (-x * 16).toFixed(1) + "px");
+    card.style.setProperty("--shadow-y", (-y * 8).toFixed(1) + "px");
   });
   doc.addEventListener("pointerout", (event) => {
     const card = cardFor(event.target);

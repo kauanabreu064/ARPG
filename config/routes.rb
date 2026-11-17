@@ -53,7 +53,9 @@ Rails.application.routes.draw do
 
     resources :campaign_invitations, only: [ :create ]
 
-    resource :character_sheet_resources, only: [ :edit, :update ]
+    resource :character_sheet_resources, only: [ :edit, :update ] do
+      get :preview
+    end
 
     resource :character_sheet,
              only: [ :show, :new, :create, :edit, :update ]
@@ -68,6 +70,7 @@ Rails.application.routes.draw do
   root "home#index"
   get "home/index"
   resource :registration, only: [ :new, :create ]
+  resource :password_change, path: "account/password", only: [ :edit, :update ]
   resource :session
   resources :passwords, param: :token
 

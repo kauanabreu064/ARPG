@@ -1,0 +1,26 @@
+<%# Cabeçalho do aplicativo (design system). locals opcionais: current (:campaigns), role ("Mestre"/"Jogador"), back ([texto, caminho]) %>
+<header class="ds-appbar">
+  <%= link_to campaigns_path, class: "ds-brand" do %>ASSIMILAÇÃO <small>FICHAS</small><% end %>
+  <nav class="ds-nav" aria-label="Navegação principal">
+    <%= link_to "Minhas mesas", campaigns_path, aria: { current: (local_assigns[:current] == :campaigns ? "page" : nil) } %>
+    <% nav_items = campaign_nav_items %>
+    <% if local_assigns[:back] && nav_items.empty? %><%= link_to local_assigns[:back][0], local_assigns[:back][1] %><% end %>
+  </nav>
+  <div class="ds-appbar__end">
+    <% if local_assigns[:role] %><span class="ds-chip"><%= local_assigns[:role] %></span><% end %>
+    <% if Current.user %>
+      <details class="ds-account">
+        <summary><span class="ds-avatar" aria-hidden="true"><%= Current.user.email_address.first(2).upcase %></span><span class="ds-account__email"><%= Current.user.email_address %></span></summary>
+        <div class="ds-account__menu"><%= link_to "Alterar senha", edit_password_change_path, class: "ds-account__item" %><%= button_to "Sair", session_path, method: :delete, class: "ds-btn ds-btn--quiet" %></div>
+      </details>
+    <% end %>
+  </div>
+</header>
+<% if nav_items.present? %>
+  <nav class="ds-subnav" aria-label="Áreas da mesa <%= @campaign.name %>">
+    <span class="ds-subnav__name"><%= truncate(@campaign.name, length: 28) %></span>
+    <div class="ds-subnav__items">
+      <% nav_items.each do |key, label, path| %><%= link_to label, path, aria: { current: (campaign_nav_section == key ? "page" : nil) } %><% end %>
+    </div>
+  </nav>
+<% end %>

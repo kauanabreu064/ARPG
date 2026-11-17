@@ -6,7 +6,13 @@ class CollectivePurposeSelectionsController < ApplicationController
   end
 
   def update
-    attributes = params.expect(collective_purpose_selection: [ :collective_purpose_proposal_id ])
+    # Sem nenhuma opção marcada o navegador não envia o campo: tratamos como escolha vazia.
+    attributes = params.fetch(:collective_purpose_selection, {}).permit(:collective_purpose_proposal_id)
+    if attributes[:collective_purpose_proposal_id].blank?
+      @selection = @membership.collective_purpose_selection || @membership.build_collective_purpose_selection
+      @selection.errors.add(:base, "Escolha uma proposta antes de continuar.")
+      return render :edit, status: :unprocessable_entity
+    end
     if @membership.save_collective_selection(attributes[:collective_purpose_proposal_id], confirm: params[:confirm] == "true")
       redirect_to edit_campaign_collective_purpose_selection_path(@campaign), notice: "Adesão salva."
     else
@@ -20,7 +26,7 @@ class CollectivePurposeSelectionsController < ApplicationController
     @selection = @membership.collective_purpose_selection
     raise ActiveRecord::RecordNotFound unless @selection
 
-    attributes = params.expect(collective_purpose_selection: [ :replacement_proposal_id ])
+    attributes = params.fetch(:collective_purpose_selection, {}).permit(:replacement_proposal_id)
     if @selection.replace_own_purpose(attributes[:replacement_proposal_id])
       redirect_to edit_campaign_collective_purpose_selection_path(@campaign), notice: "Propósito inerte substituído."
     else

@@ -8,6 +8,7 @@
   <% if @requests.empty? %>
     <div class="restoration-empty"><span aria-hidden="true">◷</span><h2>Nenhum pedido por aqui</h2><p>Para solicitar uma restauração, abra uma mudança no histórico da ficha e escolha o estado que deseja recuperar.</p></div>
   <% else %>
+    <%= render "shared/list_filter", items: ".restoration-request-list > li", statuses: [ [ "pending", "Pendentes" ], [ "approved", "Aprovados" ], [ "rejected", "Rejeitados" ] ] %>
     <ul class="restoration-request-list" aria-label="Pedidos de restauração">
       <% @requests.each do |request| %>
         <% entry = request.history_entry %>

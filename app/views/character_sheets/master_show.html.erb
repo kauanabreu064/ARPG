@@ -1,6 +1,7 @@
-<% content_for :body_class, "figma-page completed-sheet-page master-sheet-view" %>
-<header class="completed-sheet-header"><%= link_to campaigns_path, class: "arpg-brand" do %>ASSIMILAÇÃO <small>FICHAS</small><% end %><%= link_to "← Voltar à mesa", campaign_path(@campaign) %></header>
-<main class="completed-sheet-main">
+<% content_for :body_class, "figma-page completed-sheet-page master-sheet-view#{" sheet-a" if sheet_visual_a?}" %>
+<%= render "shared/app_header", current: :campaigns, role: "Mestre", back: [ "← Voltar à mesa", campaign_path(@campaign) ] %>
+<main <%= sheet_visual_a? ? tag.attributes({ id: "ficha" }.merge(ficha_attributes(@character_sheet))) : "".html_safe %> class="completed-sheet-main">
+  <% if sheet_visual_a? %><div class="a-atmos" aria-hidden="true"></div><% end %>
   <nav class="sheet-toolbar" aria-label="Consulta do personagem"><span class="master-sheet-consultation">Ficha de <%= @character_sheet.name %> · Consulta do mestre</span><%= link_to "Histórico", campaign_character_sheet_history_path(@campaign, membership_id: @membership.id) %><%= link_to "Inventário", campaign_character_inventory_path(@campaign, membership_id: @membership.id) %></nav>
   <p class="sheet-action-status" data-sheet-action-status role="status" aria-live="polite"></p>
   <div class="character-dashboard"><%= render "character_sheets/details" %></div>

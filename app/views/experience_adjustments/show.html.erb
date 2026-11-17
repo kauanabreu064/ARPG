@@ -1,6 +1,5 @@
 <%= render "header" %>
 <main class="master-xp-workspace master-xp-records xp-operation-detail">
-<% if flash[:notice] %><p class="xp-record-notice" role="status"><%= flash[:notice] %></p><% end %>
 <%= link_to "← Histórico de XP", campaign_experience_adjustments_path(@campaign), class: "xp-records-back" %>
 <header class="xp-records-heading"><div><span class="inventory-eyebrow">Operação #<%= @adjustment.id %> · <%= @campaign.name %></span><h1><%= @adjustment.direction == "grant" ? "Experiência concedida" : "Correção de experiência" %></h1><p><%= @adjustment.created_at.in_time_zone("America/Sao_Paulo").strftime("%d/%m/%Y às %H:%M") %> · <%= @adjustment.actor.email_address %></p></div><div class="xp-record-amount xp-record-total" data-direction="<%= @adjustment.direction %>"><%= @adjustment.signed_amount.positive? ? "+" : "−" %><%= @adjustment.amount %><small>XP por jogador</small></div></header>
 <div class="xp-operation-recipients-heading"><span>Personagens da operação</span><small><%= @adjustment.target_membership_ids.size %> <%= @adjustment.target_membership_ids.size == 1 ? "participante" : "participantes" %></small></div><div class="xp-records-list"><% @adjustment.history_entries.includes(:character_sheet).order(:id).each do |entry| %>

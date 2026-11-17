@@ -1,0 +1,73 @@
+/* Inventário do mestre: paleta e componentes do sistema. */
+body.ds-page.master-inventory-page { background: var(--ds-bg); color: var(--ds-ink-2); font-family: var(--ds-sans); min-height: 100svh; }
+body.ds-page.master-inventory-page .master-inventory-workspace { margin-top: clamp(24px, 5vh, 56px); }
+.master-inventory-page .inventory-eyebrow { color: var(--ds-ink-2); letter-spacing: .2em; font: 600 .6875rem var(--ds-sans); text-transform: uppercase; }
+.master-inventory-page .master-inventory-intro h1 { color: var(--ds-ink); border: 0; padding: 0; }
+.master-inventory-page .master-inventory-intro h1 span { color: var(--ds-ink-3); }
+.master-inventory-page .master-inventory-intro p { color: var(--ds-ink-2); }
+.master-inventory-page :is(h2, h3) { color: var(--ds-ink); border: 0; font-family: var(--ds-serif); }
+.master-inventory-page a { color: var(--ds-ink-2); text-decoration: none; }
+.master-inventory-page a:hover { color: var(--ds-ink); }
+.master-inventory-page :is(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid var(--ds-ink-2); outline-offset: 3px; }
+.master-inventory-page .master-inventory-workspace > p { color: var(--ds-ink-2); border-left: 2px solid var(--ds-ink-2); padding: 6px 12px; background: rgba(237,228,210,.04); }
+
+/* Botões */
+body.ds-page.master-inventory-page :is(.master-inventory-add, .equipment-save-action input[type=submit], .equipment-remove-action button, .master-equipment-edit form > input[type=submit], .inventory-catalog-form footer input[type=submit]) { width: auto; background: transparent; color: var(--ds-ink-2); border: 1px solid var(--ds-line-3); border-radius: 0; box-shadow: none; font: 600 .6875rem var(--ds-sans); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transform: none; transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+body.ds-page.master-inventory-page .master-inventory-add { background: var(--ds-ink); color: #0d0c0b; border-color: var(--ds-ink); padding: 13px 20px; }
+body.ds-page.master-inventory-page :is(.master-inventory-add, .equipment-save-action input[type=submit], .master-equipment-edit form > input[type=submit], .inventory-catalog-form footer input[type=submit]):hover:not(:disabled) { background: var(--ds-ink-2); color: #0d0c0b; border-color: var(--ds-ink-2); transform: none; box-shadow: none; }
+body.ds-page.master-inventory-page .equipment-remove-action button { color: var(--ds-ink-3); border-color: var(--ds-line-2); }
+body.ds-page.master-inventory-page .equipment-remove-action button:hover { background: var(--ds-danger); border-color: var(--ds-danger); color: #0d0c0b; }
+body.ds-page.master-inventory-page :is(input[type=submit], button):disabled { opacity: .4; cursor: not-allowed; }
+
+/* Navegação e cabeçalho da lista */
+body.ds-page.master-inventory-page .master-inventory-navigation { border: 0; border-top: 1px solid var(--ds-line-2); border-bottom: 1px solid var(--ds-line); border-radius: 0; background: none; }
+.master-inventory-page .master-inventory-navigation a { color: var(--ds-ink-3); letter-spacing: .1em; text-transform: uppercase; font: 600 .6875rem var(--ds-sans); }
+.master-inventory-page .master-inventory-navigation a:hover { color: var(--ds-ink); }
+.master-inventory-page .master-inventory-list-heading { color: var(--ds-ink-3); border-bottom: 1px solid var(--ds-line-2); letter-spacing: .14em; font: 600 .625rem var(--ds-sans); text-transform: uppercase; }
+.master-inventory-page .master-inventory-list-heading small { color: var(--ds-ink-2); }
+
+/* Itens */
+body.ds-page.master-inventory-page .master-equipment-row { margin: 0; padding: 0; background: none; border: 0; border-bottom: 1px solid var(--ds-line); border-radius: 0; box-shadow: none; }
+body.ds-page.master-inventory-page .master-inventory-editor { background: none; border: 0; border-radius: 0; padding: 0; transition: background-color .2s ease; }
+body.ds-page.master-inventory-page .master-inventory-editor[open] { background: rgba(237,228,210,.03); }
+body.ds-page.master-inventory-page .master-inventory-editor > summary { color: var(--ds-ink-2); }
+body.ds-page.master-inventory-page .master-inventory-editor > summary:hover { background: rgba(237,228,210,.04); }
+.master-inventory-page .master-equipment-mark { color: var(--ds-ink-3); }
+.master-inventory-page .master-equipment-name strong { color: var(--ds-ink); font-family: var(--ds-serif); font-weight: 400; }
+.master-inventory-page .master-equipment-name small, .master-inventory-page .master-equipment-quantity small, .master-inventory-page .master-equipment-expand { color: var(--ds-ink-3); }
+.master-inventory-page .master-equipment-quantity { color: var(--ds-ink); font-family: var(--ds-serif); }
+body.ds-page.master-inventory-page .master-equipment-quality { color: var(--ds-ink-2); letter-spacing: .1em; text-transform: uppercase; font-weight: 600; }
+.master-inventory-page .master-equipment-quality i { background: var(--ds-ink-2); }
+.master-inventory-page .master-equipment-quality[data-quality="1"] i, .master-inventory-page .master-equipment-quality[data-quality="2"] i { background: var(--ds-health); }
+.master-inventory-page .master-equipment-quality[data-quality="4"] i, .master-inventory-page .master-equipment-quality[data-quality="5"] i { background: var(--ds-success); }
+body.ds-page.master-inventory-page .master-equipment-body { border-top: 1px solid var(--ds-line); background: none; }
+.master-inventory-page .master-equipment-description p { color: var(--ds-ink-2); }
+.master-inventory-page .master-equipment-tip { color: var(--ds-ink-3); }
+.master-inventory-page .master-equipment-edit label { color: var(--ds-ink-3); font: 600 .6875rem var(--ds-sans); letter-spacing: .12em; text-transform: uppercase; }
+body.ds-page.master-inventory-page .master-equipment-edit :is(input:not([type=hidden]):not([type=submit]), select, textarea) { background: transparent; color: var(--ds-ink); border: 0; border-bottom: 1px solid var(--ds-line-3); border-radius: 0; box-shadow: none; }
+body.ds-page.master-inventory-page .master-equipment-edit :is(input, select, textarea):focus { outline: none; border-bottom-color: var(--ds-ink); background: rgba(237,228,210,.03); }
+.master-inventory-page .master-equipment-edit select option { background: var(--ds-surface); color: var(--ds-ink); }
+.master-inventory-page .equipment-save-action > span, .master-inventory-page .equipment-remove-action > span { color: var(--ds-ink-3); font-size: .8125rem; }
+.master-inventory-page .equipment-remove-action { border-top: 1px solid var(--ds-line); }
+
+/* Catálogo (janela de adicionar equipamento) */
+dialog.master-inventory-catalog { background: #0e0c0b; color: var(--ds-ink-2); border: 1px solid var(--ds-line-3); border-top: 2px solid var(--ds-ink-2); border-radius: 0; box-shadow: 0 40px 90px -20px #000; }
+dialog.master-inventory-catalog::backdrop { background: rgba(8,7,6,.78); backdrop-filter: blur(3px); }
+dialog.master-inventory-catalog[open] { animation: inv-dialog-in .28s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes inv-dialog-in { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+dialog.master-inventory-catalog h2 { color: var(--ds-ink); font: 400 clamp(1.7rem, 3vw, 2.2rem)/1.15 var(--ds-serif); }
+dialog.master-inventory-catalog > header p { color: var(--ds-ink-2); }
+dialog.master-inventory-catalog > header > button { color: var(--ds-ink-2); background: transparent; border: 0; border-radius: 0; }
+dialog.master-inventory-catalog > header > button:hover { background: rgba(237,228,210,.08); color: var(--ds-ink); }
+dialog.master-inventory-catalog :is(input[type=search], select, input[type=number]) { background: rgba(20,17,15,.6); color: var(--ds-ink); border: 1px solid var(--ds-line-2); border-radius: 0; }
+dialog.master-inventory-catalog :is(input, select):focus { outline: none; border-color: var(--ds-ink-2); }
+dialog.master-inventory-catalog select option { background: var(--ds-surface); color: var(--ds-ink); }
+dialog.master-inventory-catalog label.inventory-catalog-option { background: var(--ds-surface); border: 1px solid var(--ds-line-2); border-radius: 0; color: var(--ds-ink-2); transition: border-color .2s ease, background-color .2s ease; }
+dialog.master-inventory-catalog label.inventory-catalog-option:hover { background: var(--ds-raised); border-color: var(--ds-line-3); }
+dialog.master-inventory-catalog label.inventory-catalog-option:has(input:checked) { background: var(--ds-raised); border-color: var(--ds-ink-2); box-shadow: inset 3px 0 0 var(--ds-ink-2); }
+dialog.master-inventory-catalog .inventory-catalog-option > strong { color: var(--ds-ink); font-family: var(--ds-serif); font-weight: 400; }
+dialog.master-inventory-catalog :is(.catalog-option-type, .catalog-option-scarcity, .inventory-catalog-option > small) { color: var(--ds-ink-3); }
+dialog.master-inventory-catalog .inventory-catalog-option input { accent-color: var(--ds-ink-2); }
+dialog.master-inventory-catalog .inventory-catalog-form > footer { border-top: 1px solid var(--ds-line-2); }
+dialog.master-inventory-catalog .inventory-catalog-empty, dialog.master-inventory-catalog .inventory-dialog-feedback { color: var(--ds-ink-3); }
+@media (prefers-reduced-motion: reduce) { dialog.master-inventory-catalog[open] { animation: none; } body.ds-page.master-inventory-page .master-inventory-editor { transition: none; } }

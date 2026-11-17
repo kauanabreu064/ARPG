@@ -1,18 +1,53 @@
-    <% reference = AssimilationCatalog::MUTATIONS.values.find { |entry| entry["name"] == mutation["name"] && entry["card_name"] == mutation["card_name"] } %>
-    <% card_key = reference&.fetch("card") %>
-    <% card = card_key && AssimilationCatalog::CARDS[card_key] %>
-    <% category = card&.fetch("category") %>
-    <% suit = { "F" => "♥", "G" => "♦", "H" => "♠", "I" => "♣" }[category] || "◈" %>
-    <article class="sheet-mutation-card" tabindex="0" aria-label="<%= mutation["name"] %>" data-mutation-category="<%= category %>" data-mutation-palette="<%= AssimilationCatalog.visual_palette(reference) %>" data-mutation-key="<%= reference&.fetch("key") %>" style="--mutation-rgb: <%= AssimilationCatalog.visual_palette(reference) %>;">
-      <div class="mutation-wild-aura" aria-hidden="true"></div>
-      <div class="mutation-card-corner" aria-hidden="true"><span><%= card&.fetch("rank") || "" %></span><span><%= suit %></span></div>
-      <header><span class="mutation-card-type"><%= { "F" => "Evolutiva", "G" => "Adaptativa", "H" => "Inoportuna", "I" => "Singular" }[category] || "Mutação" %></span><p><%= mutation["card_name"] %></p></header>
-      <div class="mutation-card-emblem" aria-hidden="true"><span><%= suit %></span></div>
-      <h3><%= mutation["name"] %></h3>
-      <div class="mutation-card-effect"><span>Efeito</span><p><%= AssimilationCatalog.display_description(mutation) %></p></div>
-      <% if reference && reference["key"] == "AF:1" %>
+<% if !sheet_visual_a? %><%= render "character_sheets/mutation_card_classic", mutation: mutation %><% else %>
+<%# Carta de mutação com cara de carta: moldura, medalhões de naipe e valor sobre a arte do Aspecto, faixa, painel de texto.
+    A arte é original e vale para o Aspecto inteiro (app/assets/images/cards); uma arte por mutação pode sobrepô-la em config/mutation_art.yml. %>
+<% reference = AssimilationCatalog::MUTATIONS.values.find { |entry| entry["name"] == mutation["name"] && entry["card_name"] == mutation["card_name"] } %>
+<% key = reference&.fetch("key") %>
+<% card_key = reference&.fetch("card") %>
+<% card = card_key && AssimilationCatalog::CARDS[card_key] %>
+<% category = card&.fetch("category") %>
+<% type_label = { "F" => "Evolutiva", "G" => "Adaptativa", "H" => "Inoportuna", "I" => "Singular" }[category] || "Mutação" %>
+<% cost = (reference&.fetch("cost", nil) || mutation["cost"] || {}).to_h %>
+<% tiers = card ? card.fetch("mutations") : [] %>
+<% tier = tiers.index { |entry| entry["key"] == key } %>
+<% owned = Array(local_assigns[:owned_keys]) %>
+<% minimum_level = reference&.fetch("minimum_level", 0).to_i %>
+<% art = (key && AssimilationCatalog.art(key)) || AssimilationCatalog.card_art(card_key) %>
+<% cost_label = %w[A B C].filter_map { |symbol| (amount = cost[symbol].to_i).positive? ? "#{amount} #{(amount > 1 ? RuleSymbols::PLURALS : RuleSymbols::NAMES).fetch(symbol)}" : nil }.join(", ") %>
+<article class="sheet-mutation-card mc-card" tabindex="0" aria-label="<%= mutation["name"] %>" data-mutation-category="<%= category %>" data-mutation-palette="<%= AssimilationCatalog.visual_palette(reference) %>" data-mutation-key="<%= key %>" data-tier="<%= tier.to_i + 1 %>" data-rank="<%= card&.fetch("rank") %>" data-rank-group="<%= rank_group(card&.fetch("rank")) %>" style="--mutation-rgb: <%= AssimilationCatalog.visual_palette(reference) %>;">
+  <div class="mutation-wild-aura" aria-hidden="true"></div>
+  <div class="mc">
+    <figure class="mc-art<%= " mc-art-empty" unless art %>">
+      <% if art %><%= image_tag art, alt: "Ilustração do Aspecto #{mutation["card_name"]}", loading: "lazy", decoding: "async" %><% end %>
+      <figcaption class="visually-hidden"><%= type_label %> · <%= mutation["card_name"] %></figcaption>
+    </figure>
+    <span class="mc-medal mc-suit" title="<%= type_label %>"><%= suit_icon(category) %></span>
+    <span class="mc-medal mc-rank" aria-label="Carta <%= card&.fetch("rank") %>"><%= card&.fetch("rank") %></span>
+    <p class="mc-aspect"><span class="mc-type"><%= type_label %></span><%= mutation["card_name"] %></p>
+    <div class="mc-body">
+      <h3 class="mc-name"><%= mutation["name"] %></h3>
+      <% if cost_label.present? %>
+        <div class="mc-cost" role="img" aria-label="Custo: <%= cost_label %>">
+          <% %w[A B C].each do |symbol| %><% next unless cost[symbol].to_i.positive? %><span class="mc-sym" data-symbol="<%= symbol %>" title="<%= cost[symbol] %> <%= (cost[symbol].to_i > 1 ? RuleSymbols::PLURALS : RuleSymbols::NAMES).fetch(symbol) %>"><% cost[symbol].to_i.times do %><%= rule_symbol_icon(symbol) %><% end %></span><% end %>
+        </div>
+      <% end %>
+      <div class="mutation-card-effect"><span class="visually-hidden">Efeito</span><p><%= rule_text_html(AssimilationCatalog.display_description(mutation, true)) %></p></div>
+      <% if key == "AF:1" %>
         <dl class="mutation-effect-facts"><div><dt>Ativação</dt><dd>1 Determinação</dd></div><div><dt>Alcance</dt><dd>Até 30 metros</dd></div><div><dt>Duração</dt><dd>Até o fim da cena</dd></div></dl>
       <% end %>
-      <% if mutation["bonuses"].present? %><p class="mutation-card-bonuses">Aumentos aplicados: <%= mutation["bonuses"].map { |key, value| key == "health_per_level" ? "Saúde por nível +#{value}" : "#{Characteristic::ATTRIBUTE_LABELS.fetch(key)} +#{value}" }.join(", ") %>.</p><% end %>
-      <footer><span><%= reference && reference["key"] == "AF:1" ? "Livro · página 126" : "Assimilação RPG" %></span><span aria-hidden="true"><%= card&.fetch("rank") %> <%= suit %></span></footer>
-    </article>
+      <% if minimum_level.positive? %><p class="mc-requirement">Requisito · Assimilação <%= minimum_level %>+</p><% end %>
+      <% if mutation["bonuses"].present? %><p class="mutation-card-bonuses">Aumentos aplicados: <%= mutation["bonuses"].map { |bonus_key, value| bonus_key == "health_per_level" ? "Saúde por nível +#{value}" : "#{Characteristic::ATTRIBUTE_LABELS.fetch(bonus_key)} +#{value}" }.join(", ") %>.</p><% end %>
+    </div>
+    <% pips = rank_pips(card&.fetch("rank")) %>
+    <% if pips.positive? %><div class="mc-pips" aria-hidden="true"><% pips.times do %><%= suit_icon(category) %><% end %></div><% end %>
+    <footer class="mc-foot">
+      <% if tier %>
+        <ol class="mc-ladder" aria-label="Mutação <%= tier + 1 %> de <%= tiers.size %> deste Aspecto">
+          <% tiers.each_with_index do |entry, index| %><li class="<%= "is-current" if index == tier %> <%= "is-owned" if owned.include?(entry["key"]) %>" title="<%= entry["name"] %>"><%= index + 1 %></li><% end %>
+        </ol>
+      <% end %>
+      <span class="mc-source"><%= card ? "Livro · página #{card["page"]}" : "Assimilação RPG" %></span>
+    </footer>
+  </div>
+</article>
+<% end %>

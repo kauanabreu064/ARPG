@@ -66,7 +66,7 @@ class EquipmentProposalsControllerTest < ActionDispatch::IntegrationTest
   test "invalid proposals render errors and finished campaigns block decisions and submission" do
     post campaign_equipment_proposals_url(@campaign), params: { equipment_proposal: proposal_attributes.merge(effects: "") }
     assert_response :unprocessable_entity
-    assert_select "form", count: 1
+    assert_select "main form", count: 1
     proposal = propose
     @campaign.finished!
     sign_in_as(@master.user)
@@ -80,6 +80,6 @@ class EquipmentProposalsControllerTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_entity
     get campaign_equipment_proposal_url(@campaign, proposal)
     assert_response :success
-    assert_select "form", count: 0
+    assert_select "main form", count: 0
   end
 end

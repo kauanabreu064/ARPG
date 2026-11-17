@@ -2,6 +2,7 @@
 <main class="equipment-workshop">
   <header class="workshop-intro"><span class="inventory-eyebrow"><%= @campaign.name %> · Oficina da mesa</span><h1>Equipamentos personalizados</h1><p>Ideias e equipamentos criados durante a campanha. A aprovação do mestre adiciona uma unidade ao solicitante e o modelo ao catálogo.</p></header>
   <% if @viewer.player? && @viewer.character_sheet&.creation_completed? && @campaign.in_progress? %><div class="workshop-create"><%= link_to "＋ Propor equipamento", new_campaign_equipment_proposal_path(@campaign) %></div><% end %>
+  <%= render "shared/list_filter", items: ".workshop-proposal-card", statuses: [ [ "pending", "Em análise" ], [ "approved", "Aprovadas" ], [ "rejected", "Rejeitadas" ] ], search: "Buscar equipamento" if @proposals.any? %>
   <div class="workshop-proposals">
     <% @proposals.each do |proposal| %>
       <article class="workshop-proposal-card">

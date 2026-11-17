@@ -1,4 +1,6 @@
 import "./campaign_sync";
+import "./camp_dialogs";
+import "./list_filter";
 import "./portrait_crop";
 import "./submission_guard";
 import "./mutation_card_motion";
@@ -6,6 +8,13 @@ import "./experience_shop";
 import "./sheet_visuals";
 import "./sheet_session_bar";
 import "./sheet_chapters";
+import "./sheet_a";
+import "./aptitude_panel";
+import "./sheet_motion";
+import "./card_viewer";
+import "./resource_dialog";
+import "./sheet_toast";
+import { campSkeletonHtml, historySkeletonHtml, errorHtml, readReserves, diffReserves, flashReserves } from "./camp_motion";
 import { matchDraftPurposes } from "./draft_purposes";
 
 function initializeCreation() {
@@ -23,7 +32,38 @@ function initializeCreation() {
     let revision = form.dataset.revision;
     let persisted = form.dataset.persisted === "true";
     const key = "arpg-creation:" + new URL(form.action).pathname;
+    // Depois de uma conclusão recusada, a página vive na URL do PATCH. Um reload (inclusive o da
+    // sincronização da campanha) reenviaria o formulário antigo e apagaria o que foi digitado depois.
+    try {
+      const actionPath = new URL(form.action).pathname;
+      if (location.pathname === actionPath) history.replaceState(history.state, "", actionPath.replace(/\/$/, "") + (persisted ? "/edit" : "/new"));
+    } catch (_) {}
     try { index = Math.min(steps.length - 1, Math.max(0, Number(sessionStorage.getItem(key)) || 0)); } catch (_) {}
+    // Resumo na última etapa: confere os valores principais antes de concluir.
+    const summary = form.querySelector("[data-creation-summary]");
+    function refreshSummary() {
+      if (!summary) return;
+      const last = index === steps.length - 1;
+      summary.hidden = !last;
+      if (!last) return;
+      const value = (selector) => form.querySelector(selector);
+      const text = (el) => (el ? String(el.value ?? el.textContent).trim() : "");
+      const set = (key, content) => { const node = summary.querySelector(`[data-summary="${key}"]`); if (node) node.textContent = content || "—"; };
+      set("name", text(value("#character_sheet_name")));
+      set("occupation", text(value("#character_sheet_occupation")));
+      const generation = value("#character_sheet_generation");
+      set("generation", generation?.selectedOptions?.[0]?.textContent.trim());
+      const instincts = [...form.querySelectorAll("[data-instinct-value]:not([data-aptitude-value])")].reduce((sum, f) => sum + Number(f.value || 0), 0);
+      set("instincts", `${instincts} de 9 pontos`);
+      const aptitudes = [...form.querySelectorAll("[data-aptitude-value]")].reduce((sum, f) => sum + Number(f.value || 0), 0);
+      set("aptitudes", `${aptitudes} de 7 pontos`);
+      set("tug", `Determinação ${text(value("#character_sheet_determination_level")) || "?"} · Assimilação ${text(value("#character_sheet_assimilation_level")) || "?"}`);
+      set("xp", text(form.querySelector("[data-investment-balance]")) ? `${text(form.querySelector("[data-investment-balance]"))} de 7 XP` : "");
+      const packageSelect = value("#character_sheet_initial_equipment_package");
+      set("package", packageSelect?.value ? packageSelect.selectedOptions[0].textContent.trim() : "Nenhum pacote escolhido");
+    }
+    form.addEventListener("input", refreshSummary);
+    form.addEventListener("change", refreshSummary);
     function display() {
       steps.forEach((step, i) => { step.hidden = i !== index; });
       document.body.classList.toggle("tug-active", steps[index].classList.contains("tug-step"));
@@ -35,6 +75,7 @@ function initializeCreation() {
       [...navigation.children].forEach((button, i) => {
         button.setAttribute("aria-current", i === index ? "step" : "false");
       });
+      refreshSummary();
       previous.hidden = index === 0;
       next.hidden = index === steps.length - 1;
       finish.hidden = index !== steps.length - 1;
@@ -51,12 +92,13 @@ function initializeCreation() {
       changingStep = true;
       const outgoing = steps[index];
       const direction = target > index ? 1 : -1;
+      const travel = 56 + Math.min(Math.abs(target - index), 4) * 18;
       const oldHeight = form.getBoundingClientRect().height;
       try {
         await outgoing.animate([
           { opacity: 1, transform: "translateX(0)" },
-          { opacity: 0, transform: "translateX(" + (-direction * 8) + "px)" }
-        ], { duration: 130, easing: "ease-in", fill: "forwards" }).finished;
+          { opacity: 0, transform: "translateX(" + (-direction * travel) + "px)" }
+        ], { duration: 190, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" }).finished;
         outgoing.getAnimations().forEach((animation) => animation.cancel());
         index = target;
         display();
@@ -65,11 +107,15 @@ function initializeCreation() {
         const newHeight = form.getBoundingClientRect().height;
         const heightAnimation = form.animate([
           { height: oldHeight + "px" }, { height: newHeight + "px" }
-        ], { duration: 280, easing: "cubic-bezier(.22,1,.36,1)" });
+        ], { duration: 400, easing: "cubic-bezier(.22,1,.36,1)" });
         const entryAnimation = incoming.animate([
-          { opacity: 0, transform: "translateX(" + (direction * 8) + "px)" },
+          { opacity: 0, transform: "translateX(" + (direction * travel) + "px)" },
           { opacity: 1, transform: "translateX(0)" }
-        ], { duration: 280, easing: "cubic-bezier(.22,1,.36,1)" });
+        ], { duration: 520, easing: "cubic-bezier(.16,1,.3,1)" });
+        [...incoming.children].forEach((child, order) => child.animate([
+          { opacity: 0, transform: "translateY(12px)" },
+          { opacity: 1, transform: "translateY(0)" }
+        ], { duration: 420, delay: Math.min(order, 6) * 50, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" }));
         await Promise.all([heightAnimation.finished, entryAnimation.finished]);
       } finally {
         changingStep = false;
@@ -86,6 +132,130 @@ function initializeCreation() {
     });
     previous.onclick = () => changeStep(index - 1);
     next.onclick = () => changeStep(index + 1);
+    // Pendências da ficha: agrupadas por etapa, com navegação direta e destaque dos campos.
+    const issuesPanel = form.querySelector("[data-creation-issues]");
+    if (issuesPanel) {
+      const stepIndex = new Map(steps.map((step, i) => [step.dataset.creationStep, i]));
+      const stepFallbacks = { Instintos: ".instinct-points", Conhecimentos: ".instinct-points", "Práticas": ".instinct-points", Investimentos: ".investment-wallet", "Cabo de Guerra": ".tug-track", "Propósitos": ".purpose-composition", Equipamentos: ".equipment-grid" };
+      const entries = [...issuesPanel.querySelectorAll("[data-issue-field]")].map((item) => {
+        const stepName = item.closest("[data-issue-step]").dataset.issueStep;
+        const step = steps[stepIndex.get(stepName)];
+        const field = item.dataset.issueField;
+        let targets = [];
+        if (field === "purposes") targets = [...step.querySelectorAll(".purpose-writing textarea")];
+        else if (field) {
+          const control = form.elements["character_sheet[" + field + "]"];
+          const element = control && (control.length && !control.tagName ? control[0] : control);
+          if (element) targets = [element.type === "hidden" || element.hidden ? (element.closest(".instinct-card") || element) : element];
+        } else {
+          const fallback = step.querySelector(stepFallbacks[stepName] || "h2");
+          if (fallback) targets = [fallback];
+        }
+        return { item, stepName, field, kind: item.dataset.issueKind, targets, notes: [], done: false };
+      });
+      const hasValue = (element) => !("value" in element) || String(element.value).trim() !== "";
+      function mark(entry) {
+        entry.targets.forEach((target) => {
+          target.classList.add("has-issue");
+          if (target.matches("input, textarea, select")) target.setAttribute("aria-invalid", "true");
+          if ((!entry.field || target.matches("input, textarea, select")) && !(entry.field === "purposes" && hasValue(target))) {
+            const note = document.createElement("p");
+            note.className = "field-issue-msg";
+            note.textContent = entry.item.dataset.issueText;
+            target.after(note);
+            entry.notes.push(note);
+          }
+        });
+      }
+      function unmark(entry) {
+        entry.targets.forEach((target) => {
+          if (!entries.some((other) => other !== entry && !other.done && other.targets.includes(target))) {
+            target.classList.remove("has-issue");
+            target.removeAttribute("aria-invalid");
+          }
+        });
+        entry.notes.forEach((note) => note.remove());
+        entry.notes = [];
+      }
+      function resolved(entry) {
+        if (entry.field === "purposes") return entry.targets.every(hasValue);
+        if (entry.field) {
+          const target = entry.targets[0];
+          if (!target || !target.matches("input, textarea, select")) return false;
+          if (entry.kind === "blank" || entry.kind === "inclusion") return hasValue(target);
+          if (["not_a_number", "greater_than_or_equal_to", "less_than_or_equal_to", "greater_than", "less_than"].includes(entry.kind)) {
+            if (!hasValue(target)) return false;
+            const number = Number(target.value);
+            if (!Number.isFinite(number)) return false;
+            if (target.min !== "" && number < Number(target.min)) return false;
+            if (target.max !== "" && number > Number(target.max)) return false;
+            return entry.field !== "age" || number >= 0;
+          }
+          return false;
+        }
+        const remaining = (selector) => form.querySelector(selector)?.textContent.trim();
+        if (entry.stepName === "Propósitos") return [...form.querySelectorAll(".purpose-writing textarea")].filter(hasValue).length === 2;
+        if (entry.stepName === "Cabo de Guerra") return Number(form.querySelector("#character_sheet_determination_level")?.value) + Number(form.querySelector("#character_sheet_assimilation_level")?.value) === 10;
+        if (entry.stepName === "Instintos") return remaining("[data-instinct-remaining]") === "0";
+        if (entry.stepName === "Conhecimentos" || entry.stepName === "Práticas") return remaining("[data-aptitude-remaining]") === "0";
+        return false;
+      }
+      function refreshIssues() {
+        entries.forEach((entry) => {
+          if (entry.done || !resolved(entry)) return;
+          entry.done = true;
+          unmark(entry);
+          const group = entry.item.closest("[data-issue-step]");
+          entry.item.remove();
+          if (!group.querySelector("[data-issue-field]")) group.remove();
+          else group.querySelector("[data-issue-count]").textContent = group.querySelectorAll("[data-issue-field]").length;
+        });
+        const open = entries.filter((entry) => !entry.done);
+        const pendingSteps = new Set(open.map((entry) => entry.stepName));
+        [...navigation.children].forEach((button, i) => {
+          const name = steps[i].dataset.creationStep;
+          button.dataset.state = pendingSteps.has(name) ? "pending" : "done";
+          button.setAttribute("aria-label", "Etapa " + (i + 1) + ": " + name + (pendingSteps.has(name) ? ", com pendências" : ", sem pendências"));
+        });
+        const summary = issuesPanel.querySelector("[data-issues-summary]");
+        if (open.length) {
+          summary.textContent = open.length === 1 ? "1 pendência" : open.length + " pendências";
+        } else {
+          issuesPanel.dataset.clear = "true";
+          issuesPanel.querySelector(".creation-issues__text").textContent = "Tudo certo. Você já pode concluir a criação.";
+          issuesPanel.querySelector("[data-issues-toggle]")?.remove();
+          closePanel();
+        }
+      }
+      const panel = issuesPanel.querySelector(".creation-issues__panel");
+      const toggle = issuesPanel.querySelector("[data-issues-toggle]");
+      function closePanel() {
+        panel.hidden = true;
+        toggle?.setAttribute("aria-expanded", "false");
+      }
+      function openPanel() {
+        panel.hidden = false;
+        toggle?.setAttribute("aria-expanded", "true");
+        panel.querySelector("[data-issue-goto]")?.focus({ preventScroll: true });
+      }
+      entries.forEach(mark);
+      refreshIssues();
+      document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !panel.hidden) { closePanel(); toggle?.focus(); } });
+      document.addEventListener("click", (event) => { if (!panel.hidden && !issuesPanel.contains(event.target)) closePanel(); });
+      issuesPanel.addEventListener("click", async (event) => {
+        if (event.target.closest("[data-issues-toggle]")) { panel.hidden ? openPanel() : closePanel(); return; }
+        if (event.target.closest("[data-issues-close]")) { closePanel(); toggle?.focus(); return; }
+        const button = event.target.closest("[data-issue-goto]");
+        if (!button) return;
+        closePanel();
+        await changeStep(stepIndex.get(button.dataset.issueGoto));
+        const first = entries.find((entry) => !entry.done && entry.stepName === button.dataset.issueGoto)?.targets[0];
+        if (!first) return;
+        first.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        if (first.matches("input:not([hidden]), textarea, select")) first.focus({ preventScroll: true });
+      });
+      ["input", "change", "click"].forEach((type) => form.addEventListener(type, () => setTimeout(refreshIssues, 0)));
+    }
     form.querySelector(".wizard-toolbar").hidden = false;
     form.querySelector('input[type="submit"]').hidden = true;
     async function save() {
@@ -154,6 +324,7 @@ function initializeCreation() {
     form.addEventListener("submit", (event) => {
       if (saving || dirty || conflict) {
         event.preventDefault();
+        status.dataset.error = "true";
         status.textContent = "Aguarde o salvamento antes de concluir. Corrija os erros indicados, se houver.";
         save();
       } else if (persisted) {
@@ -479,23 +650,30 @@ if (historyDialog) {
     closingHistory = false;
     if (backToSheet) returnToSheet?.click();
   }
+  let lastHistoryUrl = null;
   async function loadHistory(url) {
     request?.abort();
     request = new AbortController();
+    const mine = request;
+    lastHistoryUrl = url;
     content.setAttribute("aria-busy", "true");
-    content.textContent = "Carregando histórico…";
+    content.innerHTML = historySkeletonHtml();
     try {
       const response = await fetch(url, { signal: request.signal, headers: { "Accept": "text/html" } });
       if (!response.ok || response.redirected) throw new Error("history");
       const page = new DOMParser().parseFromString(await response.text(), "text/html");
+      page.querySelectorAll(".sheet-toasts, .ds-appbar").forEach((node) => node.remove()); // sem avisos nem cabeçalho do site no painel
       content.innerHTML = page.body.innerHTML;
       content.scrollTop = 0;
       historyDialog.dataset.syncUrl = url;
       animateSheetPanel(content);
     } catch (error) {
-      if (error.name !== "AbortError") content.textContent = "Não foi possível carregar o histórico. Feche e tente novamente.";
-    } finally { content.removeAttribute("aria-busy"); }
+      if (error.name !== "AbortError") content.innerHTML = errorHtml("history");
+    } finally { if (request === mine) content.removeAttribute("aria-busy"); }
   }
+  content.addEventListener("click", (event) => {
+    if (event.target.closest("[data-history-retry]")) loadHistory(lastHistoryUrl || opener.href);
+  });
   opener.addEventListener("click", (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -529,6 +707,7 @@ if (historyDialog) {
 document.addEventListener("click", (event) => {
   const trigger = event.target.closest("[data-sheet-aptitude-reference]");
   if (!trigger) return;
+  if (document.body.classList.contains("sheet-a")) return; // o painel novo (aptitude_panel.js) cuida da ficha atual
   const reference = JSON.parse(trigger.dataset.sheetAptitudeReference);
   const dialog = document.createElement("dialog");
   dialog.className = "instinct-dialog sheet-aptitude-dialog";
@@ -589,24 +768,55 @@ if (campOpener) {
   }
   function closeCamp() { switchPanel(false); }
   returnToSheet?.addEventListener("click", closeCamp);
+  let campPrefetch = null;
+  async function fetchCampHtml(url, options = {}) {
+    const response = await fetch(url, { ...options, headers: { Accept: "text/html" } });
+    if (!response.ok) throw new Error("camp");
+    const page = new DOMParser().parseFromString(await response.text(), "text/html");
+    if (new URL(response.url).pathname === "/session/new") throw new Error("session");
+    page.querySelectorAll(".sheet-toasts").forEach((node) => node.remove()); // avisos pertencem à página atual
+    page.querySelectorAll(".ds-appbar").forEach((node) => node.remove()); // o cabeçalho do site não entra no painel da ficha
+    return page.body.innerHTML;
+  }
+  // Ao apontar/tocar no atalho, o HTML já começa a chegar: o clique costuma abrir sem espera.
+  function prefetchCamp() {
+    if (campPrefetch && Date.now() - campPrefetch.at < 8000) return;
+    const promise = fetchCampHtml(campOpener.href);
+    campPrefetch = { url: campOpener.href, at: Date.now(), promise };
+    promise.catch(() => { if (campPrefetch?.promise === promise) campPrefetch = null; });
+  }
   async function loadCamp(url, options = {}) {
     if (busy) return;
     busy = true; content.setAttribute("aria-busy", "true");
+    const hadState = Boolean(content.querySelector(".camp-state:not(.camp-skeleton)"));
     try {
-      const response = await fetch(url, { ...options, headers: { Accept: "text/html" } });
-      if (!response.ok) throw new Error("camp");
-      const page = new DOMParser().parseFromString(await response.text(), "text/html");
-      if (new URL(response.url).pathname === "/session/new") throw new Error("session");
-      content.innerHTML = page.body.innerHTML;
+      let html;
+      const prefetched = (options.method || "GET").toUpperCase() === "GET" && campPrefetch?.url === url && Date.now() - campPrefetch.at < 8000 ? campPrefetch : null;
+      campPrefetch = null;
+      if (prefetched) { try { html = await prefetched.promise; } catch (_) { html = await fetchCampHtml(url, options); } }
+      else html = await fetchCampHtml(url, options);
+      const before = readReserves(content);
+      content.innerHTML = html;
+      const state = content.querySelector(".camp-state:not(.camp-skeleton)");
+      if (!hadState && state) state.dataset.enter = "";
+      else flashReserves(content, diffReserves(before, readReserves(content)));
       document.dispatchEvent(new Event("campaign:camp-loaded"));
     } catch (_) {
-      const error = document.createElement("p"); error.setAttribute("role", "alert"); error.textContent = "Não foi possível carregar o acampamento. Reabra a aba para tentar novamente."; content.prepend(error);
+      if (hadState) {
+        const error = document.createElement("p"); error.setAttribute("role", "alert"); error.textContent = "Não foi possível carregar o acampamento. Reabra a aba para tentar novamente."; content.prepend(error);
+      } else content.innerHTML = errorHtml("camp");
     } finally { busy = false; content.removeAttribute("aria-busy"); }
   }
+  content.addEventListener("click", (event) => {
+    if (!event.target.closest("[data-camp-retry]")) return;
+    content.innerHTML = campSkeletonHtml();
+    loadCamp(campOpener.href);
+  });
+  ["pointerenter", "focus", "touchstart"].forEach((type) => campOpener.addEventListener(type, prefetchCamp, { passive: true }));
   campOpener.addEventListener("click", (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault(); campSaveBlocked = false;
-    if (!content.children.length) content.innerHTML = '<div class="sheet-camp-loading" role="status"><span class="sheet-camp-loading-emblem" aria-hidden="true">⌂</span><span class="sheet-camp-loading-eyebrow">Refúgio coletivo</span><strong>Preparando o acampamento</strong><p>Reunindo os recursos e habitantes da mesa…</p><span class="sheet-camp-loading-progress" aria-hidden="true"></span></div>';
+    if (!content.children.length) content.innerHTML = campSkeletonHtml();
     switchPanel(true); loadCamp(campOpener.href);
   });
   panel.querySelector("[data-sheet-camp-close]").addEventListener("click", closeCamp);
@@ -668,6 +878,10 @@ document.addEventListener("submit", async (event) => {
     const dashboard = page.querySelector(".character-dashboard");
     if (!dashboard) throw new Error("Alteração salva. Atualize a ficha para conferir os valores.");
     const openItems = [...document.querySelectorAll(".character-dashboard details[open]")].map((element) => element.closest("[data-inventory-item]")?.dataset.inventoryItem).filter(Boolean);
+    if (form.dataset.resourceAdjustment) {
+      form.dispatchEvent(new CustomEvent("resource:saved"));
+      if (!(window.matchMedia("(prefers-reduced-motion: reduce)").matches && document.documentElement.dataset.motion !== "full")) await new Promise((resolve) => setTimeout(resolve, 340));
+    }
     form.closest("dialog")?.close();
     document.querySelector(".character-dashboard").innerHTML = dashboard.innerHTML;
     document.querySelectorAll("[data-inventory-item]").forEach((item) => { if (openItems.includes(item.dataset.inventoryItem)) item.querySelector("details")?.setAttribute("open", ""); });
@@ -712,20 +926,6 @@ document.addEventListener("click", (event) => {
     return;
   }
   if (event.target.closest("[data-tug-dialog-close]")) event.target.closest("dialog").close();
-  const picker = event.target.closest("[data-resource-picker]");
-  if (picker) {
-    const dialog = document.querySelector("[data-resource-dialog]");
-    dialog.querySelector('[name="character_sheet[resource]"]').value = picker.dataset.resourcePicker;
-    dialog.querySelector("[data-resource-dialog-title]").textContent = picker.dataset.resourceLabel;
-    dialog.querySelector("[data-resource-dialog-current]").textContent = "Atual / máximo · " + (picker.dataset.resourceDisplay || picker.textContent.trim());
-    dialog.querySelector("[data-resource-spend]").textContent = picker.dataset.resourcePicker === "health_points" ? "Sofrer dano" : "Gastar pontos";
-    dialog.querySelector('[name="amount"]').value = 1;
-    dialog.querySelector('[name="character_sheet[expected_current]"]').value = "";
-    dialog.querySelector("[data-resource-dialog-feedback]").textContent = "";
-    dialog.showModal();
-    dialog.querySelector('[name="amount"]').focus();
-    return;
-  }
   if (event.target.closest("[data-resource-dialog-close]")) event.target.closest("dialog").close();
   if (event.target.matches("[data-resource-dialog]")) {
     const rect = event.target.getBoundingClientRect();
@@ -752,9 +952,15 @@ document.addEventListener("click", (event) => {
   form.querySelector('[name="character_sheet[resource]"]').value = symbol.dataset.resourcePosition;
   form.querySelector('[name="character_sheet[expected_current]"]').value = current;
   form.querySelector('[name="amount"]').value = Math.abs(delta);
-  form.requestSubmit(form.querySelector('[name="direction"][value="' + (delta > 0 ? "1" : "-1") + '"]'));
+  const submitter = form.querySelector('[name="direction"]');
+  submitter.value = delta > 0 ? "1" : "-1";
+  submitter.disabled = false;
+  form.requestSubmit(submitter);
 });
 
+// Última leitura das Reservas confirmadas pelo servidor: serve só para destacar o que realmente mudou.
+let campReserveSnapshot = null;
+document.addEventListener("campaign:camp-loaded", () => { const area = document.querySelector("[data-sheet-camp-content], .camp-workspace"); if (area) campReserveSnapshot = readReserves(area); });
 let campSaveQueue = Promise.resolve();
 let campSaveBlocked = false;
 let campNotesTimer;
@@ -773,6 +979,7 @@ function queueCampSave(form) {
       if (!response.ok) throw new Error(result.message);
       workspace.querySelectorAll('input[name="revision"]').forEach((field) => { field.value = result.revision; });
       workspace.querySelector(".camp-total strong").textContent = result.total;
+      { const now = readReserves(workspace); if (campReserveSnapshot) flashReserves(workspace, diffReserves(campReserveSnapshot, now)); campReserveSnapshot = now; }
       workspace.querySelectorAll("[data-camp-resource]").forEach((tile) => { tile.classList.toggle("camp-reserve-empty", Number(tile.querySelector("input").value) === 0); });
       feedback.textContent = "Alterações registradas.";
       feedback.classList.remove("camp-save-error");
@@ -900,6 +1107,8 @@ document.addEventListener("click", (event) => {
   document.querySelectorAll("[data-preview-mutation-buy]").forEach((option) => {
     const price = JSON.parse(option.dataset.cost);
     option.disabled = option.dataset.purchased === "true" || Number(option.dataset.level) > Number(option.dataset.eventLevel) || Object.entries(price).some(([key, amount]) => Number(balances[key].textContent) < amount);
+    const card = option.closest(".assimilation-mutation-option");
+    if (card) card.hidden = option.dataset.purchased !== "true" && option.disabled; // só ficam as opções possíveis
   });
   const note = document.querySelector(".assimilation-shop-preview-note");
   note.textContent = Object.values(balances).every((node) => Number(node.textContent) === 0) ? "Todos os símbolos foram gastos na demonstração. Sua ficha real permanece intacta." : "Mutação adquirida na demonstração. O saldo acima já foi atualizado; sua ficha real permanece intacta.";

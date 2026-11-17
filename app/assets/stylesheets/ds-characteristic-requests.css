@@ -1,0 +1,48 @@
+/* Pedidos de Características da loja de XP: paleta e componentes do sistema. */
+body.ds-page.characteristic-request-page { background: var(--ds-bg); color: var(--ds-ink-2); font-family: var(--ds-sans); min-height: 100svh; --cr: #e6c98f; }
+body.ds-page.characteristic-request-page .characteristic-request-workspace { margin-top: clamp(24px, 5vh, 56px); }
+.characteristic-request-page .collective-eyebrow { color: var(--ds-ink-2); letter-spacing: .2em; font: 600 .6875rem var(--ds-sans); text-transform: uppercase; }
+.characteristic-request-page .characteristic-request-intro h1 { color: var(--ds-ink); border: 0; padding: 0; }
+.characteristic-request-page .characteristic-request-workspace p { color: var(--ds-ink-2); }
+.characteristic-request-page :is(h2, h3) { color: var(--ds-ink); border: 0; font-family: var(--ds-serif); }
+.characteristic-request-page a { color: var(--ds-ink-2); text-decoration: none; }
+.characteristic-request-page a:hover { color: var(--ds-ink); }
+.characteristic-request-page :is(a, button, summary):focus-visible { outline: 2px solid var(--ds-ink-2); outline-offset: 3px; }
+.characteristic-request-page .characteristic-request-feedback { color: var(--ds-ink-2); border-left: 2px solid var(--ds-ink-2); padding: 6px 12px; background: rgba(237,228,210,.04); }
+
+/* Selos de situação */
+body.ds-page.characteristic-request-page .characteristic-request-status { background: none; border: 1px solid var(--ds-line-3); border-radius: 0; color: var(--ds-warn); font: 600 .6875rem var(--ds-sans); letter-spacing: .12em; text-transform: uppercase; }
+body.ds-page.characteristic-request-page .characteristic-request-status[data-status=approved], body.ds-page.characteristic-request-page .characteristic-request-status[data-status=purchased] { color: var(--ds-success); }
+body.ds-page.characteristic-request-page .characteristic-request-status[data-status=rejected] { color: var(--ds-danger); }
+
+/* Lista */
+body.ds-page.characteristic-request-page .characteristic-request-row { background: var(--ds-surface); border: 1px solid var(--ds-line-2); border-left: 3px solid var(--ds-warn); border-radius: 0; box-shadow: none; transition: border-color .2s ease, background-color .2s ease, transform .25s cubic-bezier(.2,.8,.2,1); }
+body.ds-page.characteristic-request-page .characteristic-request-row:hover { background: var(--ds-raised); border-color: var(--ds-line-3); border-left-color: var(--ds-warn); transform: translateY(-2px); }
+body.ds-page.characteristic-request-page .characteristic-request-row:has([data-status=approved], [data-status=purchased]) { border-left-color: var(--ds-success); }
+body.ds-page.characteristic-request-page .characteristic-request-row:has([data-status=rejected]) { border-left-color: var(--ds-danger); }
+.characteristic-request-page .characteristic-request-mark { color: var(--ds-ink-3); }
+.characteristic-request-page .characteristic-request-row small { color: var(--ds-ink-3); letter-spacing: .1em; text-transform: uppercase; font-weight: 600; }
+.characteristic-request-page .characteristic-request-row h2 { color: var(--ds-ink); }
+.characteristic-request-page .characteristic-request-empty, .characteristic-request-page .characteristic-request-empty p { color: var(--ds-ink-2); }
+.characteristic-request-page .characteristic-request-empty > span { color: var(--ds-ink-3); }
+
+/* Detalhe */
+.characteristic-request-page .characteristic-request-steps { color: var(--ds-ink-3); font: 600 .6875rem var(--ds-sans); letter-spacing: .1em; text-transform: uppercase; }
+.characteristic-request-page .characteristic-request-steps li { border-top: 1px solid var(--ds-line-2); padding-top: 8px; }
+body.ds-page.characteristic-request-page .characteristic-request-workspace .characteristic-request-detail { background: none; border: 0; border-top: 1px solid var(--ds-line-3); border-bottom: 1px solid var(--ds-line-2); border-radius: 0; box-shadow: none; }
+.characteristic-request-page .characteristic-request-price { color: var(--cr); }
+.characteristic-request-page .characteristic-request-price strong { font-family: var(--ds-serif); }
+.characteristic-request-page .characteristic-request-requirements strong { color: var(--ds-danger); font: 600 .75rem var(--ds-sans); letter-spacing: .08em; }
+.characteristic-request-page .characteristic-request-requirements[data-eligible=true] strong { color: var(--ds-success); }
+.characteristic-request-page .characteristic-request-requirements small { color: var(--ds-ink-3); }
+
+/* Ação do mestre / do jogador */
+body.ds-page.characteristic-request-page .characteristic-request-action :is(button, input[type=submit]) { width: auto; padding: 13px 22px; background: var(--ds-ink); color: #0d0c0b; border: 1px solid var(--ds-ink); border-radius: 0; box-shadow: none; font: 600 .75rem var(--ds-sans); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; transform: none; transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+body.ds-page.characteristic-request-page .characteristic-request-action :is(button, input[type=submit]):hover:not(:disabled) { background: var(--ds-ink-2); border-color: var(--ds-ink-2); color: #0d0c0b; transform: none; box-shadow: none; }
+body.ds-page.characteristic-request-page .characteristic-request-action button.characteristic-request-reject { background: transparent; color: var(--ds-ink-2); border-color: var(--ds-line-3); }
+body.ds-page.characteristic-request-page .characteristic-request-action button.characteristic-request-reject:hover:not(:disabled) { background: var(--ds-danger); border-color: var(--ds-danger); color: #0d0c0b; }
+body.ds-page.characteristic-request-page .characteristic-request-action :is(button, input[type=submit]):disabled { background: transparent; color: var(--ds-ink-3); border: 1px dashed var(--ds-line-3); opacity: 1; cursor: not-allowed; }
+.characteristic-request-page .characteristic-request-footer { border-top: 1px solid var(--ds-line-2); }
+.characteristic-request-page .characteristic-request-footer a { color: var(--ds-ink-3); letter-spacing: .1em; text-transform: uppercase; font: 600 .6875rem var(--ds-sans); }
+.characteristic-request-page .characteristic-request-footer a:hover { color: var(--ds-ink); }
+@media (prefers-reduced-motion: reduce) { body.ds-page.characteristic-request-page .characteristic-request-row { transition: none; transform: none; } }

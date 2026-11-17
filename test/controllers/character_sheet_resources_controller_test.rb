@@ -198,4 +198,46 @@ class CharacterSheetResourcesControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to campaign_url(@campaign)
     assert_equal before, @sheet.reload.attributes
   end
+
+  test "a prévia usa as regras da ficha e não grava nada" do
+    @sheet.update_columns(health_points: 18, determination_points: 4, determination_level: 5, assimilation_points: 3, assimilation_level: 5)
+    get preview_campaign_character_sheet_resources_url(@campaign), params: { resource: "health_points", delta: "-5" }
+    data = response.parsed_body
+    assert_equal [ 18, 13 ], [ data["current"], data["target"] ]
+    assert_equal @sheet.reload.maximum_health, data["maximum"]
+    assert data["valid"]
+    assert_equal "Saudável", data["condition_before"] if @sheet.health_level == 6
+    assert_not_equal data["condition_before"], data["condition_after"] if @sheet.health_per_level > 0 && (18.fdiv(@sheet.health_per_level).ceil != 13.fdiv(@sheet.health_per_level).ceil)
+    assert_equal 18, @sheet.reload.health_points
+  end
+
+  test "a prévia recusa passar dos limites e explica as regras de Determinação e Assimilação" do
+    @sheet.update_columns(determination_points: 2, determination_level: 5, assimilation_points: 3, assimilation_level: 5)
+    get preview_campaign_character_sheet_resources_url(@campaign), params: { resource: "determination_points", delta: "-9" }
+    assert_not response.parsed_body["valid"]
+    assert_match(/pontos suficientes/, response.parsed_body["error"])
+    get preview_campaign_character_sheet_resources_url(@campaign), params: { resource: "determination_points", delta: "4" }
+    assert_not response.parsed_body["valid"]
+    assert_match(/máximo/, response.parsed_body["error"])
+    get preview_campaign_character_sheet_resources_url(@campaign), params: { resource: "determination_points", delta: "-2" }
+    assert response.parsed_body["valid"]
+    assert_match(/Suscetível/, response.parsed_body["notes"].join)
+    assert_equal 5, response.parsed_body["level"]
+    get preview_campaign_character_sheet_resources_url(@campaign), params: { resource: "assimilation_points", delta: "-3" }
+    assert_match(/não aumenta o Nível/, response.parsed_body["notes"].join)
+    assert_equal 5, @sheet.reload.assimilation_level
+  end
+
+  test "recurso inválido na prévia é recusado" do
+    get preview_campaign_character_sheet_resources_url(@campaign), params: { resource: "xp", delta: "1" }
+    assert_response :unprocessable_entity
+  end
+
+  test "o gerenciador único aparece uma vez e os atalhos do cabeçalho abrem o mesmo componente" do
+    get campaign_character_sheet_url(@campaign)
+    assert_select "dialog[data-resource-modal]", count: 1
+    assert_select "[data-vital] button.vital-button[data-resource-picker]", count: 3
+    assert_select "[data-rm-quick]", count: 4
+    assert_select "button[data-rm-confirm][name=direction]", count: 1
+  end
 end

@@ -1,13 +1,35 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <style>
-      /* Email styles need to be inline */
-    </style>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="supported-color-schemes" content="dark">
   </head>
-
-  <body>
-    <%= yield %>
+  <%# E-mail: estilos inline (clientes de e-mail ignoram folhas de estilo). Mesmos tons do design system do app. %>
+  <body style="margin:0;padding:0;background:#0d0c0b;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0d0c0b;">
+      <tr>
+        <td align="center" style="padding:32px 16px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;">
+            <tr>
+              <td style="padding:0 0 24px;border-bottom:1px solid #3a352f;font-family:'Oswald','Arial Narrow',Arial,sans-serif;font-size:22px;letter-spacing:.02em;text-transform:uppercase;color:#ede4d2;">
+                Assimilação <span style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:.2em;color:#9d9482;">FICHAS</span>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:32px 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.7;color:#c7bcaa;">
+                <%= yield %>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:24px 0 0;border-top:1px solid #3a352f;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#9d9482;">
+                Assimilação RPG
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
   </body>
 </html>

@@ -1,0 +1,54 @@
+/* Equipamentos personalizados (oficina da mesa): paleta e componentes do sistema. */
+body.ds-page.equipment-workshop-page { background: var(--ds-bg); color: var(--ds-ink-2); font-family: var(--ds-sans); min-height: 100svh; }
+body.ds-page.equipment-workshop-page .equipment-workshop { margin-top: clamp(28px, 6vh, 64px); }
+.equipment-workshop-page .inventory-eyebrow { color: var(--ds-ink-2); letter-spacing: .2em; font: 600 .6875rem var(--ds-sans); text-transform: uppercase; }
+.equipment-workshop-page .workshop-intro h1 { color: var(--ds-ink); border: 0; padding: 0; }
+.equipment-workshop-page .workshop-intro p { color: var(--ds-ink-2); font-size: .9375rem; }
+.equipment-workshop-page .equipment-workshop > p { color: var(--ds-ink-2); }
+
+/* Ações e botões */
+body.ds-page.equipment-workshop-page .workshop-create > a, body.ds-page.equipment-workshop-page .workshop-proposal-form input[type=submit] { display: inline-block; width: auto; background: var(--ds-ink); color: #0d0c0b; border: 1px solid var(--ds-ink); border-radius: 0; box-shadow: none; font: 600 .75rem var(--ds-sans); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; padding: 14px 24px; cursor: pointer; transition: background-color .2s ease, border-color .2s ease; }
+body.ds-page.equipment-workshop-page .workshop-create > a:hover, body.ds-page.equipment-workshop-page .workshop-proposal-form input[type=submit]:hover { background: var(--ds-ink-2); border-color: var(--ds-ink-2); text-decoration: none; }
+.equipment-workshop-page :is(a, button, input, select, textarea):focus-visible { outline: 2px solid var(--ds-ink-2); outline-offset: 3px; }
+
+/* Lista de propostas: cartões retos, filete conforme a situação */
+body.ds-page.equipment-workshop-page .workshop-proposal-card { background: var(--ds-surface); border: 1px solid var(--ds-line-2); border-left: 3px solid var(--ds-warn); border-radius: 0; transition: border-color .2s ease, background-color .2s ease, transform .25s cubic-bezier(.2,.8,.2,1); }
+body.ds-page.equipment-workshop-page .workshop-proposal-card:hover { background: var(--ds-raised); border-color: var(--ds-line-3); border-left-color: var(--ds-warn); transform: translateY(-2px); }
+body.ds-page.equipment-workshop-page .workshop-proposal-card:has([data-status=approved]) { border-left-color: var(--ds-success); }
+body.ds-page.equipment-workshop-page .workshop-proposal-card:has([data-status=rejected]) { border-left-color: var(--ds-danger); }
+.equipment-workshop-page .workshop-proposal-card h2 { color: var(--ds-ink); border: 0; font-family: var(--ds-serif); }
+.equipment-workshop-page .workshop-proposal-card h2 a { color: var(--ds-ink); text-decoration: none; }
+.equipment-workshop-page .workshop-proposal-card p, .equipment-workshop-page .workshop-proposal-detail > p { color: var(--ds-ink-2); }
+.equipment-workshop-page .workshop-proposal-card footer { border-top-color: var(--ds-line); color: var(--ds-ink-3); }
+.equipment-workshop-page .workshop-proposal-card footer a, .equipment-workshop-page .workshop-pagination a, .equipment-workshop-page .workshop-proposal-form footer a { color: var(--ds-ink-3); letter-spacing: .1em; text-transform: uppercase; font: 600 .6875rem var(--ds-sans); text-decoration: none; }
+.equipment-workshop-page .workshop-proposal-card footer a:hover, .equipment-workshop-page .workshop-pagination a:hover, .equipment-workshop-page .workshop-proposal-form footer a:hover { color: var(--ds-ink); }
+body.ds-page.equipment-workshop-page .workshop-status { background: none; color: var(--ds-warn); border: 1px solid var(--ds-line-3); border-radius: 0; font: 600 .6875rem var(--ds-sans); letter-spacing: .14em; text-transform: uppercase; }
+body.ds-page.equipment-workshop-page .workshop-status[data-status=approved] { color: var(--ds-success); }
+body.ds-page.equipment-workshop-page .workshop-status[data-status=rejected] { color: var(--ds-danger); }
+.equipment-workshop-page .workshop-empty { color: var(--ds-ink-3); }
+
+/* Formulário de proposta */
+.equipment-workshop-page .workshop-proposal-form label { color: var(--ds-ink-3); font: 600 .6875rem var(--ds-sans); letter-spacing: .12em; text-transform: uppercase; }
+body.ds-page.equipment-workshop-page .workshop-proposal-form :is(input:not([type=hidden]):not([type=submit]), select, textarea) { background: transparent; color: var(--ds-ink); border: 0; border-bottom: 1px solid var(--ds-line-3); border-radius: 0; box-shadow: none; }
+body.ds-page.equipment-workshop-page .workshop-proposal-form :is(input, select, textarea):focus { outline: none; border-bottom-color: var(--ds-ink); background: rgba(237,228,210,.03); }
+body.ds-page.equipment-workshop-page .workshop-name input:not([type=hidden]):not([type=submit]) { font-family: var(--ds-serif); }
+.equipment-workshop-page .workshop-proposal-form select option { background: var(--ds-surface); color: var(--ds-ink); }
+.equipment-workshop-page .workshop-proposal-form :is(input, textarea)::placeholder { color: var(--ds-ink-3); opacity: .55; }
+.equipment-workshop-page .workshop-proposal-form small { color: var(--ds-ink-3); }
+.equipment-workshop-page .workshop-proposal-form > footer { border-top: 1px solid var(--ds-line-2); }
+.equipment-workshop-page .workshop-info { color: var(--ds-ink-2); border-left: 2px solid var(--ds-warn); padding-left: var(--ds-s2); }
+.equipment-workshop-page .workshop-error { color: var(--ds-danger); }
+
+/* Detalhe da proposta */
+.equipment-workshop-page .workshop-proposal-detail > h2 { color: var(--ds-ink); border: 0; font-family: var(--ds-serif); }
+.equipment-workshop-page .workshop-proposal-detail > p:not(.workshop-status) { margin: 0 0 var(--ds-s1); padding: 6px 0; border-bottom: 1px solid var(--ds-line); font-size: .875rem; }
+.equipment-workshop-page .workshop-proposal-detail a { color: var(--ds-ink); }
+body.ds-page.equipment-workshop-page .workshop-proposal-detail > form { margin-top: var(--ds-s4); padding: var(--ds-s3) 0 0; border: 0; border-top: 1px solid var(--ds-line-2); background: none; }
+body.ds-page.equipment-workshop-page .workshop-proposal-detail > form label { display: block; margin-bottom: 6px; color: var(--ds-ink-3); font: 600 .6875rem var(--ds-sans); letter-spacing: .12em; text-transform: uppercase; }
+body.ds-page.equipment-workshop-page .workshop-proposal-detail > form textarea { width: 100%; background: transparent; color: var(--ds-ink); border: 0; border-bottom: 1px solid var(--ds-line-3); border-radius: 0; }
+body.ds-page.equipment-workshop-page .workshop-proposal-detail > form textarea:focus { outline: none; border-bottom-color: var(--ds-ink); }
+body.ds-page.equipment-workshop-page .workshop-proposal-detail > form button { width: auto; margin: var(--ds-s2) var(--ds-s2) 0 0; padding: 12px 20px; background: transparent; color: var(--ds-ink-2); border: 1px solid var(--ds-line-3); border-radius: 0; font: 600 .6875rem var(--ds-sans); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+body.ds-page.equipment-workshop-page .workshop-proposal-detail > form button[value=approve] { background: var(--ds-ink); color: #0d0c0b; border-color: var(--ds-ink); }
+body.ds-page.equipment-workshop-page .workshop-proposal-detail > form button:hover { background: var(--ds-ink-2); color: #0d0c0b; border-color: var(--ds-ink-2); }
+body.ds-page.equipment-workshop-page .workshop-proposal-detail > form button[value=reject]:hover { background: var(--ds-danger); border-color: var(--ds-danger); }
+@media (prefers-reduced-motion: reduce) { body.ds-page.equipment-workshop-page .workshop-proposal-card { transition: none; transform: none; } }

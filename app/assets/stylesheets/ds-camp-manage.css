@@ -1,0 +1,61 @@
+/* Gestão do refúgio (mestre): barra compacta + janelas. Nada de formulários abertos na página.
+   Estilos globais: o mesmo bloco aparece na página do acampamento e no painel da ficha. */
+.camp-toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-s3); flex-wrap: wrap; margin: var(--ds-s4) 0 0; padding: 12px 0; border-top: 1px solid var(--ds-line-2); border-bottom: 1px solid var(--ds-line); }
+.camp-toolbar__actions { display: flex; gap: var(--ds-s4); flex-wrap: wrap; }
+.camp-workspace .camp-toolbar__button, .camp-toolbar__button { width: auto; margin: 0; padding: 4px 0; background: none; border: 0; border-bottom: 1px solid var(--ds-line-3); border-radius: 0; color: var(--ds-ink); font: 600 .6875rem var(--ds-sans); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; transition: border-color .2s ease, color .2s ease; }
+.camp-toolbar__button:hover, .camp-toolbar__button:focus-visible { border-bottom-color: var(--ds-ink); color: var(--ds-ink); background: none; }
+
+/* Botão "Editar" ao lado de cada habitante */
+.camp-npc-record .camp-npc-edit-link { order: 3; width: auto; margin: 0 0 0 auto; padding: 2px 0; background: none; border: 0; border-bottom: 1px solid var(--ds-line-3); border-radius: 0; color: var(--ds-ink-2); font: 600 .625rem var(--ds-sans); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; transition: color .2s ease, border-color .2s ease; }
+.camp-npc-record .camp-npc-edit-link:hover, .camp-npc-record .camp-npc-edit-link:focus-visible { color: var(--ds-ink); border-bottom-color: var(--ds-ink); background: none; }
+
+/* Janela */
+dialog.camp-dialog { position: fixed; inset: 0; margin: auto; width: min(640px, calc(100vw - 24px)); max-height: min(88vh, 760px); overflow-y: auto; padding: var(--ds-s4); background: #0e0c0b; color: var(--ds-ink-2); border: 1px solid var(--ds-line-3); border-top: 2px solid var(--ds-ink-2); border-radius: 0; box-shadow: 0 40px 90px -20px #000; scrollbar-width: thin; scrollbar-color: var(--ds-line-3) transparent; }
+dialog.camp-dialog[open] { animation: camp-dialog-in .25s cubic-bezier(.2,.8,.2,1) both; }
+dialog.camp-dialog::backdrop { background: rgba(8, 7, 6, .78); backdrop-filter: blur(3px); }
+@keyframes camp-dialog-in { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+.camp-dialog__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--ds-s3); margin-bottom: var(--ds-s3); padding-bottom: var(--ds-s2); border-bottom: 1px solid var(--ds-line-2); }
+.camp-dialog__head h2 { margin: 4px 0 0; border: 0; color: var(--ds-ink); font: 400 clamp(1.6rem, 3vw, 2rem)/1.15 var(--ds-serif); }
+.camp-dialog .camp-dialog__close { flex: none; width: 36px; height: 36px; padding: 0; margin: 0; background: transparent; border: 0; border-radius: 0; color: var(--ds-ink-2); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.camp-dialog .camp-dialog__close:hover { background: rgba(237,228,210,.08); color: var(--ds-ink); }
+.camp-dialog__requests { margin-top: var(--ds-s4); padding: var(--ds-s3) 0 0; border-top: 1px solid var(--ds-line-2); background: none; border-left: 0; border-right: 0; border-bottom: 0; border-radius: 0; }
+
+/* Formulários em grade */
+.camp-dialog .camp-manage__form { display: block; margin: 0; padding: 0; border: 0; background: none; }
+.camp-form-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ds-s3); }
+.camp-form-grid--identity { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: var(--ds-s3); }
+.camp-form-grid--stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-s2); }
+.camp-field { display: grid; gap: 6px; align-content: start; min-width: 0; margin: 0; }
+.camp-field--wide { grid-column: span 2; }
+.camp-field--full { grid-column: 1 / -1; }
+.camp-dialog .camp-field > label { color: var(--ds-ink-3); font: 600 .6875rem var(--ds-sans); letter-spacing: .12em; text-transform: uppercase; }
+.camp-dialog .camp-field :is(input:not([type=hidden]), textarea, select) { width: 100%; max-width: none; margin: 0; box-sizing: border-box; background: transparent; color: var(--ds-ink); border: 0; border-bottom: 1px solid var(--ds-line-3); border-radius: 0; padding: 8px 0; font: 400 1rem var(--ds-sans); transition: border-color .2s ease, background-color .2s ease; }
+.camp-dialog .camp-field textarea { min-height: 0; resize: vertical; line-height: 1.6; }
+.camp-dialog .camp-field select { appearance: none; cursor: pointer; }
+.camp-dialog .camp-field select option { background: var(--ds-surface); color: var(--ds-ink); }
+.camp-dialog .camp-field :is(input, textarea, select):hover { border-bottom-color: var(--ds-ink-3); }
+.camp-dialog .camp-field :is(input, textarea, select):focus { outline: none; border-bottom-color: var(--ds-ink); background: rgba(237,228,210,.03); }
+.camp-dialog .camp-field :is(input, textarea)::placeholder { color: var(--ds-ink-3); opacity: .55; }
+.camp-field--stat { padding: var(--ds-s2); border: 1px solid var(--ds-line); background: var(--ds-surface); }
+.camp-dialog .camp-field--stat input[type=number] { appearance: textfield; border-bottom: 0; padding: 0; font: 400 1.7rem/1.1 var(--ds-serif); }
+.camp-dialog .camp-field--stat input::-webkit-inner-spin-button, .camp-dialog .camp-field--stat input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.camp-manage__actions { display: flex; justify-content: flex-end; margin-top: var(--ds-s3); }
+.camp-manage__label { margin: 0 0 var(--ds-s1); color: var(--ds-ink-3); font: 600 .6875rem var(--ds-sans); letter-spacing: .14em; text-transform: uppercase; }
+.camp-dialog input.camp-manage__save[type=submit] { display: inline-block; width: auto !important; margin: 0; padding: 12px 20px; background: transparent !important; color: var(--ds-ink-2); border: 1px solid var(--ds-line-3) !important; border-radius: 0; box-shadow: none; font: 600 .6875rem var(--ds-sans); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+.camp-dialog input.camp-manage__save[type=submit]:hover, .camp-dialog input.camp-manage__save[type=submit]:focus-visible { background: var(--ds-ink) !important; color: #0d0c0b; border-color: var(--ds-ink) !important; }
+.camp-dialog input.camp-manage__save--small[type=submit] { padding: 9px 14px; }
+.camp-dialog :is(input, textarea, select, button):focus-visible { outline: 2px solid var(--ds-ink-2); outline-offset: 3px; }
+
+/* Requisições do habitante */
+.camp-dialog .camp-request-row { display: grid; grid-template-columns: minmax(0, 1fr) 170px auto; gap: var(--ds-s2) var(--ds-s3); align-items: end; padding: var(--ds-s2) 0; border-top: 1px solid var(--ds-line); }
+.camp-dialog .camp-request-row--new { grid-template-columns: minmax(0, 1fr) auto; border-top: 1px dashed var(--ds-line-2); }
+
+@media (max-width: 600px) {
+  .camp-form-grid, .camp-form-grid--npc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .camp-form-grid--identity { grid-template-columns: 1fr; }
+  .camp-dialog .camp-request-row, .camp-dialog .camp-request-row--new { grid-template-columns: 1fr; }
+  .camp-manage__actions { justify-content: stretch; }
+  .camp-dialog input.camp-manage__save[type=submit] { width: 100% !important; }
+  dialog.camp-dialog { padding: var(--ds-s3); }
+}
+@media (prefers-reduced-motion: reduce) { dialog.camp-dialog[open] { animation: none; } .camp-toolbar__button, .camp-npc-record .camp-npc-edit-link { transition: none; } }

@@ -1,4 +1,5 @@
-<% content_for :body_class, "figma-page sheet-history-page" %>
+<% content_for :body_class, "ds-page ds-campaign sheet-history-page" %>
+<%= render "shared/app_header", current: :campaigns, back: (@membership.user_id == Current.user.id ? [ "← Voltar à ficha", campaign_character_sheet_path(@campaign) ] : [ "← Voltar à mesa", campaign_path(@campaign) ]) %>
 <div class="sheet-history-shell">
   <header class="history-intro">
     <span class="history-eyebrow">Memórias do personagem</span>

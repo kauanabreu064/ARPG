@@ -1,58 +1,72 @@
-<% content_for :body_class, "figma-page camp-page" %>
+<% content_for :body_class, "ds-page ds-campaign camp-page" %>
+<%= render "shared/app_header", current: :campaigns, back: [ "← Voltar à mesa", campaign_path(@campaign) ] %>
 <div class="camp-workspace">
 <header class="camp-page-intro"><span class="camp-eyebrow"><%= @campaign.name %> · Ficha coletiva</span><h1>Acampamento</h1><p>Um lugar para construir, cuidar e sobreviver juntos.</p></header>
-<% flash.each do |type, message| %><p class="camp-feedback" role="status"><%= message %></p><% end %>
-<%= render "state", state: @camp.snapshot, players: @players, editable: @campaign.in_progress? %>
+<% manageable = @viewer.master? && @campaign.in_progress? %>
+<%= render "state", state: @camp.snapshot, players: @players, editable: @campaign.in_progress?, npc_ids: (manageable ? @npcs.map(&:id) : nil) %>
 <% if @camp.population && @camp.population_capacity && @camp.population > @camp.population_capacity %><p>População acima da capacidade. Resolva as consequências na mesa.</p><% end %>
 <% if @camp.reserves_capacity && @camp.reserves_total > @camp.reserves_capacity %><p>Reservas acima da capacidade. O sistema preserva o registro; resolva o excedente na mesa.</p><% end %>
 <% if @campaign.in_progress? %>
   <% revision = @camp.revision %>
   <% if @viewer.master? %>
-    <details class="camp-editor"><summary>Configurar atributos da base</summary>
-    <%= form_with url: campaign_camp_path(@campaign), method: :patch, scope: :camp, namespace: :base do |form| %>
-      <%= hidden_field_tag :operation, "base" %><%= hidden_field_tag :revision, revision %>
-      <% Camp::FIELD_LABELS.each do |key, label| %>
-        <p><%= form.label key, label %>
-        <% if %w[name location].include?(key) %>
-          <%= form.text_field key, value: @camp.public_send(key), maxlength: key == "name" ? 200 : 500 %>
-        <% else %>
-          <%= form.number_field key, value: @camp.public_send(key), min: 0, max: %w[defense morale belligerence].include?(key) ? 6 : 2147483647 %>
-        <% end %></p>
+    <div class="camp-toolbar" role="group" aria-label="Gestão do mestre">
+      <span class="camp-eyebrow">Gestão do mestre</span>
+      <div class="camp-toolbar__actions">
+        <button type="button" class="camp-toolbar__button" data-camp-dialog-open="camp-dialog-base">Atributos do refúgio</button>
+        <button type="button" class="camp-toolbar__button" data-camp-dialog-open="camp-dialog-new-npc">Adicionar habitante</button>
+      </div>
+    </div>
+    <dialog class="camp-dialog" id="camp-dialog-base" aria-labelledby="camp-dialog-base-title">
+      <header class="camp-dialog__head"><div><span class="camp-eyebrow">Refúgio</span><h2 id="camp-dialog-base-title">Atributos do refúgio</h2></div><button type="button" class="camp-dialog__close" data-camp-dialog-close aria-label="Fechar">×</button></header>
+      <%= form_with url: campaign_camp_path(@campaign), method: :patch, scope: :camp, namespace: :base, class: "camp-manage__form" do |form| %>
+        <%= hidden_field_tag :operation, "base" %><%= hidden_field_tag :revision, revision %>
+        <div class="camp-form-grid camp-form-grid--identity">
+          <% %w[name location].each do |key| %>
+            <div class="camp-field"><%= form.label key, Camp::FIELD_LABELS.fetch(key) %><%= form.text_field key, value: @camp.public_send(key), maxlength: key == "name" ? 200 : 500, placeholder: (key == "name" ? "Como o grupo chama o refúgio" : "Onde fica a base") %></div>
+          <% end %>
+        </div>
+        <div class="camp-form-grid camp-form-grid--stats">
+          <% Camp::FIELD_LABELS.except("name", "location").each do |key, label| %>
+            <div class="camp-field camp-field--stat"><%= form.label key, label %><%= form.number_field key, value: @camp.public_send(key), min: 0, max: %w[defense morale belligerence].include?(key) ? 6 : 2147483647, placeholder: "—" %></div>
+          <% end %>
+        </div>
+        <div class="camp-manage__actions"><%= form.submit "Salvar atributos", class: "camp-manage__save" %></div>
       <% end %>
-      <%= form.submit "Salvar atributos da base" %>
-    <% end %>
-    </details>
-  <% end %>
-  <% if @viewer.master? %>
-    <details class="camp-editor" id="npcs"><summary>Gerenciar NPCs e requisições</summary>
+    </dialog>
     <% @npcs.each do |npc| %>
-      <h3><%= npc.name %></h3>
-      <%= form_with url: campaign_camp_npc_path(@campaign, npc), method: :patch, scope: :camp_npc, namespace: "npc_#{npc.id}" do |form| %>
-        <%= hidden_field_tag :revision, revision %>
-        <%= render "npc_fields", form: form, npc: npc %>
-        <%= form.submit "Salvar NPC" %>
-      <% end %>
-      <% npc.camp_npc_requests.each do |request| %>
-        <%= form_with url: campaign_camp_npc_request_path(@campaign, npc, request), method: :patch, scope: :camp_npc_request, namespace: "request_#{request.id}" do |form| %>
+      <dialog class="camp-dialog" id="camp-dialog-npc-<%= npc.id %>" aria-labelledby="camp-dialog-npc-<%= npc.id %>-title">
+        <header class="camp-dialog__head"><div><span class="camp-eyebrow">Habitante · Saúde <%= npc.health_current || "?" %> / <%= npc.health_maximum || "?" %></span><h2 id="camp-dialog-npc-<%= npc.id %>-title"><%= npc.name %></h2></div><button type="button" class="camp-dialog__close" data-camp-dialog-close aria-label="Fechar">×</button></header>
+        <%= form_with url: campaign_camp_npc_path(@campaign, npc), method: :patch, scope: :camp_npc, namespace: "npc_#{npc.id}", class: "camp-manage__form" do |form| %>
           <%= hidden_field_tag :revision, revision %>
-          <%= form.label :description, "Requisição" %><%= form.text_area :description, value: request.description, required: true, maxlength: 4000 %>
-          <%= form.label :status, "Situação" %><%= form.select :status, CampNpcRequest::STATUSES.map { |key, label| [label, key] }, selected: request.status %>
-          <%= form.submit "Salvar requisição" %>
+          <div class="camp-form-grid camp-form-grid--npc"><%= render "npc_fields", form: form, npc: npc %></div>
+          <div class="camp-manage__actions"><%= form.submit "Salvar habitante", class: "camp-manage__save" %></div>
         <% end %>
-      <% end %>
-      <%= form_with url: campaign_camp_npc_requests_path(@campaign, npc), scope: :camp_npc_request, namespace: "new_request_#{npc.id}" do |form| %>
+        <section class="camp-dialog__requests" aria-label="Requisições de <%= npc.name %>">
+          <p class="camp-manage__label">Requisições</p>
+          <% npc.camp_npc_requests.each do |request| %>
+            <%= form_with url: campaign_camp_npc_request_path(@campaign, npc, request), method: :patch, scope: :camp_npc_request, namespace: "request_#{request.id}", class: "camp-manage__form camp-request-row" do |form| %>
+              <%= hidden_field_tag :revision, revision %>
+              <div class="camp-field camp-request-row__text"><%= form.label :description, "Requisição" %><%= form.text_area :description, value: request.description, required: true, maxlength: 4000, rows: 2 %></div>
+              <div class="camp-field camp-request-row__status"><%= form.label :status, "Situação" %><%= form.select :status, CampNpcRequest::STATUSES.map { |key, label| [label, key] }, selected: request.status %></div>
+              <%= form.submit "Salvar requisição", class: "camp-manage__save camp-manage__save--small" %>
+            <% end %>
+          <% end %>
+          <%= form_with url: campaign_camp_npc_requests_path(@campaign, npc), scope: :camp_npc_request, namespace: "new_request_#{npc.id}", class: "camp-manage__form camp-request-row camp-request-row--new" do |form| %>
+            <%= hidden_field_tag :revision, revision %>
+            <div class="camp-field camp-request-row__text"><%= form.label :description, "Nova requisição" %><%= form.text_area :description, required: true, maxlength: 4000, rows: 2, placeholder: "O que esse habitante está pedindo?" %></div>
+            <%= form.submit "Registrar requisição", class: "camp-manage__save camp-manage__save--small" %>
+          <% end %>
+        </section>
+      </dialog>
+    <% end %>
+    <dialog class="camp-dialog" id="camp-dialog-new-npc" aria-labelledby="camp-dialog-new-npc-title">
+      <header class="camp-dialog__head"><div><span class="camp-eyebrow">Refúgio</span><h2 id="camp-dialog-new-npc-title">Adicionar habitante</h2></div><button type="button" class="camp-dialog__close" data-camp-dialog-close aria-label="Fechar">×</button></header>
+      <%= form_with url: campaign_camp_npcs_path(@campaign), scope: :camp_npc, namespace: :new_npc, class: "camp-manage__form" do |form| %>
         <%= hidden_field_tag :revision, revision %>
-        <%= form.label :description, "Nova requisição" %><%= form.text_area :description, required: true, maxlength: 4000 %>
-        <%= form.submit "Registrar requisição" %>
+        <div class="camp-form-grid camp-form-grid--npc"><%= render "npc_fields", form: form, npc: CampNpc.new %></div>
+        <div class="camp-manage__actions"><%= form.submit "Cadastrar habitante", class: "camp-manage__save" %></div>
       <% end %>
-    <% end %>
-    <h3>Cadastrar NPC</h3>
-    <%= form_with url: campaign_camp_npcs_path(@campaign), scope: :camp_npc, namespace: :new_npc do |form| %>
-      <%= hidden_field_tag :revision, revision %>
-      <%= render "npc_fields", form: form, npc: CampNpc.new %>
-      <%= form.submit "Cadastrar NPC" %>
-    <% end %>
-    </details>
+    </dialog>
   <% end %>
 <% else %>
   <p>Alterações ficam disponíveis durante a campanha em andamento.</p>

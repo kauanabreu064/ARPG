@@ -18,6 +18,7 @@ class CampaignsController < ApplicationController
       @campaigns = @campaigns.where("campaigns.name ILIKE ?", "%#{Campaign.sanitize_sql_like(params[:q])}%")
     end
     @campaigns = @campaigns.to_a
+    @pending_by_campaign = pending_by_campaign(@campaigns)
   end
 
   def show
@@ -112,5 +113,40 @@ class CampaignsController < ApplicationController
 
   def campaign_params
     params.expect(campaign: [ :name, :creation_token ])
+  end
+
+  private
+
+  # Pendências do usuário por mesa, em consultas agrupadas: { id da mesa => { count:, label: } }
+  def pending_by_campaign(campaigns)
+    open_ids = campaigns.reject(&:finished?).map(&:id)
+    return {} if open_ids.empty?
+    roles = Current.user.campaign_memberships.where(campaign_id: open_ids).pluck(:campaign_id, :role).to_h
+    master_ids = roles.select { |_id, role| role == "master" }.keys
+    result = Hash.new { |hash, id| hash[id] = { count: 0, parts: [] } }
+    add = lambda do |counts, singular, plural|
+      counts.each do |id, count|
+        next unless count.positive?
+        result[id][:count] += count
+        result[id][:parts] << "#{count} #{count == 1 ? singular : plural}"
+      end
+    end
+    if master_ids.any?
+      group = ->(scope) { scope.joins(character_sheet: :campaign_membership).where(campaign_memberships: { campaign_id: master_ids }).group("campaign_memberships.campaign_id").count }
+      add.call(group.call(EquipmentProposal.pending), "proposta de equipamento", "propostas de equipamento")
+      add.call(group.call(ShopCharacteristicRequest.pending), "pedido de Característica", "pedidos de Característica")
+      add.call(group.call(CharacterSheetRestorationRequest.pending), "pedido de restauração", "pedidos de restauração")
+    end
+    player_ids = open_ids - master_ids
+    if player_ids.any?
+      sheets = CharacterSheet.joins(:campaign_membership).where(campaign_memberships: { campaign_id: player_ids, user_id: Current.user.id })
+      with_sheet = sheets.pluck("campaign_memberships.campaign_id", :creation_completed)
+      done = with_sheet.select { |_id, completed| completed }.map(&:first)
+      add.call((player_ids - done).index_with { 1 }, "ficha a concluir", "fichas a concluir")
+      waiting = AssimilationEvent.where(status: [ :awaiting_roll, :awaiting_cards, :shopping ], character_sheet_id: sheets.select(:id))
+        .joins(character_sheet: :campaign_membership).group("campaign_memberships.campaign_id").count
+      add.call(waiting, "Assimilação em andamento", "Assimilações em andamento")
+    end
+    result
   end
 end

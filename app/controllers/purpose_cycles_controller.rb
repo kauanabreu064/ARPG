@@ -55,7 +55,10 @@ class PurposeCyclesController < ApplicationController
 
   def update
     cycle = @campaign.purpose_cycles.find(params[:id])
-    attributes = params.expect(purpose_cycle: [ :description, :proposal_id ])
+    attributes = params.fetch(:purpose_cycle, {}).permit(:description, :proposal_id)
+    if %w[choose replace].include?(params[:operation].to_s) && attributes[:proposal_id].blank?
+      return redirect_to campaign_purpose_cycle_path(@campaign, cycle), alert: "Escolha uma proposta antes de continuar."
+    end
     ManagePurposeCycles.change(cycle: cycle, actor: Current.user, operation: params[:operation].to_s, attributes: attributes)
     redirect_to campaign_purpose_cycle_path(@campaign, cycle), notice: "Etapa registrada."
   rescue ManagePurposeCycles::Error, ActiveRecord::RecordInvalid => error

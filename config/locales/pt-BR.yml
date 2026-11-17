@@ -1,0 +1,88 @@
+pt-BR:
+  support:
+    array:
+      words_connector: ", "
+      two_words_connector: " e "
+      last_word_connector: " e "
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      accepted: "deve ser aceito"
+      blank: "não pode ficar em branco"
+      present: "deve ficar em branco"
+      confirmation: "não confere com %{attribute}"
+      empty: "não pode ficar vazio"
+      equal_to: "deve ser igual a %{count}"
+      even: "deve ser par"
+      exclusion: "não está disponível"
+      greater_than: "deve ser maior que %{count}"
+      greater_than_or_equal_to: "deve ser maior ou igual a %{count}"
+      in: "deve estar entre %{count}"
+      inclusion: "não é uma opção válida"
+      invalid: "não é válido"
+      less_than: "deve ser menor que %{count}"
+      less_than_or_equal_to: "deve ser menor ou igual a %{count}"
+      model_invalid: "Não foi possível salvar: %{errors}"
+      not_a_number: "deve ser um número"
+      not_an_integer: "deve ser um número inteiro"
+      odd: "deve ser ímpar"
+      other_than: "deve ser diferente de %{count}"
+      required: "é obrigatório"
+      taken: "já está em uso"
+      too_long:
+        one: "é longo demais (máximo de 1 caractere)"
+        other: "é longo demais (máximo de %{count} caracteres)"
+      too_short:
+        one: "é curto demais (mínimo de 1 caractere)"
+        other: "é curto demais (mínimo de %{count} caracteres)"
+      wrong_length:
+        one: "não tem o tamanho certo (deveria ter 1 caractere)"
+        other: "não tem o tamanho certo (deveria ter %{count} caracteres)"
+  activerecord:
+    errors:
+      messages:
+        record_invalid: "Não foi possível salvar: %{errors}"
+        restrict_dependent_destroy:
+          has_one: "Não é possível excluir porque existe um registro dependente"
+          has_many: "Não é possível excluir porque existem registros dependentes"
+    attributes:
+      personal_purpose:
+        description: "Propósito pessoal"
+      character_sheet:
+        personal_purposes: "Propósitos pessoais"
+        "personal_purposes.description": "Propósito pessoal"
+        name: "Nome"
+        occupation: "Ocupação"
+        age: "Idade"
+        generation: "Geração"
+        significant_event: "O que marcou sua vida"
+        initial_equipment_package: "Pacote de equipamentos"
+      shop_characteristic_request:
+        character_sheet: "Ficha"
+        requested_by: "Solicitante"
+        item_key: "Característica"
+        sense: "Sentido"
+      equipment_proposal:
+        character_sheet: "Ficha"
+        requested_by: "Solicitante"
+        name: "Nome do equipamento"
+        kind: "Tipo"
+        description: "Descrição"
+        effects: "Características e efeitos"
+        scarcity: "Escassez"
+        quality: "Qualidade"
+      camp_npc:
+        name: "Nome"
+        health_current: "Saúde atual"
+        health_maximum: "Saúde máxima"
+        satisfaction: "Satisfação"
+        notes: "Anotações"
+      camp_npc_request:
+        description: "Requisição"
+        status: "Situação"
+      campaign:
+        name: "Nome da mesa"
+      user:
+        email_address: "E-mail"
+        password: "Senha"
+        password_confirmation: "Confirmação da senha"

@@ -1,14 +1,26 @@
-<% content_for :body_class, "figma-page login-page password-page" %>
-<div class="login-shell">
+<% content_for :body_class, "ds-page ds-auth-page password-page" %>
+<% content_for :inline_flash, "1" %>
+<div class="ds-auth">
   <%= render "story" %>
-  <main class="login-access"><p class="eyebrow access-label">▪ RECUPERAÇÃO DE ACESSO</p><div class="login-form">
-    <h2>Defina sua nova senha.</h2><p>Escolha uma senha para voltar à sua conta. Ao salvar, os acessos anteriores serão encerrados.</p>
-    <% if flash[:alert] %><div class="password-feedback" role="alert"><%= flash[:alert] %></div><% end %>
-    <%= form_with url: password_path(params[:token]), method: :put do |form| %>
-      <%= form.label :password, "Nova senha" %><%= form.password_field :password, required: true, autofocus: true, autocomplete: "new-password", placeholder: "Pelo menos 8 caracteres", minlength: 8, maxlength: 72 %>
-      <%= form.label :password_confirmation, "Confirme a nova senha" %><%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", placeholder: "Repita a nova senha", maxlength: 72 %>
-      <%= form.button type: :submit, class: "login-submit password-submit" do %><span>Salvar nova senha</span><span aria-hidden="true">→</span><% end %>
-    <% end %>
-    <%= link_to "← Voltar ao login", new_session_path, class: "password-return" %>
-  </div></main>
+  <main class="ds-auth__access">
+    <p class="ds-eyebrow">Recuperação de acesso</p>
+    <div class="ds-auth__panel ds-enter">
+      <h2 class="ds-title ds-title--md">Defina sua nova senha.</h2>
+      <p class="ds-lead">Escolha uma senha para voltar à sua conta. Ao salvar, os acessos anteriores serão encerrados.</p>
+      <%= render "shared/inline_flash" %>
+      <%= form_with url: password_path(params[:token]), method: :put, class: "ds-form" do |form| %>
+        <div class="ds-field">
+          <%= form.label :password, "Nova senha" %>
+          <%= form.password_field :password, required: true, autofocus: true, autocomplete: "new-password", placeholder: "Pelo menos 8 caracteres", minlength: 8, maxlength: 72, class: "ds-input" %>
+        </div>
+        <div class="ds-field">
+          <%= form.label :password_confirmation, "Confirme a nova senha" %>
+          <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", placeholder: "Repita a nova senha", maxlength: 72, class: "ds-input" %>
+        </div>
+        <%= form.button type: :submit, class: "ds-btn ds-btn--block password-submit" do %><span>Salvar nova senha</span><span aria-hidden="true">→</span><% end %>
+      <% end %>
+      <div class="ds-auth__aside"><%= link_to "← Voltar ao login", new_session_path, class: "ds-link password-return" %></div>
+    </div>
+    <p class="ds-eyebrow">PT-BR</p>
+  </main>
 </div>

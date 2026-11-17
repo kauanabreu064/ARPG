@@ -1,17 +1,44 @@
-<dialog class="sheet-resource-dialog" data-resource-dialog aria-labelledby="resource-dialog-title">
-  <button type="button" class="resource-dialog-close" data-resource-dialog-close aria-label="Fechar ajuste">×</button>
-  <p class="resource-dialog-eyebrow">Recursos atuais</p>
-  <h2 id="resource-dialog-title" data-resource-dialog-title>Saúde</h2>
-  <p class="resource-dialog-current" data-resource-dialog-current></p>
-  <%= form_with url: campaign_character_sheet_resources_path(@campaign), method: :patch, scope: :character_sheet, data: { sheet_action: true, resource_adjustment: true }, class: "sheet-resource-control" do |form| %>
+<%# Um único componente para Saúde, Determinação e Assimilação. Título, cor, valores, ações e avisos vêm do recurso aberto
+    (resource_dialog.js) e a prévia vem de ResourcePreview, que usa o modelo da ficha. %>
+<dialog class="sheet-resource-dialog resource-modal" data-resource-dialog data-resource-modal data-preview-url="<%= preview_campaign_character_sheet_resources_path(@campaign) %>" aria-labelledby="resource-dialog-title">
+  <header class="rm-head">
+    <span class="rm-glyph" aria-hidden="true"></span>
+    <div><p class="resource-dialog-eyebrow">Recursos atuais</p><h2 id="resource-dialog-title" data-resource-dialog-title>Saúde</h2></div>
+    <button type="button" class="resource-dialog-close" data-resource-dialog-close aria-label="Fechar ajuste">×</button>
+  </header>
+  <%= form_with url: campaign_character_sheet_resources_path(@campaign), method: :patch, scope: :character_sheet, data: { sheet_action: true, resource_adjustment: true }, class: "sheet-resource-control rm-form" do |form| %>
     <%= form.hidden_field :resource, value: "health_points" %>
     <%= form.hidden_field :expected_current, value: "" %>
-    <label for="resource-adjust-amount">Quantidade</label>
-    <%= number_field_tag :amount, 1, min: 1, max: 999999, required: true, id: "resource-adjust-amount" %>
-    <div class="resource-dialog-actions">
-      <button type="submit" name="direction" value="-1" class="resource-spend" data-resource-spend>Sofrer dano</button>
-      <button type="submit" name="direction" value="1">Recuperar</button>
+    <div class="rm-state" data-rm-state>
+      <div class="rm-state-numbers"><strong data-rm-current>–</strong><span data-rm-max>/ –</span></div>
+      <p class="rm-level" data-rm-level hidden></p>
+      <div class="rm-pips" data-rm-pips role="img" aria-label="Reserva atual"></div>
+    </div>
+    <fieldset class="rm-action"><legend class="visually-hidden">Operação</legend>
+      <label class="rm-choice"><input type="radio" name="rm_action" value="-1" checked data-rm-action><span data-rm-spend-label>Sofrer dano</span></label>
+      <label class="rm-choice"><input type="radio" name="rm_action" value="1" data-rm-action><span data-rm-recover-label>Recuperar</span></label>
+    </fieldset>
+    <div class="rm-quantity">
+      <label for="resource-adjust-amount">Quantidade</label>
+      <div class="rm-stepper">
+        <button type="button" data-rm-step="-1" aria-label="Diminuir quantidade">−</button>
+        <input type="text" inputmode="numeric" pattern="[0-9]*" name="amount" id="resource-adjust-amount" value="1" autocomplete="off" required data-rm-amount>
+        <button type="button" data-rm-step="1" aria-label="Aumentar quantidade">+</button>
+      </div>
+      <div class="rm-quick" role="group" aria-label="Quantidades comuns">
+        <% (1..4).each do |quantity| %><button type="button" data-rm-quick="<%= quantity %>"><%= quantity %></button><% end %>
+      </div>
+    </div>
+    <div class="rm-preview" data-rm-preview aria-live="polite">
+      <span class="rm-preview-label">Prévia</span>
+      <p class="rm-preview-values"><span data-rm-before>–</span><i aria-hidden="true">→</i><strong data-rm-after>–</strong></p>
+      <p class="rm-condition" data-rm-condition hidden></p>
+      <ul class="rm-notes" data-rm-notes></ul>
     </div>
     <p class="resource-dialog-feedback" data-resource-dialog-feedback role="status"></p>
+    <div class="resource-dialog-actions rm-actions">
+      <button type="button" class="rm-cancel" data-resource-dialog-close>Cancelar</button>
+      <button type="submit" name="direction" value="-1" class="rm-confirm" data-rm-confirm disabled>Confirmar</button>
+    </div>
   <% end %>
 </dialog>

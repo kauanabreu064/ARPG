@@ -1,14 +1,24 @@
-<% content_for :body_class, "figma-page campaigns-page campaign-creation-page" %>
-<header class="completed-sheet-header"><%= link_to campaigns_path, class: "arpg-brand" do %>ASSIMILAÇÃO <small>FICHAS</small><% end %><%= link_to "← Minhas mesas", campaigns_path %></header>
-<main class="campaign-creation-main">
-  <header><span class="campaign-creation-eyebrow">Uma nova história começa na mesa</span><h1>Crie sua mesa.</h1><p>Escolha um nome. Na próxima etapa, defina os equipamentos extras antes de convidar os jogadores.</p></header>
-  <%= form_with model: @campaign, class: "campaign-creation-form" do |form| %>
-    <% if @campaign.errors.any? %><p class="campaign-creation-error" role="alert"><%= @campaign.errors[:base].first || "Dê um nome à mesa para continuar." %></p><% end %>
+<% content_for :body_class, "ds-page ds-campaign ds-campaign-new" %>
+<%= render "shared/app_header", current: :campaigns %>
+<main class="ds-create ds-enter">
+  <div class="ds-create__head">
+    <p class="ds-eyebrow">Uma nova história começa na mesa</p>
+    <h1 class="ds-title">Crie sua mesa.</h1>
+    <p class="ds-lead">Escolha um nome. Na próxima etapa, defina os equipamentos extras antes de convidar os jogadores.</p>
+  </div>
+  <%= form_with model: @campaign, class: "ds-form" do |form| %>
+    <% if @campaign.errors.any? %><p class="ds-alert ds-alert--error" role="alert"><%= @campaign.errors[:base].first || "Dê um nome à mesa para continuar." %></p><% end %>
     <%= form.hidden_field :creation_token %>
-    <%= form.label :name, "Como essa história vai se chamar?" %>
-    <%= form.text_field :name, required: true, autofocus: true, placeholder: "Um refúgio entre as ruínas…", autocomplete: "off", aria: { describedby: "campaign-creation-help" } %>
-    <p id="campaign-creation-help">Você será o mestre desta mesa. A campanha só começa quando o grupo estiver pronto e você autorizar.</p>
-    <%= form.button type: :submit, class: "campaign-create-submit" do %><span>Continuar para equipamentos</span><span aria-hidden="true">→</span><% end %>
+    <div class="ds-field">
+      <%= form.label :name, "Como essa história vai se chamar?" %>
+      <%= form.text_field :name, required: true, autofocus: true, placeholder: "Um refúgio entre as ruínas…", autocomplete: "off", class: "ds-input ds-input--page", aria: { describedby: "campaign-creation-help" } %>
+      <p id="campaign-creation-help" class="ds-hint">Você será o mestre desta mesa. A campanha só começa quando o grupo estiver pronto e você autorizar.</p>
+    </div>
+    <%= form.button type: :submit, class: "ds-btn ds-btn--block campaign-create-submit" do %><span>Continuar para equipamentos</span><span aria-hidden="true">→</span><% end %>
   <% end %>
-  <ol class="campaign-first-steps" aria-label="Primeiros passos"><li><span>01</span> Nomeie a mesa</li><li><span>02</span> Defina os extras</li><li><span>03</span> Convide o grupo</li></ol>
+  <ol class="ds-steps" aria-label="Primeiros passos">
+    <li aria-current="step"><span>01</span> Nomeie a mesa</li>
+    <li><span>02</span> Defina os extras</li>
+    <li><span>03</span> Convide o grupo</li>
+  </ol>
 </main>

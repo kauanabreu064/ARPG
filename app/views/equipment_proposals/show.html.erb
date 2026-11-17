@@ -1,7 +1,6 @@
 <%= render "header" %>
 <main class="equipment-workshop workshop-proposal-detail">
 <header class="workshop-intro"><span class="inventory-eyebrow">Proposta de equipamento</span><h1><%= @proposal.name %></h1></header>
-<% flash.each do |type, message| %><p role="status"><%= message %></p><% end %>
 <p class="workshop-status" data-status="<%= @proposal.status %>">Situação: <%= { "pending" => "Pendente", "approved" => "Aprovado", "rejected" => "Rejeitado" }.fetch(@proposal.status) %></p>
 <p>Solicitante: <%= @proposal.requested_by.email_address %> — <%= @proposal.character_sheet.name %></p>
 <p>Tipo: <%= @proposal.artifact? ? "Artefato" : "Equipamento comum" %> · Escassez <%= @proposal.scarcity %> · Qualidade <%= InventoryCatalog::QUALITY.fetch(@proposal.quality) %></p>

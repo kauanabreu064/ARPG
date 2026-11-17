@@ -1,0 +1,6 @@
+# Ilustrações opcionais por mutação: chave da mutação => caminho em app/assets/images.
+# Só use arte original ou com autorização por escrito. Sem entrada, a carta fica apenas tipográfica.
+# Exemplo:
+#   "AF:1": mutations/sensibilidade.webp
+"2F:1": mutations/ligeiro.webp
+"2F:2": mutations/rapido.webp

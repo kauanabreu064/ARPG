@@ -1,0 +1,80 @@
+/* Propósitos e ciclos: mesma estrutura, paleta e componentes do sistema (âmbar/coral dos propósitos). */
+body.ds-page.purpose-cycle-page { --cp: var(--ds-det-2); background: var(--ds-bg); color: var(--ds-ink-2); font-family: var(--ds-sans); min-height: 100svh; }
+body.ds-page.purpose-cycle-page .purpose-cycle-workspace { padding-top: clamp(32px, 7vh, 72px); }
+.purpose-cycle-page .collective-eyebrow { color: var(--ds-ink-2); letter-spacing: .2em; }
+.purpose-cycle-page .purpose-cycle-workspace h1 { color: var(--ds-ink); border: 0; padding: 0; }
+.purpose-cycle-page .purpose-cycle-workspace h2, .purpose-cycle-page .purpose-cycle-workspace h3 { color: var(--ds-ink); border: 0; font-family: var(--ds-serif); }
+.purpose-cycle-page .purpose-cycle-workspace p { color: var(--ds-ink-2); }
+.purpose-cycle-page .purpose-cycle-workspace a { color: var(--ds-ink-2); }
+.purpose-cycle-page .purpose-cycle-workspace a:hover { color: var(--ds-ink); }
+.purpose-cycle-page .purpose-cycle-title { color: var(--ds-ink); }
+.purpose-cycle-page .purpose-cycle-rule, .purpose-cycle-page .purpose-cycle-guidance { color: var(--ds-ink-2); }
+body.ds-page.purpose-cycle-page .purpose-cycle-phase { color: var(--ds-ink-2); border: 1px solid var(--ds-line-3); border-radius: 0; font: 600 .6875rem var(--ds-sans); letter-spacing: .14em; text-transform: uppercase; }
+
+/* Formulários */
+body.ds-page.purpose-cycle-page .purpose-cycle-workspace .purpose-cycle-form textarea { background: transparent; color: var(--ds-ink); border: 0; border-bottom: 1px solid var(--ds-line-3); border-radius: 0; }
+.purpose-cycle-page .purpose-cycle-form textarea::placeholder { color: var(--ds-ink-3); opacity: .6; }
+body.ds-page.purpose-cycle-page .purpose-cycle-workspace .purpose-cycle-form textarea:focus { border-bottom-color: var(--cp); outline: none; background: rgba(237,228,210,.03); }
+.purpose-cycle-page .purpose-cycle-form > label { color: var(--ds-ink-3); font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+body.ds-page.purpose-cycle-page .purpose-cycle-workspace select { background: rgba(20,17,15,.6); color: var(--ds-ink); border: 1px solid var(--ds-line-2); border-radius: 0; }
+body.ds-page.purpose-cycle-page .purpose-cycle-workspace input[type=submit], body.ds-page.purpose-cycle-page .purpose-cycle-workspace button { background: transparent; color: var(--ds-ink-2); border: 1px solid var(--ds-line-3); border-radius: 0; box-shadow: none; font: 600 .75rem var(--ds-sans); letter-spacing: .1em; text-transform: uppercase; transform: none; transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+body.ds-page.purpose-cycle-page .purpose-cycle-workspace input[type=submit]:hover:not(:disabled), body.ds-page.purpose-cycle-page .purpose-cycle-workspace button:hover:not(:disabled) { background: var(--ds-ink); color: #0d0c0b; border-color: var(--ds-ink); transform: none; box-shadow: none; }
+body.ds-page.purpose-cycle-page .purpose-cycle-workspace .purpose-cycle-send, body.ds-page.purpose-cycle-page .purpose-cycle-workspace .purpose-cycle-confirm { background: var(--ds-ink); color: #0d0c0b; border: 1px solid var(--ds-ink); }
+body.ds-page.purpose-cycle-page .purpose-cycle-workspace .purpose-cycle-send:hover:not(:disabled) { background: var(--ds-ink-2); border-color: var(--ds-ink-2); color: #0d0c0b; box-shadow: none; transform: none; }
+body.ds-page.purpose-cycle-page .purpose-cycle-send .purpose-send-arrow { color: #0d0c0b; }
+body.ds-page.purpose-cycle-page .purpose-cycle-confirm .purpose-send-arrow { border-color: #0d0c0b; border-radius: 0; }
+body.ds-page.purpose-cycle-page .purpose-cycle-workspace :is(button, input[type=submit]):disabled { opacity: .45; cursor: not-allowed; }
+body.ds-page.purpose-cycle-page .purpose-cycle-workspace :is(button, input, textarea, select, summary, a):focus-visible { outline: 2px solid var(--cp); outline-offset: 4px; }
+
+/* Escolha de proposta */
+body.ds-page.purpose-cycle-page .purpose-cycle-choice { background: var(--ds-surface); border: 1px solid var(--ds-line-2); border-radius: 0; color: var(--ds-ink-2); transition: border-color .2s ease, background-color .2s ease, transform .25s cubic-bezier(.2,.8,.2,1); }
+body.ds-page.purpose-cycle-page .purpose-cycle-choice:hover { background: var(--ds-raised); border-color: var(--ds-line-3); transform: translateY(-2px); }
+body.ds-page.purpose-cycle-page .purpose-cycle-choice:has(input:checked) { background: var(--ds-raised); border-color: var(--cp); box-shadow: inset 3px 0 0 var(--cp); }
+.purpose-cycle-page .purpose-choice-number { color: var(--ds-ink-3); }
+.purpose-cycle-page .purpose-cycle-choice > span:nth-last-child(2) { color: var(--ds-ink); }
+.purpose-cycle-page .purpose-choice-check { color: var(--cp); }
+.purpose-cycle-page .purpose-cycle-choice:has(input:focus-visible) { outline-color: var(--cp); }
+
+/* Proposta enviada, participantes, rodapé */
+body.ds-page.purpose-cycle-page .purpose-cycle-waiting { border-block: 1px solid var(--ds-line-2); }
+.purpose-cycle-page .purpose-cycle-waiting > span { color: var(--ds-success); font: 600 .6875rem var(--ds-sans); letter-spacing: .16em; text-transform: uppercase; }
+.purpose-cycle-page .purpose-cycle-waiting p { color: var(--ds-ink); font-family: var(--ds-serif); }
+.purpose-cycle-page .purpose-cycle-waiting small { color: var(--ds-ink-3); }
+body.ds-page.purpose-cycle-page .purpose-cycle-participants, body.ds-page.purpose-cycle-page .purpose-archived-group, body.ds-page.purpose-cycle-page .purpose-cycle-records { border: 0; border-top: 1px solid var(--ds-line-2); border-radius: 0; background: none; }
+.purpose-cycle-page .purpose-cycle-participants summary, .purpose-cycle-page .purpose-archived-group > summary, .purpose-cycle-page .purpose-cycle-records > summary { color: var(--ds-ink-2); font: 600 .6875rem var(--ds-sans); letter-spacing: .12em; text-transform: uppercase; }
+body.ds-page.purpose-cycle-page .purpose-cycle-workspace article { border-bottom: 1px solid var(--ds-line); background: none; }
+.purpose-cycle-page .purpose-cycle-footer a { color: var(--ds-ink-3); letter-spacing: .1em; text-transform: uppercase; font-weight: 600; }
+.purpose-cycle-page .purpose-cycle-footer a:hover { color: var(--ds-ink); }
+body.ds-page.purpose-cycle-page .purpose-cycle-directory > section, body.ds-page.purpose-cycle-page .purpose-overview .purpose-overview-section { background: none; border: 0; border-top: 1px solid var(--ds-line-2); border-radius: 0; box-shadow: none; }
+
+/* Visão geral */
+.purpose-cycle-page .purpose-overview-feedback { color: var(--ds-ink-2) !important; }
+.purpose-cycle-page .purpose-overview-counts strong { color: var(--cp); }
+.purpose-cycle-page .purpose-overview-counts span { color: var(--ds-ink-3); letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+.purpose-cycle-page .purpose-overview-counts [data-status=Cumprido] strong { color: var(--ds-success); }
+.purpose-cycle-page .purpose-overview-counts [data-status=Inerte] strong { color: var(--ds-ink-3); }
+.purpose-cycle-page .purpose-overview-section > header h2 { color: var(--ds-ink); }
+.purpose-cycle-page .purpose-overview-section > header > span { color: var(--ds-ink-3); }
+body.ds-page.purpose-cycle-page .purpose-overview article.purpose-objective { --purpose-ink: var(--cp); background: var(--ds-surface); border: 1px solid var(--ds-line-2); border-left: 3px solid var(--cp); border-radius: 0; }
+body.ds-page.purpose-cycle-page .purpose-overview article[data-purpose-state=Inerte] { --purpose-ink: var(--ds-ink-3); background: transparent; border-color: var(--ds-line); border-left-color: var(--ds-line-3); }
+body.ds-page.purpose-cycle-page .purpose-overview article[data-purpose-state=Cumprido] { --purpose-ink: var(--ds-success); background: transparent; border-color: var(--ds-line); border-left-color: var(--ds-success); }
+.purpose-cycle-page .purpose-objective-state { letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+.purpose-cycle-page .purpose-objective-owner { color: var(--ds-ink-3); }
+.purpose-cycle-page .purpose-overview .purpose-objective h3 { color: var(--ds-ink); }
+.purpose-cycle-page .purpose-objective footer { color: var(--ds-ink-3); }
+body.ds-page.purpose-cycle-page .purpose-overview .purpose-objective .purpose-fulfill-button { color: var(--ds-ink-2); border: 1px solid var(--ds-line-3); font-size: .6875rem; }
+body.ds-page.purpose-cycle-page .purpose-overview .purpose-objective .purpose-fulfill-button:hover { background: var(--ds-ink); color: #0d0c0b; border-color: var(--ds-ink); }
+body.ds-page.purpose-cycle-page .purpose-renewal, body.ds-page.purpose-cycle-page .purpose-open-cycle { background: none; border: 0; border-top: 1px solid var(--ds-line-3); border-bottom: 1px solid var(--ds-line-2); border-radius: 0; }
+.purpose-cycle-page .purpose-renewal > div > span, .purpose-cycle-page .purpose-open-cycle > div > span { color: var(--cp); letter-spacing: .16em; font-weight: 600; }
+.purpose-cycle-page .purpose-open-cycle > a { color: var(--ds-ink); letter-spacing: .1em; text-transform: uppercase; font-weight: 600; font-size: .6875rem; }
+body.ds-page.purpose-cycle-page .purpose-player { background: var(--ds-surface); border: 1px solid var(--ds-line-2); border-radius: 0; }
+.purpose-cycle-page .purpose-player > summary { color: var(--ds-ink); }
+.purpose-cycle-page .purpose-player > h3 { color: var(--ds-ink-3); }
+.purpose-cycle-page .purpose-player ol, .purpose-cycle-page .purpose-player ul { color: var(--ds-ink-2); }
+.purpose-cycle-page .purpose-player-state { color: var(--ds-ink-3); }
+.purpose-cycle-page .purpose-cycle-record { border-bottom-color: var(--ds-line); }
+.purpose-cycle-page .purpose-cycle-record > span:first-child { color: var(--ds-ink-3); }
+.purpose-cycle-page .purpose-cycle-record strong { color: var(--ds-ink); }
+.purpose-cycle-page .purpose-cycle-record small { color: var(--ds-ink-3); }
+.purpose-cycle-page .purpose-overview-note, .purpose-cycle-page .purpose-overview-empty { color: var(--ds-ink-3) !important; }
+@media (prefers-reduced-motion: reduce) { body.ds-page.purpose-cycle-page .purpose-cycle-choice, body.ds-page.purpose-cycle-page .purpose-cycle-workspace :is(button, input[type=submit]) { transition: none; transform: none; } }

@@ -88,7 +88,7 @@ class CampsControllerTest < ActionDispatch::IntegrationTest
     @campaign.finished!
     get campaign_camp_url(@campaign)
     assert_response :success
-    assert_select "form", count: 0
+    assert_select ".camp-workspace form", count: 0
     assert_no_difference("CampHistoryEntry.count") do
       patch campaign_camp_url(@campaign), params: { operation: "notes", revision: current_camp.revision, camp: { notes: "forged" } }
     end
@@ -127,5 +127,25 @@ class CampsControllerTest < ActionDispatch::IntegrationTest
     sheet.update_columns(creation_completed: false)
     get campaign_camp_url(@campaign)
     assert_select ".camp-player-record .camp-inhabitant-condition", text: /Ficha em criação/
+  end
+
+  test "management dialogs and edit buttons are only rendered for the master" do
+    get campaign_camp_url(@campaign)
+    assert_response :success
+    assert_select ".camp-toolbar", count: 0
+    assert_select "dialog.camp-dialog", count: 0
+    assert_select "[data-camp-dialog-open]", count: 0
+
+    sign_in_as(@master)
+    post campaign_camp_npcs_url(@campaign), params: { revision: current_camp.revision, camp_npc: { name: "Rita", health_current: 6, health_maximum: 8 } }
+    npc = current_camp.camp_npcs.first
+    get campaign_camp_url(@campaign)
+    assert_select ".camp-toolbar [data-camp-dialog-open=camp-dialog-base]"
+    assert_select ".camp-toolbar [data-camp-dialog-open=camp-dialog-new-npc]", text: "Adicionar habitante"
+    assert_select ".camp-npc-record [data-camp-dialog-open=?]", "camp-dialog-npc-#{npc.id}"
+    assert_select "dialog#camp-dialog-npc-#{npc.id} form", minimum: 2
+    assert_select "dialog#camp-dialog-new-npc form[action=?]", campaign_camp_npcs_path(@campaign)
+    assert_select "dialog#camp-dialog-base input[name=operation][value=base]"
+    assert_select "main form, .camp-workspace > form", count: 0
   end
 end

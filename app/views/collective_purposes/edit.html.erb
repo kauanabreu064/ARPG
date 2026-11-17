@@ -1,16 +1,12 @@
-<% content_for :body_class, "figma-page collective-creation-page" %>
-<header class="completed-sheet-header">
-  <%= link_to campaigns_path, class: "arpg-brand" do %>ASSIMILAÇÃO <small>FICHAS</small><% end %>
-  <%= link_to "← Voltar à mesa", campaign_path(@campaign) %>
-</header>
-<main class="collective-creation-main">
+<% content_for :body_class, "ds-page ds-campaign collective-creation-page" %>
+<%= render "shared/app_header", current: :campaigns, back: [ "← Voltar à mesa", campaign_path(@campaign) ] %>
+<main class="ds-enter collective-creation-main">
   <% if @preview_proposal %><p class="collective-feedback" role="status">Prévia da proposta do mestre · nada será enviado à mesa.</p><% end %>
   <header class="collective-intro">
     <p class="collective-eyebrow"><%= @campaign.name %> · <%= @membership.master? ? "Proposta do mestre" : "Preparação coletiva" %></p>
     <h1>O que une o grupo?</h1>
     <p>Proponha um objetivo que vocês possam perseguir juntos. Algo que dê ao grupo uma razão para continuar, além da própria sobrevivência.</p>
   </header>
-  <% if flash[:notice] %><p class="collective-feedback" role="status"><%= flash[:notice] %></p><% end %>
   <% if @membership.errors.any? %>
     <ul class="collective-errors" role="alert"><% @membership.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul>
   <% end %>

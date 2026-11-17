@@ -60,4 +60,16 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
     end
     assert_redirected_to campaigns_path
   end
+
+  test "o cadastro usa o design system, mantém os campos e liga ao login" do
+    get new_registration_path
+    assert_select "body.ds-page.ds-auth-page"
+    assert_select "body.figma-page", count: 0
+    assert_select "form.ds-form[action=?]", registration_path
+    assert_select "input.ds-input[type=email][name='user[email_address]'][required][maxlength='254']"
+    assert_select "input.ds-input[type=password][name='user[password]'][minlength='8'][maxlength='72']"
+    assert_select "input.ds-input[type=password][name='user[password_confirmation]']"
+    assert_select "input.ds-btn[type=submit]"
+    assert_select "a.ds-link[href=?]", new_session_path
+  end
 end

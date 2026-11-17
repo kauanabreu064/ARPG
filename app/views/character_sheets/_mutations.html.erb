@@ -7,11 +7,17 @@
     <aside class="mutation-style-preview"><strong>Prévia dos quatro naipes</strong><p>Cartas de demonstração visual. As mutações e os atributos do personagem não foram alterados.</p><%= link_to "Voltar às mutações da ficha →", campaign_character_sheet_path(@campaign, anchor: "mutations") %></aside>
   <% end %>
   <div data-mutation-gallery class="sheet-mutation-cards <%= "mutation-preview-grid" if preview_mutations %>">
+  <% owned_keys = mutations.filter_map { |mutation| (mutation.respond_to?(:mutation_key) ? mutation.mutation_key : mutation["key"] || mutation["mutation_key"]) } %>
   <% mutations.each do |mutation| %>
-    <%= render "character_sheets/mutation_card", mutation: mutation %>
+    <%= render "character_sheets/mutation_card", mutation: mutation, owned_keys: owned_keys %>
   <% end %>
   </div>
-  <% if mutations.empty? %><p>Nenhuma mutação registrada.</p><% end %>
+  <% if mutations.empty? %>
+    <div class="mutation-empty">
+      <p>Nenhuma mutação registrada.</p>
+      <small><%= sheet_visual_level(@character_sheet) >= 5 ? "O organismo se agita sob a pele. As cartas aguardam o próximo repouso." : "O corpo ainda resiste. As cartas de Assimilação aparecerão aqui." %></small>
+    </div>
+  <% end %>
   <% events = @historical ? @character_sheet.presentation.fetch("assimilation_events", []) : @character_sheet.assimilation_events.order(:id) %>
   <% if events.any? %>
     <details class="mutation-event-records">
@@ -46,7 +52,7 @@
     </details>
   <% end %>
   <% pressure = @character_sheet.assimilation_pressure %>
-  <div class="mutation-pressure" data-pressure-intensity="<%= pressure >= 10 ? "critical" : (pressure.positive? ? "rising" : "quiet") %>" aria-label="Pressão acumulada: <%= pressure %>">
+  <div class="mutation-pressure" style="--p: <%= [pressure, 10].min %>;" data-pressure-tier="<%= pressure >= 10 ? 4 : (pressure >= 7 ? 3 : (pressure >= 4 ? 2 : 1)) %>" data-pressure-intensity="<%= pressure >= 10 ? "critical" : (pressure.positive? ? "rising" : "quiet") %>" aria-label="Pressão acumulada: <%= pressure %>">
     <div><span class="mutation-pressure-caption">O peso da Assimilação</span><span class="mutation-pressure-label">Pressão acumulada</span></div>
     <strong class="mutation-pressure-value"><%= pressure %></strong>
   </div>
