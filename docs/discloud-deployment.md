@@ -35,6 +35,19 @@ Após validar, divulgar o novo endereço. Ao voltar ao Render, usar o mesmo banc
 
 ## Instalação pessoal
 
-Endereço da aplicação na Discloud: `https://arpg.discloud.app` (ID `arpg`, 2048 MB). Configure `APP_HOST=arpg.discloud.app` nas variáveis privadas da aplicação. Após salvar mudanças de ambiente, faça um rebuild ou deploy para ativá-las e confirme a resolução DNS e o acesso HTTPS ao subdomínio.
+Endereço desejado: `https://arpg.discloud.app` (ID `arpg`, 2048 MB).
+
+**De onde vem o domínio.** O `discloud.config` só leva o nome (`ID=arpg`). Se o app fica em `.discloud.app` ou `.discloud.dev` é decidido pela Discloud **quando o subdomínio é criado** na aba **Domains** do painel, conforme a demanda de cada domínio; não há opção no `discloud.config`, no código ou no deploy para trocar. Em 17/11/2026 o subdomínio `arpg` estava em `.discloud.dev` (`/up` respondia 200) e `arpg.discloud.app` não existia no DNS.
+
+**Para passar a `.app` (no painel, pela conta dona do app):**
+
+1. Em **Domains**, confira em qual domínio o subdomínio `arpg` aparece.
+2. Se estiver em `.dev`, apague o subdomínio e crie de novo com o mesmo nome. O app fica fora do ar entre esses passos, o nome pode ser ocupado por outra conta nesse intervalo, e a Discloud pode atribuir `.dev` outra vez. A alternativa estável é um domínio próprio ([domínio personalizado](https://docs.discloud.com/en/api-and-integrations/custom-domain)).
+3. Com o subdomínio em `.app`, ajuste `APP_HOST=arpg.discloud.app` nas variáveis privadas do app e faça um rebuild ou deploy.
+4. Confira `https://arpg.discloud.app/up`.
+
+O app não restringe o host (`config.hosts` não está ativo): responde em qualquer endereço que a Discloud encaminhar. `APP_HOST` só monta links absolutos dos e-mails.
+
+**No GitHub.** O workflow usa `https://arpg.discloud.app` como endereço do ambiente `production`. Enquanto o subdomínio estiver em `.dev`, crie a variável de repositório `DISCLOUD_APP_URL=https://arpg.discloud.dev` (**Settings → Secrets and variables → Actions → Variables**). Depois de cada publicação, o passo **Check public address** confere o DNS e o `/up` desse endereço. Se falhar, ele só gera um aviso: a publicação já foi aceita e não é desfeita.
 
 Validação em 04/11/2026: `/up` retornou HTTP 200; login com conta existente, campanha, ficha, acampamento e histórico foram abertos com sucesso, sem alterar os registros da campanha. O Render foi mantido como alternativa de retorno. O runtime `latest` desta instalação informou Ruby 4.0.9; os testes locais e o CI foram executados com Ruby 3.4.10, portanto a validação remota cobre os fluxos consultados, não toda a suíte nessa versão do runtime.

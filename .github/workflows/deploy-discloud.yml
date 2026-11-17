@@ -24,9 +24,12 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: production
-      url: https://arpg.discloud.app
+      url: ${{ vars.DISCLOUD_APP_URL || 'https://arpg.discloud.app' }}
     env:
       DISCLOUD_TOKEN: ${{ secrets.DISCLOUD_TOKEN }}
+      # Endereço público do app. A Discloud escolhe .app ou .dev ao criar o subdomínio no painel;
+      # se o subdomínio "arpg" estiver em .dev, defina a variável DISCLOUD_APP_URL no repositório.
+      APP_URL: ${{ vars.DISCLOUD_APP_URL || 'https://arpg.discloud.app' }}
     steps:
       - name: Verify deployment credential
         run: |
@@ -82,3 +85,22 @@ jobs:
             echo "A API da Discloud expirou (524). Nova tentativa em 20 segundos ($attempt/3)."
             sleep 20
           done
+
+      # Só avisa: a publicação já foi aceita. Um aviso aqui costuma ser o subdomínio em outro domínio
+      # (.dev em vez de .app) ou o app ainda reiniciando.
+      - name: Check public address
+        continue-on-error: true
+        run: |
+          host="${APP_URL#https://}"
+          if ! getent hosts "$host" > /dev/null; then
+            echo "::warning title=Endereço sem DNS::$host não existe no DNS. Confira em Domains, no painel da Discloud, em qual domínio (.app ou .dev) o subdomínio arpg foi criado e ajuste DISCLOUD_APP_URL."
+            exit 0
+          fi
+          for attempt in $(seq 1 18); do
+            if curl -fsS -m 10 -o /dev/null "$APP_URL/up"; then
+              echo "$APP_URL/up respondeu."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::warning title=App sem resposta::$APP_URL/up não respondeu em 3 minutos."
