@@ -5,7 +5,7 @@ O Rails roda na Discloud; o PostgreSQL permanece no Neon. A migração usa o ban
 ## Preparar
 
 1. Reservar o subdomínio no painel e ajustar `ID` em `discloud.config` (sem `.discloud.app` ou `.discloud.dev`).
-2. Usar runtime Ruby compatível com Rails 8.1 (Ruby >= 3.2). Confirmar a versão nos logs antes de concluir a migração.
+2. Usar runtime Ruby compatível com Rails 8.1 (Ruby >= 3.2). Para Ruby, a Discloud só oferece `latest`, `3.1.0` e `2.7.5`; por isso o app usa `VERSION=latest` (série 4.0 em novembro de 2026) e o CI roda os testes também em Ruby 4.0, além da versão do `.ruby-version`. O início do app escreve "Iniciando com Ruby X" no log, para notar quando o runtime mudar.
 3. Executar `bin/package-discloud` no ambiente de desenvolvimento com Ruby, Node, Yarn e dependências instalados. O ZIP em `tmp/arpg-discloud.zip` contém arquivos versionados e assets compilados. Não contém credenciais, banco local ou retratos locais. Os retratos publicados ficam no PostgreSQL e permanecem após novos deploys.
 4. Publicar esse ZIP no painel na primeira instalação. As próximas atualizações podem sair automaticamente do GitHub. A alocação inicial é 2048 MB, podendo ser revista conforme consumo observado; não é necessário alocar todo o plano Ruby a um processo.
 
