@@ -126,7 +126,7 @@
   </dl>
   <% if !@historical && !@read_only && @campaign.in_progress? %><%= render "character_sheets/resource_controls" %><% end %>
 </section>
-<section id="tug-of-war" class="sheet-tug" style="--sheet-tug-balance: <%= @character_sheet.determination_level * 10 %>%;">
+<section id="tug-of-war" class="sheet-tug" style="--sheet-tug-balance: <%= @character_sheet.determination_level * 10 %>%;"<% if sheet_visual_a? %> data-tug-det-level="<%= @character_sheet.determination_level %>" data-tug-det="<%= @character_sheet.determination_points.to_i %>" data-tug-asm="<%= @character_sheet.assimilation_points.to_i %>"<% end %>>
   <h2 class="sheet-tug-title">Cabo de guerra</h2>
   <div class="sheet-tug-heading">
     <h2>Determinação <% if !@historical && !@read_only && @campaign.in_progress? %><button type="button" class="tug-maximum-button" data-tug-max-picker="determination_level" data-tug-max-label="Determinação" data-tug-max-current="<%= @character_sheet.determination_level %>" aria-label="Ajustar limite máximo de Determinação"><%= @character_sheet.determination_level %><span aria-hidden="true">✎</span></button><% else %><strong aria-label="Máximo de Determinação"><%= @character_sheet.determination_level %></strong><% end %></h2>

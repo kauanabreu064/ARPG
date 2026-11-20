@@ -1523,3 +1523,114 @@ body.completed-sheet-page .ds-account__menu button:hover, body.completed-sheet-p
 body.completed-sheet-page .ds-appbar :is(a, summary, button):focus-visible { outline: 1px solid var(--a-ink-2, #c7bcaa); outline-offset: 3px; }
 body.completed-sheet-page .ds-account { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
 body.completed-sheet-page .ds-account > summary { padding: 0; margin: 0; background: none; border: 0; }
+
+/* ── Cabo de Guerra do livro, vivo (sheet_tug_living.js) ──
+   Como na ficha do livro: um círculo a pincel em cada ponta e dez laços ▷◁ — vermelho contra azul-petróleo —
+   sobre uma tira de papel rasgado. Aqui a tira é escura e acompanha o nível (vermelha até a divisa, azul depois),
+   os pontos cheios se enchem de tinta e pulsam, veias correm de cada círculo até a divisa e a divisa é uma fenda.
+   O JS só acrescenta camadas sobre os mesmos botões; sem ele, fica o desenho anterior. */
+@property --tl-x { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+#ficha .sheet-tug.tug-living {
+  --tl-det: #d0464a; --tl-det-2: #f08a7e; --tl-asm: #2f9aa8; --tl-asm-2: #7fd3dc;
+  --tl-paper-det: #3a1518; --tl-paper-mid: #221c1c; --tl-paper-asm: #0f2a2e;
+  --tl-ring: clamp(78px, 9vw, 104px); --tl-h: clamp(34px, 4.4vw, 48px);
+  display: flex; flex-direction: column;
+}
+#ficha .sheet-tug.tug-living > .sheet-tug-title { order: 0; }
+#ficha .sheet-tug.tug-living .sheet-tug-heading { display: contents; }
+#ficha .sheet-tug.tug-living .sheet-tug-heading h2:first-child { order: 1; color: var(--tl-det-2); }
+#ficha .sheet-tug.tug-living .sheet-tug-current-row { order: 2; }
+#ficha .sheet-tug.tug-living .sheet-tug-heading h2:last-child { order: 3; align-self: flex-end; color: var(--tl-asm-2); margin-top: 10px; }
+#ficha .sheet-tug.tug-living > .sheet-assimilation-pending { order: 4; }
+#ficha .sheet-tug.tug-living .tl-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+#ficha .sheet-tug.tug-living .sheet-tug-current-row {
+  position: relative; isolation: isolate; margin-top: 10px; padding: 22px 16px;
+  grid-template-columns: var(--tl-ring) minmax(0, 1fr) var(--tl-ring); gap: clamp(10px, 1.6vw, 20px);
+  transition: --tl-x .9s cubic-bezier(.2, .8, .2, 1);
+}
+/* tira de papel rasgado: cor dividida na divisa, com transição larga e sombra nas bordas */
+#ficha .sheet-tug.tug-living .tl-strip { position: absolute; inset: 0 -4px; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, #0007, transparent 26%, transparent 72%, #0009),
+    linear-gradient(90deg, var(--tl-paper-det) 0%, var(--tl-paper-det) calc(var(--tl-x) - 17%), var(--tl-paper-mid) var(--tl-x), var(--tl-paper-asm) calc(var(--tl-x) + 17%), var(--tl-paper-asm) 100%);
+  -webkit-mask: var(--tl-mask) 0 0 / 100% 100% no-repeat; mask: var(--tl-mask) 0 0 / 100% 100% no-repeat; }
+#ficha .sheet-tug.tug-living .tl-strip::after { content: ""; position: absolute; inset: 0; background: url("sheet-grain.png") 0 0 / 160px; opacity: .14; mix-blend-mode: screen; }
+/* veias de cada círculo até a divisa */
+#ficha .sheet-tug.tug-living .tl-veins { position: absolute; left: 0; top: 50%; z-index: 0; width: 100%; height: 46px; translate: 0 -50%; overflow: visible; pointer-events: none; }
+#ficha .sheet-tug.tug-living .tl-veins.is-det { clip-path: inset(-20px calc(100% - var(--tl-x)) -20px 0); --vc: var(--tl-det); --vc2: var(--tl-det-2); }
+#ficha .sheet-tug.tug-living .tl-veins.is-asm { clip-path: inset(-20px 0 -20px var(--tl-x)); --vc: var(--tl-asm); --vc2: var(--tl-asm-2); }
+#ficha .sheet-tug.tug-living .tl-vein { fill: none; stroke: var(--vc); stroke-width: var(--w, 1.2); stroke-linecap: round; opacity: var(--o, .6); vector-effect: non-scaling-stroke; }
+#ficha .sheet-tug.tug-living .tl-vein.tl-flow { stroke: var(--vc2); stroke-width: 1.3; opacity: .9; stroke-dasharray: 2 18; animation: tl-flow 1.5s linear infinite; }
+#ficha .sheet-tug.tug-living .tl-veins.is-asm .tl-flow { animation-duration: 2.6s; animation-direction: reverse; }
+@keyframes tl-flow { to { stroke-dashoffset: -20; } }
+
+/* círculos a pincel com os pontos atuais no meio */
+#ficha .sheet-tug.tug-living :is(.tug-current-red, .tug-current-blue) {
+  position: relative; z-index: 2; display: grid; place-items: center; width: var(--tl-ring); height: var(--tl-ring); min-width: 0;
+  padding: .06em 0 0; text-align: center; font-size: calc(var(--tl-ring) * .56); line-height: 1; font-variant-numeric: lining-nums; animation: none;
+}
+#ficha .sheet-tug.tug-living .tug-current-red { color: var(--tl-det-2); }
+#ficha .sheet-tug.tug-living .tug-current-blue { color: var(--tl-asm-2); }
+#ficha .sheet-tug.tug-living .tl-ring { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; overflow: visible; pointer-events: none; animation: tl-ring-breathe 4.6s ease-in-out infinite; }
+#ficha .sheet-tug.tug-living .tl-ring.is-asm { animation-duration: 5.3s; }
+#ficha .sheet-tug.tug-living .tl-ring path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+#ficha .sheet-tug.tug-living .tl-ring-1 { stroke-width: 3.6; } #ficha .sheet-tug.tug-living .tl-ring-2 { stroke-width: 1.3; opacity: .55; }
+#ficha .sheet-tug.tug-living .tl-ring.is-det path { stroke: var(--tl-det); } #ficha .sheet-tug.tug-living .tl-ring.is-asm path { stroke: var(--tl-asm); }
+#ficha .sheet-tug.tug-living .tl-ring-glow { opacity: .35; }
+#ficha .sheet-tug.tug-living .tl-ring.is-det .tl-ring-glow { fill: url(#tl-glow-det); } #ficha .sheet-tug.tug-living .tl-ring.is-asm .tl-ring-glow { fill: url(#tl-glow-asm); }
+#ficha .sheet-tug.tug-living button:is(.tug-current-red, .tug-current-blue):hover .tl-ring-1 { stroke-width: 4.6; }
+#ficha .sheet-tug.tug-living .tl-hit .tl-ring { animation: tl-ring-hit .6s cubic-bezier(.2, .8, .2, 1.4); }
+@keyframes tl-ring-breathe { 50% { transform: scale(1.035) rotate(2deg); } }
+@keyframes tl-ring-hit { 30% { transform: scale(1.16); } }
+
+/* laços ▷◁ a pincel */
+#ficha .sheet-tug.tug-living .sheet-tug-track { z-index: 1; height: var(--tl-h); gap: clamp(4px, .9vw, 10px); box-shadow: none; }
+#ficha .sheet-tug.tug-living .sheet-tug-track::before { content: none; display: none; }
+#ficha .sheet-tug.tug-living .tug-symbol-pair { gap: 0; }
+#ficha .sheet-tug.tug-living .sheet-tug-track path.tl-stroke { fill: none; filter: none; animation: none; stroke-dasharray: none; stroke-linecap: round; stroke-linejoin: round; transition: opacity .5s, stroke-width .2s; }
+#ficha .sheet-tug.tug-living .sheet-tug-track .tl-p1 { stroke-width: 2.6; opacity: .8; }
+#ficha .sheet-tug.tug-living .sheet-tug-track .tl-p2 { stroke-width: 1; opacity: .45; }
+#ficha .sheet-tug.tug-living .tl-tri.is-det .tl-stroke { stroke: var(--tl-det); }
+#ficha .sheet-tug.tug-living .tl-tri.is-asm .tl-stroke { stroke: var(--tl-asm); }
+#ficha .sheet-tug.tug-living .tl-tri.is-on .tl-p1 { opacity: 1; }
+#ficha .sheet-tug.tug-living .tl-ink { transform-box: fill-box; transform: scale(0); transition: transform .7s cubic-bezier(.2, .8, .2, 1.15); }
+#ficha .sheet-tug.tug-living .tl-tri.is-det .tl-ink { fill: url(#tl-ink-det); transform-origin: 100% 50%; } /* enche a partir de onde os dois se encontram */
+#ficha .sheet-tug.tug-living .tl-tri.is-asm .tl-ink { fill: url(#tl-ink-asm); transform-origin: 0% 50%; }
+#ficha .sheet-tug.tug-living .tl-tri.is-on .tl-ink { transform: scale(1); }
+#ficha .sheet-tug.tug-living .tl-glow { opacity: 0; transition: opacity .6s; }
+#ficha .sheet-tug.tug-living .tl-tri.is-det .tl-glow { fill: url(#tl-glow-det); } #ficha .sheet-tug.tug-living .tl-tri.is-asm .tl-glow { fill: url(#tl-glow-asm); }
+#ficha .sheet-tug.tug-living .tl-tri.is-on .tl-glow { opacity: .8; }
+#ficha .sheet-tug.tug-living .tl-tri.is-on { transform-box: fill-box; animation: tl-beat var(--bd, 1.6s) ease-in-out infinite var(--delay, 0s); }
+#ficha .sheet-tug.tug-living .tl-tri.is-det.is-on { transform-origin: 100% 50%; } #ficha .sheet-tug.tug-living .tl-tri.is-asm.is-on { transform-origin: 0% 50%; }
+@keyframes tl-beat { 0%, 100% { transform: scale(1); filter: brightness(1); } 12% { transform: scale(1.09); filter: brightness(1.45); } 26% { transform: scale(1.01); filter: brightness(1.05); } 38% { transform: scale(1.05); filter: brightness(1.25); } 60% { transform: scale(1); filter: brightness(1); } }
+/* fora do território: só o rascunho apagado, para o laço continuar inteiro */
+#ficha .sheet-tug.tug-living .tl-tri.is-out .tl-p1 { opacity: .32; } #ficha .sheet-tug.tug-living .tl-tri.is-out .tl-p2 { opacity: .14; }
+#ficha .sheet-tug.tug-living .tl-tri.is-out :is(.tl-ink, .tl-glow) { display: none; }
+#ficha .sheet-tug.tug-living .tug-symbol-button:not(:disabled):is(:hover, :focus-visible) .tl-p1 { stroke-width: 3.6; opacity: 1; }
+#ficha .sheet-tug.tug-living .sheet-tug-track.tl-pull-det { animation: tl-pull-det .7s cubic-bezier(.3, .7, .3, 1); }
+#ficha .sheet-tug.tug-living .sheet-tug-track.tl-pull-asm { animation: tl-pull-asm .7s cubic-bezier(.3, .7, .3, 1); }
+@keyframes tl-pull-det { 18% { transform: translateX(-12px); } 45% { transform: translateX(4px); } 70% { transform: translateX(-1.5px); } }
+@keyframes tl-pull-asm { 18% { transform: translateX(12px); } 45% { transform: translateX(-4px); } 70% { transform: translateX(1.5px); } }
+
+/* divisa: fenda que respira entre os territórios */
+#ficha .sheet-tug.tug-living .tug-division { top: -20px; bottom: -20px; left: calc(var(--div) - 11px); width: 22px; background: none; }
+#ficha .sheet-tug.tug-living .tug-division::before, #ficha .sheet-tug.tug-living .tug-division::after { content: none; display: none; }
+#ficha .sheet-tug.tug-living .tl-rift { display: block; width: 100%; height: 100%; overflow: visible; }
+#ficha .sheet-tug.tug-living .tl-rift path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+#ficha .sheet-tug.tug-living .tl-crack { stroke: var(--a-ink, #ede4d2); stroke-width: 1.6; }
+#ficha .sheet-tug.tug-living .tl-rift-glow { stroke: color-mix(in srgb, var(--tl-det-2) 50%, var(--tl-asm-2)); stroke-width: 9; opacity: .22; animation: tl-rift 3.2s ease-in-out infinite; }
+#ficha .sheet-tug.tug-living .tl-cap { stroke-width: .9; opacity: .7; }
+#ficha .sheet-tug.tug-living .tl-cap.is-det { stroke: var(--tl-det-2); } #ficha .sheet-tug.tug-living .tl-cap.is-asm { stroke: var(--tl-asm-2); }
+@keyframes tl-rift { 50% { opacity: .45; stroke-width: 13; } }
+
+@media (max-width: 640px) {
+  /* no celular os círculos ficam em cima e os laços ocupam a largura toda */
+  #ficha .sheet-tug.tug-living { --tl-ring: 64px; --tl-h: 34px; }
+  #ficha .sheet-tug.tug-living .sheet-tug-current-row { grid-template-columns: var(--tl-ring) 1fr var(--tl-ring); row-gap: 14px; padding: 16px 10px 20px; }
+  #ficha .sheet-tug.tug-living .tug-current-blue { grid-column: 3; grid-row: 1; }
+  #ficha .sheet-tug.tug-living .sheet-tug-track { grid-column: 1 / -1; grid-row: 2; gap: 3px; }
+  #ficha .sheet-tug.tug-living .tl-veins { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion=full]) #ficha .sheet-tug.tug-living :is(.tl-ring, .tl-tri, .tl-flow, .tl-rift-glow, .sheet-tug-track) { animation: none !important; }
+}
