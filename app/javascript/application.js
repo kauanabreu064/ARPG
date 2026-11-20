@@ -6,6 +6,7 @@ import "./submission_guard";
 import "./mutation_card_motion";
 import "./experience_shop";
 import "./sheet_visuals";
+import "./sheet_veins";
 import "./sheet_session_bar";
 import "./sheet_chapters";
 import "./sheet_a";

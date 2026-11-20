@@ -26,6 +26,42 @@ body.sheet-a {
 body.sheet-a.completed-sheet-page { background: var(--a-bg); --line: var(--a-line-2); --ink: var(--a-ink); --accent: var(--a-ink-2); }
 body.sheet-a.figma-page::before, body.sheet-a .sheet-balance-atmosphere, body.sheet-a .sheet-chapter-atmosphere { display: none; }
 body.sheet-a .sheet-injury-atmosphere { opacity: calc(var(--injury-strength, 0) * .3); }
+
+/* Veias (sheet_veins.js): surgem com o dano e pulsam num ritmo sorteado. Uma variável manda em tudo:
+   --injury acompanha --injury-strength (0 = ileso, 1 = à beira da morte) e transiciona suave quando muda. */
+@property --injury { syntax: "<number>"; inherits: true; initial-value: 0; }
+body.sheet-a .sheet-injury-atmosphere.has-veins {
+  --injury: var(--injury-strength, 0);
+  transition: --injury 1.6s cubic-bezier(.2,.7,.2,1);
+  opacity: 1; background: none;
+  /* nascem nas bordas; no estado crítico invadem o centro */
+  -webkit-mask-image: radial-gradient(ellipse 70% 62% at 50% 46%, rgb(0 0 0 / calc(.05 + var(--injury) * .4)) 22%, #000 82%);
+          mask-image: radial-gradient(ellipse 70% 62% at 50% 46%, rgb(0 0 0 / calc(.05 + var(--injury) * .4)) 22%, #000 82%);
+}
+body.sheet-a .sheet-injury-atmosphere.has-veins::after { display: none; }
+body.sheet-a .veins-beat { position: absolute; inset: 0; opacity: .74; transform-origin: 50% 46%; will-change: opacity, transform, filter; }
+body.sheet-a .veins-beat svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* rubor vermelho nas laterais e frio azulado nos cantos de cima */
+body.sheet-a .veins-flush {
+  position: absolute; inset: 0; opacity: calc(var(--injury) * .9);
+  background:
+    radial-gradient(ellipse 55% 70% at 0% 50%, #7a14286b, transparent 70%),
+    radial-gradient(ellipse 55% 70% at 100% 55%, #7a14286b, transparent 70%),
+    radial-gradient(ellipse 80% 45% at 50% 105%, #8d1a3080, transparent 70%),
+    radial-gradient(ellipse 45% 50% at 0% 0%, #1d2f6a5c, transparent 70%),
+    radial-gradient(ellipse 45% 50% at 100% 0%, #1a2a6052, transparent 70%);
+}
+/* cada trecho se desenha quando o dano passa do seu limiar --t */
+body.sheet-a .vein {
+  --p: clamp(0, calc((var(--injury) - var(--t)) / .1), 1);
+  fill: none; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: var(--len) var(--len);
+  stroke-dashoffset: calc(var(--len) * (1 - var(--p)));
+}
+body.sheet-a .vein-under { stroke: #170306; opacity: calc(var(--p) * .85); }
+body.sheet-a .vein-under-blue { stroke: #04081a; opacity: calc(var(--p) * .7); }
+body.sheet-a .vein-core { opacity: calc(var(--p) * var(--o, 1)); }
+body.sheet-a .vein-wave { fill: none; stroke: #ff3048; stroke-linecap: round; opacity: 0; mix-blend-mode: screen; }
 body.sheet-a.figma-page::after { background: radial-gradient(ellipse 36% 44% at 50% 40%, rgb(var(--active-mutation-rgb, 149 132 190) / .13), transparent 70%); }
 body.sheet-a h1, body.sheet-a h2, body.sheet-a h3 { font-family: var(--a-serif); font-weight: 500; }
 
