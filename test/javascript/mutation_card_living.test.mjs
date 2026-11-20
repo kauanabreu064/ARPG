@@ -22,11 +22,15 @@ test('cada naipe cresce do seu jeito', () => {
   assert.match(mist, /class="lv-spore"/);   // esporos subindo
 });
 
-test('os filtros de cada carta têm id próprio (várias cartas na mesma página)', () => {
-  const svg = growthSvg('F', 1, 'lv42');
-  assert.match(svg, /id="lv42-wet"/);
-  assert.match(svg, /url\(#lv42-wet\)/);
+test('os gradientes de cada carta têm id próprio (várias cartas na mesma página)', () => {
+  const svg = growthSvg('I', 1, 'lv42');
+  assert.match(svg, /id="lv42-mist"/);
+  assert.match(svg, /url\(#lv42-mist\)/);
   assert.doesNotMatch(svg, /id="(?!lv42-)/);
+});
+
+test('nenhum naipe usa filtro SVG: com dezenas de cartas na página eles apagavam a arte', () => {
+  for (const suit of ['F', 'G', 'H', 'I']) assert.doesNotMatch(growthSvg(suit, 7, 'x'), /<filter|filter="/);
 });
 
 test('cada pedaço da mutação tem um limiar de aparecimento entre 0 e o degrau máximo', () => {
