@@ -401,6 +401,86 @@ body.sheet-a .sheet-session-bar [data-session-resource=assimilation] strong { co
   html:not([data-motion=full]) .mc-card[data-card-raised="true"] .mc-art img { transform: none; }
 }
 
+/* ── Carta viva (mutation_card_living.js) ──
+   O tecido da mutação cresce com o degrau (--g, do servidor: 0,12 no primeiro, 1 no último) e, com o ponteiro
+   sobre a carta (--hv), avança mais um pouco e passa a pulsar como batimento. Copas: veias; Ouros: raízes;
+   Espadas: células; Paus: névoa com esporos. Com recorte (.has-cut) a mutação fica entre a arte e o assunto
+   recortado; sem recorte, fica atrás da arte, desenhada com "lighten" (o fundo escuro dela some). */
+@property --hv { syntax: "<number>"; inherits: true; initial-value: 0; }
+.sheet-mutation-card.mc-living {
+  --lv-deep: color-mix(in srgb, var(--c) 22%, #000);
+  transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s ease, border-color .35s ease, --hv .9s cubic-bezier(.2, .7, .2, 1);
+  box-shadow: inset 0 1px 0 #ffffff26, inset 0 -2px 0 #0008, 0 2px 0 #000, 0 26px 44px -10px #000d, 0 0 calc(10px + var(--g, .3) * 36px) -10px color-mix(in srgb, var(--c) 70%, transparent);
+}
+.sheet-mutation-card.mc-living[data-card-raised="true"] { --hv: 1; }
+.mc-card.mc-living::before { display: none; } /* a borda passa a ser a membrana (.mc-rim) */
+.mc-living .mc-growth { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; transform-origin: 50% 40%; animation: lv-breathe 6s ease-in-out infinite; }
+.mc-living.has-cut .mc-growth { z-index: 1; }
+.mc-living:not(.has-cut) .mc-art { background: transparent; }
+.mc-living:not(.has-cut) .mc-art > img { mix-blend-mode: lighten; }
+.mc-living .mc-art-cut { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: cover; filter: drop-shadow(0 0 6px #000c); }
+.mc-living[data-card-raised="true"] .mc-growth { animation: lv-throb .95s ease-in-out infinite; }
+@keyframes lv-breathe { 0%, 100% { transform: scale(1); opacity: .85; } 50% { transform: scale(1.012); opacity: 1; } }
+@keyframes lv-throb {
+  0%, 100% { transform: scale(1); opacity: .88; filter: brightness(1); }
+  12% { transform: scale(1.022); opacity: 1; filter: brightness(1.55) saturate(1.2); }
+  24% { transform: scale(1.004); opacity: .9; filter: brightness(1.1); }
+  36% { transform: scale(1.014); opacity: 1; filter: brightness(1.35) saturate(1.15); }
+  62% { transform: scale(1); opacity: .88; filter: brightness(1); }
+}
+.mc-growth .lv-el { --p: clamp(0, calc((var(--g, .3) + var(--hv) * .28 - var(--t)) / .12), 1); }
+.mc-growth path.lv-el { fill: none; stroke-linecap: round; stroke-dasharray: var(--len); stroke-dashoffset: calc(var(--len) * (1 - var(--p))); opacity: calc(var(--p) * var(--o, 1)); transition: stroke-dashoffset 1.2s cubic-bezier(.2, .7, .2, 1), opacity 1.2s; }
+.mc-growth circle.lv-el, .mc-growth ellipse.lv-el { opacity: calc(var(--p) * var(--o, 1)); transform: scale(calc(.4 + var(--p) * .6)); transform-box: fill-box; transform-origin: center; transition: opacity 1.2s, transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+.mc-growth .lv-flow { --pf: clamp(0, calc((var(--g, .3) + var(--hv) * .28 - var(--t) - .12) / .1), 1); fill: none; stroke: var(--c-soft); stroke-linecap: round; stroke-dasharray: 3 26; mix-blend-mode: screen; opacity: calc(var(--pf) * (.45 + var(--hv) * .4)); animation: lv-flow var(--fd, 2s) linear infinite var(--delay, 0s); }
+.mc-growth .lv-drift { animation: lv-drift var(--dd, 7s) ease-in-out infinite var(--delay, 0s); }
+.mc-growth .lv-jiggle { animation: lv-jiggle var(--dj, 1.6s) ease-in-out infinite var(--delay, 0s); }
+.mc-growth .lv-wander { animation: lv-wander var(--dw, 14s) ease-in-out infinite alternate var(--delay, 0s); }
+.mc-growth .lv-spore-gate { opacity: clamp(0, calc((var(--g, .3) + var(--hv) * .28 - var(--t)) / .12), 1); }
+.mc-growth .lv-spore { animation: lv-rise var(--d, 7s) linear infinite var(--delay, 0s); }
+@keyframes lv-flow { to { stroke-dashoffset: -29; } }
+@keyframes lv-drift { 0%, 100% { transform: translate(0, 0); } 33% { transform: translate(1.6px, -1.2px); } 66% { transform: translate(-1.2px, 1.4px); } }
+@keyframes lv-jiggle { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(1px, .6px); } 50% { transform: translate(-.6px, 1px); } 75% { transform: translate(-1px, -.6px); } }
+@keyframes lv-wander { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
+@keyframes lv-rise { from { transform: translateY(10px); opacity: 0; } 20% { opacity: var(--o); } to { transform: translateY(-60px); opacity: 0; } }
+/* membrana ondulada entre a arte e o texto */
+.mc-living .mc-membrane { position: absolute; left: 0; right: 0; bottom: -1px; z-index: 2; width: 100%; height: 34px; pointer-events: none; }
+.mc-living .mc-membrane .mb-fill { fill: var(--paper); }
+.mc-living .mc-membrane .mb-edge { fill: none; stroke: color-mix(in srgb, var(--c) 75%, transparent); stroke-width: 1.2; filter: drop-shadow(0 0 calc(2px + var(--g, .3) * 5px) var(--c)); }
+.mc-living .mc-membrane .mb-edge-2 { fill: none; stroke: color-mix(in srgb, var(--c) 28%, transparent); stroke-width: .7; }
+/* borda-membrana com o detalhe do naipe */
+.mc-living .mc-rim { position: absolute; inset: 0; z-index: 7; width: 100%; height: 100%; pointer-events: none; }
+.mc-living .mc-rim .rim-outer { fill: none; stroke: color-mix(in srgb, var(--c) calc(35% + var(--g, .3) * 35%), transparent); stroke-width: 1.2; }
+.mc-living .mc-rim .rim-inner { fill: none; stroke: color-mix(in srgb, var(--c) 22%, transparent); stroke-width: .8; }
+.mc-living .mc-rim .rim-detail { fill: none; stroke: var(--c); stroke-width: .9; stroke-linecap: round; opacity: calc(.55 + var(--g, .3) * .45); }
+.mc-living .mc-rim .rim-bead { fill: color-mix(in srgb, var(--c) 20%, transparent); stroke: var(--c); stroke-width: .8; }
+.mc-living .mc-rim .rim-dot { fill: var(--c-soft); }
+.mc-living .mc-rim .rim-knot { fill: var(--lv-deep); stroke: var(--c); stroke-width: 1; }
+/* medalhões em forma de célula, com núcleo e brilho que cresce com a mutação */
+.mc-living .mc-medal {
+  border: 0; border-radius: 52% 48% 55% 45% / 47% 55% 45% 53%; color: var(--c-soft);
+  background: radial-gradient(circle at 34% 28%, #ffffff40, transparent 22%), radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--c) 35%, transparent), var(--lv-deep) 62%, #0b0a09 100%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 75%, transparent), inset 0 -6px 10px #0009, 0 0 calc(6px + var(--g, .3) * 16px) color-mix(in srgb, var(--c) 45%, transparent), 0 4px 10px #000a;
+  text-shadow: 0 0 8px var(--c); animation: lv-morph 9s ease-in-out infinite;
+}
+.mc-living .mc-rank { animation-delay: -4s; }
+.mc-living .mc-suit svg { filter: drop-shadow(0 0 4px var(--c)); }
+.mc-living[data-card-raised="true"] .mc-medal { animation: lv-morph 3s ease-in-out infinite, lv-podbeat .95s ease-in-out infinite; }
+@keyframes lv-morph { 0%, 100% { border-radius: 52% 48% 55% 45% / 47% 55% 45% 53%; } 33% { border-radius: 45% 55% 48% 52% / 55% 46% 54% 45%; } 66% { border-radius: 55% 45% 52% 48% / 46% 52% 48% 54%; } }
+@keyframes lv-podbeat { 12% { filter: brightness(1.5); } 36% { filter: brightness(1.25); } 0%, 62%, 100% { filter: brightness(1); } }
+/* escada de mutações como espinha: nós ligados; o atual pulsa */
+.mc-living .mc-ladder { position: relative; align-items: center; gap: 9px; }
+.mc-living .mc-ladder::before { content: ""; position: absolute; left: 5px; right: 5px; top: 50%; height: 1px; background: color-mix(in srgb, var(--c) 35%, transparent); }
+.mc-living .mc-ladder li { position: relative; width: 10px; height: 10px; transform: none; border-radius: 50%; background: var(--paper); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); }
+.mc-living .mc-ladder li.is-owned { background: color-mix(in srgb, var(--c) 55%, transparent); border-color: var(--c); }
+.mc-living .mc-ladder li.is-current { width: 12px; height: 12px; background: var(--c-soft); border-color: var(--c); box-shadow: 0 0 8px var(--c); }
+.mc-living .mc-ladder li.is-current::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid var(--c); animation: lv-halo 2.4s ease-out infinite; }
+@keyframes lv-halo { from { transform: scale(1); opacity: .8; } to { transform: scale(2.4); opacity: 0; } }
+/* fora da tela, nada anima */
+.mc-living.is-offscreen .mc-growth, .mc-living.is-offscreen .mc-growth *, .mc-living.is-offscreen .mc-medal, .mc-living.is-offscreen .mc-ladder li::after { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion=full]) .mc-living .mc-growth, html:not([data-motion=full]) .mc-living .mc-growth *, html:not([data-motion=full]) .mc-living .mc-medal, html:not([data-motion=full]) .mc-living .mc-ladder li::after { animation: none !important; }
+}
+
 /* ───────────── Inventário ───────────── */
 #ficha #inventory-state { margin: 0; padding: 0; border: 0; background: none; }
 #ficha #inventory-state .inventory-add-trigger { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border: 1px solid var(--a-ink-3); border-radius: 0; background: none; color: var(--a-ink); font: 500 1rem var(--a-sans); cursor: pointer; }

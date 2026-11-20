@@ -15,6 +15,13 @@ class AssimilationCatalog
     path if card_key.present? && Rails.root.join("app/assets/images", path).file?
   end
 
+  # Só o assunto da arte do Aspecto, com fundo transparente: a "Carta viva" desenha a mutação entre a arte e ele.
+  # Paisagens e texturas de fundo inteiro não têm recorte.
+  def self.card_cut(card_key)
+    path = "cards/cut/#{card_key}.webp"
+    path if card_key.present? && Rails.root.join("app/assets/images", path).file?
+  end
+
   def self.visual_palette(reference)
     return "94 164 199" if reference&.fetch("card", "").to_s.end_with?("H")
 

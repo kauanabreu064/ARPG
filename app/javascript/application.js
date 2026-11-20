@@ -4,6 +4,7 @@ import "./list_filter";
 import "./portrait_crop";
 import "./submission_guard";
 import "./mutation_card_motion";
+import "./mutation_card_living";
 import "./experience_shop";
 import "./sheet_visuals";
 import "./sheet_veins";

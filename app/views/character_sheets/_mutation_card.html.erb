@@ -12,13 +12,18 @@
 <% tier = tiers.index { |entry| entry["key"] == key } %>
 <% owned = Array(local_assigns[:owned_keys]) %>
 <% minimum_level = reference&.fetch("minimum_level", 0).to_i %>
-<% art = (key && AssimilationCatalog.art(key)) || AssimilationCatalog.card_art(card_key) %>
+<% own_art = key && AssimilationCatalog.art(key) %>
+<% art = own_art || AssimilationCatalog.card_art(card_key) %>
+<%# Carta viva: o tecido da mutação cresce com o degrau (--g) e passa por trás do assunto recortado da arte do Aspecto. %>
+<% cut = !own_art && AssimilationCatalog.card_cut(card_key) %>
+<% growth = tier && tiers.size > 1 ? 0.12 + 0.88 * tier.fdiv(tiers.size - 1) : 0.3 %>
 <% cost_label = %w[A B C].filter_map { |symbol| (amount = cost[symbol].to_i).positive? ? "#{amount} #{(amount > 1 ? RuleSymbols::PLURALS : RuleSymbols::NAMES).fetch(symbol)}" : nil }.join(", ") %>
-<article class="sheet-mutation-card mc-card" tabindex="0" aria-label="<%= mutation["name"] %>" data-mutation-category="<%= category %>" data-mutation-palette="<%= AssimilationCatalog.visual_palette(reference) %>" data-mutation-key="<%= key %>" data-tier="<%= tier.to_i + 1 %>" data-rank="<%= card&.fetch("rank") %>" data-rank-group="<%= rank_group(card&.fetch("rank")) %>" style="--mutation-rgb: <%= AssimilationCatalog.visual_palette(reference) %>;">
+<article class="sheet-mutation-card mc-card mc-living<%= " has-cut" if cut %>" tabindex="0" aria-label="<%= mutation["name"] %>" data-mutation-category="<%= category %>" data-mutation-palette="<%= AssimilationCatalog.visual_palette(reference) %>" data-mutation-key="<%= key %>" data-card-key="<%= card_key %>" data-tier="<%= tier.to_i + 1 %>" data-rank="<%= card&.fetch("rank") %>" data-rank-group="<%= rank_group(card&.fetch("rank")) %>" style="--mutation-rgb: <%= AssimilationCatalog.visual_palette(reference) %>; --g: <%= growth.round(3) %>;">
   <div class="mutation-wild-aura" aria-hidden="true"></div>
   <div class="mc">
     <figure class="mc-art<%= " mc-art-empty" unless art %>">
       <% if art %><%= image_tag art, alt: "Ilustração do Aspecto #{mutation["card_name"]}", loading: "lazy", decoding: "async" %><% end %>
+      <% if cut %><%= image_tag cut, alt: "", class: "mc-art-cut", loading: "lazy", decoding: "async" %><% end %>
       <figcaption class="visually-hidden"><%= type_label %> · <%= mutation["card_name"] %></figcaption>
     </figure>
     <span class="mc-medal mc-suit" title="<%= type_label %>"><%= suit_icon(category) %></span>

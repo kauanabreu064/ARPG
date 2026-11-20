@@ -89,6 +89,32 @@ class SheetVisualTest < ActionDispatch::IntegrationTest
     assert_select ".mc-card .mc-medal.mc-rank", text: "2"
     assert_select ".mc-card .mc-aspect", text: /Assimilação Reativa/
     assert_select ".mutation-wild-aura", count: 1
+    # Carta viva: o degrau vira --g (1º de 6 = 0,12) e a arte própria da mutação não usa o recorte do Aspecto
+    assert_select ".mc-card.mc-living[data-card-key='2F'][style*='--g: 0.12']", count: 1
+    assert_select ".mc-card.has-cut", count: 0
+    assert_select ".mc-card .mc-art-cut", count: 0
+  end
+
+  test "Carta viva: a arte do Aspecto ganha o recorte do assunto e o degrau mais alto cresce por inteiro" do
+    event = AssimilationEvent.create!(
+      character_sheet: @sheet, kind: :advancement, level: 3, status: :completed, started_by_id: @membership.user_id,
+      request_token: SecureRandom.uuid, before_levels: {}, after_levels: {}, symbols: { "A" => 1, "B" => 0, "C" => 0 }, spent: { "A" => 1, "B" => 0, "C" => 0 }
+    )
+    tiers = AssimilationCatalog::CARDS.fetch("7F").fetch("mutations")
+    mutation = AssimilationCatalog::MUTATIONS.fetch(tiers.last.fetch("key"))
+    @sheet.acquired_mutations.create!(assimilation_event: event, mutation_key: mutation["key"], name: mutation["name"], card_name: mutation["card_name"],
+                                      cost: mutation["cost"], description: mutation["description"], bonuses: mutation["bonuses"] || {}, request_token: SecureRandom.uuid)
+    get campaign_character_sheet_url(@campaign)
+    assert_select ".mc-card.mc-living.has-cut[data-card-key='7F'][style*='--g: 1.0']", count: 1
+    assert_select ".mc-card .mc-art img[src*='cards/7F']", count: 1
+    assert_select ".mc-card .mc-art img.mc-art-cut[src*='cards/cut/7F']", count: 1
+  end
+
+  test "recortes existem só para Aspectos com assunto separado do fundo" do
+    with_cut = AssimilationCatalog::CARDS.keys.select { |key| AssimilationCatalog.card_cut(key) }
+    assert_equal 35, with_cut.size
+    assert_empty with_cut.select { |key| key.end_with?("I") }, "paisagens de Paus não têm recorte"
+    assert_nil AssimilationCatalog.card_cut("2G"), "texturas de fundo inteiro não têm recorte"
   end
 
   test "cada um dos 52 Aspectos tem arte original; a arte por mutação só vale quando o manifesto aponta um arquivo existente" do
