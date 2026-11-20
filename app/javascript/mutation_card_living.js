@@ -57,15 +57,11 @@ const rootRoots = (r) => Array.from({ length: 9 }, (_, i) => (i % 3 === 2
   ? [r() * W, H + 4, -Math.PI / 2 + (r() - 0.5) * 0.5, r() * 0.5]
   : [r() * W, -4, Math.PI / 2 + (r() - 0.5) * 0.5, r() * 0.5]));
 
-function filters(id) {
-  return `<filter id="${id}-blur"><feGaussianBlur stdDeviation="2.4"/></filter>
-    <filter id="${id}-mist" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
-    <filter id="${id}-wet" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="1" result="h"/>
-      <feSpecularLighting in="h" surfaceScale="2.2" specularConstant=".7" specularExponent="24" lighting-color="#ffffff" result="sp"><feDistantLight azimuth="235" elevation="50"/></feSpecularLighting>
-      <feComposite in="sp" in2="SourceAlpha" operator="in" result="sheen"/>
-      <feComposite in="SourceGraphic" in2="sheen" operator="arithmetic" k1="0" k2="1" k3=".45" k4="0"/>
-    </filter>`;
+// Sem filtros SVG: com dezenas de cartas na página, desfoque e luz especular por carta esgotavam o
+// navegador e a camada inteira era pintada de preto por cima da arte. Halo, brilho e névoa são traços
+// e gradientes comuns.
+function defs(id) {
+  return `<radialGradient id="${id}-mist"><stop offset="0" style="stop-color:var(--c);stop-opacity:.26"/><stop offset=".6" style="stop-color:var(--c);stop-opacity:.1"/><stop offset="1" style="stop-color:var(--c);stop-opacity:0"/></radialGradient>`;
 }
 
 // SVG da mutação de um naipe. `id` deixa os filtros únicos por carta.
@@ -77,8 +73,10 @@ export function growthSvg(suit, seed, id) {
     const list = branches(rng, suit === "F"
       ? { max: 70, steps: 12, len: 9, wobble: 0.5, width: 2.2, roots: veinRoots, pull: [W / 2, H * 0.35] }
       : { max: 55, steps: 14, len: 11, wobble: 0.22, width: 3.2, roots: rootRoots });
-    body += `<g filter="url(#${id}-blur)">${list.map((b) => pathEl(b.d, b.w * 2.4, b.t, "var(--lv-deep)", 0.8)).join("")}</g>`;
-    body += `<g filter="url(#${id}-wet)">${list.map((b) => pathEl(b.d, b.w, b.t, b.w > 1.5 ? "var(--c)" : "var(--c-soft)", 0.9)).join("")}</g>`;
+    // halo escuro largo, o vaso, e um fio de brilho deslocado para cima-esquerda (o "molhado")
+    body += `<g>${list.map((b) => pathEl(b.d, b.w * 3.4, b.t, "var(--lv-deep)", 0.45)).join("")}</g>`;
+    body += `<g>${list.map((b) => pathEl(b.d, b.w, b.t, b.w > 1.5 ? "var(--c)" : "var(--c-soft)", 0.9)).join("")}</g>`;
+    body += `<g transform="translate(-.5 -.6)">${list.filter((b) => b.w > 1.1).map((b) => pathEl(b.d, b.w * 0.3, b.t, "#fff", 0.32)).join("")}</g>`;
     // sangue (Copas) ou seiva (Ouros) correndo da raiz para a ponta, cada veia no seu ritmo
     body += `<g>${list.filter((b) => b.w > 0.9).map((b) => `<path class="lv-flow" d="${b.d}" stroke-width="${Math.max(0.8, b.w * 0.55).toFixed(2)}" style="--t:${b.t.toFixed(3)};--fd:${(suit === "F" ? 1.1 + rng() * 1.4 : 2.2 + rng() * 2).toFixed(2)}s;--delay:${(-rng() * 3).toFixed(2)}s"/>`).join("")}</g>`;
   } else if (suit === "H") {
@@ -92,25 +90,25 @@ export function growthSvg(suit, seed, id) {
         + `<circle class="lv-el" cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="color-mix(in srgb, var(--c) 14%, transparent)" stroke="var(--c)" stroke-width=".9" style="--t:${t.toFixed(3)};--o:.85"/>`
         + `<g class="lv-jiggle" style="--dj:${(1 + rng() * 1.4).toFixed(2)}s;--delay:${(-rng() * 2).toFixed(2)}s"><circle class="lv-el" cx="${f1(x + (rng() - 0.5) * r * 0.6)}" cy="${f1(y + (rng() - 0.5) * r * 0.6)}" r="${f1(r * 0.28)}" fill="var(--c-soft)" style="--t:${(t + 0.04).toFixed(3)};--o:.7"/></g></g>`;
     }
-    body += `<g filter="url(#${id}-wet)">${cells}</g>`;
+    body += `<g>${cells}</g>`;
   } else {
     let mist = "";
     for (let i = 0; i < 14; i++) {
       const x = rng() * W, y = H * (0.55 + rng() * 0.5), t = rng() * 0.7;
-      mist += `<g class="lv-wander" style="--dw:${(10 + rng() * 10).toFixed(1)}s;--delay:${(-rng() * 10).toFixed(1)}s"><ellipse class="lv-el" cx="${f1(x)}" cy="${f1(y)}" rx="${f1(40 + rng() * 60)}" ry="${f1(14 + rng() * 22)}" fill="color-mix(in srgb, var(--c) 22%, transparent)" style="--t:${t.toFixed(3)};--o:.6"/></g>`;
+      mist += `<g class="lv-wander" style="--dw:${(10 + rng() * 10).toFixed(1)}s;--delay:${(-rng() * 10).toFixed(1)}s"><ellipse class="lv-el" cx="${f1(x)}" cy="${f1(y)}" rx="${f1(40 + rng() * 60)}" ry="${f1(14 + rng() * 22)}" fill="url(#${id}-mist)" style="--t:${t.toFixed(3)};--o:.6"/></g>`;
     }
     for (let i = 0; i < 9; i++) {
       const top = rng() < 0.5, x = rng() * W, t = rng() * 0.6;
-      mist += `<g class="lv-wander" style="--dw:${(12 + rng() * 10).toFixed(1)}s;--delay:${(-rng() * 10).toFixed(1)}s"><ellipse class="lv-el" cx="${f1(x)}" cy="${top ? -10 : H * 0.5}" rx="${f1(50 + rng() * 50)}" ry="${f1(18 + rng() * 18)}" fill="color-mix(in srgb, var(--c) 22%, transparent)" style="--t:${(t + 0.2).toFixed(3)};--o:.6"/></g>`;
+      mist += `<g class="lv-wander" style="--dw:${(12 + rng() * 10).toFixed(1)}s;--delay:${(-rng() * 10).toFixed(1)}s"><ellipse class="lv-el" cx="${f1(x)}" cy="${top ? -10 : H * 0.5}" rx="${f1(50 + rng() * 50)}" ry="${f1(18 + rng() * 18)}" fill="url(#${id}-mist)" style="--t:${(t + 0.2).toFixed(3)};--o:.6"/></g>`;
     }
     let spores = "";
     for (let i = 0; i < 46; i++) {
       const x = rng() * W, y = H * (0.3 + rng() * 0.7), t = rng() * 0.9;
       spores += `<g class="lv-spore-gate" style="--t:${t.toFixed(3)}"><circle class="lv-spore" cx="${f1(x)}" cy="${f1(y)}" r="${f1(0.7 + rng() * 1.4)}" fill="var(--c-soft)" style="--o:${(0.4 + rng() * 0.5).toFixed(2)};--d:${(5 + rng() * 6).toFixed(1)}s;--delay:${(-rng() * 8).toFixed(1)}s"/></g>`;
     }
-    body += `<g filter="url(#${id}-mist)">${mist}</g>${spores}`;
+    body += `<g>${mist}</g>${spores}`;
   }
-  return `<svg class="mc-growth" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs>${filters(id)}</defs>${body}</svg>`;
+  return `<svg class="mc-growth" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs>${defs(id)}</defs>${body}</svg>`;
 }
 
 // Contorno de cartão arredondado levemente ondulado, como uma membrana esticada. Devolve [x, y, nx, ny].
