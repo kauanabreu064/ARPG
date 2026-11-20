@@ -8,6 +8,7 @@ import "./mutation_card_living";
 import "./experience_shop";
 import "./sheet_visuals";
 import "./sheet_veins";
+import "./sheet_tug_living";
 import "./sheet_session_bar";
 import "./sheet_chapters";
 import "./sheet_a";
