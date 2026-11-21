@@ -3,6 +3,7 @@
 <% injury = @character_sheet.health_points.nil? || health_maximum <= 0 ? 0.0 : (1.0 - @character_sheet.health_points.fdiv(health_maximum)).clamp(0.0, 1.0) %>
 <% preview_health = Rails.env.development? && params[:preview_health].present? ? params[:preview_health].to_i.clamp(0, 100) : nil %>
 <% injury = 1.0 - preview_health / 100.0 if preview_health %>
+<% if sheet_visual_a? %><div class="sheet-assimilation-growth" aria-hidden="true" data-growth-seed="<%= @character_sheet.id %>" style="--asm-strength: <%= sheet_growth_strength(@character_sheet) %>;"></div><% end %>
 <div class="sheet-injury-atmosphere" aria-hidden="true"<%= %( data-veins-seed="#{@character_sheet.id}").html_safe if sheet_visual_a? %> style="--injury-strength: <%= injury.round(4) %>; --injury-pulse-low: <%= (injury * 0.28).round(4) %>; --injury-pulse-high: <%= (injury * 0.7).round(4) %>; --injury-period: <%= (7 - injury * 4).round(2) %>s;"></div>
 <div class="sheet-balance-atmosphere" aria-hidden="true" style="--balance-position: <%= @character_sheet.determination_level * 10 %>%; --determination-opacity: <%= (0.1 + @character_sheet.determination_level * 0.022).round(3) %>; --assimilation-opacity: <%= (0.18 + @character_sheet.assimilation_level * 0.035).round(3) %>;"></div>
 <div class="sheet-chapter-atmosphere" data-sheet-chapter-atmosphere data-chapter="identity" aria-hidden="true"></div>

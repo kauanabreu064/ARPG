@@ -27,41 +27,62 @@ body.sheet-a.completed-sheet-page { background: var(--a-bg); --line: var(--a-lin
 body.sheet-a.figma-page::before, body.sheet-a .sheet-balance-atmosphere, body.sheet-a .sheet-chapter-atmosphere { display: none; }
 body.sheet-a .sheet-injury-atmosphere { opacity: calc(var(--injury-strength, 0) * .3); }
 
-/* Veias (sheet_veins.js): surgem com o dano e pulsam num ritmo sorteado. Uma variável manda em tudo:
-   --injury acompanha --injury-strength (0 = ileso, 1 = à beira da morte) e transiciona suave quando muda. */
+/* Fundo vivo (sheet_veins.js): duas redes no mesmo traço — fios finos que bifurcam em ângulo agudo.
+   Veias (dano, --injury ← --injury-strength): vermelhas, das laterais e de baixo, com batimento irregular.
+   Micélio (Assimilação, --asm ← --asm-strength): roxo, colônias nos cantos, onda de luz lenta.
+   Cada trecho aparece quando a força passa do seu limiar --t; perto das colônias as veias são tomadas (violeta). */
 @property --injury { syntax: "<number>"; inherits: true; initial-value: 0; }
-body.sheet-a .sheet-injury-atmosphere.has-veins {
-  --injury: var(--injury-strength, 0);
-  transition: --injury 1.6s cubic-bezier(.2,.7,.2,1);
-  opacity: 1; background: none;
-  /* nascem nas bordas; no estado crítico invadem o centro */
-  -webkit-mask-image: radial-gradient(ellipse 70% 62% at 50% 46%, rgb(0 0 0 / calc(.05 + var(--injury) * .4)) 22%, #000 82%);
-          mask-image: radial-gradient(ellipse 70% 62% at 50% 46%, rgb(0 0 0 / calc(.05 + var(--injury) * .4)) 22%, #000 82%);
-}
+@property --asm { syntax: "<number>"; inherits: true; initial-value: 0; }
+body.sheet-a .sheet-assimilation-growth { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+body.sheet-a :is(.sheet-assimilation-growth, .sheet-injury-atmosphere) { --asm: var(--asm-strength, 0); transition: --asm 2.2s cubic-bezier(.2, .7, .2, 1), --injury 1.6s cubic-bezier(.2, .7, .2, 1); }
+body.sheet-a .sheet-injury-atmosphere.has-veins { --injury: var(--injury-strength, 0); opacity: calc(1 - var(--asm) * .22); background: none; }
 body.sheet-a .sheet-injury-atmosphere.has-veins::after { display: none; }
-body.sheet-a .veins-beat { position: absolute; inset: 0; opacity: .74; transform-origin: 50% 46%; will-change: opacity, transform, filter; }
-body.sheet-a .veins-beat svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* rubor vermelho nas laterais e frio azulado nos cantos de cima */
-body.sheet-a .veins-flush {
-  position: absolute; inset: 0; opacity: calc(var(--injury) * .9);
-  background:
-    radial-gradient(ellipse 55% 70% at 0% 50%, #7a14286b, transparent 70%),
-    radial-gradient(ellipse 55% 70% at 100% 55%, #7a14286b, transparent 70%),
-    radial-gradient(ellipse 80% 45% at 50% 105%, #8d1a3080, transparent 70%),
-    radial-gradient(ellipse 45% 50% at 0% 0%, #1d2f6a5c, transparent 70%),
-    radial-gradient(ellipse 45% 50% at 100% 0%, #1a2a6052, transparent 70%);
+/* paleta: o fundo esfria com o nível (fica embaixo das duas redes) */
+body.sheet-a .sg-cool { position: absolute; inset: 0; background: #0c0a14; opacity: var(--asm); }
+body.sheet-a .sg-myc-layer { position: absolute; inset: 0; opacity: calc(1 - var(--injury-now, 0) * .18); transition: opacity 1.6s; }
+body.sheet-a .sg-net { --lvl: 0; }
+body.sheet-a .sg-net.is-myc { --lvl: var(--asm); }
+body.sheet-a .sg-net.is-vein { --lvl: var(--injury); }
+/* nascem nas bordas; o centro, onde está o texto, só é tomado nos níveis altos */
+body.sheet-a .sg-net {
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 46%, rgb(0 0 0 / calc(.08 + var(--lvl) * .55)) 24%, #000 84%);
+          mask-image: radial-gradient(ellipse 62% 58% at 50% 46%, rgb(0 0 0 / calc(.08 + var(--lvl) * .55)) 24%, #000 84%);
 }
-/* cada trecho se desenha quando o dano passa do seu limiar --t */
-body.sheet-a .vein {
-  --p: clamp(0, calc((var(--injury) - var(--t)) / .1), 1);
-  fill: none; stroke-linecap: round; stroke-linejoin: round;
-  stroke-dasharray: var(--len) var(--len);
-  stroke-dashoffset: calc(var(--len) * (1 - var(--p)));
+body.sheet-a .sg-myc-layer.sg-net { position: absolute; }
+body.sheet-a .sg-beat { position: absolute; inset: 0; transform-origin: 50% 46%; will-change: opacity, transform, filter; }
+body.sheet-a .sg-beat svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+body.sheet-a .sg-tint { position: absolute; inset: 0; opacity: calc(var(--lvl) * .85); }
+body.sheet-a .is-myc .sg-tint { background: radial-gradient(ellipse 50% 55% at 100% 8%, #3d2a6a66, transparent 70%), radial-gradient(ellipse 50% 55% at 0% 92%, #34245c66, transparent 70%), radial-gradient(ellipse 40% 40% at 78% 100%, #2c1f4f55, transparent 70%); }
+body.sheet-a .is-vein .sg-tint { background: radial-gradient(ellipse 50% 65% at 0% 50%, #6a12226b, transparent 70%), radial-gradient(ellipse 50% 65% at 100% 55%, #6a12226b, transparent 70%), radial-gradient(ellipse 70% 40% at 50% 105%, #7a183070, transparent 70%); }
+body.sheet-a .sg-hy { --p: clamp(0, calc((var(--lvl) - var(--t)) / .05), 1); fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: var(--len) var(--len); stroke-dashoffset: calc(var(--len) * (1 - var(--p))); }
+body.sheet-a .sg-under { opacity: calc(var(--p) * .8); }
+body.sheet-a .is-myc .sg-under { stroke: #0d0718; } body.sheet-a .is-vein .sg-under { stroke: #1a0306; }
+body.sheet-a .sg-core { opacity: calc(var(--p) * var(--o, .8)); }
+/* disputa: onde o micélio chega, a veia vai do vermelho ao violeta conforme o nível e a proximidade da colônia */
+body.sheet-a .sg-core.sg-takeable { stroke: color-mix(in srgb, var(--vc) calc(100% - clamp(0, var(--asm) * 1.5 - .25, 1) * var(--c, 0) * 92%), #a585e0); }
+body.sheet-a .sg-node { opacity: calc(clamp(0, (var(--lvl) - var(--t)) / .05, 1) * .85); }
+body.sheet-a .is-myc .sg-node { fill: #b99be6; } body.sheet-a .is-myc .sg-spore { fill: #e3d4ff; }
+body.sheet-a .is-vein .sg-node { fill: #8c1a28; } body.sheet-a .is-vein .sg-spore { fill: #d4404e; }
+body.sheet-a .is-vein .sg-node.sg-taken { fill: #c8abeb; opacity: calc(clamp(0, (var(--lvl) - var(--t)) / .05, 1) * clamp(0, var(--asm) * 1.6 - .4, 1) * .9); }
+/* onda de luz (micélio) ou de sangue (veias) saindo da origem de cada colônia */
+body.sheet-a .sg-glow { --p: clamp(0, calc((var(--lvl) - var(--t)) / .05), 1); fill: none; stroke-linecap: round; opacity: 0; mix-blend-mode: screen;
+  animation: sg-wave var(--period, 7s) ease-in-out infinite; animation-delay: calc(var(--d) * var(--travel, 3.4s) + var(--ph, 0s)); }
+body.sheet-a .is-myc .sg-glow { stroke: #e6d8ff; }
+body.sheet-a .is-vein .sg-glow { stroke: #ff5a66; --period: 4.2s; --travel: 1.6s; }
+@keyframes sg-wave { 0%, 100% { opacity: 0; } 12% { opacity: calc(var(--p) * .55); } 30% { opacity: 0; } }
+body.sheet-a .sg-flow { --p: clamp(0, calc((var(--lvl) - var(--t)) / .05), 1); fill: none; stroke-linecap: round; stroke-dasharray: 1.5 40; opacity: calc(var(--p) * .6); animation: sg-flow var(--fd, 9s) linear infinite; animation-delay: var(--ph, 0s); }
+body.sheet-a .is-myc .sg-flow { stroke: #d9c6ff; } body.sheet-a .is-vein .sg-flow { stroke: #ff7a84; }
+@keyframes sg-flow { to { stroke-dashoffset: -415; } }
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion=full]) body.sheet-a :is(.sg-glow, .sg-flow) { animation: none; }
 }
-body.sheet-a .vein-under { stroke: #170306; opacity: calc(var(--p) * .85); }
-body.sheet-a .vein-under-blue { stroke: #04081a; opacity: calc(var(--p) * .7); }
-body.sheet-a .vein-core { opacity: calc(var(--p) * var(--o, 1)); }
-body.sheet-a .vein-wave { fill: none; stroke: #ff3048; stroke-linecap: round; opacity: 0; mix-blend-mode: screen; }
+/* paleta: a tinta da ficha esfria e a Determinação desbota com o nível (--g vem de --lv, que interpola sozinho) */
+#ficha {
+  --a-ink: color-mix(in srgb, #ede4d2 calc(100% - var(--g, 0) * 55%), #cfc8ec);
+  --a-det: color-mix(in srgb, #e2866a calc(100% - var(--g, 0) * 65%), #8a8590);
+  --a-det-2: color-mix(in srgb, #f4b98c calc(100% - var(--g, 0) * 65%), #8a8590);
+  color: var(--a-ink);
+}
 body.sheet-a.figma-page::after { background: radial-gradient(ellipse 36% 44% at 50% 40%, rgb(var(--active-mutation-rgb, 149 132 190) / .13), transparent 70%); }
 body.sheet-a h1, body.sheet-a h2, body.sheet-a h3 { font-family: var(--a-serif); font-weight: 500; }
 

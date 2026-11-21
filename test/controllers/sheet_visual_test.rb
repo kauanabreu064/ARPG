@@ -25,6 +25,8 @@ class SheetVisualTest < ActionDispatch::IntegrationTest
     assert_select "[data-ficha-state][data-level='7']"
     assert_select ".a-stamp [data-ficha-stamp]", text: "Transformação avançada"
     assert_select "svg.a-defs #a-membrane-3"
+    # micélio ao fundo: nível 7 → força (7 - 1) / 9 × 0,97 + 0,03
+    assert_select ".sheet-assimilation-growth[data-growth-seed='#{@sheet.id}'][style*='--asm-strength: 0.677']", count: 1
   end
 
   test "o nível vem do nível de Assimilação e não dos pontos disponíveis" do
@@ -38,6 +40,7 @@ class SheetVisualTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "body.sheet-a", count: 0
     assert_select "body.completed-sheet-page"
+    assert_select ".sheet-assimilation-growth", count: 0
     assert_select ".sheet-tug-track"
     %w[#ficha .a-stamp .tug-division .a-sec-head svg.a-defs [data-motion-toggle]].each { |selector| assert_select selector, count: 0 }
   end

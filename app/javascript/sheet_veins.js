@@ -1,16 +1,11 @@
-// Veias da ficha "Arquivo Biológico": quanto mais dano, mais veias surgem ao fundo, pulsando num ritmo irregular.
-// Só apresentação. O dano vem de --injury-strength (0–1) na .sheet-injury-atmosphere, calculado em show.html.erb
-// e atualizado ao vivo por sheet_visuals.js. O desenho é sorteado com a ficha como semente: cada personagem tem
-// o próprio mapa de veias, sempre o mesmo. Protótipo de referência: design_lab/veias-v2.html.
+// Fundo vivo da ficha "Arquivo Biológico": duas redes no mesmo traço, desenhadas atrás de tudo.
+//  · veias (dano): vermelhas, saem das laterais e de baixo, surgem conforme a Saúde cai e batem num ritmo irregular;
+//  · micélio (Assimilação): roxo, nasce em colônias nos cantos e se espalha em frentes circulares conforme o nível.
+// As duas disputam espaço: perto das colônias as veias vão ficando violeta (tomadas) conforme o nível sobe.
+// Cada trecho tem um limiar (--t) e aparece quando o dano (--injury) ou a Assimilação (--asm) passa dele.
 
 export const VIEW = { W: 1600, H: 900 };
-const CX = VIEW.W / 2, CY = VIEW.H * 0.46;
-
-// vermelha: rede principal (troncos grossos que afinam até capilar). azul: rede menor e mais fina por cima.
-export const NETWORKS = {
-  red:  { max: 240, roots: [10, 13], width: [4.2, 6.8], t: [0.02, 0.34], salt: 49297, minBranch: 0.55 },
-  blue: { max: 200, roots: [14, 19], width: [1.3, 2.4], t: [0.06, 0.5], salt: 7717, minBranch: 0.35 }
-};
+const { W, H } = VIEW;
 
 export function mulberry32(a) {
   return () => {
@@ -19,7 +14,7 @@ export function mulberry32(a) {
   };
 }
 
-// Catmull-Rom -> cúbicas no intervalo [i0, i1], usando os vizinhos para a curva seguir lisa entre trechos.
+// Curva suave por pontos médios (quadráticas), entre os índices i0 e i1.
 export function smoothPath(pts, i0 = 0, i1 = pts.length - 1) {
   const f = (n) => n.toFixed(1);
   let d = `M${f(pts[i0][0])} ${f(pts[i0][1])}`;
@@ -30,80 +25,63 @@ export function smoothPath(pts, i0 = 0, i1 = pts.length - 1) {
   return d;
 }
 
-// Cor por espessura: vermelhas grossas em vinho, capilares em vermelho aberto; azuis finas mais claras.
-export function veinColor(width, blue = false) {
-  if (blue) {
-    const k = Math.min(1, Math.max(0, (width - 0.3) / 2));
-    return `rgb(${Math.round(78 - k * 34)} ${Math.round(112 - k * 48)} ${Math.round(196 - k * 62)})`;
-  }
-  const k = Math.min(1, Math.max(0, (width - 0.4) / 5));
-  return `rgb(${Math.round(150 - k * 72)} ${Math.round(22 - k * 12)} ${Math.round(38 - k * 12)})`;
-}
+// Colônias: [x, y, nível (0..1) em que começam a crescer].
+export const MYC_COLONIES = [[W + 20, -30, 0], [-30, H + 20, 0.07], [W * 0.78, H + 30, 0.28], [-30, H * 0.18, 0.42], [W * 0.42, -30, 0.58], [W + 30, H * 0.72, 0.7]];
+export const VEIN_COLONIES = [[-30, H * 0.5, 0], [W + 30, H * 0.56, 0.04], [W * 0.22, H + 30, 0.22], [W * 0.82, H + 30, 0.36], [-30, H * 0.08, 0.52], [W + 30, H * 0.1, 0.66]];
+const BASE = { W, H, reach: 1250, pad: 120, hole: 120, len: [9, 9], fan: 7, spread: 2.3, minW: 0.35, blur: 2.2, sporeSpread: 14 };
+export const NETS = {
+  myc: { ...BASE, salt: 31337, budget: 64, wobble: 0.32, fork: 0.2, width: [1.9, 0.6], nodes: 1, nodeR: [1.1, 1.6], spores: 0.3, flowSpeed: [7, 6], colonies: MYC_COLONIES },
+  vein: { ...BASE, salt: 49297, budget: 60, wobble: 0.42, fork: 0.18, width: [2.6, 0.8], nodes: 0.55, nodeR: [1.2, 1.4], spores: 0.15, flowSpeed: [3.5, 3], colonies: VEIN_COLONIES, contact: MYC_COLONIES, contactR: 470 }
+};
 
-// Galhos: { pts, width, t, depth }. t é o dano a partir do qual o galho começa a aparecer.
-export function generateNetwork(seed, net = NETWORKS.red, scale = 1) {
-  const rng = mulberry32(seed * 9301 + net.salt);
-  const { W, H } = VIEW;
-  const branches = [];
-  const max = Math.round(net.max * scale);
-  let budget = 0;   // o limite é dividido entre os troncos, para nenhuma borda ficar sem veias
-
-  function grow(x, y, angle, width, depth, t) {
-    if (budget <= 0) return;
-    const pts = [[x, y]];
-    const steps = Math.max(5, Math.round(16 + rng() * 14 - depth * 4));
-    const children = [];
-    let wobble = 0;
-    for (let i = 0; i < steps; i++) {
-      const toCenter = Math.atan2(CY - y, CX - x);
-      let diff = toCenter - angle; diff = Math.atan2(Math.sin(diff), Math.cos(diff));
-      wobble = wobble * 0.7 + (rng() - 0.5) * 0.35;      // curva suave, nunca reta nem zigue-zague
-      angle += diff * (0.06 / (depth + 1)) + wobble;
-      const len = (11 + rng() * 13) * (1 - depth * 0.1);
-      x += Math.cos(angle) * len; y += Math.sin(angle) * len;
-      pts.push([x, y]);
-      if (x < -80 || x > W + 80 || y < -80 || y > H + 80) break;
-      if (Math.hypot(x - CX, y - CY) < 110) break;
-      const here = width * (1 - 0.65 * i / steps);
-      if (depth < 5 && here > net.minBranch && i > 1 && rng() < 0.21 - depth * 0.025) {
-        const side = rng() < 0.5 ? -1 : 1;
-        children.push([x, y, angle + side * (0.35 + rng() * 0.8), here * (0.5 + rng() * 0.2), depth + 1,
-          t + (i / steps) * 0.16 + 0.03 + rng() * 0.05]);
+// Hifas que saem de cada colônia em leque, quase retas, bifurcando em ângulo agudo. O limiar de cada trecho cresce
+// com a distância percorrida desde a colônia: a rede avança como uma frente.
+export function generateNet(seed, net = NETS.myc, scale = 1) {
+  const rng = mulberry32(seed * 7919 + net.salt), out = [];
+  const cx = net.W / 2, cy = net.H * 0.46;
+  net.colonies.forEach(([ox, oy, start], ci) => {
+    const span = (1 - start) * 0.97, ph = rng() * 5;
+    const tAt = (dist) => start + Math.min(1, dist / net.reach) * span;
+    let budget = Math.round((net.budget - ci * 4) * scale);
+    function hypha(x, y, a, w, dist, depth) {
+      if (budget-- <= 0) return;
+      const pts = [[x, y]], forks = []; let d = dist;
+      const steps = 10 + Math.floor(rng() * 12) - depth * 2;
+      for (let i = 0; i < steps; i++) {
+        a += (rng() - 0.5) * net.wobble;
+        const len = net.len[0] + rng() * net.len[1];
+        x += Math.cos(a) * len; y += Math.sin(a) * len; d += len; pts.push([x, y]);
+        if (x < -net.pad || x > net.W + net.pad || y < -net.pad || y > net.H + net.pad) break;
+        if (Math.hypot(x - cx, y - cy) < net.hole) break;   // o centro, onde está o texto, nunca é coberto
+        if (depth < 6 && i > 1 && rng() < net.fork) forks.push([x, y, a + (rng() < 0.5 ? -1 : 1) * (0.45 + rng() * 0.5), w * 0.72, d, depth + 1]);
       }
+      if (pts.length < 3) return;
+      out.push({ pts, w, depth, ph, t0: tAt(dist), t1: tAt(d), d0: dist / net.reach, d1: d / net.reach, forks: forks.map((f) => [f[0], f[1], tAt(f[4])]) });
+      forks.forEach((f) => hypha(...f));
     }
-    if (pts.length < 4) return;
-    budget--;
-    branches.push({ pts, width, t, depth });
-    children.forEach((c) => grow(...c));
-  }
-
-  const roots = net.roots[0] + Math.floor(rng() * (net.roots[1] - net.roots[0] + 1));
-  for (let r = 0; r < roots; r++) {
-    const s = ((r + rng() * 0.6) / roots) * 2 * (W + H);
-    let x, y;
-    if (s < W) { x = s; y = -10; }
-    else if (s < W + H) { x = W + 10; y = s - W; }
-    else if (s < 2 * W + H) { x = W - (s - W - H); y = H + 10; }
-    else { x = -10; y = H - (s - 2 * W - H); }
-    const angle = Math.atan2(CY - y, CX - x) + (rng() - 0.5) * 0.9;
-    budget = Math.floor(max * (r + 1) / roots) - branches.length;
-    grow(x, y, angle, net.width[0] + rng() * (net.width[1] - net.width[0]), 0, net.t[0] + rng() * (net.t[1] - net.t[0]));
-  }
-  return branches;
-}
-
-// Cada galho vira trechos que afinam da raiz à ponta e aparecem em sequência.
-export function branchSegments(branch, chunks, taper) {
-  const n = branch.pts.length - 1, count = Math.min(chunks, n), out = [];
-  for (let c = 0; c < count; c++) {
-    const i0 = Math.floor(c * n / count), i1 = Math.floor((c + 1) * n / count);
-    out.push({ d: smoothPath(branch.pts, i0, i1), width: Math.max(0.3, branch.width * (1 - taper * (c + 0.5) / count)), t: branch.t + c * 0.05 });
-  }
+    const inward = Math.atan2(cy - oy, cx - ox), n = Math.max(3, Math.round((net.fan + rng() * 3) * scale));
+    for (let k = 0; k < n; k++) hypha(ox, oy, inward + (k / (n - 1) - 0.5) * net.spread + (rng() - 0.5) * 0.2, net.width[0] + rng() * net.width[1], 0, 0);
+  });
   return out;
 }
 
-// Próxima batida. Quanto mais ferido, mais rápido e mais errático: falhas, arritmias e espasmos.
-// Devolve { kind, throbs: [{ at, strength, ms }], surges, pause } — tempos em ms.
+// O quanto um ponto de veia está ao alcance do micélio (0..1): perto de colônias que nascem cedo, mais.
+export function contactAmount([x, y], colonies = MYC_COLONIES, radius = 470) {
+  const c = Math.max(0, ...colonies.map(([cx, cy, start]) => (1 - Math.hypot(x - cx, y - cy) / radius) * (1 - start * 0.5)));
+  return Math.min(1, c * 1.25);
+}
+
+// Nível de Assimilação (0–10) → força do micélio (0..1). O nível 1 já mostra um começo nos cantos.
+export const asmStrength = (level) => (level <= 0 ? 0 : Math.min(1, (Math.min(level, 10) - 1) / 9 * 0.97 + 0.03));
+
+// Cores: troncos escuros e saturados, pontas claras.
+export function netColor(kind, k) {
+  return kind === "myc"
+    ? `rgb(${Math.round(200 - k * 70)} ${Math.round(171 - k * 70)} ${Math.round(235 - k * 45)})`
+    : `rgb(${Math.round(224 - k * 90)} ${Math.round(70 - k * 46)} ${Math.round(84 - k * 50)})`;
+}
+
+// Batimento das veias: base mais rápida e mais caótica com o dano; às vezes falha, dispara ou dá espasmo.
 export function planBeat(injury, rnd = Math.random) {
   const between = (a, b) => a + rnd() * (b - a);
   const base = 1900 - injury * 1200;
@@ -133,78 +111,92 @@ export const restOpacity = (injury) => 0.74 - injury * 0.24;
 export const pulseAmplitude = (injury) => 0.35 + injury * 1.25;
 
 const NS = "http://www.w3.org/2000/svg";
-const DEFS = `
-  <filter id="veins-under" filterUnits="userSpaceOnUse" x="0" y="0" width="${VIEW.W}" height="${VIEW.H}"><feGaussianBlur stdDeviation="3.2"/></filter>
-  <filter id="veins-wet" filterUnits="userSpaceOnUse" x="0" y="0" width="${VIEW.W}" height="${VIEW.H}">
-    <feGaussianBlur in="SourceAlpha" stdDeviation="1.3" result="h"/>
-    <feSpecularLighting in="h" surfaceScale="2.6" specularConstant=".75" specularExponent="26" lighting-color="#ffb4bd" result="s"><feDistantLight azimuth="235" elevation="52"/></feSpecularLighting>
-    <feComposite in="s" in2="SourceAlpha" operator="in" result="sheen"/>
-    <feComposite in="SourceGraphic" in2="sheen" operator="arithmetic" k1="0" k2="1" k3=".5" k4="0"/>
-  </filter>
-  <filter id="veins-wave" filterUnits="userSpaceOnUse" x="0" y="0" width="${VIEW.W}" height="${VIEW.H}"><feGaussianBlur stdDeviation="2.2"/></filter>`;
 
-function svgPath(d, cls, width, color) {
-  const p = document.createElementNS(NS, "path");
-  p.setAttribute("d", d); p.setAttribute("class", cls); p.setAttribute("stroke-width", width.toFixed(2));
-  if (color) p.setAttribute("stroke", color);
-  return p;
-}
-
-function buildVeins(host, seed, scale) {
-  host.replaceChildren();
-  const beat = document.createElement("div"); beat.className = "veins-beat";
-  const flush = document.createElement("div"); flush.className = "veins-flush";
-  const svg = document.createElementNS(NS, "svg");
-  svg.setAttribute("viewBox", `0 0 ${VIEW.W} ${VIEW.H}`); svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
-  svg.innerHTML = `<defs>${DEFS}</defs>`;
-  const group = (filter) => { const g = document.createElementNS(NS, "g"); g.setAttribute("filter", `url(#${filter})`); svg.appendChild(g); return g; };
-  const under = group("veins-under"), core = group("veins-wet"), waveLayer = group("veins-wave");
-  const measure = [], waves = [];
-
-  for (const b of generateNetwork(seed, NETWORKS.red, scale)) {
-    for (const s of branchSegments(b, 4, 0.72)) {
-      const u = svgPath(s.d, "vein vein-under", s.width * 2.6), c = svgPath(s.d, "vein vein-core", s.width, veinColor(s.width));
-      c.style.setProperty("--o", (0.55 + Math.min(1, s.width / 3) * 0.45).toFixed(2));
-      under.appendChild(u); core.appendChild(c); measure.push([u, s.t], [c, s.t]);
+// Monta uma rede dentro de `host` (camada fixa do fundo). Devolve o elemento que bate (veias) ou respira (micélio).
+function buildNet(doc, host, kind, seed, scale) {
+  const net = NETS[kind], rng = mulberry32(seed + 5), id = `sg-${kind}-soft`;
+  const svg = doc.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+  svg.innerHTML = `<defs><filter id="${id}" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><feGaussianBlur stdDeviation="${net.blur}"/></filter></defs><g filter="url(#${id})"></g><g></g><g></g><g></g>`;
+  const [under, core, glow, nodes] = svg.querySelectorAll("g"), measure = [];
+  const path = (d, cls, w) => { const p = doc.createElementNS(NS, "path"); p.setAttribute("d", d); p.setAttribute("class", cls); p.setAttribute("stroke-width", w.toFixed(2)); return p; };
+  const dot = (x, y, r, t, cls = "sg-node") => {
+    const c = doc.createElementNS(NS, "circle");
+    c.setAttribute("cx", x.toFixed(1)); c.setAttribute("cy", y.toFixed(1)); c.setAttribute("r", r.toFixed(1)); c.setAttribute("class", cls); c.style.setProperty("--t", t.toFixed(3));
+    nodes.appendChild(c);
+  };
+  for (const h of generateNet(seed, net, scale)) {
+    const n = h.pts.length - 1, chunks = Math.min(3, n);
+    for (let c = 0; c < chunks; c++) {
+      const i0 = Math.floor(c * n / chunks), i1 = Math.floor((c + 1) * n / chunks), u = c / chunks;
+      const d = smoothPath(h.pts, i0, i1), w = Math.max(net.minW, h.w * (1 - 0.55 * u)), t = h.t0 + (h.t1 - h.t0) * u;
+      const k = Math.min(1, (w - net.minW) / (net.width[0] + net.width[1] - net.minW));
+      const cp = path(d, "sg-hy sg-core", w); cp.style.setProperty("--o", (0.45 + k * 0.45).toFixed(2));
+      if (net.contact) {
+        const amount = contactAmount(h.pts[Math.floor((i0 + i1) / 2)], net.contact, net.contactR);
+        cp.style.setProperty("--vc", netColor(kind, k)); cp.style.setProperty("--c", amount.toFixed(2)); cp.classList.add("sg-takeable");
+        if (amount > 0.5 && rng() < 0.3) { const [ex, ey] = h.pts[i1]; dot(ex, ey, 0.8 + rng() * 1.1, t + 0.03, "sg-node sg-taken"); }
+      } else cp.setAttribute("stroke", netColor(kind, k));
+      const up = path(d, "sg-hy sg-under", w * 2.4);
+      under.appendChild(up); core.appendChild(cp); measure.push([up, t], [cp, t]);
+      if (h.depth < 3) {
+        const g = path(d, "sg-glow", w * 1.3);
+        g.style.setProperty("--t", t.toFixed(3)); g.style.setProperty("--d", (h.d0 + (h.d1 - h.d0) * u).toFixed(3)); g.style.setProperty("--ph", `${h.ph.toFixed(2)}s`);
+        glow.appendChild(g);
+      }
     }
-    if (b.depth < 2) {
-      const w = svgPath(smoothPath(b.pts), "vein-wave", Math.max(1.2, b.width * 0.75));
-      waveLayer.appendChild(w); waves.push({ el: w, t: b.t, len: 0 });
+    if (h.depth === 0 && rng() < 0.55) {
+      const f = path(smoothPath(h.pts), "sg-flow", 1.4);
+      f.style.setProperty("--t", h.t1.toFixed(3)); f.style.setProperty("--fd", `${(net.flowSpeed[0] + rng() * net.flowSpeed[1]).toFixed(1)}s`); f.style.setProperty("--ph", `${(-rng() * 9).toFixed(1)}s`);
+      glow.appendChild(f);
     }
-  }
-  // azuis por cima das vermelhas
-  for (const b of generateNetwork(seed, NETWORKS.blue, scale)) {
-    for (const s of branchSegments(b, 3, 0.7)) {
-      const u = svgPath(s.d, "vein vein-under-blue", s.width * 2.2), c = svgPath(s.d, "vein vein-core", s.width, veinColor(s.width, true));
-      c.style.setProperty("--o", (0.5 + Math.min(1, s.width / 2) * 0.35).toFixed(2));
-      under.appendChild(u); core.appendChild(c); measure.push([u, s.t], [c, s.t]);
+    for (const [x, y, t] of h.forks) if (rng() < net.nodes) dot(x, y, net.nodeR[0] + rng() * net.nodeR[1], t + 0.02);
+    if (h.depth >= 2 && rng() < net.spores) {
+      const [x, y] = h.pts[h.pts.length - 1];
+      for (let s = 0; s < 4; s++) dot(x + (rng() - 0.5) * net.sporeSpread, y + (rng() - 0.5) * net.sporeSpread, net.nodeR[0] * 0.55 + rng() * net.nodeR[1] * 0.6, Math.min(0.99, h.t1 + 0.08), "sg-node sg-spore");
     }
   }
-  beat.append(flush, svg);
-  host.appendChild(beat);
-  host.classList.add("has-veins");   // sem JS fica o brilho antigo; com JS, as veias tomam o lugar
-  for (const [el, t] of measure) {
-    el.style.setProperty("--len", `${Math.ceil(el.getTotalLength()) + 2}px`);
-    el.style.setProperty("--t", t.toFixed(3));
-  }
-  for (const w of waves) w.len = w.el.getTotalLength();
-  return { beat, waves };
+  const beat = doc.createElement("div"); beat.className = "sg-beat";
+  const tint = doc.createElement("div"); tint.className = "sg-tint";
+  beat.append(tint, svg);
+  host.replaceChildren(beat);
+  host.classList.add("sg-net", kind === "myc" ? "is-myc" : "is-vein");
+  for (const [el, t] of measure) { el.style.setProperty("--len", `${Math.ceil(el.getTotalLength()) + 2}px`); el.style.setProperty("--t", t.toFixed(3)); }
+  return beat;
 }
 
 export function installSheetVeins(doc, win) {
-  const host = doc.querySelector(".sheet-a .sheet-injury-atmosphere[data-veins-seed]");
-  if (!host || typeof host.animate !== "function") return;
-  const seed = Number(host.dataset.veinsSeed) || 1;
-  const scale = win.innerWidth < 700 ? 0.6 : 1;   // celular: menos veias, mesmo desenho geral
-  const { beat, waves } = buildVeins(host, seed, scale);
+  const veinsHost = doc.querySelector(".sheet-a .sheet-injury-atmosphere[data-veins-seed]");
+  const growthHost = doc.querySelector(".sheet-a .sheet-assimilation-growth[data-growth-seed]");
+  if (!veinsHost || typeof veinsHost.animate !== "function") return;
+  const seed = Number(veinsHost.dataset.veinsSeed) || 1;
+  const scale = win.innerWidth < 700 ? 0.6 : 1;   // celular: menos fios, mesmo desenho geral
+
+  // Força do micélio no <body>, para as veias também saberem onde foram tomadas.
+  const syncAsm = () => { if (growthHost) doc.body.style.setProperty("--asm-strength", win.getComputedStyle(growthHost).getPropertyValue("--asm-strength").trim() || "0"); };
+  if (growthHost) {
+    const net = doc.createElement("div"); net.className = "sg-myc-layer";
+    const cool = doc.createElement("div"); cool.className = "sg-cool";
+    growthHost.replaceChildren(cool, net);
+    buildNet(doc, net, "myc", seed * 17 + 5, scale);
+    syncAsm();
+    // a ficha troca o painel depois de cada ação; a camada fica, só o estilo (nível) é copiado da página nova
+    doc.addEventListener("sheet:state-updated", (event) => {
+      const next = event.detail?.page?.querySelector(".sheet-assimilation-growth");
+      if (next) { growthHost.setAttribute("style", next.getAttribute("style")); syncAsm(); }
+    });
+  }
+
+  const beat = buildNet(doc, veinsHost, "vein", seed * 31 + 1, scale);
+  veinsHost.classList.add("has-veins");   // sem JS fica o brilho antigo; com JS, as veias tomam o lugar
   const rnd = Math.random;
-  const between = (a, b) => a + rnd() * (b - a);
   const reduced = win.matchMedia?.("(prefers-reduced-motion: reduce)");
   const still = () => Boolean(reduced?.matches) && doc.documentElement.dataset.motion !== "full";
-  const readInjury = () => Math.min(1, Math.max(0, Number.parseFloat(win.getComputedStyle(host).getPropertyValue("--injury-strength")) || 0));
+  const readInjury = () => Math.min(1, Math.max(0, Number.parseFloat(win.getComputedStyle(veinsHost).getPropertyValue("--injury-strength")) || 0));
   let injury = readInjury(), timer = null;
 
-  const setRest = () => { beat.style.opacity = restOpacity(injury).toFixed(3); };
+  // o dano também vai para o <body>: o micélio recua um pouco quando as veias estão fortes
+  const setRest = () => { beat.style.opacity = restOpacity(injury).toFixed(3); doc.body.style.setProperty("--injury-now", injury.toFixed(3)); };
   const throb = (strength, ms) => {
     const s = strength * pulseAmplitude(injury), r = restOpacity(injury);
     beat.animate([
@@ -213,26 +205,10 @@ export function installSheetVeins(doc, win) {
       { opacity: r, transform: "scale(1)", filter: "brightness(1)" }
     ], { duration: ms, easing: "cubic-bezier(.3,0,.2,1)" });
   };
-  // onda de sangue: um trecho mais vivo corre da raiz até a ponta de uma veia grossa já visível
-  const surge = (count) => {
-    const visible = waves.filter((w) => w.t + 0.12 < injury);
-    for (let i = 0; i < count && visible.length; i++) {
-      const w = visible.splice(Math.floor(rnd() * visible.length), 1)[0];
-      const seg = between(40, 110), speed = between(260, 620);
-      w.el.style.strokeDasharray = `${seg} ${w.len + seg}`;
-      w.el.animate([
-        { strokeDashoffset: seg, opacity: 0 },
-        { opacity: between(0.35, 0.7), offset: 0.15 },
-        { opacity: between(0.25, 0.5), offset: 0.7 },
-        { strokeDashoffset: -w.len, opacity: 0 }
-      ], { duration: (w.len + seg) / speed * 1000, delay: between(0, 180), easing: "cubic-bezier(.25,.6,.35,1)" });
-    }
-  };
   const tick = () => {
     if (still() || doc.hidden || injury < 0.02) { timer = win.setTimeout(tick, 800); return; }
     const plan = planBeat(injury, rnd);
     for (const t of plan.throbs) win.setTimeout(() => throb(t.strength, t.ms), t.at);
-    if (plan.surges) surge(plan.surges);
     timer = win.setTimeout(tick, Math.max(320, plan.pause));
   };
   const hit = () => {
@@ -241,7 +217,6 @@ export function installSheetVeins(doc, win) {
       { opacity: 1, transform: "scale(1.02)", filter: "brightness(2.4) saturate(1.3)" },
       { opacity: restOpacity(injury), transform: "scale(1)", filter: "brightness(1)" }
     ], { duration: 750, easing: "ease-out" });
-    win.setTimeout(() => surge(4), 120);
     win.clearTimeout(timer); timer = win.setTimeout(tick, 650);
   };
 
@@ -251,7 +226,7 @@ export function installSheetVeins(doc, win) {
     const before = injury;
     injury = readInjury(); setRest();
     if (injury > before + 0.001) hit();
-  }).observe(host, { attributes: true, attributeFilter: ["style"] });
+  }).observe(veinsHost, { attributes: true, attributeFilter: ["style"] });
   // dano percebido no carregamento (sheet_visuals compara com a visita anterior)
   if (doc.body.dataset.sheetImpact === "damage") hit(); else tick();
 }

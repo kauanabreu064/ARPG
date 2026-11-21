@@ -20,6 +20,13 @@ module SheetVisualHelper
     level
   end
 
+  # Força do micélio no fundo (0..1): o nível 1 já mostra um começo nos cantos; o 10 toma o fundo inteiro.
+  # Igual a asmStrength em sheet_veins.js.
+  def sheet_growth_strength(sheet)
+    level = sheet_visual_level(sheet)
+    level <= 0 ? 0 : ((level - 1) / 9.0 * 0.97 + 0.03).round(3)
+  end
+
   def sheet_stamp(sheet)
     STAMPS.find { |maximum, _label| sheet_visual_level(sheet) <= maximum }.last
   end
