@@ -1,14 +1,14 @@
 require "application_system_test_case"
 require "test_helpers/shop_test_helper"
 
-# Veias ao fundo da ficha (sheet_veins.js): surgem conforme o dano e somem com a Saúde cheia.
+# Fundo vivo da ficha (sheet_veins.js): veias surgem conforme o dano; micélio cresce com o nível de Assimilação.
 class SheetVeinsTest < ApplicationSystemTestCase
   include ShopTestHelper
 
   setup { prepare_shop }
 
   VISIBLE_VEINS = <<~JS.freeze
-    [...document.querySelectorAll(".sheet-injury-atmosphere .vein-core")]
+    [...document.querySelectorAll(".sheet-injury-atmosphere .sg-core")]
       .filter((path) => Number(getComputedStyle(path).opacity) > 0.05).length
   JS
 
@@ -37,6 +37,30 @@ class SheetVeinsTest < ApplicationSystemTestCase
     assert_selector ".sheet-injury-atmosphere.has-veins svg"
     sleep 1.8
     assert_equal 0, page.evaluate_script(VISIBLE_VEINS)
+  end
+
+  VISIBLE_HYPHAE = <<~JS.freeze
+    [...document.querySelectorAll(".sheet-assimilation-growth .sg-core")]
+      .filter((path) => Number(getComputedStyle(path).opacity) > 0.05).length
+  JS
+
+  test "o micélio cresce com o nível de Assimilação" do
+    @sheet.update!(health_points: @sheet.maximum_health)
+    @sheet.update_columns(assimilation_level: 2, determination_level: 8)
+    log_in @member.user.email_address
+    visit campaign_character_sheet_path(@campaign)
+    assert_selector ".sheet-assimilation-growth .sg-net.is-myc svg"
+    sleep 2.4 # a transição de --asm leva 2,2s
+    low = page.evaluate_script(VISIBLE_HYPHAE)
+
+    @sheet.update_columns(assimilation_level: 9, determination_level: 1)
+    visit campaign_character_sheet_path(@campaign)
+    assert_selector ".sheet-assimilation-growth .sg-net.is-myc svg"
+    sleep 2.4
+    high = page.evaluate_script(VISIBLE_HYPHAE)
+
+    assert_operator low, :>, 0
+    assert_operator high, :>, low * 3
   end
 
   test "desenho clássico mantém o brilho antigo, sem veias" do
