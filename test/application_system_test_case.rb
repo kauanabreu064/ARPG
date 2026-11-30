@@ -15,6 +15,23 @@ module ChromeDetachedNodeAsStale
 end
 Selenium::WebDriver::Remote::Response.prepend(ChromeDetachedNodeAsStale)
 
+# O Capybara 3.40 limpa o navegador entre testes com Storage.clearDataForOrigin(origin: "*"), e o Chrome 158
+# passou a recusar "*" ("* is not a valid URL"). Os cookies são limpos em todo o navegador e o restante,
+# na origem do servidor de testes, a única que os testes visitam.
+module ChromeStorageClearWithoutWildcard
+  private
+    def execute_cdp(cmd, params = {})
+      return super unless cmd == "Storage.clearDataForOrigin" && params[:origin] == "*"
+
+      types = params[:storageTypes].to_s.split(",") - [ "cookies" ]
+      super("Storage.clearCookies")
+      origin = Capybara.current_session.server&.base_url
+      super(cmd, **params, origin: origin, storageTypes: types.join(",")) if origin && types.any?
+    end
+end
+require "capybara/selenium/driver"
+Capybara::Selenium::Driver::ChromeDriver.prepend(ChromeStorageClearWithoutWildcard)
+
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   driven_by :selenium, using: :headless_chrome, screen_size: [ 1400, 1400 ]
 
